@@ -28,10 +28,10 @@ export function changePasswordPage(from = 'profile') {
   const isDriver = role === 'driver';
   const isAdmin = ['executive', 'manager', 'director'].includes(role);
   const returnTo = {
-    profile: '#profile', driver: '#profile', supplier: '#supplier?tab=profile',
+    profile: '#profile', driver: '#profile', supplier: '#store?tab=profile',
     seller: '#seller-portal?section=profile',
     admin: '#admin-access', 'admin-access': '#admin-access',
-  }[from] || (isSupplier ? '#supplier?tab=profile' : isAdmin ? '#admin-access' : '#profile');
+  }[from] || (isSupplier ? '#store?tab=profile' : isAdmin ? '#admin-access' : '#profile');
   const form = `<form class="edit-profile-form change-password-form" data-change-password-form><h2>Change Password</h2><p>Enter your current password, then choose a new password.</p>
     <div class="edit-field"><label for="profile-current-password">Current Password</label><input id="profile-current-password" name="currentPassword" type="password" autocomplete="current-password" required /></div>
     <div class="edit-field"><label for="profile-new-password">New Password</label><input id="profile-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required /></div>

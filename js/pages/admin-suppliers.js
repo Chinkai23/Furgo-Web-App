@@ -129,7 +129,7 @@ export function setupAdminSuppliers() {
         enteredAt: Date.now(),
       };
       sessionStorage.setItem('furgo-director-store-context', JSON.stringify(context));
-      window.location.hash = '#supplier?tab=home&directorStore=1';
+      window.location.hash = '#store?tab=home&directorStore=1';
       return;
     }
     const settingsButton = event.target.closest('[data-toggle-store-settings]');

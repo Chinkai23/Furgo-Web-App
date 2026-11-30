@@ -13,10 +13,10 @@ export function notificationSettingsPage(from = 'profile') {
   const returnTo = {
     profile: '#profile',
     driver: '#profile',
-    supplier: '#supplier?tab=profile',
+    supplier: '#store?tab=profile',
     admin: '#admin-access',
     'admin-access': '#admin-access',
-  }[from] || (isSupplier ? '#supplier?tab=profile' : isAdmin ? '#admin-access' : '#profile');
+  }[from] || (isSupplier ? '#store?tab=profile' : isAdmin ? '#admin-access' : '#profile');
 
   if (isAdmin || isSupplier) {
     const portalName = isSupplier ? 'Marketplace Store' : 'Admin';

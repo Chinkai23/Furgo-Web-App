@@ -3420,7 +3420,7 @@ function setupMarketplaceSupplierPortal() {
       if (!window.confirm(`Delete “${product.name}” from Warehouse Stock and remove its Marketplace listing? This cannot be undone.`)) return;
       const { error } = await supabase.rpc('delete_store_warehouse_product', { p_warehouse_product_id: productId });
       if (error) throw error;
-      window.location.hash = '#supplier?tab=inventory';
+      window.location.hash = '#store?tab=inventory';
     } catch (error) {
       setSupplierFeedback(error.message || 'The warehouse product could not be deleted.', true);
     } finally { button.disabled = false; }
@@ -3449,7 +3449,7 @@ function setupMarketplaceSupplierPortal() {
       const image = tab.querySelector('img');
       if (image && icons) image.src = `Image/Icon/${active ? icons[1] : icons[0]}`;
     });
-    window.history.replaceState(null, '', `#supplier?tab=${encodeURIComponent(target)}`);
+    window.history.replaceState(null, '', `#store?tab=${encodeURIComponent(target)}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
     if (target === 'inventory') void refreshWarehouseInventory?.().catch((error) => console.error('Warehouse inventory load failed:', error));
   }));
@@ -4917,7 +4917,7 @@ function setupMarketplaceSupplierPortal() {
   document.querySelectorAll('[data-supplier-order-filter-open]').forEach((card) => {
     const openOrders = () => {
       const status = card.dataset.supplierOrderFilterOpen;
-      window.location.hash = '#supplier?tab=packaging&packagingStatus=ready';
+      window.location.hash = '#store?tab=packaging&packagingStatus=ready';
     };
     card.addEventListener('click', (event) => { event.stopPropagation(); openOrders(); });
     card.addEventListener('keydown', (event) => {
@@ -4930,9 +4930,9 @@ function setupMarketplaceSupplierPortal() {
   document.querySelectorAll('[data-supplier-dashboard-packaging], [data-supplier-dashboard-orders]').forEach((card) => {
     const openDashboardQueue = () => {
       if (card.hasAttribute('data-supplier-dashboard-packaging')) {
-        window.location.hash = '#supplier?tab=packaging&packagingStatus=ready';
+        window.location.hash = '#store?tab=packaging&packagingStatus=ready';
       } else {
-        window.location.hash = '#supplier?tab=packaging&packagingStatus=packed';
+        window.location.hash = '#store?tab=packaging&packagingStatus=packed';
       }
     };
     card.addEventListener('click', openDashboardQueue);
@@ -4942,7 +4942,7 @@ function setupMarketplaceSupplierPortal() {
       openDashboardQueue();
     });
   });
-  const openInventoryExpiry = () => { window.location.hash = '#supplier?tab=inventory&expiry=attention'; };
+  const openInventoryExpiry = () => { window.location.hash = '#store?tab=inventory&expiry=attention'; };
   document.querySelector('[data-supplier-inventory-expiry-open]')?.addEventListener('click', (event) => {
     event.stopPropagation();
     openInventoryExpiry();
@@ -5574,7 +5574,7 @@ function setupMarketplaceSupplierPortal() {
       resetSupplierEditor();
       setSupplierFeedback(feedbackMessage);
       if (window.location.hash.startsWith('#supplier-product-edit')) {
-        window.location.hash = returnToInventory ? '#supplier?tab=inventory' : '#supplier';
+        window.location.hash = returnToInventory ? '#store?tab=inventory' : '#store';
         return;
       }
       await refreshSupplierPortal();
@@ -5585,7 +5585,7 @@ function setupMarketplaceSupplierPortal() {
   });
   supplierForm?.querySelector('[data-supplier-cancel-edit]')?.addEventListener('click', () => {
     const warehouseMode = supplierForm.elements.warehouseProductId?.value.trim() || supplierForm.elements.warehouseProductCreate?.value === 'true';
-    window.location.hash = warehouseMode ? '#supplier?tab=inventory' : '#supplier';
+    window.location.hash = warehouseMode ? '#store?tab=inventory' : '#store';
   });
   const ordersTarget = document.querySelector('[data-supplier-orders]');
   packagingTarget?.addEventListener('click', (event) => {
@@ -7583,7 +7583,7 @@ function wireForms() {
           : identity.role === 'seller' ? 'Seller sign-in successful. Opening the Seller Portal…'
           : identity.role === 'driver' ? 'Driver sign-in successful. Opening the Driver Portal…'
             : 'Sign-in successful. Opening your Furgo home…';
-      window.setTimeout(() => { window.location.hash = ['director', 'manager', 'executive'].includes(identity.role) ? '#admin' : identity.role === 'seller' ? '#seller-portal' : identity.role === 'supplier' ? '#supplier' : identity.role === 'driver' ? '#driver' : '#home'; }, 500);
+      window.setTimeout(() => { window.location.hash = ['director', 'manager', 'executive'].includes(identity.role) ? '#admin' : identity.role === 'seller' ? '#seller-portal' : identity.role === 'supplier' ? '#store' : identity.role === 'driver' ? '#driver' : '#home'; }, 500);
     } catch (error) {
       feedback.textContent = friendlyAuthError(error);
     } finally {
@@ -7610,6 +7610,9 @@ function wireForms() {
 // Chooses the screen module for the current route and applies the Supabase authentication gate.
 async function render({ preserveScroll = false } = {}) {
   if (!supabaseAuthReady) return;
+  if (window.location.hash === '#supplier' || window.location.hash.startsWith('#supplier?')) {
+    window.history.replaceState(null, '', `#store${window.location.hash.slice('#supplier'.length)}`);
+  }
   const previousScrollY = window.scrollY;
   const requestedHash = window.location.hash;
   const shouldPreserveScroll = preserveScroll || requestedHash === lastRenderedHash;
@@ -7622,7 +7625,7 @@ async function render({ preserveScroll = false } = {}) {
   const page = routeName || 'home';
   const routeParams = new URLSearchParams(routeQuery);
   if (page === 'home' && routeParams.get('portal') === 'customer') sessionStorage.setItem('furgo-customer-portal-view', 'true');
-  if (['supplier', 'seller-portal', 'driver', 'admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules', 'admin-coin-exchange', 'admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'login'].includes(page)) sessionStorage.removeItem('furgo-customer-portal-view');
+  if (['store', 'seller-portal', 'driver', 'admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules', 'admin-coin-exchange', 'admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'login'].includes(page)) sessionStorage.removeItem('furgo-customer-portal-view');
   const isCustomerPortalView = sessionStorage.getItem('furgo-customer-portal-view') === 'true';
   const hasDemoSession = sessionStorage.getItem('furgo-demo-auth') === 'true';
   if (hasDemoSession && sessionStorage.getItem('furgo-demo-user-role') === 'customer') {
@@ -7635,7 +7638,7 @@ async function render({ preserveScroll = false } = {}) {
   const managerPages = ['admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-coin-exchange'];
   const serviceAdminPages = ['admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare'];
   const portalPages = ['admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', ...managerPages, ...serviceAdminPages, ...directorPages];
-  const supplierPages = ['supplier', 'supplier-product-edit'];
+  const supplierPages = ['store', 'supplier-product-edit'];
   const sellerPages = ['seller-portal'];
   const driverPages = ['driver'];
   const savedRole = sessionStorage.getItem('furgo-demo-user-role');
@@ -7680,7 +7683,7 @@ async function render({ preserveScroll = false } = {}) {
     return;
   }
   if (sellerPages.includes(page) && (!hasDemoSession || currentRole !== 'seller')) {
-    window.location.hash = hasDemoSession ? (currentRole === 'director' ? '#admin' : currentRole === 'supplier' ? '#supplier' : '#home') : '#login';
+    window.location.hash = hasDemoSession ? (currentRole === 'director' ? '#admin' : currentRole === 'supplier' ? '#store' : '#home') : '#login';
     return;
   }
   if (hasDemoSession && currentRole === 'seller' && !sellerPages.includes(page) && !['login', 'change-password'].includes(page)) {
@@ -7688,7 +7691,7 @@ async function render({ preserveScroll = false } = {}) {
     return;
   }
   if (hasDemoSession && currentRole === 'supplier' && !isCustomerPortalView && !supplierPages.includes(page) && !['login', 'notification-settings', 'change-password'].includes(page)) {
-    window.location.hash = '#supplier';
+    window.location.hash = '#store';
     return;
   }
   if (page === 'notification-settings' && !hasDemoSession) {
@@ -7786,7 +7789,7 @@ async function render({ preserveScroll = false } = {}) {
     'admin-marketplace': adminMarketplacePage,
     'admin-marketplace-manage': adminMarketplaceManagePage,
     'admin-marketplace-products': adminMarketplaceProductsPage,
-    supplier: () => marketplaceSupplierPage(routeParams),
+    store: () => marketplaceSupplierPage(routeParams),
     'supplier-product-edit': () => marketplaceSupplierProductEditPage(routeParams),
     'admin-grooming': () => adminGroomingPage({ settingsOnly: routeParams.get('manage') === '1', stage: routeParams.get('stage') || 'new' }),
     'admin-hotel': () => adminHotelPage({ settingsOnly: routeParams.get('manage') === '1', stage: routeParams.get('stage') || 'new' }),
@@ -7859,7 +7862,7 @@ async function render({ preserveScroll = false } = {}) {
     'admin-marketplace': 'Marketplace — Furgo Admin',
     'admin-marketplace-manage': 'Manage Marketplace — Furgo Admin',
     'admin-marketplace-products': 'Product And Store Mapping — Furgo Admin',
-    supplier: 'Marketplace Store Portal — Furgo',
+    store: 'Marketplace Store Portal — Furgo',
     'admin-grooming': 'Grooming — Furgo Admin',
     'admin-hotel': 'Pet Hotel — Furgo Admin',
     'admin-daycare': 'Pet Daycare — Furgo Admin',
@@ -7916,7 +7919,7 @@ async function render({ preserveScroll = false } = {}) {
   if (portalPages.includes(page)) document.querySelector('#app').insertAdjacentHTML('beforeend', adminBottomNavigation(page === 'admin' ? 'admin' : page === 'admin-current-order' ? 'orders' : page === 'admin-enquiries' ? 'enquiries' : page === 'admin-access' ? 'admin-access' : '', currentRole));
   if (page === 'notification-settings' || page === 'change-password') {
     if (['executive', 'manager', 'director'].includes(currentRole)) document.querySelector('#app').insertAdjacentHTML('beforeend', adminBottomNavigation('admin-access', currentRole));
-    else if (currentRole === 'supplier') document.querySelector('#app').insertAdjacentHTML('beforeend', '<nav class="bottom-nav supplier-bottom-nav" aria-label="Store Portal navigation"><a class="bottom-item" href="#supplier?tab=home"><img src="Image/Icon/Icon-01.png" alt="" /><span>Home</span></a><a class="bottom-item" href="#supplier?tab=packaging"><img src="Image/Icon/Icon-23.png" alt="" /><span>Pack &amp; Ship</span></a><a class="bottom-item" href="#supplier?tab=inventory"><img src="Image/Icon/Icon-25.png" alt="" /><span>Inventory</span></a><a class="bottom-item active" href="#supplier?tab=profile"><img src="Image/Icon/Icon-08.png" alt="" /><span>Profile</span></a></nav>');
+    else if (currentRole === 'supplier') document.querySelector('#app').insertAdjacentHTML('beforeend', '<nav class="bottom-nav supplier-bottom-nav" aria-label="Store Portal navigation"><a class="bottom-item" href="#store?tab=home"><img src="Image/Icon/Icon-01.png" alt="" /><span>Home</span></a><a class="bottom-item" href="#store?tab=packaging"><img src="Image/Icon/Icon-23.png" alt="" /><span>Pack &amp; Ship</span></a><a class="bottom-item" href="#store?tab=inventory"><img src="Image/Icon/Icon-25.png" alt="" /><span>Inventory</span></a><a class="bottom-item active" href="#store?tab=profile"><img src="Image/Icon/Icon-08.png" alt="" /><span>Profile</span></a></nav>');
     else if (currentRole === 'seller') document.querySelector('#app').insertAdjacentHTML('beforeend', '<nav class="bottom-nav supplier-bottom-nav seller-bottom-nav" aria-label="Seller Portal navigation"><a class="bottom-item" href="#seller-portal?section=overview"><img src="Image/Icon/Icon-01.png" alt=""/><span>Home</span></a><a class="bottom-item" href="#seller-portal?section=products"><img src="Image/Icon/Icon-23.png" alt=""/><span>My Products</span></a><a class="bottom-item" href="#seller-portal?section=inventory"><img src="Image/Icon/Icon-25.png" alt=""/><span>Inventory</span></a><a class="bottom-item active" href="#seller-portal?section=profile"><img src="Image/Icon/Icon-08.png" alt=""/><span>My Profile</span></a></nav>');
     else if (currentRole === 'driver') document.querySelector('#app').insertAdjacentHTML('beforeend', driverBottomNavigation('profile'));
     else document.querySelector('#app').insertAdjacentHTML('beforeend', bottomNavigation('profile', (file) => `Image/Icon/${encodeURIComponent(file)}`));
