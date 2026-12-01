@@ -1082,6 +1082,13 @@ h1, h2, h3, p { margin-top: 0; }
 .shortcut { min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 0 1px; text-align: center; }
 .shortcut img { width: min(100%, 62px); height: 54px; object-fit: contain; }
 .shortcut span { font-size: clamp(9px, 2.7vw, 12px); font-weight: 700; line-height: 1.15; }
+.service-shortcuts button.shortcut { border: 0; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+.service-shortcuts button.shortcut:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 8px; }
+.home-coming-soon-dialog { width: min(84vw, 520px); max-width: none; aspect-ratio: 1; box-sizing: border-box; overflow: hidden; padding: 0; border: 0; border-radius: 24px; background: #fff; box-shadow: 0 24px 70px rgba(35, 21, 12, .32); }
+.home-coming-soon-dialog::backdrop { background: rgba(28, 20, 14, .55); }
+.home-coming-soon-dialog > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.home-coming-soon-close { position: absolute; z-index: 1; top: 12px; right: 12px; display: grid; width: 38px; height: 38px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #302820; background: #fff; box-shadow: 0 3px 10px rgba(35, 21, 12, .22); font: 28px/1 'Avenir Next', sans-serif; cursor: pointer; }
+.home-coming-soon-close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 /* Home content below the orange header: pet profile, promotions, and sign-up prompt. */
 .home-content { width: 100%; position: relative; isolation: isolate; padding: 0 20px 18px; background: transparent; }
 .home-content::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: linear-gradient(180deg, #fff7ef 0%, #fff 150px); pointer-events: none; }
@@ -2728,6 +2735,12 @@ body.market-option-sheet-open { overflow: hidden; }
 .admin-home-shortcut-panel [data-home-shortcut-feedback] { color: var(--muted); font-size: 11px; }
 .admin-home-shortcut-panel [data-home-shortcut-feedback].is-error { color: #b42318; }
 .admin-home-shortcut-panel .admin-market-form-actions { margin-top: 12px; align-items: center; }
+.admin-coming-soon-panel { margin-top: 16px; }
+.admin-coming-soon-panel form { display: grid; gap: 14px; justify-items: start; }
+.admin-coming-soon-panel form > label { display: grid; gap: 7px; font-weight: 700; }
+.admin-coming-soon-panel form > label small { color: var(--muted); font-size: 11px; font-weight: 400; }
+.admin-coming-soon-preview { display: block; width: min(100%, 240px); aspect-ratio: 1; border: 1px solid #f0e4db; border-radius: 16px; background: #fff; object-fit: cover; box-shadow: 0 7px 20px rgba(105, 64, 32, .1); }
+.admin-coming-soon-panel [data-coming-soon-image-feedback] { color: var(--muted); font-size: 11px; }
 @media (max-width: 700px) { .admin-manage-service-grid { grid-template-columns: 1fr; } }
 @media (max-width: 520px) {
   .portal-notification-preference-list { grid-template-columns: 1fr; }

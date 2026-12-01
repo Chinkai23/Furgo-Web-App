@@ -1,6 +1,6 @@
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
-import { homeServiceShortcutsMarkup } from './home-shortcuts.js';
+import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, petServiceReminders } from './pet-care-data.js';
 
@@ -304,6 +304,7 @@ export function homePage() {
       <section class="promo-section" aria-labelledby="promo-title"><div class="section-title-row"><h2 id="promo-title">Promotions</h2>${promotions.length > 1 ? '<button class="arrow-button" type="button" aria-label="More promotions" data-toast="Swipe to see more promotions.">›</button>' : ''}</div><div class="promo-track">${promotionMarkup}</div></section>
     </div>
     ${bottomNavigation('home', icon)}
+    ${comingSoonPopupMarkup()}
     <div class="home-toast" role="status" aria-live="polite"></div>
   </main>`;
 }
