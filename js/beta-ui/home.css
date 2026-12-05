@@ -1,0 +1,43 @@
+.furgo-beta-badge {
+  flex: none;
+  align-self: flex-start;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.home-topline > .furgo-beta-greeting {
+  min-width: 0;
+}
+
+.furgo-beta-greeting h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.furgo-beta-greeting .furgo-beta-badge {
+  margin-left: 5px;
+}
+
+.furgo-beta-footer .furgo-beta-badge {
+  background: #fe7801;
+  color: #fff;
+}
+
+.furgo-beta-footer {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 16px 12px;
+  text-align: center;
+  color: #5e4c3f;
+  font-size: 13px;
+}
+
+.furgo-beta-footer p {
+  margin: 0;
+}

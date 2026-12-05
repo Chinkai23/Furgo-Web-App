@@ -1,3 +1,4 @@
+import { betaBadgeMarkup, betaFooterMarkup } from "../beta-ui/home.js";
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
@@ -292,9 +293,10 @@ export function homePage() {
       return `<a class="promo-banner" href="${escapeHTML(destination)}" ${external ? 'target="_blank" rel="noopener noreferrer"' : ''} aria-label="Open promotion: ${escapeHTML(promotion.title)}"><picture>${promotion.mobileImage ? `<source media="(max-width: 640px)" srcset="${escapeHTML(promotion.mobileImage)}" />` : ''}<img src="${escapeHTML(promotion.image)}" alt="${escapeHTML(promotion.title)}" loading="lazy" /></picture></a>`;
     }).join('')
     : '<p class="promo-empty">Promotions will appear here.</p>';
+  const betaBadge = betaBadgeMarkup();
   return `<main class="mobile-home">
     <section class="home-orange" aria-label="Furgo dashboard">
-      <div class="home-topline"><div><span class="home-kicker">Better Care For Every Pet</span><div class="home-greeting-title"><h1>Hey, ${escapeHTML(userName)}</h1><svg class="home-greeting-rays" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 18 2 16M17 12 15 2M25 15 33 9" /></svg></div></div>${portalNotificationsMarkup('customer')}</div>
+      <div class="home-topline"><div${betaBadge ? " class=\"furgo-beta-greeting\"" : ""}><span class="home-kicker">Better Care For Every Pet</span><div class="home-greeting-title"><h1>Hey, ${escapeHTML(userName)}</h1>${betaBadge}<svg class="home-greeting-rays" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 18 2 16M17 12 15 2M25 15 33 9" /></svg></div></div>${portalNotificationsMarkup('customer')}</div>
       <a class="home-search" href="#search" aria-label="Search products, services, or pet-friendly places"><span class="search-symbol" aria-hidden="true"></span><span class="home-search-placeholder">Search products, services, or places</span><span class="search-hint">Try “parks”</span></a>
       <div class="credit-row"><a class="home-pet-assistant-bubble" href="${escapeHTML(assistantRoute)}" aria-label="Open AI Pet Assistant${assistantPet ? ` for ${escapeHTML(assistantPet.name)}` : ''}" data-assistant-bubble data-messages="${escapeHTML(JSON.stringify(assistantBubbleMessages))}"><span class="home-pet-assistant-copy"><span class="home-pet-assistant-name" data-assistant-pet-name>${escapeHTML(assistantPet?.name || 'Furgo Assistant')}</span><span data-assistant-bubble-text>${escapeHTML(assistantBubbleMessages[0])}</span></span><span class="home-pet-assistant-arrow" aria-hidden="true">›</span></a><div class="home-balance-cards"><a class="home-pet-assistant-shortcut" data-assistant-pet-ids="${escapeHTML(JSON.stringify(assistantPets.map((pet) => String(pet.id))))}" href="${escapeHTML(mascotProfileRoute)}" aria-label="Open ${assistantPet ? `${escapeHTML(assistantPet.name)}'s` : 'a pet'} profile"><img class="home-pet-art" src="${escapeHTML(assistantAvatar)}" alt="" /></a><div class="home-pet-mascot-arrows" data-assistant-pet-arrows aria-live="polite"></div><a class="home-balance-card token-card" href="#tokens" aria-label="Furgo Coins: ${tokenBalance}"><span class="home-token-stack"><img class="home-token-art" src="Image/Other%20Image/Pet%20Token-2.png" alt="" /><span class="home-token-copy"><span class="home-balance-label">Furgo Coins</span><strong data-fit-balance data-furgo-coins-balance>${tokenBalance.toLocaleString()}</strong></span></span></a><a class="credit-card home-balance-card" href="#credit?from=home"><span class="credit-label">Furgo Credit</span><span class="credit-balance-row"><strong data-fit-balance>${creditBalance.toFixed(2)}</strong><small class="credit-currency">MYR</small><img class="wallet-mark" src="${icon('Icon-11.png')}" alt="" /></span></a></div></div>
       ${serviceShortcuts ? `<nav class="service-shortcuts" id="services" aria-label="Pet services">${serviceShortcuts}</nav>` : ''}
@@ -303,6 +305,7 @@ export function homePage() {
       <section class="pet-section" aria-labelledby="pet-title"><div class="section-title-row"><h2 id="pet-title">Pet Profile</h2></div><div class="pet-carousel" data-pet-carousel>${petCarouselMarkup(icon, pets)}</div></section>
       <section class="promo-section" aria-labelledby="promo-title"><div class="section-title-row"><h2 id="promo-title">Promotions</h2>${promotions.length > 1 ? '<button class="arrow-button" type="button" aria-label="More promotions" data-toast="Swipe to see more promotions.">›</button>' : ''}</div><div class="promo-track">${promotionMarkup}</div></section>
     </div>
+    ${betaFooterMarkup()}
     ${bottomNavigation('home', icon)}
     ${comingSoonPopupMarkup()}
     <div class="home-toast" role="status" aria-live="polite"></div>
