@@ -22,8 +22,8 @@ export function loadHelpCenterDetails() {
 }
 
 // Builds the shared website header used by Login, Register, and onboarding.
-export function header({ hideNavigation = false } = {}) {
-  return `<header class="site-header"><a class="brand" href="#home" aria-label="Furgo home"><img class="brand-image" src="Image/Icon/Logo 3.png" alt="Furgo — Better Care For Every Pet" /></a>${hideNavigation ? '' : '<nav class="nav-links" aria-label="Main navigation"><a href="#services">Our services</a><a href="#about">Why Furgo</a></nav>'}<div class="nav-actions"><a class="nav-login" href="#login">Log in</a><a class="button button-primary" href="#register">Create Account</a></div></header>`;
+export function header({ hideNavigation = false, hideLogin = false } = {}) {
+  return `<header class="site-header"><a class="brand" href="#home" aria-label="Furgo home"><img class="brand-image" src="Image/Icon/Logo.png" alt="Furgo — Better Care For Every Pet" /></a>${hideNavigation ? '' : '<nav class="nav-links" aria-label="Main navigation"><a href="#services">Our services</a><a href="#about">Why Furgo</a></nav>'}<div class="nav-actions">${hideLogin ? '' : '<a class="nav-login" href="#login">Log in</a>'}<a class="button button-primary" href="#register">Create Account</a></div></header>`;
 }
 
 // Builds the shared mobile footer; only the Home page marks Home active, while service pages keep it neutral.

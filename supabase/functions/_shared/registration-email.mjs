@@ -20,7 +20,7 @@ const recipient = (value) => {
 };
 
 function emailHtml(origin, title, message, url, label) {
-  const logo = new URL('Image/Icon/Logo%203.png', origin).href;
+  const logo = new URL('Image/Icon/Logo.png', origin).href;
   const help = new URL('/#help-center', origin).href;
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <body style="margin:0;background:#F5F5F5;color:#241a14;font:16px/1.6 Arial,sans-serif">

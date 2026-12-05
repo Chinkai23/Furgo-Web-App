@@ -90,6 +90,7 @@
   font: 500 14px/20px 'Google Sans', Roboto, Arial, sans-serif;
 }
 .furgo-google-button:hover { background: #f8faff; }
+.furgo-google-button { box-shadow: 0 8px 18px #fe78012c; }
 .registration-divider { display: flex; align-items: center; gap: 12px; margin: 17px 0; color: #68594e; font-size: 14px; }
 .registration-divider::before, .registration-divider::after { content: ''; flex: 1; height: 1px; background: #eee3dc; }
 .registration-aside { margin: 20px 0 0; color: #614f43; font-size: 14px; }
@@ -152,7 +153,6 @@
 .registration-card [data-registration-captcha]:empty, .auth-panel [data-registration-captcha]:empty { display: none; }
 .registration-card [data-registration-captcha] { justify-self: center; max-width: 100%; }
 .registration-card [data-registration-form="send-phone"] { margin-top: 9px; }
-.auth-panel > .furgo-google-button { margin-top: 16px; }
 .auth-panel > .furgo-google-button { border: 0; border-radius: 14px; }
 .registration-footer .furgo-beta-badge { display: inline-block; background: #fe7801; }
 .registration-footer > p { margin: 4px 0; color: #5e4c3f; font-size: 13px; }

@@ -104,7 +104,7 @@ export function renderLegalPage(root, hash, { preserveScroll = false } = {}) {
   home.href = '#home';
   home.setAttribute('aria-label', copy.home);
   const logo = add(home, 'img');
-  logo.src = 'Image/Icon/Logo%203.png';
+  logo.src = 'Image/Icon/Logo.png';
   logo.alt = 'Furgo';
 
   const languages = add(header, 'nav');

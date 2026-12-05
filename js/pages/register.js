@@ -26,7 +26,7 @@ function progress(step) {
 
 function shell({ title, step, mark, tone = '', intro = '', content, showLegalFooter = Boolean(step) }) {
   return `<main class="registration-shell ${tone}" data-registration-screen><section class="registration-card" aria-labelledby="registration-title">
-    <img class="registration-logo" src="Image/Icon/Logo%203.png" alt="Furgo" />
+    <img class="registration-logo" src="Image/Icon/Logo.png" alt="Furgo" />
     ${step ? progress(step) : ''}
     ${mark ? `<div class="registration-mark registration-mark-${mark}">${icon(mark)}</div>` : ''}
     <h1 id="registration-title" tabindex="-1">${title}</h1>
@@ -51,7 +51,7 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
     content: `${privacyNotice()}<form data-registration-form="email"><div class="form-field"><label for="registration-email">Email address</label>
       <input id="registration-email" type="email" name="email" autocomplete="email" autocapitalize="none" maxlength="254" placeholder="you@example.com" value="${escapeHTML(address)}" required /></div>
       ${captchaMarkup()}${primary('Continue with Email')}</form>
-      <div class="registration-divider"><span>or</span></div>${googleButton()}
+      <div class="registration-divider"><span>OR</span></div>${googleButton()}
       <p class="registration-aside">Already have an account? <a class="text-link" href="#login">Log in</a></p>`,
   });
   if (screen === 'email') return shell({
