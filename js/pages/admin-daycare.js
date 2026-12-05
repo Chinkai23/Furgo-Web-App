@@ -101,8 +101,6 @@ export function setupAdminDaycare() {
     window.location.hash = '#admin-daycare';
   }));
   document.querySelectorAll('[data-daycare-save-order]').forEach((button) => button.addEventListener('click', () => {
-    const bookings = loadDaycareBookings(); const booking = bookings.find((item) => item.id === button.dataset.daycareSaveOrder); if (!booking) return;
-    booking.tasks = (booking.tasks || []).map((task, index) => ({ ...task, completed: Boolean(document.querySelector(`[data-daycare-task="${CSS.escape(`${booking.id}|${index}`)}"]`)?.checked) }));
-    localStorage.setItem(daycareBookingsKey, JSON.stringify(bookings)); void recordAdminAction('daycare_care_tasks_updated', 'pet_daycare_booking', booking.reference || booking.id); window.location.hash = '#admin-daycare';
+    window.alert('Service booking changes are temporarily unavailable. Contact support for help.');
   }));
 }

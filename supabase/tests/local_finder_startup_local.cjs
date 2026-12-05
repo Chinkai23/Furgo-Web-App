@@ -216,17 +216,14 @@ test('logout or account switch prevents a hung lookup from spawning more lookups
   }
 });
 
-test('empty browser recovery storage does not upload a legacy snapshot', async () => {
-  const source = read('js/marketplace-legacy-recovery.js').replace(/^export /gm, '');
-  const indexedDB = { open() {
-    const request = {};
-    request.result = { transaction() {
-      const transaction = { objectStore: () => ({ getAll: () => ({ result: [] }) }) };
-      queueMicrotask(() => transaction.oncomplete()); return transaction;
-    } };
-    queueMicrotask(() => request.onsuccess()); return request;
-  } };
-  const context = { indexedDB, localStorage: {}, TextEncoder, Promise, console };
-  vm.runInNewContext(source + '\nglobalThis.upload = uploadMarketplaceLegacySnapshots;', context);
-  let uploads = 0; await context.upload(async () => { uploads++; return true; }); assert.equal(uploads, 0);
+test('empty recovery startup never uploads or deletes evidence', async () => {
+  const source = read('js/marketplace-legacy-recovery.js');
+  assert.doesNotMatch(source, /uploadMarketplaceLegacySnapshots|store\.delete\(/);
+  assert.doesNotMatch(read('js/app-data-sync.js') + read('js/app.js'), /preserve_marketplace_legacy_snapshot|uploadMarketplaceLegacySnapshots/);
+  let opens = 0;
+  class Storage { getItem() { return null; } }
+  const context = { Storage, localStorage: {}, indexedDB: { open() { opens++; } }, TextEncoder, Promise, console };
+  vm.runInNewContext(source.replace(/^export /gm, '') + '\nglobalThis.seal = sealMarketplaceLegacySnapshots;', context);
+  await context.seal();
+  assert.equal(opens, 0);
 });

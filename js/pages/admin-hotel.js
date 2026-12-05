@@ -202,68 +202,12 @@ export function setupAdminHotel() {
     refreshAdminHotel();
   });
 
-  document.querySelectorAll('[data-save-hotel-booking]').forEach((button) => button.addEventListener('click', () => {
-    const bookings = loadHotelBookings();
-    const booking = bookings.find((item) => item.id === button.dataset.saveHotelBooking);
-    const unit = document.querySelector(`[data-hotel-unit="${CSS.escape(button.dataset.saveHotelBooking)}"]`)?.value.trim() || '';
-    if (!booking) return;
-    if (unit && loadHotelBookings().some((other) => other.id !== booking.id && other.roomId === booking.roomId && other.outlet === booking.outlet && other.assignedUnit === unit && !/cancel|completed/i.test(String(other.status || '')) && other.checkIn < booking.checkOut && other.checkOut > booking.checkIn)) {
-      window.alert('That room unit is already assigned to an overlapping stay. Choose another unit.');
-      return;
-    }
-    booking.assignedUnit = unit;
-    localStorage.setItem(hotelBookingsKey, JSON.stringify(bookings));
-    void recordAdminAction('hotel_room_assigned', 'pet_hotel_booking', booking.reference || booking.id, { assignedUnit: unit });
-    refreshAdminHotel();
+  document.querySelectorAll('[data-save-hotel-booking], [data-delete-hotel-receipt]').forEach((button) => button.addEventListener('click', () => {
+    window.alert('Service booking changes are temporarily unavailable. Contact support for help.');
   }));
-
-  // Attach an official payment receipt to the booking for customer My Orders access.
-  document.querySelectorAll('[data-hotel-receipt]').forEach((input) => input.addEventListener('change', async () => {
-    const file = input.files?.[0]; if (!file) return;
-    if (file.size > 1024 * 1024) { window.alert('Receipts must be 1 MB or smaller.'); input.value = ''; return; }
-    const data = await readFile(file); if (!data) { window.alert('Receipt could not be read.'); return; }
-    const bookings = loadHotelBookings(); const booking = bookings.find((item) => item.id === input.dataset.hotelReceipt); if (!booking) return;
-    const previousStatus = booking.receipt?.previousStatus || booking.adminStatus || booking.status || 'New Order';
-    const previousPaymentStatus = booking.receipt?.previousPaymentStatus ?? booking.paymentStatus;
-    booking.receipt = { name: file.name, data, uploadedAt: new Date().toISOString(), previousStatus, previousPaymentStatus }; booking.paymentStatus = 'Official receipt uploaded';
-    if (!/checked in|complete|cancel/i.test(previousStatus)) booking.adminStatus = 'Received Order';
-    localStorage.setItem(hotelBookingsKey, JSON.stringify(bookings));
-    void recordAdminAction('receipt_uploaded', 'pet_hotel_booking', booking.reference || booking.id);
-    refreshAdminHotel();
-  }));
-
-  document.querySelectorAll('[data-delete-hotel-receipt]').forEach((button) => button.addEventListener('click', async () => {
-    if (!window.confirm('Delete the uploaded receipt for this booking?')) return;
-    const bookings = loadHotelBookings();
-    const booking = bookings.find((item) => item.id === button.dataset.deleteHotelReceipt);
-    if (!booking?.receipt) return;
-    const previousStatus = booking.receipt.previousStatus;
-    const previousPaymentStatus = booking.receipt.previousPaymentStatus;
-    delete booking.receipt;
-    if (previousPaymentStatus !== undefined) booking.paymentStatus = previousPaymentStatus;
-    else if (/receipt uploaded/i.test(String(booking.paymentStatus || ''))) delete booking.paymentStatus;
-    if (String(booking.adminStatus || booking.status || '').toLowerCase() === 'received order' && previousStatus) {
-      booking.adminStatus = previousStatus;
-      booking.status = previousStatus;
-      booking.statusHistory = [...(booking.statusHistory || []), { status: previousStatus, previousStatus: 'Received Order', changedAt: new Date().toISOString(), changedBy: 'Admin receipt removal' }];
-    }
-    try { await saveOrderRecords(hotelBookingsKey, booking, bookings); }
-    catch (error) { window.alert(`Could not delete the receipt: ${error.message || 'Please try again.'}`); return; }
-    void recordAdminAction('receipt_removed', 'pet_hotel_booking', booking.reference || booking.id);
-    refreshAdminHotel();
-  }));
-
-  // Stores staff photos or short videos on the active stay care feed for the customer portal.
-  document.querySelectorAll('[data-hotel-media]').forEach((input) => input.addEventListener('change', async () => {
-    const file = input.files?.[0]; if (!file) return;
-    if (!file.type.startsWith('image/') && !['video/mp4', 'video/webm'].includes(file.type)) { window.alert('Choose a photo or MP4/WebM video.'); input.value = ''; return; }
-    if (file.size > 1200 * 1024) { window.alert('Stay updates must be 1.2 MB or smaller.'); input.value = ''; return; }
-    const data = await readFile(file); if (!data) { window.alert('Stay update could not be read.'); return; }
-    const bookings = loadHotelBookings(); const booking = bookings.find((item) => item.id === input.dataset.hotelMedia); if (!booking) return;
-    booking.mediaLogs = [...(booking.mediaLogs || []), { name: file.name, type: file.type, data, uploadedAt: new Date().toISOString(), date: new Date().toISOString().slice(0, 10) }];
-    localStorage.setItem(hotelBookingsKey, JSON.stringify(bookings));
-    void recordAdminAction('hotel_care_update_uploaded', 'pet_hotel_booking', booking.reference || booking.id);
-    refreshAdminHotel();
+  document.querySelectorAll('[data-hotel-receipt], [data-hotel-media]').forEach((input) => input.addEventListener('change', () => {
+    input.value = '';
+    window.alert('Service booking changes are temporarily unavailable. Contact support for help.');
   }));
 }
 

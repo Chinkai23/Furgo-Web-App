@@ -2,7 +2,7 @@ import { bottomNavigation, escapeHTML } from '../shared.js';
 import { isMarketplaceDemoPayment, marketplacePaymentLabel, loadMarketplaceOrders, loadMarketplaceProducts, loadMarketplaceSuppliers, marketplaceProductsKey, safeMarketplaceImage } from './marketplace-data.js';
 import { loadGroomingBookings } from './grooming-data.js';
 import { mountDriverLocation } from './driver-location.js';
-import { cacheSyncedRecords, marketplaceCheckoutOwner, refreshMarketplaceCatalogFromDatabase } from '../app-data-sync.js';
+import { cacheSyncedRecords, reportSyncIssue, marketplaceCheckoutOwner, refreshMarketplaceCatalogFromDatabase } from '../app-data-sync.js';
 import { makeReceiptPdf } from '../receipt-pdf.js';
 import { marketplaceOrdersKey } from './marketplace-data.js';
 import { groomingBookingsKey } from './grooming-data.js';
@@ -575,7 +575,7 @@ export function setupMyOrders() {
         ...loadGroomingBookings().map((order) => ({ ...order, serviceId: 'grooming' })),
         ...loadLocalOrders(hotelBookingsKey, ['furgo-demo-pet-hotel-bookings']).map((order) => ({ ...order, serviceId: 'hotel' })),
         ...loadLocalOrders(daycareBookingsKey, ['furgo-demo-daycare-bookings']).map((order) => ({ ...order, serviceId: 'daycare' })),
-      ].filter((order) => !order._legacyArchive && order.paymentStatus === 'Pending Payment' && order.paymentDeadlineAt && new Date(order.paymentDeadlineAt).getTime() <= Date.now());
+      ].filter((order) => order.serviceId === 'marketplace' && !order._legacyArchive && order.paymentStatus === 'Pending Payment' && order.paymentDeadlineAt && new Date(order.paymentDeadlineAt).getTime() <= Date.now());
       for (const order of orders) {
         try {
           const { data, error } = order.serviceId === 'marketplace'
@@ -595,8 +595,7 @@ export function setupMyOrders() {
               cacheSyncedRecords(storageKey, cachedRecords);
             }
             if (order.serviceId === 'daycare' && order.type === 'pass-purchase') {
-              const passes = (() => { try { return JSON.parse(localStorage.getItem(daycarePassesKey) || '[]'); } catch { return []; } })();
-              localStorage.setItem(daycarePassesKey, JSON.stringify(passes.filter((pass) => String(pass.id) !== String(order.id))));
+              reportSyncIssue('The booking expired; the related daycare pass requires support review.');
             }
             window.dispatchEvent(new Event('hashchange'));
           }
@@ -731,6 +730,7 @@ export function setupMyOrders() {
       const checkoutOwner = marketplaceCheckoutOwner();
       const records = loadLocalOrders(storageKey);
       const order = Array.isArray(records) ? records.find((record) => String(record.id) === orderId) : null;
+      if (serviceId !== 'marketplace') { window.alert('Service payment changes are temporarily unavailable. Contact support for help.'); return; }
       if (!order || !window.confirm(`Complete the demo payment of MYR ${Number(order.total || 0).toFixed(2)}? No real charge will be made.`)) return;
       completePayment.disabled = true;
       try {
@@ -748,8 +748,7 @@ export function setupMyOrders() {
           order.cancelledAt = new Date().toISOString();
           cacheSyncedRecords(storageKey, records);
           if (serviceId === 'daycare' && order.type === 'pass-purchase') {
-            const passes = (() => { try { return JSON.parse(localStorage.getItem(daycarePassesKey) || '[]'); } catch { return []; } })();
-            localStorage.setItem(daycarePassesKey, JSON.stringify(passes.filter((pass) => String(pass.id) !== String(orderId))));
+            reportSyncIssue('The booking expired; the related daycare pass requires support review.');
           }
           window.alert('The one-hour payment window has expired. This order has been cancelled. Place a new order to try again.');
         } else if (data === 'paid') {
@@ -801,51 +800,12 @@ export function setupMyOrders() {
       submit.disabled = true;
       errorMessage.hidden = true;
       if (dialog.dataset.orderType === 'service') {
-        const { serviceId, storageKey } = dialog.dataset;
-        let records;
-        try { records = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { records = []; }
-        const serviceOrder = Array.isArray(records) ? records.find((record) => String(record.id) === orderId) : null;
-        if (!serviceOrder || !canCancelServiceOrder({ ...serviceOrder, serviceId })) {
-          submit.disabled = false;
-          errorMessage.textContent = 'This booking can only be cancelled before it reaches Received Order.';
-          errorMessage.hidden = false;
-          return;
-        }
-        try {
-          const { data, error } = await supabase.rpc('cancel_service_booking', {
-            p_service: serviceId,
-            p_order_id: orderId,
-            p_reason: reason,
-          });
-          if (error) throw error;
-          const changedAt = new Date().toISOString();
-          const previousStatus = customerOrderStatus({ ...serviceOrder, serviceId });
-          const refund = Number(data?.refundAmount || 0);
-          serviceOrder.status = 'Cancelled';
-          serviceOrder.adminStatus = 'Cancelled';
-          serviceOrder.paymentStatus = refund > 0 ? 'Refunded to Furgo Credit' : 'Cancelled';
-          serviceOrder.refundStatus = data?.refundStatus || (refund > 0 ? 'Refunded to Furgo Credit' : 'Not Required');
-          serviceOrder.refundAmount = refund;
-          serviceOrder.customerCancellationReason = reason;
-          serviceOrder.cancelledAt = changedAt;
-          serviceOrder.statusHistory = [...(serviceOrder.statusHistory || []), { status: 'Cancelled', previousStatus, changedAt, changedBy: 'Customer', reason, refundAmount: refund }];
-          cacheSyncedRecords(storageKey, records);
-          if (refund > 0) {
-            const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0) + refund;
-            const transactions = (() => { try { return JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]'); } catch { return []; } })();
-            transactions.unshift({ id: `refund-${serviceOrder.id}-${Date.now()}`, type: 'Order cancellation refund', label: `Refund for ${serviceOrder.reference || serviceOrder.id}`, amount: refund, timestamp: changedAt, date: new Date(changedAt).toLocaleDateString() });
-            localStorage.setItem('furgo-demo-credit-balance', balance.toFixed(2));
-            localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
-          }
-          dialog.close();
-          window.dispatchEvent(new Event('hashchange'));
-        } catch (error) {
-          submit.disabled = false;
-          errorMessage.textContent = error.message || 'The booking could not be cancelled. Please try again.';
-          errorMessage.hidden = false;
-        }
+        submit.disabled = false;
+        errorMessage.textContent = 'Service cancellations are temporarily unavailable. Contact support for help.';
+        errorMessage.hidden = false;
         return;
       }
+
       if (!order || !canCancelMarketplaceOrder({ ...order, serviceId: 'marketplace' })) {
         submit.disabled = false;
         errorMessage.textContent = 'This order can no longer be cancelled.';

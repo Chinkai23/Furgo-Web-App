@@ -429,80 +429,13 @@ export function setupAdminOrders() {
     cameraScanner = null;
     if (video) { video.pause(); video.srcObject = null; video.hidden = true; }
   };
-  const showScanResult = async (rawCode) => {
-    const normalizedToken = extractCheckInCode(rawCode);
-    const { data: outletCheck, error: outletError } = await supabase.rpc('check_admin_qr_outlet', { p_token: normalizedToken });
-    if (outletError || !outletCheck?.ok) {
-      if (scanStatus) scanStatus.textContent = outletError?.message || outletCheck?.message || 'Could not verify the order outlet. Apply migration 0026 in Supabase and try again.';
-      return false;
-    }
-    if (!outletCheck.allowed) {
-      if (scanStatus) scanStatus.textContent = outletCheck.message;
-      return false;
-    }
-    const result = applyCheckInScan(rawCode);
-    if (scanStatus) scanStatus.textContent = result.message;
-    if (!result.ok) return false;
-    if (result.alreadyProcessed) return true;
-    void recordAdminAction('customer_check_in_updated', 'order', result.order.reference || result.order.id, { status: result.nextStatus });
-    const card = [...document.querySelectorAll('.admin-orders-card')].find((item) => item.dataset.orderKey === result.orderKey && item.dataset.orderId === String(result.order.id));
-    if (card) {
-      const pill = card.querySelector('.admin-orders-status-pill');
-      if (pill) pill.textContent = result.nextStatus;
-      const currentStatus = card.querySelector('.admin-order-current-status');
-      if (currentStatus) currentStatus.textContent = result.nextStatus;
-      const statusRow = [...card.querySelectorAll('.admin-orders-detail dt')].find((label) => label.textContent.trim().toLowerCase() === 'status')?.parentElement;
-      if (statusRow?.querySelector('dd')) statusRow.querySelector('dd').textContent = result.nextStatus;
-    }
-    try {
-      const records = readOrders(result.orderKey);
-      const updatedOrder = records.find((item) => String(item.id) === String(result.order.id)) || result.order;
-      await saveOrderRecords(result.orderKey, updatedOrder, records);
-    } catch (error) {
-      if (scanStatus) scanStatus.textContent = `Order marked ${result.nextStatus}, but the shared status could not be updated: ${error.message}`;
-      return false;
-    }
-    return true;
+  const showScanResult = async () => {
+    if (scanStatus) scanStatus.textContent = 'Check-in and check-out are temporarily unavailable. Contact support for help.';
+    return false;
   };
-  const showPreviewForCode = async (rawCode) => {
-    const code = extractCheckInCode(rawCode);
-    if (!code) return false;
-    if (scanStatus) scanStatus.textContent = 'Looking up the code…';
-    try { await refreshCheckInTokens(); }
-    catch (error) {
-      if (scanStatus) scanStatus.textContent = `Could not refresh shared check-in codes: ${error.message}`;
-      return false;
-    }
-    const { data: outletCheck, error: outletError } = await supabase.rpc('check_admin_qr_outlet', { p_token: code });
-    if (outletError || !outletCheck?.ok) {
-      if (scanStatus) scanStatus.textContent = outletError?.message || outletCheck?.message || 'Could not verify the order outlet. Apply migration 0026 in Supabase and try again.';
-      return false;
-    }
-    if (!outletCheck.allowed) {
-      stopCamera();
-      if (previewDialog) {
-        previewDialog.dataset.checkinCode = '';
-        previewDialog.innerHTML = `<div class="admin-checkin-preview-heading"><span>Outlet Assignment</span><h2 id="checkin-preview-title">Order Is From Another Outlet</h2></div><p class="admin-checkin-preview-message">${escapeHTML(outletCheck.message || 'This order is not assigned to your outlet.')}</p><footer><button type="button" class="button button-light" data-cancel-checkin-preview>Close</button><button type="button" class="button button-primary" disabled>Check In</button></footer>`;
-        if (!previewDialog.open) previewDialog.showModal();
-      }
-      if (scanStatus) scanStatus.textContent = outletCheck.message || 'This order is not assigned to your outlet.';
-      return false;
-    }
-    const preview = previewCheckInScan(code);
-    if (!preview.ok) {
-      if (scanStatus) scanStatus.textContent = preview.message;
-      return false;
-    }
-    if (!previewDialog) {
-      if (scanStatus) scanStatus.textContent = 'Order details are ready, but the confirmation window could not be opened. Reload the page and try again.';
-      return false;
-    }
-    stopCamera();
-    previewDialog.dataset.checkinCode = code;
-    previewDialog.innerHTML = checkInPreviewMarkup(preview);
-    if (!previewDialog.open) previewDialog.showModal();
-    if (scanStatus) scanStatus.textContent = `Order found. Review the details and confirm ${preview.stage === 'check-out' ? 'check-out' : 'check-in'}.`;
-    return true;
+  const showPreviewForCode = async () => {
+    if (scanStatus) scanStatus.textContent = 'Check-in and check-out are temporarily unavailable. Contact support for help.';
+    return false;
   };
   const fillCodeFromScan = (rawCode) => {
     const code = extractCheckInCode(rawCode);
@@ -515,24 +448,8 @@ export function setupAdminOrders() {
     void showPreviewForCode(code);
     return true;
   };
-  startScanButton?.addEventListener('click', async () => {
-    if (cameraScanner) return;
-    try {
-      if (scanStatus) scanStatus.textContent = 'Starting camera…';
-      try { await refreshCheckInTokens(); }
-      catch (error) {
-        if (scanStatus) scanStatus.textContent = `Could not refresh shared check-in codes: ${error.message}`;
-      }
-      cameraScanner = await startQRScanner({
-        video,
-        shouldRun: () => video.isConnected,
-        onStatus: (message) => { if (scanStatus) scanStatus.textContent = message; },
-        onCode: fillCodeFromScan,
-      });
-    } catch (error) {
-      stopCamera();
-      if (scanStatus) scanStatus.textContent = `${error.message} Allow camera permission, or enter the scanned code below.`;
-    }
+  startScanButton?.addEventListener('click', () => {
+    if (scanStatus) scanStatus.textContent = 'Check-in and check-out are temporarily unavailable. Contact support for help.';
   });
   if (startScanButton) window.addEventListener('hashchange', stopCamera, { once: true });
   document.querySelector('[data-checkin-manual-form]')?.addEventListener('submit', async (event) => {

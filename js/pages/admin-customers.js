@@ -3,7 +3,10 @@ import { customerOrderStatus } from '../order-status.js';
 import { marketplaceOrdersKey, loadMarketplaceOrders } from './marketplace-data.js';
 import { groomingBookingsKey, loadGroomingBookings } from './grooming-data.js';
 import { hotelBookingsKey, loadHotelBookings } from './hotel-data.js';
-import { recordAdminAction } from '../admin-audit.js';
+import { saveAdminPetRemarks } from '../admin-pet-remarks-save.js';
+import { saveCustomerStatus } from '../customer-status-save.js';
+import { supabase } from '../supabase.js';
+import { captureCloudSession, currentCloudUserId } from '../app-data-sync.js';
 
 // Customer directory storage shared by customer sign-in and Admin customer management.
 export const customerRecordsKey = 'furgo-demo-customer-records';
@@ -57,8 +60,6 @@ export function saveCustomerRecord(profile) {
   if (changed) {
     customer.updatedAt = new Date().toISOString();
     localStorage.setItem(customerRecordsKey, JSON.stringify(customers));
-    void recordAdminAction('customer_record_status_updated', 'customer_account', '', { status: customer.status });
-    document.dispatchEvent(new CustomEvent('furgo-customer-status-updated', { detail: customer }));
   }
   return customer;
 }
@@ -81,6 +82,7 @@ function collectCustomerData() {
       email: profile.email || customer.email,
       phone: profile.phone || customer.phone,
       authUserId: profile.authUserId || customer.authUserId,
+      statusVersion: profile.statusVersion || customer.statusVersion,
       status: profile.status || customer.status || 'Active',
       createdAt: profile.createdAt || customer.createdAt,
       authChannel: profile.authChannel || customer.authChannel,
@@ -139,10 +141,10 @@ function customerDetail(customer) {
     const remarks = Array.isArray(pet.remarks) ? pet.remarks : [...(pet.tags || []), ...(pet.redFlagRemark ? [pet.redFlagRemark] : [])];
     const remarkRows = remarks.map((remark) => `<div class="admin-customer-remark-row"><input data-customer-remark-value value="${escapeHTML(remark)}" maxlength="160" aria-label="Pet remark" /><button type="button" data-remove-customer-remark aria-label="Delete remark">×</button></div>`).join('');
     const vaccinationLinks = (pet.vaccinationCards || []).map((card) => `<a href="${escapeHTML(card.data)}" target="_blank" rel="noopener">${escapeHTML(card.name)}</a>`).join('');
-    return `<article class="admin-customer-pet-card"><header><img src="${escapeHTML(pet.photo || 'Image/Icon/Profile Picture.png')}" alt="${escapeHTML(pet.name || 'Pet profile')}" /><div><span>Pet Profile</span><h3>${escapeHTML(pet.name || 'Unnamed pet')}</h3><p>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` · ${escapeHTML(pet.sex)}` : ''}</p></div></header><dl><div><dt>Birth date</dt><dd>${escapeHTML(pet.birthDate || 'Not provided')}</dd></div><div><dt>Neutered / spayed</dt><dd>${escapeHTML(pet.neutered || 'Not provided')}</dd></div><div><dt>Weight</dt><dd>${pet.weight ? `${escapeHTML(pet.weight)} kg` : 'Not provided'}</dd></div><div><dt>Colour</dt><dd>${escapeHTML(pet.colour || 'Not provided')}</dd></div></dl><div class="admin-customer-vaccination-links">${vaccinationLinks || '<span>No vaccination documents uploaded</span>'}</div><section class="admin-customer-pet-remarks" data-customer-pet-remarks="${escapeHTML(pet.id)}"><h4>Pet Remarks</h4><p>Edit, add, or remove care and safety remarks.</p><div data-customer-remark-list>${remarkRows}</div><button class="button button-light" type="button" data-add-customer-remark>Add remark</button><button class="button button-primary" type="button" data-save-customer-remarks="${escapeHTML(pet.id)}">Save remarks</button><span class="admin-customer-save-message" role="status"></span></section></article>`;
+    return `<article class="admin-customer-pet-card"><header><img src="${escapeHTML(pet.photo || 'Image/Other%20Image/Pet%20Profile%20Picture.png')}" alt="${escapeHTML(pet.name || 'Pet profile')}" /><div><span>Pet Profile</span><h3>${escapeHTML(pet.name || 'Unnamed pet')}</h3><p>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` · ${escapeHTML(pet.sex)}` : ''}</p></div></header><dl><div><dt>Birth date</dt><dd>${escapeHTML(pet.birthDate || 'Not provided')}</dd></div><div><dt>Neutered / spayed</dt><dd>${escapeHTML(pet.neutered || 'Not provided')}</dd></div><div><dt>Weight</dt><dd>${pet.weight ? `${escapeHTML(pet.weight)} kg` : 'Not provided'}</dd></div><div><dt>Colour</dt><dd>${escapeHTML(pet.colour || 'Not provided')}</dd></div></dl><div class="admin-customer-vaccination-links">${vaccinationLinks || '<span>No vaccination documents uploaded</span>'}</div><section class="admin-customer-pet-remarks" data-customer-pet-remarks="${escapeHTML(pet.id)}" data-pet-version="${escapeHTML(pet.petDataVersion || '')}"><h4>Pet Remarks</h4><p>Edit, add, or remove care and safety remarks.</p><div data-customer-remark-list>${remarkRows}</div><button class="button button-light" type="button" data-add-customer-remark>Add remark</button><button class="button button-primary" type="button" data-save-customer-remarks="${escapeHTML(pet.id)}">Save remarks</button><span class="admin-customer-save-message" role="status"></span></section></article>`;
   }).join('');
   const orders = customer.orders.map((order) => `<li><span><strong>${escapeHTML(order.service)}</strong><small>${escapeHTML(order.reference || order.id || 'Order')} · ${escapeHTML(order.createdAt ? new Date(order.createdAt).toLocaleDateString() : order.date || 'Date not recorded')}</small></span><span><b>${escapeHTML(order.status || 'New')}</b><small>${money(order.amount)}</small></span></li>`).join('');
-  return `<header class="admin-market-heading"><a href="#admin-customers" aria-label="Back to Customers">‹</a><div><span>Customer Profile</span><h1>${escapeHTML(customer.name || 'Pet Parent')}</h1></div></header><section class="admin-market-panel admin-customer-profile-panel"><div class="admin-customer-contact"><div><span>User ID</span><strong>${escapeHTML(customer.phone || customer.id)}</strong></div><div><span>Phone Number</span><strong>${escapeHTML(customer.phone || 'Not provided')}</strong></div><div><span>Email Address</span><strong>${escapeHTML(customer.email || 'Not provided')}</strong></div><div><span>Registration Channel</span><strong>${escapeHTML(customer.authChannel || 'Not recorded')}</strong></div></div><div class="admin-customer-status-control"><label>Account Status<select data-customer-status>${['Active', 'Blacklisted', 'Restricted'].map((status) => `<option ${customer.status === status ? 'selected' : ''}>${status}</option>`).join('')}</select></label><button class="button button-primary" type="button" data-save-customer-status="${escapeHTML(customer.id)}">Save Status</button><span data-customer-status-feedback role="status"></span></div></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Pet Records</span><h2>${customer.pets.length} ${customer.pets.length === 1 ? 'Pet Profile' : 'Pet Profiles'}</h2></div><p>Customer and Admin care notes for each linked pet.</p></div><div class="admin-customer-pet-list">${pets || '<p class="admin-market-empty">No pet profiles are linked to this customer.</p>'}</div></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Customer Analytics</span><h2>Purchase And Service Activity</h2></div><p>${customer.orders.length} recorded orders · ${money(customer.totalSpend)} total value</p></div><div class="admin-customer-analytics-grid">${serviceRows}</div><ul class="admin-customer-order-list">${orders || '<li class="admin-market-empty">No purchase or service activity recorded yet.</li>'}</ul></section>`;
+  return `<header class="admin-market-heading"><a href="#admin-customers" aria-label="Back to Customers">‹</a><div><span>Customer Profile</span><h1>${escapeHTML(customer.name || 'Pet Parent')}</h1></div></header><section class="admin-market-panel admin-customer-profile-panel"><div class="admin-customer-contact"><div><span>User ID</span><strong>${escapeHTML(customer.phone || customer.id)}</strong></div><div><span>Phone Number</span><strong>${escapeHTML(customer.phone || 'Not provided')}</strong></div><div><span>Email Address</span><strong>${escapeHTML(customer.email || 'Not provided')}</strong></div><div><span>Registration Channel</span><strong>${escapeHTML(customer.authChannel || 'Not recorded')}</strong></div></div><div class="admin-customer-status-control"><label>Account Status<select data-customer-status>${['Active', 'Blacklisted', 'Restricted'].map((status) => `<option ${customer.status === status ? 'selected' : ''}>${status}</option>`).join('')}</select></label><button class="button button-primary" type="button" data-save-customer-status="${escapeHTML(customer.id)}" data-status-version="${escapeHTML(customer.statusVersion || '')}">Save Status</button><span data-customer-status-feedback role="status"></span></div></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Pet Records</span><h2>${customer.pets.length} ${customer.pets.length === 1 ? 'Pet Profile' : 'Pet Profiles'}</h2></div><p>Customer and Admin care notes for each linked pet.</p></div><div class="admin-customer-pet-list">${pets || '<p class="admin-market-empty">No pet profiles are linked to this customer.</p>'}</div></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Customer Analytics</span><h2>Purchase And Service Activity</h2></div><p>${customer.orders.length} recorded orders · ${money(customer.totalSpend)} total value</p></div><div class="admin-customer-analytics-grid">${serviceRows}</div><ul class="admin-customer-order-list">${orders || '<li class="admin-market-empty">No purchase or service activity recorded yet.</li>'}</ul></section>`;
 }
 
 // Admin customer page: list registered customers or open a detailed, analytics-backed customer profile.
@@ -157,23 +159,43 @@ export function adminCustomersPage(routeParams = new URLSearchParams()) {
 
 // Saves Admin-managed customer status and pet care remarks.
 export function setupAdminCustomers() {
-  document.querySelector('[data-save-customer-status]')?.addEventListener('click', (event) => {
+  const statusPageCurrent = captureCloudSession();
+  const statusPageActor = currentCloudUserId();
+  document.querySelector('[data-save-customer-status]')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
+    if (!statusPageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const id = button.dataset.saveCustomerStatus;
     const customers = readArray(customerRecordsKey);
     let customer = customers.find((item) => item.id === id);
     if (!customer) {
       const record = collectCustomerData().find((item) => item.id === id);
-      if (record) { customer = { id, name: record.name, email: record.email, phone: record.phone, status: record.status, createdAt: record.createdAt }; customers.push(customer); }
+      if (record) { customer = { id, authUserId: record.authUserId, name: record.name, email: record.email, phone: record.phone, status: record.status, createdAt: record.createdAt }; customers.push(customer); }
     }
     if (!customer) return;
-    customer.status = document.querySelector('[data-customer-status]')?.value || 'Active';
-    customer.updatedAt = new Date().toISOString();
-    localStorage.setItem(customerRecordsKey, JSON.stringify(customers));
     const feedback = document.querySelector('[data-customer-status-feedback]');
-    if (feedback) feedback.textContent = `Account status saved as ${customer.status}.`;
+    const current = statusPageCurrent;
+    const selectedStatus = document.querySelector('[data-customer-status]')?.value || 'Active';
+    if (!customer.authUserId || !['Active', 'Blacklisted', 'Restricted'].includes(selectedStatus)) {
+      if (feedback) feedback.textContent = 'This customer account cannot be verified. Reload before saving.';
+      return;
+    }
+    button.disabled = true;
+    try {
+      const version = await saveCustomerStatus({ supabase, actor: statusPageActor, target: customer.authUserId, version: button.dataset.statusVersion, status: selectedStatus, current });
+      if (!current()) return;
+      customer.status = selectedStatus;
+      customer.statusVersion = version;
+      button.dataset.statusVersion = version;
+      customer.updatedAt = new Date().toISOString();
+      localStorage.setItem(customerRecordsKey, JSON.stringify(customers));
+      if (current() && feedback) feedback.textContent = `Account status saved as ${customer.status}.`;
+    } catch (error) {
+      if (current() && feedback) feedback.textContent = error.message || 'The account status could not be saved.';
+    } finally { button.disabled = false; }
   });
 
+  const remarksPageCurrent = captureCloudSession();
+  const remarksPageActor = currentCloudUserId();
   document.querySelectorAll('[data-customer-pet-remarks]').forEach((section) => {
     section.querySelector('[data-add-customer-remark]')?.addEventListener('click', () => {
       const row = document.createElement('div');
@@ -191,20 +213,29 @@ export function setupAdminCustomers() {
       section.querySelector('[data-customer-remark-list]').append(row);
       input.focus();
     });
-    section.addEventListener('click', (event) => {
+    section.addEventListener('click', async (event) => {
       if (event.target.closest('[data-remove-customer-remark]')) event.target.closest('.admin-customer-remark-row')?.remove();
       const saveButton = event.target.closest('[data-save-customer-remarks]');
       if (!saveButton) return;
+      if (!remarksPageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
       const petId = saveButton.dataset.saveCustomerRemarks;
-      const pets = readArray(adminCustomerPetProfilesKey);
-      const pet = pets.find((item) => String(item.id) === petId);
-      if (!pet) return;
-      pet.remarks = [...section.querySelectorAll('[data-customer-remark-value]')].map((input) => input.value.trim()).filter(Boolean);
-      localStorage.setItem(adminCustomerPetProfilesKey, JSON.stringify(pets));
-      void recordAdminAction('pet_remarks_updated', 'pet_profile');
-      document.dispatchEvent(new CustomEvent('furgo-admin-pet-remarks-updated', { detail: pet }));
       const message = section.querySelector('.admin-customer-save-message');
-      if (message) message.textContent = 'Pet remarks saved.';
+      const current = remarksPageCurrent;
+      const actor = remarksPageActor;
+      const version = section.dataset.petVersion;
+      const remarks = [...section.querySelectorAll('[data-customer-remark-value]')].map((input) => input.value.trim()).filter(Boolean);
+      saveButton.disabled = true;
+      try {
+        const savedVersion = await saveAdminPetRemarks({ supabase, actor, petId, version, remarks, current });
+        if (!current()) return;
+        const pets = readArray(adminCustomerPetProfilesKey);
+        const pet = pets.find((item) => String(item.id) === petId);
+        if (pet) { pet.remarks = remarks; pet.petDataVersion = savedVersion; localStorage.setItem(adminCustomerPetProfilesKey, JSON.stringify(pets)); }
+        section.dataset.petVersion = savedVersion;
+        if (message) message.textContent = 'Pet remarks saved.';
+      } catch (error) {
+        if (current() && message) message.textContent = error.message || 'Pet remarks could not be saved.';
+      } finally { saveButton.disabled = false; }
     });
   });
 

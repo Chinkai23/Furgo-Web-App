@@ -367,10 +367,7 @@ export function setupHotelBooking() {
       if (!paymentProof) { message.textContent = 'The transfer slip could not be read.'; message.classList.add('visible'); return; }
     }
     const paymentMethod = form.elements.paymentMethod.value;
-    if (paymentMethod === 'wallet') {
-      const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-      if (balance < quote.total) { message.textContent = 'Your Furgo Credit balance is not enough. Choose another method or top up.'; message.classList.add('visible'); return; }
-    }
+    if (paymentMethod === 'wallet') { message.textContent = 'Furgo Credit is temporarily unavailable for Pet Hotel. Choose another payment method.'; message.classList.add('visible'); return; }
     const profile = (() => { try { return JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}'); } catch { return {}; } })();
     const addressIndex = form.elements.taxiAddress.value === 'new' ? -1 : Number(form.elements.taxiAddress.value);
     const addresses = (() => { try { return JSON.parse(localStorage.getItem('furgo-demo-addresses') || '[]'); } catch { return []; } })();
@@ -393,13 +390,6 @@ export function setupHotelBooking() {
       message.textContent = `We could not save your Pet Hotel booking: ${error.message || 'Please try again.'}`;
       message.classList.add('visible');
       return;
-    }
-    if (paymentMethod === 'wallet') {
-      const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-      localStorage.setItem('furgo-demo-credit-balance', String(balance - quote.total));
-      const transactions = JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]');
-      transactions.push({ id: `hotel-${Date.now()}`, type: 'Pet Hotel booking', amount: -quote.total, timestamp: new Date().toISOString() });
-      localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
     }
     window.location.hash = '#orders?service=hotel&from=hotel';
   });

@@ -5,6 +5,8 @@ const protocol = 'furgo-marketplace-legacy-v1';
 const marketplaceOrdersKey = 'furgo-demo-marketplace-orders';
 const oldArchivePrefix = 'furgo-marketplace-order-archive:';
 const encoder = new TextEncoder();
+// Capture the native reader before app-data-sync installs its tab-scoped mirror.
+const nativeGetItem = globalThis.Storage?.prototype.getItem;
 let recoveryDatabase;
 let sealing;
 
@@ -66,35 +68,21 @@ async function sealLegacyStorage() {
   );
 
   for (const key of keys) {
-    // Re-read inside the loop if another tab changes a legacy value.
-    let snapshot = localStorage.getItem(key);
-    while (snapshot != null) {
-      if (snapshot && snapshot !== '[]') {
-        const sealed = await sealSnapshot(snapshot, publicKey);
-        await useRecoveryStore('readwrite', (store) => {
-          const lookup = store.get(sealed.storageId);
-          lookup.onsuccess = () => {
-            // Keep the original ciphertext so an uncertain upload can be retried.
-            if (!lookup.result && localStorage.getItem(key) === snapshot) store.add(sealed, sealed.storageId);
-          };
-        });
-      }
-      if (localStorage.getItem(key) === snapshot) localStorage.removeItem(key);
-      snapshot = localStorage.getItem(key);
-    }
+    const snapshot = nativeGetItem.call(localStorage, key);
+    if (!snapshot || snapshot === '[]') continue;
+    const sealed = await sealSnapshot(snapshot, publicKey);
+    await useRecoveryStore('readwrite', (store) => {
+      const lookup = store.get(sealed.storageId);
+      lookup.onsuccess = () => {
+        // Existing envelopes are evidence: never replace them.
+        if (!lookup.result) store.add(sealed, sealed.storageId);
+      };
+    });
+    // Leave the original untouched, including if another tab changed it.
   }
 }
 
 export function sealMarketplaceLegacySnapshots() {
   if (!sealing) sealing = sealLegacyStorage().finally(() => { sealing = undefined; });
   return sealing;
-}
-
-export async function uploadMarketplaceLegacySnapshots(preserve) {
-  await sealMarketplaceLegacySnapshots();
-  const sealed = await useRecoveryStore('readonly', (store) => store.getAll());
-  for (const { storageId, envelope } of sealed) {
-    if (await preserve(envelope) !== true) throw new Error('Legacy history preservation was not acknowledged.');
-    await useRecoveryStore('readwrite', (store) => store.delete(storageId));
-  }
 }

@@ -1,3 +1,4 @@
+import { captureCloudSession, createPetCareSaver } from '../app-data-sync.js';
 import { escapeHTML } from '../shared.js';
 import { defaultPetAvatarPath, loadPetProfiles, petAvatarUrl, saveSelectedPetAssistantId, selectedPetAssistantId } from './home.js';
 import { applyFurgoCoinBalance, cachedFurgoCoinBalance, readFurgoCoinEnergyBalance } from '../coin-wallet.js';
@@ -15,12 +16,12 @@ function readPetAssistantHistory(petId) {
   } catch { return []; }
 }
 
-function savePetAssistantHistory(petId, messages) {
-  try {
-    const history = JSON.parse(localStorage.getItem(petAssistantHistoryKey) || '{}');
-    history[petId] = messages.slice(-40);
-    localStorage.setItem(petAssistantHistoryKey, JSON.stringify(history));
-  } catch { /* Keep the chat usable if browser storage is unavailable. */ }
+async function savePetAssistantHistory(petId, messages, save) {
+  const raw = localStorage.getItem(petAssistantHistoryKey) || '{}';
+  const history = JSON.parse(raw);
+  if (!history || typeof history !== 'object' || Array.isArray(history)) throw new Error('Chat history could not be verified.');
+  history[petId] = messages;
+  await save(history);
 }
 
 function petAssistantMessageMarkup(message, pet) {
@@ -34,7 +35,6 @@ export function petAssistantPage(selectedPetId = '') {
   const selectedPet = pets.find((pet) => String(pet.id) === String(selectedPetId))
     || pets.find((pet) => String(pet.id) === String(selectedPetAssistantId()))
     || pets[0];
-  if (selectedPet) saveSelectedPetAssistantId(selectedPet.id);
   const messages = selectedPet ? readPetAssistantHistory(selectedPet.id) : [];
   const messageMarkup = messages.map((message) => petAssistantMessageMarkup(message, selectedPet)).join('');
   const petMenu = pets.map((pet) => `<button class="pet-assistant-pet-menu-option ${selectedPet?.id === pet.id ? 'is-selected' : ''}" type="button" data-pet-assistant-option="${escapeHTML(pet.id)}" role="option" aria-selected="${selectedPet?.id === pet.id}"><img src="${escapeHTML(petAssistantPetPhoto(pet))}" alt="" /><span>${escapeHTML(pet.name)}</span></button>`).join('');
@@ -47,6 +47,7 @@ export function petAssistantPage(selectedPetId = '') {
 }
 
 export function setupPetAssistant(supabase) {
+  const pageCurrent = captureCloudSession();
   const root = document.querySelector('[data-pet-assistant]');
   if (!root) return;
   const petToggle = root.querySelector('[data-pet-assistant-toggle]');
@@ -99,6 +100,7 @@ export function setupPetAssistant(supabase) {
     try {
       const { data, error } = await supabase.rpc('purchase_pet_assistant_energy');
       if (error) throw error;
+      if (!pageCurrent() || selectedPetId !== requestPetId) throw new Error('The session or selected pet changed. Reload to review the reply.');
       energyBalance = Math.max(0, Number(data?.energy_balance) || 0);
       coinBalance = Math.max(0, Number(data?.coin_balance) || 0);
       applyFurgoCoinBalance(coinBalance);
@@ -111,7 +113,6 @@ export function setupPetAssistant(supabase) {
     }
   });
   let selectedPetId = root.dataset.selectedPet;
-  if (selectedPetId) saveSelectedPetAssistantId(selectedPetId);
   let messages = selectedPetId ? readPetAssistantHistory(selectedPetId) : [];
 
   const getSelectedPet = () => loadPetProfiles().find((pet) => String(pet.id) === String(selectedPetId));
@@ -135,9 +136,14 @@ export function setupPetAssistant(supabase) {
     if (petMenu) petMenu.hidden = isOpen;
   });
 
-  root.querySelectorAll('[data-pet-assistant-option]').forEach((option) => option.addEventListener('click', () => {
-    selectedPetId = option.dataset.petAssistantOption;
-    saveSelectedPetAssistantId(selectedPetId);
+  root.querySelectorAll('[data-pet-assistant-option]').forEach((option) => option.addEventListener('click', async () => {
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
+    const nextId = option.dataset.petAssistantOption;
+    option.disabled = true;
+    try { await saveSelectedPetAssistantId(nextId); }
+    catch (error) { window.alert(error.message || 'Pet Assistant selection could not be saved.'); return; }
+    finally { option.disabled = false; }
+    selectedPetId = nextId;
     root.dataset.selectedPet = selectedPetId;
     const pet = getSelectedPet();
     if (pet && petToggle) {
@@ -171,6 +177,9 @@ export function setupPetAssistant(supabase) {
 
   form?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before sending.'); return; }
+    const requestPetId = selectedPetId;
+    const saveHistory = createPetCareSaver(petAssistantHistoryKey);
     const text = String(input?.value || '').trim();
     if (!text || !selectedPetId) return;
     if (!energyLoaded) {
@@ -192,16 +201,20 @@ export function setupPetAssistant(supabase) {
     try {
       if (!supabase?.functions) throw new Error('The secure AI service is not connected yet.');
       const history = messages.slice(0, -1).slice(-10).map(({ role, text: content }) => ({ role, content }));
-      const { data, error } = await supabase.functions.invoke('pet-assistant-chat', { body: { pet_id: selectedPetId, message: text, history } });
+      const { data, error } = await supabase.functions.invoke('pet-assistant-chat', { body: { pet_id: requestPetId, message: text, history } });
       if (error) throw error;
+      if (!pageCurrent() || selectedPetId !== requestPetId) throw new Error('The session or selected pet changed. Reload to review the reply.');
       energyBalance = Math.max(0, Number(data?.usage?.energy_balance) || 0);
       if (energyStatus) energyStatus.textContent = `Used ${Number(data?.usage?.energy_deducted || 0).toLocaleString(undefined, { maximumFractionDigits: 4 })} Energy for this reply.`;
       renderEnergy();
       const answer = String(data?.reply || '').trim();
       if (!answer) throw new Error('Pet Assistant did not return a reply.');
       messages.push({ role: 'assistant', text: answer, createdAt: new Date().toISOString() });
-      savePetAssistantHistory(selectedPetId, messages);
       renderMessages();
+      try { await savePetAssistantHistory(requestPetId, messages, saveHistory); }
+      catch (saveError) {
+        if (pageCurrent()) { const status = root.querySelector('[data-pet-assistant-status]'); if (status) status.textContent = `Reply received, but chat history could not be saved: ${saveError.message || 'Reload to retry.'}`; }
+      }
     } catch (error) {
       const feedback = root.querySelector('[data-pet-assistant-status]');
       let errorMessage = error?.message || 'Pet Assistant could not reply. Please try again.';

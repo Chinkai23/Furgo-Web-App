@@ -1,9 +1,9 @@
 import {
-  cacheSyncedRecords, findMarketplaceCheckout, marketplaceCheckoutOwner, quoteMarketplaceOrder,
+  createAddressSaver, findMarketplaceCheckout, marketplaceCheckoutOwner, quoteMarketplaceOrder,
   refreshMarketplaceCatalogFromDatabase, refreshMarketplaceDemoCredit, saveMarketplaceOrder, syncConfirmedMarketplaceCart,
 } from './app-data-sync.js';
 import {
-  loadMarketplaceCart, loadMarketplaceCartSelection, marketplaceCartKey, marketplaceCartLineKey,
+  loadMarketplaceCart, loadMarketplaceCartSelection, marketplaceCartLineKey,
   marketplaceCartSelectionKey, marketplaceCheckoutSelectionKey, marketplaceLine,
 } from './pages/marketplace-data.js';
 
@@ -130,10 +130,11 @@ async function reconcileMarketplaceCheckout(owner, attempt, order) {
   if (!resolution?.resolution || resolution.id !== attempt.id || owner !== marketplaceCheckoutOwner()) return;
   const { cartBefore, cartAfter, selection, savedAddress } = resolution.resolution;
   const currentCart = JSON.stringify(loadMarketplaceCart());
-  if (currentCart === cartBefore) cacheSyncedRecords(marketplaceCartKey, cartAfter, { notify: false });
-  if (currentCart === cartBefore || currentCart === JSON.stringify(cartAfter)) {
-    // Retain the confirmed attempt until a synced cart reload can see the change.
+  if (currentCart === cartBefore) {
+    // Do not change the cache until the versioned cart write is confirmed.
     await syncConfirmedMarketplaceCart(owner, cartAfter);
+  } else if (currentCart !== JSON.stringify(cartAfter)) {
+    throw new Error('Your order is confirmed, but your cart changed. Reload and review it before finishing recovery.');
   }
   if (owner !== marketplaceCheckoutOwner()) return;
   const selectionKeys = new Set(loadMarketplaceCart().map(marketplaceCartLineKey));
@@ -146,7 +147,8 @@ async function reconcileMarketplaceCheckout(owner, attempt, order) {
     const key = 'furgo-demo-addresses';
     const addresses = readStoredArray(key) || [];
     if (!addresses.some((address) => Object.keys(savedAddress).every((field) => address[field] === savedAddress[field]))) {
-      localStorage.setItem(key, JSON.stringify([...addresses, { label: 'Delivery', ...savedAddress }]));
+      const saveAddress = createAddressSaver();
+      await saveAddress([...addresses, { label: 'Delivery', ...savedAddress }]);
     }
   }
   await updateCheckoutAttempt(owner, attempt.id, () => null);

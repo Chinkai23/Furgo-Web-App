@@ -1,5 +1,4 @@
 import { saveCloudVaccination } from './pet-vaccination-save.js';
-import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { vaccinationDateValue, vaccinationDaysInMonth } from './pet-vaccination-date.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
@@ -1699,7 +1698,6 @@ function setupPetVaccinationPage() {
   const form = document.querySelector('[data-pet-vaccination-form]');
   if (!form) return;
   const petId = form.dataset.petId;
-  setupPetHealthRecords(supabase, petId);
   const input = form.querySelector('[data-vaccination-upload]');
   const dayInput = form.elements.vaccinationDay;
   const monthInput = form.elements.vaccinationMonth;

@@ -1,3 +1,4 @@
+import { createPetCareSaver } from '../app-data-sync.js';
 import { loadGroomingBookings } from './grooming-data.js';
 import { loadHotelBookings } from './hotel-data.js';
 import { loadDaycareBookings } from './daycare-data.js';
@@ -20,18 +21,19 @@ export function loadPetReminders(petId) {
     if (all && Object.prototype.hasOwnProperty.call(all, id)) return all[id] || {};
     const legacy = JSON.parse(localStorage.getItem(petReminderStorageKey(id)) || 'null');
     if (legacy && typeof legacy === 'object') {
-      localStorage.setItem(petRemindersCloudKey, JSON.stringify({ ...(all || {}), [id]: legacy }));
+      // Legacy data is readable for recovery, but rendering must never persist it.
       return legacy;
     }
     return {};
   } catch { return {}; }
 }
 
-export function savePetReminders(petId, value) {
+export async function savePetReminders(petId, value, save = createPetCareSaver(petRemindersCloudKey)) {
   const id = String(petId || '');
   const all = safePetCollection(petRemindersCloudKey);
+  if (!Object.prototype.hasOwnProperty.call(all, id) && localStorage.getItem(petReminderStorageKey(id)) !== null) throw new Error('Legacy reminders require review before they can be saved.');
   all[id] = value;
-  localStorage.setItem(petRemindersCloudKey, JSON.stringify(all));
+  await save(all);
 }
 
 export function loadPetRecords(petId) {
@@ -41,14 +43,17 @@ export function loadPetRecords(petId) {
     if (all && Object.prototype.hasOwnProperty.call(all, id)) return Array.isArray(all[id]) ? all[id] : [];
     const value = JSON.parse(localStorage.getItem(petRecordStorageKey(id)) || 'null');
     if (Array.isArray(value)) {
-      localStorage.setItem(petRecordsCloudKey, JSON.stringify({ ...(all || {}), [id]: value }));
+      // A read does not authorize importing a browser-only record into the cloud.
       return value;
     }
     return Array.isArray(value) ? value : [];
   } catch { return []; }
 }
 
-export function savePetRecord(petId, record) {
+export async function savePetRecord(petId, record, save = createPetCareSaver(petRecordsCloudKey)) {
+  const all = safePetCollection(petRecordsCloudKey);
+  const id = String(petId || '');
+  if (!Object.prototype.hasOwnProperty.call(all, id) && localStorage.getItem(petRecordStorageKey(id)) !== null) throw new Error('Legacy pet records require review before they can be saved.');
   const previous = loadPetRecords(petId).find((item) => item.date === record.date) || {};
   const merged = { ...previous, ...record };
   if (record.weightKg !== undefined || record.weight !== undefined) {
@@ -63,21 +68,11 @@ export function savePetRecord(petId, record) {
   }
   const records = loadPetRecords(petId).filter((item) => item.date !== record.date);
   records.unshift(merged);
-  const all = safePetCollection(petRecordsCloudKey);
-  all[String(petId || '')] = records.slice(0, 60);
-  localStorage.setItem(petRecordsCloudKey, JSON.stringify(all));
-  return records.slice(0, 60);
+  all[id] = records;
+  await save(all);
+  return records;
 }
 
-export function deletePetCareData(petId) {
-  const id = String(petId || '');
-  for (const [key, legacyKey] of [[petRemindersCloudKey, petReminderStorageKey(id)], [petRecordsCloudKey, petRecordStorageKey(id)]]) {
-    const all = safePetCollection(key);
-    delete all[id];
-    localStorage.setItem(key, JSON.stringify(all));
-    localStorage.removeItem(legacyKey);
-  }
-}
 
 function safePetCollection(key) {
   try {

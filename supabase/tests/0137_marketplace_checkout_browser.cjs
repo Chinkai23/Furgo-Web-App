@@ -60,7 +60,7 @@ const stub = `
       let upsert;
       const filters = {};
       const query = {
-        select() { return query; }, order() { return query; }, in() { return query; },
+        select() { return query; }, order() { return query; }, in() { return query; }, not() { return query; },
         eq(key, value) { filters[key] = value; return query; },
         is(key, value) { filters[key] = value; return query; },
         maybeSingle() { return call({ table, filters, single: true }); },
@@ -122,6 +122,7 @@ async function harness(t) {
   t.after(() => context.close());
   const committed = new Map();
   const carts = new Map([[owner, cart], [otherOwner, []]]);
+  const cartVersions = new Map([[owner, 'v1'], [otherOwner, 'v1']]);
   const state = { creates: [], quotes: [], finds: [], cents: 2800, changeTo: null, interrupt: '', failCart: false, failPreservation: false, preserved: new Set(), envelopes: [], blockedAppImports: 0 };
   const legacy = { record_id: `operation:${historyKey}:${owner}`, scope: 'operation', storage_key: historyKey, owner_id: owner,
     payload: [{ id: 'historic', customerEmail: owner + '@example.test', reference: 'FG-OLD', items: [] }] };
@@ -131,13 +132,18 @@ async function harness(t) {
   await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) { await route.abort(); return; }
+    if (url.pathname === '/seed') { await route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Synthetic recovery fixture</title>' }); return; }
     if (url.pathname === '/') { await route.fulfill({ contentType: 'text/html', body: fixture }); return; }
     if (url.pathname === '/offline-shell') {
       const blocked = url.searchParams.has('storage-blocked');
+      const pending = url.searchParams.has('storage-pending');
+      const abort = url.searchParams.has('storage-abort');
       const seed = `<script>
         localStorage.setItem('test-seeded', 'yes');
         localStorage.setItem('${historyKey}', '[{"id":"offline-only-dummy","private":"synthetic contact"}]');
         ${blocked ? "indexedDB.open = () => { throw new Error('Synthetic IndexedDB failure'); };" : ''}
+        ${pending ? "indexedDB.open = () => ({});" : ''}
+        ${abort ? "const originalTransaction = IDBDatabase.prototype.transaction; IDBDatabase.prototype.transaction = function(...args) { const tx = originalTransaction.apply(this, args); if (args[0] === 'snapshots') queueMicrotask(() => tx.abort()); return tx; };" : ''}
       </script>`;
       const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
       await route.fulfill({ contentType: 'text/html', body: html.replace('<head>', '<head>' + seed) });
@@ -174,6 +180,12 @@ async function harness(t) {
     if (name === 'get_marketplace_legacy_history') {
       await respond(user === owner ? [{ ...legacy.payload[0], userId: owner, _legacyArchive: true }] : []);
       return;
+    }
+    if (name === 'save_versioned_marketplace_cart') {
+      if (state.failCart) { await respond(null, { code: 'PT500', message: 'Cart sync unavailable.' }); return; }
+      if (args.p_actor !== user || args.p_expected_version !== cartVersions.get(user)) { await respond(null, { code: 'PT409', message: 'Cart changed' }); return; }
+      carts.set(user, args.p_payload);
+      const next = 'v' + (Number(cartVersions.get(user).slice(1)) + 1); cartVersions.set(user, next); await respond(next); return;
     }
     if (name === 'quote_marketplace_order') {
       state.quotes.push(args);
@@ -220,7 +232,8 @@ async function harness(t) {
       }
       if (filters.record_id === catalog.record_id) { await respond(catalog); return; }
       const cartRow = { scope: 'customer', storage_key: cartKey, owner_id: user,
-        record_id: `customer:${cartKey}:${user}`, payload: carts.get(user) || [] };
+        record_id: `customer:${cartKey}:${user}`, payload: carts.get(user) || [], sync_version: cartVersions.get(user) };
+      if (request.single) { await respond(filters.record_id === cartRow.record_id ? cartRow : null); return; }
       await respond([catalog, cartRow]);
       return;
     }
@@ -276,10 +289,8 @@ test('explicitly confirms repricing at preview and commit, then reconciles the c
   assert.equal(orders.find((order) => order.id === 'server-order').items[0].name, 'Authoritative product');
   assert.equal(orders.find((order) => order.id === 'historic')._legacyArchive, true);
   assert.ok(!orders.some((order) => order.id === 'unassigned'));
-  assert.ok([...state.preserved].some((snapshot) => snapshot.includes('FG-UNASSIGNED')));
-  assert.ok(state.preserved.has('original malformed evidence'));
-  assert.equal(await page.evaluate((key) => localStorage.getItem(key), historyKey), null);
-  assert.equal(await page.evaluate(() => localStorage.getItem('furgo-marketplace-order-archive:unassigned')), null);
+  assert.equal(state.envelopes.length, 0);
+  assert.equal(await page.evaluate(() => localStorage.getItem('furgo-marketplace-order-archive:unassigned')), 'original malformed evidence');
 });
 
 test('lost response after commit recovers the same order on reload without another submission', async (t) => {
@@ -335,6 +346,7 @@ test('confirmed order survives a failed cart sync and resolves the cart after re
   assert.equal(committed.size, 1);
   assert.equal(await page.evaluate(async () => Boolean((await window.testAttempt()).resolution)), true);
   assert.deepEqual(carts.get(owner), cart);
+  assert.deepEqual(await localCart(page), cart, 'an unconfirmed cart update must not clear the cache');
 
   state.failCart = false;
   await page.reload();
@@ -368,52 +380,90 @@ test('voucher application sends only the code and selection to the server', asyn
   assert.equal(state.creates.length, 0);
 });
 
-test('keeps undelivered legacy evidence sealed across accounts and retries the same ciphertext', async (t) => {
-  const { open, state } = await harness(t);
-  state.failPreservation = true;
-  const ownerPage = await open();
-  assert.equal(await ownerPage.evaluate((key) => localStorage.getItem(key), historyKey), null);
-  const interruptedEnvelope = state.envelopes[0];
-  assert.ok(interruptedEnvelope.startsWith(protocol + '.'));
-  const otherPage = await open(otherOwner);
-  assert.deepEqual(await otherPage.evaluate(() => window.testOrders()), []);
-  assert.equal(await otherPage.evaluate((key) => localStorage.getItem(key), historyKey), null);
-  assert.equal(state.envelopes[1], interruptedEnvelope);
+async function recoveryEntries(page) {
+  return page.evaluate(() => new Promise((resolve, reject) => {
+    const open = indexedDB.open('furgo-marketplace-legacy-recovery', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('snapshots');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result;
+      const tx = db.transaction('snapshots', 'readonly');
+      const request = tx.objectStore('snapshots').getAll();
+      tx.oncomplete = () => { db.close(); resolve(request.result); };
+      tx.onabort = () => reject(tx.error);
+    };
+  }));
+}
 
-  state.failPreservation = false;
-  await otherPage.reload();
-  await otherPage.waitForFunction(() => window.ready);
-  assert.equal(state.envelopes[2], interruptedEnvelope);
-  assert.ok([...state.preserved].some((snapshot) => snapshot.includes('FG-UNASSIGNED')));
-  assert.deepEqual(await otherPage.evaluate(() => window.testOrders()), []);
-  const completedUploads = state.envelopes.length;
-  await otherPage.reload();
-  await otherPage.waitForFunction(() => window.ready);
-  assert.equal(state.envelopes.length, completedUploads);
-});
-
-test('the production entrypoint seals old history before a blocked app import and before sign-in', async (t) => {
+test('production sealing preserves raw evidence and queue across account switches', async (t) => {
   const { open, state, context } = await harness(t);
-  const offlinePage = await context.newPage();
-  await offlinePage.goto(origin + '/offline-shell');
-  await offlinePage.getByText(/could not start safely/).waitFor();
-  assert.equal(state.blockedAppImports, 1);
+  const seed = await context.newPage();
+  await seed.goto(origin + '/seed');
+  await seed.evaluate(() => new Promise((resolve, reject) => {
+    const req = indexedDB.open('furgo-marketplace-legacy-recovery', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('snapshots');
+    req.onsuccess = () => {
+      const db = req.result, tx = db.transaction('snapshots', 'readwrite');
+      tx.objectStore('snapshots').add({ storageId: 'old', envelope: 'existing ciphertext' }, 'old');
+      tx.oncomplete = () => { db.close(); resolve(); }; tx.onabort = () => reject(tx.error);
+    };
+    req.onerror = () => reject(req.error);
+  }));
+  await seed.goto(origin + '/offline-shell');
+  await seed.getByText(/could not start safely/).waitFor(); // app import is deliberately blocked
+  assert.equal(await seed.evaluate((key) => localStorage.getItem(key), historyKey), '[{"id":"offline-only-dummy","private":"synthetic contact"}]');
+  assert.equal(await seed.evaluate(() => sessionStorage.getItem('furgo-legacy-recovery-status')), 'complete');
+  const before = await recoveryEntries(seed);
+  assert.equal(before.length, 2);
+  assert.deepEqual(before.find(x => x.storageId === 'old'), { storageId: 'old', envelope: 'existing ciphertext' });
+  assert.ok(before.some(x => x.envelope.startsWith(protocol + '.') && decryptTestEnvelope(x.envelope).includes('offline-only-dummy')));
+  const first = await open(owner);
+  await first.evaluate(async (nextOwner) => {
+    const sync = await import('/js/app-data-sync.js');
+    sync.stopCloudAppData(); // synthetic logout
+    window.testOwner = nextOwner;
+    await sync.loadCloudAppData(nextOwner, 'customer');
+  }, otherOwner);
+  assert.deepEqual(await first.evaluate(() => window.testOrders()), []);
+  const other = await open(otherOwner);
+  assert.deepEqual(await other.evaluate(() => window.testOrders()), []);
+  await first.close(); // logout/close while another account is active
+  await other.reload(); await other.waitForFunction(() => window.ready);
   assert.equal(state.envelopes.length, 0);
-  assert.equal(await offlinePage.evaluate((key) => localStorage.getItem(key), historyKey), null);
-
-  const connectedPage = await open(otherOwner);
-  assert.ok([...state.preserved].some((snapshot) => snapshot.includes('synthetic contact')));
-  assert.deepEqual(await connectedPage.evaluate(() => window.testOrders()), []);
+  assert.deepEqual(await recoveryEntries(other), before);
 });
 
-test('a failed local seal preserves the original and blocks startup', async (t) => {
+test('recovery failure and a blocked IndexedDB do not block application startup', async (t) => {
   const { state, context } = await harness(t);
   const page = await context.newPage();
   await page.goto(origin + '/offline-shell?storage-blocked');
-  await page.getByText(/could not start safely/).waitFor();
-  assert.equal(state.blockedAppImports, 0);
+  await page.getByText(/could not start safely/).waitFor(); // deliberate app import failure
+  assert.equal(state.blockedAppImports, 1);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('furgo-legacy-recovery-status')), 'retry-needed');
   assert.equal(state.envelopes.length, 0);
   assert.ok((await page.evaluate((key) => localStorage.getItem(key), historyKey)).includes('offline-only-dummy'));
+});
+
+test('a pending IndexedDB request times out without losing evidence', async (t) => {
+  const { state, context } = await harness(t);
+  const page = await context.newPage();
+  await page.goto(origin + '/offline-shell?storage-pending');
+  await page.getByText(/could not start safely/).waitFor({ timeout: 10000 });
+  assert.equal(state.blockedAppImports, 1);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('furgo-legacy-recovery-status')), 'retry-needed');
+  assert.ok((await page.evaluate((key) => localStorage.getItem(key), historyKey)).includes('offline-only-dummy'));
+  assert.equal(state.envelopes.length, 0);
+});
+
+test('an aborted IndexedDB transaction preserves the original', async (t) => {
+  const { state, context } = await harness(t);
+  const page = await context.newPage();
+  await page.goto(origin + '/offline-shell?storage-abort');
+  await page.getByText(/could not start safely/).waitFor();
+  assert.equal(state.blockedAppImports, 1);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('furgo-legacy-recovery-status')), 'retry-needed');
+  assert.ok((await page.evaluate((key) => localStorage.getItem(key), historyKey)).includes('offline-only-dummy'));
+  assert.equal(state.envelopes.length, 0);
 });
 
 async function renderMyOrdersAddress(t, addressFields) {

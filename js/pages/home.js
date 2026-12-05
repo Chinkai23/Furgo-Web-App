@@ -1,4 +1,5 @@
-import { betaBadgeMarkup, betaFooterMarkup } from "../beta-ui/home.js";
+import { betaBadgeMarkup, betaFooterMarkup } from '../beta-ui/home.js';
+import { createPetCareSaver } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
@@ -107,8 +108,7 @@ function readAssistantPreferences() {
     } catch { return {}; }
   }
 
-  // Migrate this browser's previous account-scoped preference keys into the
-  // Supabase-synced record. The sync mirror will upload this on signed-in pages.
+  // Read legacy account-scoped preferences without importing them during render.
   const profile = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}');
   const suffix = profile.id ? `-${encodeURIComponent(profile.id)}` : '-anonymous';
   let selectedPetId = '';
@@ -122,14 +122,13 @@ function readAssistantPreferences() {
     }
   } catch { enabledPetIds = []; }
   const migrated = { selectedPetId, enabledPetIds };
-  if (selectedPetId || enabledPetIds !== null) localStorage.setItem(assistantPreferencesKey, JSON.stringify(migrated));
   return migrated;
 }
 
-function writeAssistantPreferences(update) {
+export async function savePetAssistantPreferences(update, save = createPetCareSaver(assistantPreferencesKey)) {
   const current = readAssistantPreferences();
   const next = { ...current, ...update };
-  localStorage.setItem(assistantPreferencesKey, JSON.stringify(next));
+  await save(next);
   return next;
 }
 
@@ -138,20 +137,17 @@ export function isPetAssistantSelected(petId) {
   return ids ? ids.includes(String(petId)) : String(selectedPetAssistantId()) === String(petId);
 }
 
-export function savePetAssistantIds(petIds) {
-  try { writeAssistantPreferences({ enabledPetIds: [...new Set(petIds.map(String))] }); }
-  catch { /* The UI remains usable when browser storage is unavailable. */ }
+export async function savePetAssistantIds(petIds) {
+  return savePetAssistantPreferences({ enabledPetIds: [...new Set(petIds.map(String))] });
 }
 
-export function saveSelectedPetAssistantId(petId) {
-  try {
-    const preferences = readAssistantPreferences();
-    const selectedPetId = petId ? String(petId) : '';
-    const enabledPetIds = Array.isArray(preferences.enabledPetIds)
-      ? [...new Set([...preferences.enabledPetIds.map(String), ...(selectedPetId ? [selectedPetId] : [])])]
-      : preferences.enabledPetIds;
-    writeAssistantPreferences({ selectedPetId, ...(enabledPetIds ? { enabledPetIds } : {}) });
-  } catch { /* The assistant still works if browser storage is unavailable. */ }
+export async function saveSelectedPetAssistantId(petId) {
+  const preferences = readAssistantPreferences();
+  const selectedPetId = petId ? String(petId) : '';
+  const enabledPetIds = Array.isArray(preferences.enabledPetIds)
+    ? [...new Set([...preferences.enabledPetIds.map(String), ...(selectedPetId ? [selectedPetId] : [])])]
+    : preferences.enabledPetIds;
+  return savePetAssistantPreferences({ selectedPetId, ...(enabledPetIds ? { enabledPetIds } : {}) });
 }
 
 export function petAvatarUrl(pet) {
@@ -296,7 +292,7 @@ export function homePage() {
   const betaBadge = betaBadgeMarkup();
   return `<main class="mobile-home">
     <section class="home-orange" aria-label="Furgo dashboard">
-      <div class="home-topline"><div${betaBadge ? " class=\"furgo-beta-greeting\"" : ""}><span class="home-kicker">Better Care For Every Pet</span><div class="home-greeting-title"><h1>Hey, ${escapeHTML(userName)}</h1>${betaBadge}<svg class="home-greeting-rays" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 18 2 16M17 12 15 2M25 15 33 9" /></svg></div></div>${portalNotificationsMarkup('customer')}</div>
+      <div class="home-topline"><div${betaBadge ? ' class="furgo-beta-greeting"' : ''}><span class="home-kicker">Better Care For Every Pet</span><div class="home-greeting-title"><h1>Hey, ${escapeHTML(userName)}</h1>${betaBadge}<svg class="home-greeting-rays" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 18 2 16M17 12 15 2M25 15 33 9" /></svg></div></div>${portalNotificationsMarkup('customer')}</div>
       <a class="home-search" href="#search" aria-label="Search products, services, or pet-friendly places"><span class="search-symbol" aria-hidden="true"></span><span class="home-search-placeholder">Search products, services, or places</span><span class="search-hint">Try “parks”</span></a>
       <div class="credit-row"><a class="home-pet-assistant-bubble" href="${escapeHTML(assistantRoute)}" aria-label="Open AI Pet Assistant${assistantPet ? ` for ${escapeHTML(assistantPet.name)}` : ''}" data-assistant-bubble data-messages="${escapeHTML(JSON.stringify(assistantBubbleMessages))}"><span class="home-pet-assistant-copy"><span class="home-pet-assistant-name" data-assistant-pet-name>${escapeHTML(assistantPet?.name || 'Furgo Assistant')}</span><span data-assistant-bubble-text>${escapeHTML(assistantBubbleMessages[0])}</span></span><span class="home-pet-assistant-arrow" aria-hidden="true">›</span></a><div class="home-balance-cards"><a class="home-pet-assistant-shortcut" data-assistant-pet-ids="${escapeHTML(JSON.stringify(assistantPets.map((pet) => String(pet.id))))}" href="${escapeHTML(mascotProfileRoute)}" aria-label="Open ${assistantPet ? `${escapeHTML(assistantPet.name)}'s` : 'a pet'} profile"><img class="home-pet-art" src="${escapeHTML(assistantAvatar)}" alt="" /></a><div class="home-pet-mascot-arrows" data-assistant-pet-arrows aria-live="polite"></div><a class="home-balance-card token-card" href="#tokens" aria-label="Furgo Coins: ${tokenBalance}"><span class="home-token-stack"><img class="home-token-art" src="Image/Other%20Image/Pet%20Token-2.png" alt="" /><span class="home-token-copy"><span class="home-balance-label">Furgo Coins</span><strong data-fit-balance data-furgo-coins-balance>${tokenBalance.toLocaleString()}</strong></span></span></a><a class="credit-card home-balance-card" href="#credit?from=home"><span class="credit-label">Furgo Credit</span><span class="credit-balance-row"><strong data-fit-balance>${creditBalance.toFixed(2)}</strong><small class="credit-currency">MYR</small><img class="wallet-mark" src="${icon('Icon-11.png')}" alt="" /></span></a></div></div>
       ${serviceShortcuts ? `<nav class="service-shortcuts" id="services" aria-label="Pet services">${serviceShortcuts}</nav>` : ''}

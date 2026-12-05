@@ -32,11 +32,11 @@ export function changePasswordPage(from = 'profile') {
     seller: '#seller-portal?section=profile',
     admin: '#admin-access', 'admin-access': '#admin-access',
   }[from] || (isSupplier ? '#store?tab=profile' : isAdmin ? '#admin-access' : '#profile');
-  const form = `<form class="edit-profile-form change-password-form" data-change-password-form><h2>Change Password</h2><p>Enter your current password, then choose a new password.</p>
-    <div class="edit-field"><label for="profile-current-password">Current Password</label><input id="profile-current-password" name="currentPassword" type="password" autocomplete="current-password" required /></div>
-    <div class="edit-field"><label for="profile-new-password">New Password</label><input id="profile-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required /></div>
-    <div class="edit-field"><label for="profile-confirm-password">Confirm New Password</label><input id="profile-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required /></div>
-    <div class="form-feedback" role="status" aria-live="polite"></div><button class="button button-primary edit-save-button" type="submit">Update Password</button>
+  const form = `<form class="edit-profile-form change-password-form" data-change-password-form novalidate><h2>Change Password</h2><p>Enter your current password, then choose a new password.</p>
+    <div class="edit-field"><label for="profile-current-password">Current Password</label><input id="profile-current-password" name="currentPassword" type="password" autocomplete="current-password" required aria-describedby="profile-current-password-error" /><small id="profile-current-password-error" data-auth-field-error="currentPassword"></small></div>
+    <div class="edit-field"><label for="profile-new-password">New Password</label><input id="profile-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required aria-describedby="profile-new-password-error" /><small id="profile-new-password-error" data-auth-field-error="newPassword"></small></div>
+    <div class="edit-field"><label for="profile-confirm-password">Confirm New Password</label><input id="profile-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required aria-describedby="profile-confirm-password-error" /><small id="profile-confirm-password-error" data-auth-field-error="confirmPassword"></small></div>
+    <div class="form-feedback" role="alert"></div><button class="button button-primary edit-save-button" type="submit">Update Password</button>
   </form>`;
   if (isSeller) {
     return `<main class="seller-portal-page seller-change-password-page"><header class="seller-topbar"><a class="seller-brand" href="${returnTo}"><img src="Image/Icon/Logo.png" alt="Furgo"/><span>Furgo Seller</span></a><div><span>${escapeHTML(profile.name || profile.email || 'Seller')}</span></div></header><header class="seller-heading"><div><span>GENERAL</span><h1>Change Password</h1></div></header><section class="seller-card seller-change-password-card">${form}</section></main>`;

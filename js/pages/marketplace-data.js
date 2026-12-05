@@ -1,4 +1,4 @@
-import { readMarketplaceOrderCache, readSharedAppData } from '../app-data-sync.js';
+import { readMarketplaceOrderCache, readSharedAppData, createSupplierContactsSaver } from '../app-data-sync.js';
 
 // Shared marketplace demo records used by the customer catalog and Admin Portal.
 export const marketplaceProductsKey = 'furgo-demo-marketplace-products';
@@ -92,8 +92,8 @@ export function loadMarketplaceSuppliers(products = loadMarketplaceProducts()) {
   return [...byName.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function saveMarketplaceSuppliers(suppliers) {
-  localStorage.setItem(marketplaceSuppliersKey, JSON.stringify(suppliers));
+export function createMarketplaceSuppliersSaver() {
+  return createSupplierContactsSaver();
 }
 
 // Reads the current customer's locally stored multi-item cart.

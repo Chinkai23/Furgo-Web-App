@@ -3,7 +3,6 @@ import { applyTaxiScan, setupCheckInCodeInput } from './check-in.js';
 import { groomingBookingsKey, loadGroomingBookings } from './grooming-data.js';
 import { hotelBookingsKey, loadHotelBookings } from './hotel-data.js';
 import { daycareBookingsKey, loadDaycareBookings } from './daycare-data.js';
-import { publishDriverLocation } from './driver-location.js';
 import { startQRScanner } from '../qr-scanner.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
 
@@ -99,11 +98,16 @@ export function setupDriverPortal() {
   let activeLocationJob = '';
   let activeLocationButton = null;
   let lastLocationSentAt = 0;
+  let locationGeneration = 0;
+  let locationInFlight = false;
+  let lastPositionTimestamp = 0;
   const stopCamera = () => { cameraScanner?.stop(); cameraScanner = null; video.pause(); video.srcObject = null; video.hidden = true; };
   const stopLocation = (message = 'Location sharing stopped.') => {
     if (watchId !== null) navigator.geolocation?.clearWatch(watchId);
     watchId = null;
     activeLocationJob = '';
+    locationGeneration += 1;
+    lastPositionTimestamp = 0;
     lastLocationSentAt = 0;
     if (activeLocationButton) {
       activeLocationButton.textContent = 'Share live location';
@@ -127,31 +131,8 @@ export function setupDriverPortal() {
   document.querySelector('[data-driver-manual-scan]')?.addEventListener('submit', (event) => { event.preventDefault(); const form = event.currentTarget; if (form.reportValidity()) applyScan(form.elements.token.value); });
 
   document.querySelectorAll('[data-driver-track]').forEach((button) => button.addEventListener('click', () => {
-    if (activeLocationButton === button && watchId !== null) { stopLocation(); return; }
-    if (!navigator.geolocation) { feedback.textContent = 'Location sharing is unavailable in this browser.'; return; }
-    stopLocation();
-    activeLocationJob = button.dataset.driverTrack;
-    activeLocationButton = button;
-    lastLocationSentAt = 0;
-    button.textContent = 'Stop sharing location';
-    const locationStatus = button.parentElement.querySelector('.driver-job-next');
-    if (locationStatus) locationStatus.textContent = 'Requesting GPS permission…';
-    const customerId = button.dataset.driverCustomer;
-    watchId = navigator.geolocation.watchPosition(async (position) => {
-      if (Date.now() - lastLocationSentAt < 10000) return;
-      lastLocationSentAt = Date.now();
-      const [orderKey, orderId] = activeLocationJob.split('|');
-      try {
-        await publishDriverLocation({ orderKey, orderId, customerId, latitude: position.coords.latitude, longitude: position.coords.longitude, accuracy: position.coords.accuracy });
-        if (locationStatus) locationStatus.textContent = `Live location shared · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-      } catch (error) {
-        if (locationStatus) locationStatus.textContent = `Could not share location: ${error.message}`;
-        stopLocation('Location sharing stopped because the trip is no longer active.');
-      }
-    }, (error) => {
-      if (locationStatus) locationStatus.textContent = error.code === 1 ? 'Location permission was denied.' : 'Unable to read the current location.';
-      stopLocation();
-    }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+    const status = button.parentElement.querySelector('.driver-job-next');
+    if (status) status.textContent = 'Live location sharing is temporarily unavailable. Contact support for help.';
   }));
 
   document.querySelectorAll('[data-driver-open-scanner]').forEach((button) => button.addEventListener('click', async () => {

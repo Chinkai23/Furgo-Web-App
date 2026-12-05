@@ -2,7 +2,7 @@ import { bottomNavigation, escapeHTML } from '../shared.js';
 import { groomingBookingsKey, loadGroomingBookings } from './grooming-data.js';
 import { hotelBookingsKey, loadHotelBookings } from './hotel-data.js';
 import { supabase } from '../supabase.js';
-import { cacheSyncedRecords } from '../app-data-sync.js';
+import { cacheSyncedRecords, captureCloudSession } from '../app-data-sync.js';
 import qrcode from '../vendor/qrcode-generator.mjs';
 import { petProfilesStorageKeyForCurrentUser } from './home.js';
 
@@ -26,32 +26,17 @@ function readTokenMap() {
   try { const tokens = JSON.parse(localStorage.getItem(checkInTokensKey) || '{}'); return tokens && typeof tokens === 'object' ? tokens : {}; } catch { return {}; }
 }
 
-function writeTokenMap(tokens) {
-  localStorage.setItem(checkInTokensKey, JSON.stringify(tokens));
-}
-
-function revokeOrderTokens(orderKey, orderId, reason = 'order_completed') {
-  const tokens = readTokenMap();
-  const revokedAt = new Date().toISOString();
-  let changed = false;
-  for (const record of Object.values(tokens)) {
-    if (record.orderKey !== orderKey || String(record.orderId) !== String(orderId) || record.revokedAt) continue;
-    record.revokedAt = revokedAt;
-    record.revokedReason = reason;
-    changed = true;
-  }
-  if (changed) writeTokenMap(tokens);
-}
-
 // Refresh customer-generated check-in codes from Supabase before staff validate them.
 // The customer and admin portals often run in separate browsers, so localStorage alone
 // cannot be the source of truth for a code created on the customer's device.
 export async function refreshCheckInTokens() {
+  const current = captureCloudSession();
   const { data, error } = await supabase.from('app_data')
     .select('owner_id,payload')
     .eq('scope', 'operation')
     .eq('storage_key', checkInTokensKey);
   if (error) throw error;
+  if (!current()) throw new Error('The sign-in session changed. Reload before checking a code.');
 
   const localTokens = readTokenMap();
   const merged = { ...localTokens };
@@ -68,29 +53,13 @@ export async function refreshCheckInTokens() {
       };
     }
   }
-  writeTokenMap(merged);
+  cacheSyncedRecords(checkInTokensKey, merged, { notify: false });
   return merged;
 }
 
-function makeToken() {
-  const bytes = new Uint8Array(10);
-  crypto.getRandomValues(bytes);
-  const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-  return [...bytes].map((byte) => alphabet[byte & 31]).join('');
-}
-
 // Makes a short, order-specific code for the requested visit stage.
-export function ensureCheckInToken(orderKey, orderId, stage) {
-  const tokens = readTokenMap();
-  // Taxi bookings use one reusable QR for customer pickup and home delivery.
-  const tokenStage = ['check-in', 'check-out'].includes(stage) ? 'check-in' : stage;
-  const existing = Object.values(tokens).find((record) => record.orderKey === orderKey && String(record.orderId) === String(orderId) && record.stage === tokenStage);
-  if (existing) return existing.token;
-  let token = makeToken();
-  while (tokens[token]) token = makeToken();
-  tokens[token] = { token, orderKey, orderId: String(orderId), stage: tokenStage, createdAt: new Date().toISOString() };
-  writeTokenMap(tokens);
-  return token;
+export function ensureCheckInToken() {
+  return '';
 }
 
 function checkInScanUrl(token) {
@@ -162,46 +131,13 @@ export function previewCheckInScan(rawValue) {
 }
 
 // Advances the order only after staff confirms the preview; the visit QR stays reusable for checkout.
-export function applyCheckInScan(rawValue) {
-  const preview = previewCheckInScan(rawValue);
-  if (!preview.ok) return preview;
-  if (preview.alreadyProcessed) return preview;
-  const { token, orderKey, orderId, stage, nextStatus } = preview;
-  const tokens = readTokenMap();
-  const record = tokens[token];
-  const orders = readOrders(orderKey);
-  const order = orders.find((item) => String(item.id) === String(orderId));
-  if (!record || !order) return { ok: false, message: 'This order or check-in code is no longer available. Refresh and try again.' };
-  const now = new Date().toISOString();
-  if (stage === 'taxi-trip' || stage === 'taxi-pickup' || stage === 'taxi-dropoff') return { ok: false, message: 'Pet Taxi QR scans must be completed from the Driver Portal.' };
-  const currentStatus = String(order.adminStatus || order.status || '').toLowerCase().replace(/[-_]/g, ' ');
-  order.status = nextStatus;
-  order.adminStatus = nextStatus;
-  if (stage === 'check-in') order.checkedInAt = now;
-  else order.completedAt = now;
-  order.statusHistory = [...(order.statusHistory || []), { status: nextStatus, previousStatus: currentStatus, changedAt: now, changedBy: 'Admin QR scan' }];
-  localStorage.setItem(orderKey, JSON.stringify(orders));
-  // The same QR remains valid so a staff member can scan it again at checkout.
-  if (stage === 'check-out') revokeOrderTokens(orderKey, orderId);
-  return { ok: true, message: `${order.petName || 'Pet'} marked ${nextStatus.toLowerCase()}.`, order, orderKey, nextStatus };
+export function applyCheckInScan() {
+  return { ok: false, message: 'Check-in and check-out are temporarily unavailable. Contact support for help.' };
 }
 
 // Driver scans reuse one order QR at customer pickup and at the return destination.
-export async function applyTaxiScan(rawValue) {
-  const token = extractCheckInCode(rawValue);
-  if (!/^[2-9A-HJ-NP-Z]{10}$/.test(token)) return { ok: false, message: 'This is not a valid Pet Taxi QR code.' };
-  const { data, error } = await supabase.rpc('apply_pet_taxi_qr_scan', { p_token: token });
-  if (error) return { ok: false, message: error.message || 'The Pet Taxi scan could not be saved.' };
-  if (!data?.ok) return { ok: false, message: data?.message || 'This Pet Taxi scan could not be confirmed.' };
-  const orderKey = data.orderKey;
-  const orderId = String(data.orderId);
-  const records = readOrders(orderKey);
-  const index = records.findIndex((item) => String(item.id) === orderId);
-  const updatedOrder = { ...(index >= 0 ? records[index] : {}), ...(data.details || {}), id: orderId, userId: data.userId || records[index]?.userId, status: data.status, adminStatus: data.status, taxiProgress: data.taxiProgress };
-  if (index >= 0) records[index] = updatedOrder;
-  else records.push(updatedOrder);
-  cacheSyncedRecords(orderKey, records);
-  return { ok: true, message: data.message, order: updatedOrder, orderKey, nextStatus: data.status };
+export async function applyTaxiScan() {
+  return { ok: false, message: 'Pet Taxi scanning is temporarily unavailable. Contact support for help.' };
 }
 
 function bookingOrders(profile) {
@@ -377,7 +313,7 @@ function selectedOrderDetail(order, showMore = false) {
   const taxiQr = taxiToken ? `<section class="check-in-taxi-qr">${showMore ? '' : appointmentDetailsMarkup(order)}${qrButton(taxiToken, 'Pet Taxi QR code')}<div><span>Pet Taxi · ${escapeHTML(taxiStatus)}</span><h3>Driver Trip QR Code</h3><p>Show this code to staff when you arrive.</p><small class="check-in-manual-code">Manual code: <strong>${escapeHTML(formatCheckInToken(taxiToken))}</strong></small>${showMore ? '' : detailsLink}</div></section>` : hasTaxi ? '<p class="check-in-taxi-complete">Pet Taxi delivery is complete.</p>' : '';
   const heading = phase === 'check-in' ? 'Check-In QR Code' : 'Check-Out QR Code';
   const action = phase === 'check-in' ? 'Show this code to staff when you arrive.' : 'Show this code to staff when you are ready to check out.';
-  const qrLayout = hasTaxi ? taxiQr : `<section class="check-in-qr-layout">${showMore ? '' : appointmentDetailsMarkup(order)}${qrButton(token, 'order QR code')}<div><h3>${heading}</h3><p>${escapeHTML(action)}</p><small class="check-in-manual-code">Manual code: <strong>${escapeHTML(formatCheckInToken(token))}</strong></small>${showMore ? '' : detailsLink}</div></section>`;
+  const qrLayout = !token && !taxiToken ? '<p role="status">Check-in and Pet Taxi QR codes are temporarily unavailable. Contact support for help.</p>' : hasTaxi ? taxiQr : `<section class="check-in-qr-layout">${showMore ? '' : appointmentDetailsMarkup(order)}${qrButton(token, 'order QR code')}<div><h3>${heading}</h3><p>${escapeHTML(action)}</p><small class="check-in-manual-code">Manual code: <strong>${escapeHTML(formatCheckInToken(token))}</strong></small>${showMore ? '' : detailsLink}</div></section>`;
   const serviceName = serviceDisplayName(order);
   const serviceHeading = `${serviceName} (${formatOrderReference(order.reference || order.id)})`;
   if (showMore) return `<section class="check-in-detail check-in-more-details"><div class="check-in-detail-heading"><h2>${escapeHTML(serviceHeading)}</h2><b class="check-in-status">${escapeHTML(currentStatus || 'In Progress')}</b></div>${petDetailsCards(order)}${qrLayout}<dl class="check-in-order-details">${orderDetailRows(order, taxiStatus)}</dl></section>`;

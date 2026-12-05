@@ -1,3 +1,4 @@
+import { createAddressSaver } from '../app-data-sync.js';
 import { escapeHTML } from '../shared.js';
 
 export function loadProfileAddresses() {
@@ -21,7 +22,7 @@ export function renderPetTaxiAddressPicker({ addresses = loadProfileAddresses(),
   return `<div class="pet-taxi-address-picker" data-pet-taxi-address-picker>
     <label class="grooming-field">Pickup address<select name="${escapeHTML(selectName)}" data-pet-taxi-address-select ${addresses.length ? '' : 'required'}>${options}<option value="new" ${showEditor ? 'selected' : ''}>Add a new address…</option></select></label>
     <div class="pet-taxi-address-editor" data-pet-taxi-address-editor ${showEditor ? '' : 'hidden'}>
-      <p class="pet-taxi-address-note">Add an address to your profile. It will be saved automatically after you enter the street, city, and state.</p>
+      <p class="pet-taxi-address-note">Enter the address and choose Save Address to add it to your profile.</p>
       <div class="grooming-form-grid">
         <label class="grooming-field">Address name<input data-pet-address-field="label" value="${addresses.length ? '' : 'Home'}" placeholder="Home, Work" autocomplete="off" /></label>
         <label class="grooming-field">Recipient name<input data-pet-address-field="name" value="${escapeHTML(profile.name || '')}" autocomplete="name" /></label>
@@ -31,6 +32,7 @@ export function renderPetTaxiAddressPicker({ addresses = loadProfileAddresses(),
         <label class="grooming-field">City<input data-pet-address-field="city" autocomplete="address-level2" ${showEditor ? 'required' : ''} /></label>
         <label class="grooming-field">State<input data-pet-address-field="state" autocomplete="address-level1" ${showEditor ? 'required' : ''} /></label>
       </div>
+      <button type="button" data-save-pet-address>Save Address</button>
       <p class="pet-taxi-address-saved" data-pet-address-saved role="status" aria-live="polite"></p>
     </div>
   </div>`;
@@ -43,19 +45,21 @@ export function setupPetTaxiAddressPicker(root, onChange = () => {}) {
   const editor = picker.querySelector('[data-pet-taxi-address-editor]');
   const savedNote = picker.querySelector('[data-pet-address-saved]');
   let savedIndex = null;
+  let saveDraft = createAddressSaver();
   const toggleEditor = () => {
     const editing = select.value === 'new';
     editor.hidden = !editing;
     const enabled = root.closest('form')?.querySelector('[name="includeTaxi"]')?.checked !== false;
     select.required = enabled;
+    select.setCustomValidity(editing && enabled ? 'Save the address before continuing.' : '');
     editor.querySelectorAll('[data-pet-address-field="street"], [data-pet-address-field="city"], [data-pet-address-field="state"]').forEach((input) => { input.required = editing && enabled; });
     onChange();
   };
-  const persistAddress = () => {
+  const persistAddress = async (event) => {
     if (select.value !== 'new' && savedIndex === null) return;
     const value = (key) => picker.querySelector(`[data-pet-address-field="${key}"]`)?.value.trim() || '';
     const street = value('street'); const city = value('city'); const state = value('state');
-    if (!street || !city || !state) return;
+    if (!street || !city || !state) { savedNote.textContent = 'Enter the street, city, and state first.'; return; }
     const addresses = loadProfileAddresses();
     const index = savedIndex === null ? addresses.length : savedIndex;
     const prior = addresses[index] || {};
@@ -67,7 +71,12 @@ export function setupPetTaxiAddressPicker(root, onChange = () => {}) {
       postcode: value('postcode') || prior.postcode || '',
       street, city, state,
     };
-    localStorage.setItem('furgo-demo-addresses', JSON.stringify(addresses));
+    const button = event.currentTarget;
+    button.disabled = true;
+    try { await saveDraft(addresses); }
+    catch (error) { savedNote.textContent = error.message || 'The address could not be saved.'; return; }
+    finally { button.disabled = false; }
+    saveDraft = createAddressSaver();
     savedIndex = index;
     const selected = String(index);
     select.innerHTML = `${addresses.map((address, addressIndex) => {
@@ -76,11 +85,13 @@ export function setupPetTaxiAddressPicker(root, onChange = () => {}) {
     }).join('')}<option value="new">Add a new address…</option>`;
     select.value = selected;
     select.required = false;
+    select.setCustomValidity('');
     savedNote.textContent = 'Saved to your profile. You can keep editing this address or choose “Add a new address…” to add another.';
     onChange();
   };
   select.addEventListener('change', () => {
     savedIndex = null;
+    saveDraft = createAddressSaver();
     savedNote.textContent = '';
     if (select.value === 'new') {
       editor.querySelectorAll('[data-pet-address-field]').forEach((input) => { input.value = ''; });
@@ -93,8 +104,7 @@ export function setupPetTaxiAddressPicker(root, onChange = () => {}) {
     toggleEditor();
   });
   root.closest('form')?.querySelector('[name="includeTaxi"]')?.addEventListener('change', toggleEditor);
-  editor.addEventListener('input', persistAddress);
-  editor.addEventListener('change', persistAddress);
-  editor.addEventListener('focusout', persistAddress);
+  editor.querySelector('[data-save-pet-address]')?.addEventListener('click', persistAddress);
+  editor.addEventListener('input', onChange);
   toggleEditor();
 }

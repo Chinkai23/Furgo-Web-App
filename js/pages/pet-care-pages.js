@@ -1,10 +1,12 @@
+import { createPetCareSaver, captureCloudSession, reportSyncIssue } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
-import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, isPetAssistantSelected, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, savePetAssistantIds, saveSelectedPetAssistantId, selectedPetAssistantId, selectedPetAssistantIds } from './home.js';
+import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, isPetAssistantSelected, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, savePetAssistantPreferences, selectedPetAssistantId, selectedPetAssistantIds } from './home.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, petServiceReminders, savePetRecord, savePetReminders } from './pet-care-data.js';
 import { loadGroomingBookings } from './grooming-data.js';
 import { loadHotelBookings } from './hotel-data.js';
 import { loadDaycareBookings } from './daycare-data.js';
 import { createPetReminderInboxNotification, showPortalBrowserNotification } from '../portal-notifications.js';
+import { vaccinationDateParts } from '../pet-vaccination-date.js';
 
 const icon = (file) => `Image/Icon/${encodeURIComponent(file)}`;
 const getPet = (petId) => loadPetProfiles().find((pet) => String(pet.id) === String(petId)) || null;
@@ -24,6 +26,7 @@ const petSettingIcon = (name) => {
     Avatar: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/><path d="M4 4v3M4 4h3M20 4h-3M20 4v3M4 20v-3M4 20h3M20 20h-3M20 20v-3"/>',
     Reminder: '<rect x="4.5" y="6" width="15" height="14" rx="2"/><path d="M8 3.5v5M16 3.5v5M4.5 10h15M8 14h2M13 14h3"/>',
     Vaccination: '<path d="m8 3 13 13-5 5L3 8z"/><path d="m6 6 3-3M10 10l2-2M13 13l2-2M8 16l2-2M12 20l2-2"/>',
+    'Health Records': '<path d="M12 21s-8-4.5-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 5.5-8 10-8 10Z"/><path d="M8 13h2l1-2 2 4 1-2h2"/>',
     'Daily Care': '<path d="M7 4.5h10a2 2 0 0 1 2 2v13H5v-13a2 2 0 0 1 2-2Z"/><path d="M9 4.5v-2h6v2M8 10h8M8 14h8M8 18h5"/>',
     Data: '<path d="M4 6.5C4 5.1 7.6 4 12 4s8 1.1 8 2.5S16.4 9 12 9 4 7.9 4 6.5Z"/><path d="M4 6.5v5C4 12.9 7.6 14 12 14s8-1.1 8-2.5v-5M4 11.5v5C4 17.9 7.6 19 12 19s8-1.1 8-2.5v-5"/>',
   };
@@ -71,7 +74,7 @@ export function petProfileOverviewPage(petId = '') {
       <section class="profile-menu-group pet-care-links">
         ${petSettingRow(pet, 'Avatar', `#pet-avatar?id=${encodeURIComponent(pet.id)}`)}
         ${petSettingRow(pet, 'Daily Care', `#pet-record?id=${encodeURIComponent(pet.id)}`)}
-        ${petSettingRow(pet, 'Vaccination', `#pet-vaccination?id=${encodeURIComponent(pet.id)}`)}
+        ${petSettingRow(pet, 'Health Records', `#pet-vaccination?id=${encodeURIComponent(pet.id)}`)}
         ${petSettingRow(pet, 'Reminder', `#pet-reminder?id=${encodeURIComponent(pet.id)}`)}
         ${petSettingRow(pet, 'Data', `#pet-data?id=${encodeURIComponent(pet.id)}`)}
       </section>
@@ -119,7 +122,7 @@ export function petProfileAddCardPage() {
     </article>
     <nav class="profile-menu pet-care-menu pet-profile-add-settings" aria-label="Settings for this pet">
       <section class="profile-menu-group pet-care-links">
-        ${['Avatar', 'Daily Care', 'Vaccination', 'Reminder', 'Data'].map((section) => `<button class="profile-menu-row" type="button" disabled><span class="pet-setting-label"><span class="pet-setting-icon">${petSettingIcon(section)}</span><span>This Pet ${section}</span></span><span class="profile-chevron" aria-hidden="true">›</span></button>`).join('')}
+        ${['Avatar', 'Daily Care', 'Health Records', 'Reminder', 'Data'].map((section) => `<button class="profile-menu-row" type="button" disabled><span class="pet-setting-label"><span class="pet-setting-icon">${petSettingIcon(section)}</span><span>This Pet ${section}</span></span><span class="profile-chevron" aria-hidden="true">›</span></button>`).join('')}
       </section>
     </nav>
     </section>
@@ -246,7 +249,7 @@ export function petDataPage(petId = '') {
     <div class="pet-data-dashboard">
       <section class="pet-data-section" id="pet-data-service"><header><h2>Service History</h2><a class="pet-intake-history-toggle" href="#services">Book Services</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Service</th><th>Date</th><th>Outlet</th><th>Status</th></tr></thead><tbody>${serviceBookings.map((booking) => `<tr><td>${escapeHTML(booking._service)}</td><td>${escapeHTML(formatPetDate(booking._date) || '—')}${booking._dateEnd ? ` – ${escapeHTML(formatPetDate(booking._dateEnd))}` : ''}</td><td>${escapeHTML(booking.outlet || '—')}</td><td>${escapeHTML(booking.status || 'Booked')}</td></tr>`).join('')}</tbody></table>${serviceBookings.length ? '' : '<p class="pet-data-empty">No grooming, Pet Hotel, or Pet Daycare bookings found.</p>'}</div></section>
       <section class="pet-data-section pet-data-weight" id="pet-data-weight"><header><h2>Weight Changes</h2><a class="pet-intake-history-toggle" href="#pet-profile-edit?id=${petIdQuery}&amp;from=pet-profile&amp;section=weight">Edit Profile</a></header><span class="pet-data-current-weight">${pet.weight ? `${escapeHTML(pet.weight)} kg current` : 'No current weight'}</span>${petWeightGraph(weightPoints)}</section>
-      <section class="pet-data-section" id="pet-data-vaccination"><header><h2>Vaccination History</h2><a class="pet-intake-history-toggle" href="#pet-vaccination?id=${petIdQuery}">‹ Back to Vaccination</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Record</th><th>Date</th><th>Next vaccination</th><th>Document</th></tr></thead><tbody>${vaccineRows}</tbody></table>${vaccineRows ? '' : '<p class="pet-data-empty">No vaccination records uploaded.</p>'}</div></section>
+      <section class="pet-data-section" id="pet-data-vaccination"><header><h2>Vaccination History</h2><a class="pet-intake-history-toggle" href="#pet-vaccination?id=${petIdQuery}">‹ Back to Health Records</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Record</th><th>Date</th><th>Next vaccination</th><th>Document</th></tr></thead><tbody>${vaccineRows}</tbody></table>${vaccineRows ? '' : '<p class="pet-data-empty">No vaccination records uploaded.</p>'}</div></section>
       <section class="pet-data-section" id="pet-data-medicine"><header><h2>Medicine &amp; Supplement History</h2><a class="pet-intake-history-toggle" href="#pet-record?id=${petIdQuery}&amp;section=medicine">‹ Back to Daily Care</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Medicine / Supplement</th><th>Date range</th></tr></thead><tbody>${medicineHistoryRows}</tbody></table>${medicineHistoryRows ? '' : '<p class="pet-data-empty">No medicine or supplement history recorded.</p>'}</div></section>
       <section class="pet-data-section" id="pet-data-intake"><header><h2>Food, Water &amp; Medicine / Supplement Intake History</h2><a class="pet-intake-history-toggle" href="#pet-record?id=${petIdQuery}&amp;section=intake">‹ Back to Daily Care</a></header>${intakeHistoryChart}</section>
       <section class="pet-data-section" id="pet-data-exercise"><header><h2>${escapeHTML(pet.name)}’s Exercise History</h2><a class="pet-intake-history-toggle" href="#pet-record?id=${petIdQuery}&amp;section=exercise">‹ Back to Daily Care</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Sessions</th></tr></thead><tbody>${exerciseRows}</tbody></table>${exerciseRows ? '' : '<p class="pet-data-empty">No exercise history recorded.</p>'}</div></section>
@@ -384,16 +387,17 @@ export function petReminderPage(petId = '') {
 
 export function petVaccinationPage(petId = '') {
   const pet = getPet(petId);
-  if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('This Pet Vaccination', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
+  if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('This Pet Health Records', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
   const cards = Array.isArray(pet.vaccinationCards) ? pet.vaccinationCards : [];
   const rows = cards.map((card, index) => `<li><a href="${escapeHTML(card.data || '#')}" target="_blank" rel="noopener">${escapeHTML(card.name || `Vaccination card ${index + 1}`)}</a><button type="button" data-remove-vaccination-card="${index}" aria-label="Remove ${escapeHTML(card.name || 'vaccination card')}">×</button></li>`).join('');
   const reminders = loadPetReminders(pet.id);
+  const nextVaccination = vaccinationDateParts(reminders.vaccinationDate || pet.vaccinationValidUntil || '');
+  const vaccinationMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   return `<main class="pet-profile-page pet-care-page">
-    ${pageHeader(petSettingTitle(pet, 'Vaccination'), pet)}
+    ${pageHeader(petSettingTitle(pet, 'Health Records'), pet)}
     <section class="pet-care-panel pet-vaccination-page-panel">
-      <div class="pet-intake-heading-row"><div class="profile-menu-group"><h2>${escapeHTML(pet.name)}’s Vaccination</h2><p>Keep vaccination dates and documents up to date.</p></div><a class="pet-intake-history-toggle" href="#pet-data?id=${encodeURIComponent(pet.id)}&amp;section=vaccination">View History</a></div>
       <form class="pet-care-form" data-pet-vaccination-form data-pet-id="${escapeHTML(pet.id)}">
-        <label>Next vaccination date<input type="date" name="vaccinationValidUntil" value="${escapeHTML(reminders.vaccinationDate || pet.vaccinationValidUntil || '')}" /></label>
+        <div class="pet-vaccination-date-field"><span>Next vaccination date</span><div class="pet-vaccination-date-selects"><select name="vaccinationDay" aria-label="Next vaccination day"><option value="">Day</option>${Array.from({ length: 31 }, (_, index) => `<option value="${index + 1}" ${nextVaccination.day === index + 1 ? 'selected' : ''}>${index + 1}</option>`).join('')}</select><select name="vaccinationMonth" aria-label="Next vaccination month"><option value="">Month</option>${vaccinationMonthNames.map((name, index) => `<option value="${index + 1}" ${nextVaccination.month === index + 1 ? 'selected' : ''}>${name}</option>`).join('')}</select><select name="vaccinationYear" aria-label="Next vaccination year"><option value="">Year</option>${Array.from({ length: 9999 }, (_, index) => `<option value="${index + 1}" ${nextVaccination.year === index + 1 ? 'selected' : ''}>${index + 1}</option>`).join('')}</select></div></div>
         <section class="pet-vaccination-section" aria-labelledby="pet-vaccination-title"><h2 id="pet-vaccination-title">Vaccination Cards</h2><p>Upload vaccination card images or PDF documents. Up to 3 files, 1.5 MB each (2.5 MB total).</p><label class="pet-vaccination-upload"><span>Choose files</span><input type="file" name="vaccinationCards" accept="image/*,.pdf,application/pdf" multiple data-vaccination-upload /></label><ul class="pet-vaccination-list" data-vaccination-list>${rows || '<li class="pet-vaccination-empty">No vaccination cards uploaded.</li>'}</ul></section>
         <p class="form-feedback pet-vaccination-feedback" role="status" aria-live="polite"></p>
       </form>
@@ -554,6 +558,7 @@ function updatePetIntakeCards(record) {
 }
 
 export function setupPetCarePages() {
+  const pageCurrent = captureCloudSession();
   setupMedicineReminderScheduler();
   const intakeChart = document.querySelector('.pet-intake-chart-scroll');
   const intakeChartDetail = document.querySelector('[data-intake-chart-detail]');
@@ -572,21 +577,26 @@ export function setupPetCarePages() {
       event.target.click();
     }
   });
-  document.querySelectorAll('[data-toggle-pet-assistant]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-toggle-pet-assistant]').forEach((button) => button.addEventListener('click', async () => {
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const petId = String(button.dataset.togglePetAssistant || '');
     const selected = selectedPetAssistantIds() || (selectedPetAssistantId() ? [selectedPetAssistantId()] : []);
     const enabling = !selected.includes(petId);
     const next = enabling ? [...selected, petId] : selected.filter((id) => id !== petId);
-    savePetAssistantIds(next);
-    if (enabling) saveSelectedPetAssistantId(petId);
-    else if (String(selectedPetAssistantId()) === petId) saveSelectedPetAssistantId(next[0] || '');
+    const selectedPetId = enabling ? petId : String(selectedPetAssistantId()) === petId ? (next[0] || '') : selectedPetAssistantId();
+    button.disabled = true;
+    try { await savePetAssistantPreferences({ enabledPetIds: next, selectedPetId }); }
+    catch (error) { window.alert(error.message || 'Pet Assistant preferences could not be saved.'); return; }
+    finally { button.disabled = false; }
     button.classList.toggle('is-selected', enabling);
     button.setAttribute('aria-pressed', String(enabling));
     button.textContent = enabling ? '✓ Shown as Home Page Pet Assistant' : 'Show as Home Page Pet Assistant';
   }));
 
   const reminderForm = document.querySelector('[data-pet-reminder-form]');
+  let reminderDraft = reminderForm ? createPetCareSaver('furgo-demo-pet-reminders') : null;
   const medicineForm = document.querySelector('[data-pet-medicine-form]');
+  let medicineDraft = medicineForm ? createPetCareSaver('furgo-demo-pet-reminders') : null;
   if (medicineForm) {
     const notificationButton = medicineForm.querySelector('[data-enable-medicine-notifications]');
     const notificationStatus = medicineForm.querySelector('[data-medicine-notification-status]');
@@ -629,6 +639,7 @@ export function setupPetCarePages() {
     });
     const medicinePanel = medicineForm.closest('.pet-medicine-panel');
     const openEditor = (details = null) => {
+      medicineDraft = createPetCareSaver('furgo-demo-pet-reminders');
       resetMedicineForm(medicineForm, details);
       const selectedDate = medicineForm.elements.medicineStartDate.value || localPetDate();
       const [selectedYear, selectedMonth] = selectedDate.split('-').map(Number);
@@ -641,7 +652,8 @@ export function setupPetCarePages() {
       medicineForm.hidden = true;
       medicinePanel.querySelector('[data-add-medicine]').hidden = false;
     });
-    medicinePanel.querySelector('[data-medicine-saved-details]')?.addEventListener('click', (event) => {
+    medicinePanel.querySelector('[data-medicine-saved-details]')?.addEventListener('click', async (event) => {
+      if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
       const editButton = event.target.closest('[data-edit-medicine]');
       const deleteButton = event.target.closest('[data-delete-medicine]');
       if (!editButton && !deleteButton) return;
@@ -654,7 +666,8 @@ export function setupPetCarePages() {
         return;
       }
       const remaining = medicines.filter((item) => String(item.id) !== String(medicineId));
-      savePetReminders(medicineForm.dataset.petId, { ...current, medicines: remaining, medicine: remaining[0] || null });
+      try { await savePetReminders(medicineForm.dataset.petId, { ...current, medicines: remaining, medicine: remaining[0] || null }); }
+      catch (error) { window.alert(error.message || 'Medicine could not be removed.'); return; }
       medicinePanel.querySelector('[data-medicine-saved-details]').innerHTML = petMedicineDetailsListMarkup(remaining);
       medicinePanel.querySelector('[data-add-medicine]').textContent = 'Add Medicine/Supplement';
       medicinePanel.querySelector('[data-add-medicine]').hidden = false;
@@ -679,11 +692,12 @@ export function setupPetCarePages() {
     customReminderList?.insertAdjacentHTML('beforeend', customReminderEditorRow());
     customReminderList?.querySelector('[data-custom-reminder-row]:last-child [data-custom-reminder-title]')?.focus();
   });
-  reminderForm?.addEventListener('submit', (event) => {
+  reminderForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const feedback = reminderForm.querySelector('.form-feedback');
     const current = loadPetReminders(reminderForm.dataset.petId);
-    savePetReminders(reminderForm.dataset.petId, {
+    try { await savePetReminders(reminderForm.dataset.petId, {
       ...current,
       showInAssistant: {
         service: reminderForm.elements['show-service'].checked,
@@ -706,13 +720,15 @@ export function setupPetCarePages() {
           lastNotifiedDate: previousReminder?.lastNotifiedDate || '',
         };
       }).filter((reminder) => reminder.title && reminder.date),
-      foodWeight: null,
-    });
+    }, reminderDraft); }
+    catch (error) { feedback.textContent = error.message || 'Reminders could not be saved.'; feedback.classList.add('visible'); return; }
+    reminderDraft = createPetCareSaver('furgo-demo-pet-reminders');
     feedback.textContent = 'Reminders and home speech bubble settings saved.';
     feedback.classList.add('visible');
   });
-  medicineForm?.addEventListener('submit', (event) => {
+  medicineForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const feedback = medicineForm.querySelector('.form-feedback');
     const name = medicineForm.elements.medicineName.value.trim();
     const startDate = medicineForm.elements.medicineStartDate.value;
@@ -741,7 +757,8 @@ export function setupPetCarePages() {
     const scheduleUnchanged = oldDetails && oldDetails.startDate === startDate && oldDetails.frequency === frequency;
     const details = { ...oldDetails, id: medicineId, name, startDate, endDate, frequency, frequencyInterval, frequencyUnit, dosage, scheduleAnchorAt: scheduleUnchanged ? oldDetails.scheduleAnchorAt : scheduleAnchorAt, lastReminderAt: scheduleUnchanged ? (oldDetails.lastReminderAt || '') : '' };
     const medicines = oldDetails ? currentMedicines.map((item) => String(item.id) === String(medicineId) ? details : item) : [...currentMedicines, details];
-    savePetReminders(medicineForm.dataset.petId, { ...current, medicines, medicine: medicines[0] || null });
+    try { await savePetReminders(medicineForm.dataset.petId, { ...current, medicines, medicine: medicines[0] || null }, medicineDraft); }
+    catch (error) { feedback.textContent = error.message || 'Medicine could not be saved.'; feedback.classList.add('visible'); return; }
     const todayCards = document.querySelector('.pet-intake-panel [data-pet-intake-cards]');
     if (todayCards) {
       const active = activeMedicineDetails({ medicines });
@@ -758,9 +775,11 @@ export function setupPetCarePages() {
     feedback.classList.add('visible');
   });
   const recordForm = document.querySelector('[data-pet-record-form]');
+  let recordDraft = recordForm ? createPetCareSaver('furgo-demo-pet-records') : null;
   setupPetExerciseTracker();
   const intakeCards = document.querySelectorAll('[data-pet-intake-cards]');
-  intakeCards.forEach((cards) => cards.addEventListener('click', (event) => {
+  intakeCards.forEach((cards) => cards.addEventListener('click', async (event) => {
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const addButton = event.target.closest('[data-add-pet-intake]');
     const undoButton = event.target.closest('[data-undo-pet-intake]');
     const actionButton = addButton || undoButton;
@@ -802,21 +821,25 @@ export function setupPetCarePages() {
         [lastField]: events.filter(Boolean).at(-1) || '',
       };
     }
-    savePetRecord(cards.dataset.petId, nextRecord);
+    try { await savePetRecord(cards.dataset.petId, nextRecord); }
+    catch (error) { window.alert(error.message || 'Intake could not be saved.'); return; }
     updatePetIntakeCards(nextRecord);
     const feedback = cards.closest('.pet-care-panel')?.querySelector('[data-intake-feedback]');
     const label = kind === 'food' ? 'Food' : kind === 'water' ? 'Water' : 'Medicine or supplement';
     if (feedback) feedback.textContent = addButton ? `${label} intake added.` : `${label} intake removed.`;
   }));
-  recordForm?.addEventListener('submit', (event) => {
+  recordForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const feedback = recordForm.querySelector('.form-feedback');
     const record = {
       date: localPetDate(),
       exerciseKm: recordForm.elements.exerciseKm.value || '0',
       notes: recordForm.elements.notes.value.trim(),
     };
-    savePetRecord(recordForm.dataset.petId, record);
+    try { await savePetRecord(recordForm.dataset.petId, record, recordDraft); }
+    catch (error) { feedback.textContent = error.message || 'Record could not be saved.'; feedback.classList.add('visible'); return; }
+    recordDraft = createPetCareSaver('furgo-demo-pet-records');
     feedback.textContent = 'Today’s exercise record saved.';
     feedback.classList.add('visible');
   });
@@ -824,10 +847,17 @@ export function setupPetCarePages() {
 
 function setupMedicineReminderScheduler() {
   if (medicineReminderInterval) return;
+  let scanning = false;
   const scan = async () => {
+    if (scanning) return;
+    scanning = true;
+    const current = captureCloudSession();
+    try {
     const now = Date.now();
     const today = localPetDate();
     for (const pet of loadPetProfiles()) {
+      if (!current()) return;
+      const saveReminder = createPetCareSaver('furgo-demo-pet-reminders');
       const settings = loadPetReminders(pet.id);
       if (settings.showInAssistant?.medicine === false) continue;
       let changed = false;
@@ -844,6 +874,7 @@ function setupMedicineReminderScheduler() {
         if (now < dueAt) { medicines.push(medicine); continue; }
         const message = `${medicine.name}${medicine.dosage ? ` · ${medicine.dosage}` : ''} is due for ${pet.name}.`;
         let delivered = await createPetReminderInboxNotification('Medicine & Supplement Reminder', message, `medicine:${pet.id}:${medicine.id}:${dueAt}`);
+        if (!current()) return;
         if (!delivered) delivered = await showPortalBrowserNotification('pet_reminder', 'Medicine & Supplement Reminder', message, {
           tag: `furgo-medicine-${pet.id}-${medicine.id}`,
           data: { url: `#pet-record?id=${encodeURIComponent(pet.id)}` },
@@ -863,6 +894,7 @@ function setupMedicineReminderScheduler() {
         if (!Number.isFinite(due) || now < due) { customReminders.push(reminder); continue; }
         const message = `${reminder.title} · ${pet.name}`;
         let delivered = await createPetReminderInboxNotification('Pet Reminder', message, `custom:${pet.id}:${reminder.id}:${today}`);
+        if (!current()) return;
         if (!delivered) delivered = await showPortalBrowserNotification('pet_reminder', 'Pet Reminder', message, {
           tag: `furgo-custom-reminder-${pet.id}-${reminder.id}-${today}`,
           data: { url: `#pet-profile?id=${encodeURIComponent(pet.id)}&section=settings` },
@@ -872,10 +904,15 @@ function setupMedicineReminderScheduler() {
         changed = true;
         customReminders.push({ ...reminder, lastNotifiedDate: today });
       }
-      if (changed) savePetReminders(pet.id, { ...settings, medicines, medicine: medicines[0] || null, customReminders });
+      if (!current()) return;
+      if (changed) {
+        try { await savePetReminders(pet.id, { ...settings, medicines, medicine: medicines[0] || null, customReminders }, saveReminder); }
+        catch (error) { reportSyncIssue(error.message || 'Reminder history could not be saved.'); }
+      }
     }
+    } finally { scanning = false; }
   };
-  scan();
+  void scan();
   medicineReminderInterval = window.setInterval(scan, 30_000);
 }
 
@@ -897,6 +934,7 @@ function showMedicineReminderToast(message, petId) {
 }
 
 function setupPetExerciseTracker() {
+  const pageCurrent = captureCloudSession();
   const tracker = document.querySelector('[data-exercise-tracker]');
   if (!tracker) return;
   const mapElement = tracker.querySelector('[data-exercise-map]');
@@ -989,7 +1027,8 @@ function setupPetExerciseTracker() {
         : 'Location updates were interrupted. Check your GPS signal and keep this page open.';
     setStatus(message, 'error');
   };
-  const stopTracking = (save = true) => {
+  let exerciseDraft;
+  const stopTracking = async (save = true) => {
     if (!startedAt) return;
     if (watchId !== null) navigator.geolocation?.clearWatch(watchId);
     if (timerId !== null) window.clearInterval(timerId);
@@ -1011,12 +1050,12 @@ function setupPetExerciseTracker() {
         distanceKm: Number((distanceMeters / 1000).toFixed(3)),
         route: route.slice(0, 300),
       };
-      savePetRecord(petId, {
+      try { await savePetRecord(petId, {
         ...current,
         date: today,
         exerciseKm: (priorDistance + distanceMeters / 1000).toFixed(2),
-        exerciseSessions: [...(Array.isArray(current.exerciseSessions) ? current.exerciseSessions : []), session].slice(-5),
-      });
+        exerciseSessions: [...(Array.isArray(current.exerciseSessions) ? current.exerciseSessions : []), session],
+      }, exerciseDraft); } catch (error) { setStatus(error.message || 'Exercise could not be saved.', 'error'); startedAt = 0; return; }
       const exerciseInput = document.querySelector('[data-pet-record-form] input[name="exerciseKm"]');
       if (exerciseInput) exerciseInput.value = (priorDistance + distanceMeters / 1000).toFixed(2);
       setStatus(`Exercise saved: ${(distanceMeters / 1000).toFixed(2)} km in ${formatDuration(durationMs)}.`);
@@ -1027,15 +1066,17 @@ function setupPetExerciseTracker() {
     }
     startedAt = 0;
   };
-  startButton?.addEventListener('click', () => {
+  startButton?.addEventListener('click', async () => {
+    if (!pageCurrent()) { setStatus('The sign-in session changed. Reload before saving.', 'error'); return; }
     if (startedAt) {
-      stopTracking(true);
+      await stopTracking(true);
       return;
     }
     if (!navigator.geolocation) {
       setStatus('Location tracking is not available in this browser.', 'error');
       return;
     }
+    exerciseDraft = createPetCareSaver('furgo-demo-pet-records');
     distanceMeters = 0;
     lastPoint = null;
     route = [];

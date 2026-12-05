@@ -45,6 +45,7 @@ export function createRecoveryQueue({ isCurrent, refresh, onError, delay = 120 }
 export function syncFailureMessage(error) {
   const code = error?.code;
   const status = error?.status;
+  if (code === 'FURGO_SYNC_VERSION_MISSING') return 'Some cloud records are missing required sync versions. The affected data could not be loaded or saved. Contact Furgo Support.';
   if (status === 401 || ['PGRST301', 'PGRST302', 'PGRST303'].includes(code)) return 'Your session could not be verified. Sign in again and reload.';
   if (status === 403 || code === '42501') return 'This account could not access the data. Check your portal access and reload.';
   if (status === 0 || error instanceof TypeError || /^(fetch failed|failed to fetch|networkerror)/i.test(error?.message || '')) return 'The connection was interrupted. Reconnect and reload to verify the latest data.';

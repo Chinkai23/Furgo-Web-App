@@ -1,3 +1,4 @@
+import { saveFavorite } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { GOOGLE_MAPS_API_KEY } from '../google-maps-config.js';
 import { loadAnnouncements, normalizePromotionDestination } from './admin-promotions.js';
@@ -1234,18 +1235,21 @@ function wirePlaceActions(root, supabase, place, userId, reviews = []) {
     } finally { submitButton.disabled = false; }
   });
 
-  root.querySelector('[data-toggle-local-favorite]')?.addEventListener('click', (event) => {
+  root.querySelector('[data-toggle-local-favorite]')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const favorites = loadLocalFinderFavorites();
     const isSaved = favorites.includes(String(place.id));
     const updated = isSaved ? favorites.filter((id) => id !== String(place.id)) : [...favorites, String(place.id)];
-    localStorage.setItem(localFinderFavoritesKey, JSON.stringify(updated));
+    const feedback = root.querySelector('[data-place-action-feedback]');
+    button.disabled = true;
+    try { await saveFavorite(localFinderFavoritesKey, updated, localStorage.getItem(localFinderFavoritesKey) || '[]'); }
+    catch (error) { if (feedback) feedback.textContent = error.message || 'Favorites could not be saved.'; return; }
+    finally { button.disabled = false; }
     button.setAttribute('aria-pressed', String(!isSaved));
     button.setAttribute('aria-label', isSaved ? `Save ${place.name} as favourite` : `Remove ${place.name} from favourite places`);
     button.textContent = isSaved ? 'Save As Favourite' : 'Remove Favourite';
     const bannerCount = document.querySelector('.local-finder-favorites-count');
     if (bannerCount) bannerCount.textContent = `${updated.length} saved`;
-    const feedback = root.querySelector('[data-place-action-feedback]');
     if (feedback) feedback.textContent = isSaved ? 'Removed from your favourite places.' : 'Saved to your favourite places.';
   });
 

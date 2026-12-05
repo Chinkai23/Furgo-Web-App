@@ -273,50 +273,14 @@ export function setupDaycareBooking() {
     event.preventDefault(); feedback.textContent = '';
     if (!form.reportValidity()) return;
     const live = loadDaycareSettings(); const selectedPet = pet(); const chosenPets = selectedPets(); const mode = currentMode(); const current = quote();
+    if (mode !== 'single') { feedback.textContent = 'Daycare pass purchase and redemption are temporarily unavailable. Existing passes are retained.'; return; }
+    if (form.elements.paymentMethod.value === 'wallet') { feedback.textContent = 'Furgo Credit is temporarily unavailable for daycare. Choose another payment method.'; return; }
     if (!selectedPet || !chosenPets.length) { feedback.textContent = 'Choose at least one pet profile to continue.'; return; }
-    if (mode !== 'single' && chosenPets.length > 1) { feedback.textContent = 'Daycare passes are linked to one pet. Choose one pet or switch to Single Visit.'; return; }
-    if (mode === 'purchase') {
-      const plan = live.passes.find((item) => item.id === form.querySelector('[name="passPlan"]:checked')?.value && item.active !== false);
-      if (!plan) { feedback.textContent = 'Choose an available pass.'; return; }
-      const amount = Math.max(0, Number(plan.price) - discount);
-      const paymentMethod = form.elements.paymentMethod.value;
-      if (paymentMethod === 'wallet') { const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0); if (balance < amount) { feedback.textContent = 'Your Furgo Credit balance is too low. Choose another payment method.'; return; } }
-      const today = new Date(); const expiry = new Date(today); expiry.setDate(expiry.getDate() + Number(plan.validityDays));
-      const pass = { id: `DP-${Date.now()}-${safeKey(selectedPet.id)}`, planId: plan.id, name: plan.name, customerEmail: profile.email || '', customerPhone: profile.phone || '', petId: selectedPet.id, petName: selectedPet.name, totalSessions: Number(plan.sessions) + Number(plan.bonusSessions || 0), remainingSessions: Number(plan.sessions) + Number(plan.bonusSessions || 0), purchasedAt: today.toISOString(), expiresOn: expiry.toISOString().slice(0, 10) };
-      const order = { id: pass.id, userId: profile.id || '', reference: pass.id, type: 'pass-purchase', service: 'Pet Daycare Pass', petId: selectedPet.id, petName: selectedPet.name, customerName: profile.name || '', customerEmail: profile.email || '', customerPhone: profile.phone || '', planName: plan.name, sessions: pass.totalSessions, remainingSessions: pass.remainingSessions, expiresOn: pass.expiresOn, total: amount, paymentMethod, paymentStatus: paymentMethod === 'bank-transfer' ? 'Pending Payment Verification' : paymentMethod === 'wallet' ? 'Paid' : paymentMethod === 'gateway' ? 'Pending Payment' : 'Pending / Confirmed', paymentDeadlineAt: paymentMethod === 'gateway' ? new Date(Date.now() + 60 * 60 * 1000).toISOString() : '', status: paymentMethod === 'bank-transfer' ? 'Pending Payment Verification' : paymentMethod === 'gateway' ? 'Pending Payment' : 'Pending / Confirmed', createdAt: new Date().toISOString() };
-      try {
-        await saveDedicatedBooking(daycareBookingsKey, order, [...loadDaycareBookings(), order]);
-      } catch (error) {
-        feedback.textContent = `We could not save your Daycare pass: ${error.message || 'Please try again.'}`;
-        feedback.classList.add('visible');
-        return;
-      }
-      localStorage.setItem(daycarePassesKey, JSON.stringify([...loadDaycarePasses(), pass]));
-      if (paymentMethod === 'wallet') {
-        const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-        localStorage.setItem('furgo-demo-credit-balance', String(balance - amount));
-        const transactions = JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]');
-        transactions.push({ id: `daycare-pass-${Date.now()}`, type: 'Pet Daycare pass', amount: -amount, timestamp: new Date().toISOString() });
-        localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
-      }
-      window.location.hash = '#orders?service=daycare&from=daycare'; return;
-    }
     if (!capacity()) { feedback.textContent = 'This date is full or unavailable. Choose another day.'; return; }
     if (!setHealthGate() || !form.elements.vaccinationCurrent.checked) { feedback.textContent = 'Every selected pet needs a current vaccination record and confirmation.'; return; }
     if (form.elements.pickupTime.value <= form.elements.dropoffTime.value) { feedback.textContent = 'Pick-up time must be later than drop-off time.'; return; }
-    let pass = null;
-    if (mode === 'redeem') {
-      const ownerEmail = String(profile.email || '').trim().toLowerCase();
-      const ownerPhone = String(profile.phone || '').replace(/\D/g, '');
-      pass = loadDaycarePasses().find((item) => {
-        const emailMatches = ownerEmail && String(item.customerEmail || '').trim().toLowerCase() === ownerEmail;
-        const phoneMatches = ownerPhone && String(item.customerPhone || '').replace(/\D/g, '') === ownerPhone;
-        return item.id === form.elements.passId.value && item.petId === selectedPet.id && (emailMatches || phoneMatches) && Number(item.remainingSessions) > 0 && (!item.expiresOn || item.expiresOn >= date.value);
-      });
-      if (!pass) { feedback.textContent = 'Choose a valid daycare pass with sessions remaining.'; return; }
-    }
+    const pass = null;
     const paymentMethod = form.elements.paymentMethod.value;
-    if (paymentMethod === 'wallet' && current.total > 0) { const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0); if (balance < current.total) { feedback.textContent = 'Your Furgo Credit balance is too low. Choose another payment method.'; return; } }
     let paymentProof = null;
     if (paymentMethod === 'bank-transfer') { const file = form.elements.transferSlip.files?.[0]; if (!file) { feedback.textContent = 'Upload a bank transfer slip to continue.'; return; } if (file.size > 1024 * 1024) { feedback.textContent = 'Transfer slips must be 1 MB or smaller.'; return; } paymentProof = await new Promise((resolve) => { const reader = new FileReader(); reader.onload = () => resolve({ name: file.name, data: reader.result }); reader.onerror = () => resolve(null); reader.readAsDataURL(file); }); if (!paymentProof) { feedback.textContent = 'The transfer slip could not be read.'; return; } }
     const selectedAddOns = [...form.querySelectorAll('[data-daycare-addon]:checked')].map((input) => ({ ...live.addOns.find((item) => item.id === input.value), details: input.value === 'medication' ? form.elements.medicationDetails.value.trim() : '' }));
@@ -327,14 +291,6 @@ export function setupDaycareBooking() {
       feedback.textContent = `We could not save your Daycare booking: ${error.message || 'Please try again.'}`;
       feedback.classList.add('visible');
       return;
-    }
-    if (pass) { const balances = loadDaycarePasses().map((item) => item.id === pass.id ? { ...item, remainingSessions: Number(item.remainingSessions) - 1 } : item); localStorage.setItem(daycarePassesKey, JSON.stringify(balances)); }
-    if (paymentMethod === 'wallet' && current.total > 0) {
-      const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-      localStorage.setItem('furgo-demo-credit-balance', String(balance - current.total));
-      const transactions = JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]');
-      transactions.push({ id: `daycare-${Date.now()}`, type: 'Pet Daycare booking', amount: -current.total, timestamp: new Date().toISOString() });
-      localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
     }
     window.location.hash = '#orders?service=daycare&from=daycare';
   });
