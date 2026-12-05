@@ -99,6 +99,13 @@ Deno.serve(async (request) => {
     const userId = String(user?.id || '');
     if (!/^[0-9a-f-]{36}$/i.test(userId)) return jsonResponse(401, { error: 'Could not verify your Furgo account.' });
 
+    const accessResponse = await fetch(new URL('/rest/v1/rpc/registration_state', supabaseUrl), {
+      headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}` },
+    });
+    if (!accessResponse.ok || (await accessResponse.json()).stage !== 'complete') {
+      return jsonResponse(403, { error: 'Complete your Furgo registration before creating an avatar.' });
+    }
+
     if (await dailyUsageCount(supabaseUrl, serviceKey, userId) >= MAX_DAILY_AVATARS) {
       return jsonResponse(429, { error: 'You have reached today’s avatar creation limit. Please try again tomorrow.' });
     }

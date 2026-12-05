@@ -9,7 +9,7 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_G5MbDsKB2nuQ8Sg_GGUg0A_sIsMTBq8
 export const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY,
-  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } },
+  { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' } },
 );
 
 // Section: Malaysian phone formatting

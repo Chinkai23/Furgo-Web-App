@@ -1,0 +1,12 @@
+project_id = "furgo-local"
+
+[auth]
+enable_signup = false
+
+[auth.email]
+enable_confirmations = true
+otp_expiry = 3600
+max_frequency = "1m0s"
+
+[auth.rate_limit]
+email_sent = 30

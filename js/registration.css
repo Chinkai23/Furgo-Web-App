@@ -1,0 +1,166 @@
+.registration-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  color: #291b13;
+  background: #fff5ec;
+}
+
+.registration-shell.registration-orange { background: #fe7801; }
+
+.registration-card {
+  width: min(100%, 530px);
+  padding: clamp(24px, 6vw, 40px);
+  border: 1px solid #f5e5d9;
+  border-radius: 28px;
+  background: #fff;
+  box-shadow: 0 12px 40px #592d1017;
+  text-align: center;
+}
+
+.registration-logo { display: block; width: 112px; height: auto; margin: 0 auto 23px; }
+.registration-card h1 {
+  margin: 0 0 19px;
+  font: 700 clamp(26px, 6vw, 34px)/1.16 'Avenir Next', Avenir, Arial, sans-serif;
+  letter-spacing: -.035em;
+}
+.registration-intro p { margin: 0 auto 20px; color: #645349; overflow-wrap: anywhere; }
+.registration-intro strong { color: #291b13; }
+.registration-progress {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 390px;
+  margin: 0 auto 25px;
+  padding: 0;
+  list-style: none;
+}
+.registration-progress li { position: relative; display: grid; justify-items: center; gap: 5px; min-width: 0; color: #69564b; }
+.registration-progress li + li::before {
+  content: '';
+  background: #ecd9cc;
+  position: absolute;
+  height: 1px;
+  top: 15px;
+  width: calc(100% - 38px);
+  right: calc(50% + 19px);
+}
+.registration-progress li span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #e7cdb9;
+  font-size: 13px;
+  font-weight: 700;
+  background: #fffaf6;
+}
+.registration-progress li small { font-size: 12px; }
+.registration-progress [aria-current="step"] { color: #291b13; font-weight: 700; }
+.registration-progress [aria-current="step"] span { background: #fe7801; border-color: #fe7801; color: #291b13; }
+.registration-progress [data-done] span { background: #fff0e1; color: #ac4600; border-color: #ffd6ae; }
+.registration-card form { display: grid; gap: 12px; margin: 0; }
+.registration-card .form-field { text-align: left; }
+.registration-card .form-field input { min-height: 48px; width: 100%; font-size: 16px; }
+.registration-card .form-field input[readonly] { background: #f9f7f5; color: #544d48; }
+.registration-primary, .registration-secondary, .furgo-google-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  border-radius: 14px;
+  text-align: center;
+}
+.registration-primary { background: #fe7801; color: #291b13; font-weight: 700; }
+.registration-primary:hover { background: #f27508; color: #291b13; }
+.registration-secondary { border: 1px solid #ddc9ba; color: #463228; background: #fff; font-weight: 700; }
+.registration-secondary:hover { background: #fff7ef; color: #463228; }
+.registration-primary:disabled, .registration-text-button:disabled { opacity: .65; cursor: default; }
+.furgo-google-button {
+  padding: 0 12px;
+  gap: 10px;
+  border: 1px solid #747775;
+  border-radius: 4px;
+  background: #fff;
+  color: #1f1f1f;
+  font: 500 14px/20px 'Google Sans', Roboto, Arial, sans-serif;
+}
+.furgo-google-button:hover { background: #f8faff; }
+.registration-divider { display: flex; align-items: center; gap: 12px; margin: 17px 0; color: #68594e; font-size: 14px; }
+.registration-divider::before, .registration-divider::after { content: ''; flex: 1; height: 1px; background: #eee3dc; }
+.registration-aside { margin: 20px 0 0; color: #614f43; font-size: 14px; }
+.registration-note { display: block; margin: 12px 0; color: #614f43; font-size: 13px; }
+.registration-text-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 10px;
+  min-height: 42px;
+  border: 0;
+  background: transparent;
+  color: #903900;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.registration-card form + .registration-text-button { margin-top: 7px; }
+.registration-feedback {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fff2e6;
+  color: #742e12;
+  text-align: left;
+  font-size: 14px;
+}
+.registration-feedback[hidden], .registration-card [hidden] { display: none; }
+.registration-mark {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 13px;
+  border-radius: 16px;
+  background: #fff0df;
+  color: #9b3e00;
+}
+.registration-mark-whatsapp, .registration-mark-check, .registration-verified { color: #186443; background: #e9f7ee; }
+.registration-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.registration-verified svg { width: 14px; height: 14px; }
+.registration-card .form-field .registration-verified { margin-top: 4px; align-self: flex-start; }
+.registration-verification-summary { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 20px; }
+.registration-terms { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px; text-align: left; font-size: 14px; }
+.registration-terms input { margin: 3px 0 0; accent-color: #fe7801; width: 16px; height: 16px; }
+.registration-phone-field { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.registration-phone-field span { display: grid; place-items: center; padding: 0 10px; background: #fff5ec; border-radius: 12px; font-weight: 700; }
+.registration-card input.registration-otp { text-align: center; letter-spacing: .38em; font-family: ui-monospace, monospace; font-size: 22px; font-weight: 700; }
+.registration-app-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.registration-card [data-registration-captcha]:empty, .auth-panel [data-registration-captcha]:empty { display: none; }
+.registration-card [data-registration-captcha] { justify-self: center; max-width: 100%; }
+.registration-card [data-registration-form="send-phone"] { margin-top: 9px; }
+.auth-panel > .furgo-google-button { margin-top: 16px; }
+.auth-panel > .furgo-google-button { border: 0; border-radius: 14px; }
+.registration-footer .furgo-beta-badge { display: inline-block; background: #fe7801; }
+.registration-footer > p { margin: 4px 0; color: #5e4c3f; font-size: 13px; }
+.registration-card a:focus-visible, .registration-card button:focus-visible, .furgo-google-button:focus-visible { outline: 2px solid #7b3503; outline-offset: 3px; }
+
+@media (max-width: 400px) {
+  .registration-card { padding: 24px 18px; border-radius: 22px; }
+  .registration-app-links { grid-template-columns: 1fr; }
+}
+
+body:has([data-registration-screen]) #furgo-sync-status { display: none; }

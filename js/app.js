@@ -1,11 +1,18 @@
+import { saveCloudVaccination } from './pet-vaccination-save.js';
+import { setupPetHealthRecords } from './pages/pet-health-records.js';
+import { vaccinationDateValue, vaccinationDaysInMonth } from './pet-vaccination-date.js';
+import { legalRoute, renderLegalPage } from './legal-pages.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
-import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, savePetAssistantIds, saveSelectedPetAssistantId, selectedHomeAssistantPet, selectedHomeAssistantPets, selectedPetAssistantIds } from './pages/home.js';
+import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, savePetAssistantPreferences, selectedHomeAssistantPet, selectedHomeAssistantPets, selectedPetAssistantIds } from './pages/home.js';
 import { petAssistantPage, setupPetAssistant } from './pages/pet-assistant.js';
 import { aiNutritionistPage, setupAiNutritionist } from './pages/ai-nutritionist.js';
 import { adminHomeMvpPage, setupHomeShortcutLiveRefresh } from './pages/home-shortcuts.js';
 import { loginPage } from './pages/login.js';
-import { registerPage } from './pages/register.js';
-import { onboardingPage } from './pages/onboarding.js';
+import {
+  clearRecovery, authFieldFeedback, createCaptcha, disposeRegistrationScreen, emailSignInRedirectUrl, needsRecovery, recoveryRedirectUrl,
+  registrationError, registrationRoute, registrationSettings, registrationState, rememberRecovery,
+  renderRegistrationScreen, startGoogle,
+} from './registration.js';
 import { profilePage } from './pages/profile.js';
 import { notificationSettingsPage } from './pages/notification-settings.js';
 import { changePasswordPage, editProfilePage } from './pages/edit-profile.js';
@@ -25,7 +32,7 @@ import { loadMarketplaceCart, loadMarketplaceCartSelection, loadMarketplaceFavor
 import { marketplaceSubscriptionsPage } from './pages/marketplace-subscriptions.js';
 import { petProfileEditPage } from './pages/pet-profile.js';
 import { petAvatarPage, petDataPage, petProfileAddCardPage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, setupPetCarePages } from './pages/pet-care-pages.js';
-import { deletePetCareData, loadPetReminders, localPetDate, savePetRecord, savePetReminders } from './pages/pet-care-data.js';
+import { loadPetReminders, localPetDate, savePetRecord, savePetReminders } from './pages/pet-care-data.js';
 import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumPromotions, normalizePromotionDestination, promotionStorageKey } from './pages/admin-promotions.js';
 import { adminPortalPage, setupAdminPortal } from './pages/admin.js';
 import { groomingBookingPage, groomingOrdersPage } from './pages/grooming.js';
@@ -46,6 +53,14 @@ import { adminOrdersPage, adminCurrentOrderPage, setupAdminOrders } from './page
 import { checkInPage, extractCheckInCode, formatCheckInToken, refreshCheckInTokens, setupCheckInInteractions } from './pages/check-in.js';
 import { adminBottomNavigation, bottomNavigation, driverBottomNavigation, escapeHTML } from './shared.js';
 import { adminEnquiriesPage, setupAdminEnquiries } from './pages/admin-enquiries.js';
+import { setupAdminSupportNotifications } from './support-notifications.js';
+import { setupSupportFeedbackForm } from './support-feedback.js';
+import { setupCustomerEnquiryHistory } from './customer-enquiries.js';
+import { setupCustomerReplyNotifications } from './customer-reply-notifications.js';
+import { setupMarketplaceWhatsAppEnquiry } from './marketplace-whatsapp.js';
+import { setupAdminMarketplaceWhatsApp } from './admin-marketplace-whatsapp.js';
+import { setupAdminHelpManagement } from './pages/admin-help-management.js';
+import { refreshHelpContent } from './help-content.js';
 import { adminCustomersPage, getCustomerAccountStatus, getCustomerRecordId, saveCustomerRecord, setupAdminCustomers } from './pages/admin-customers.js';
 import { driverPortalPage, setupDriverPortal } from './pages/driver.js';
 import { adminAccessPage, adminAuditPage, setupAdminAccess, setupAdminAuditPage } from './pages/admin-access.js';
@@ -56,11 +71,11 @@ import { recordAdminAction } from './admin-audit.js';
 import { recentSearchesKey, searchPage } from './pages/search.js';
 import { localFinderFavoritesPage, localFinderListPage, localFinderPage, localFinderPlacePage, localFinderSearchPage, setupLocalFinder } from './pages/local-finder.js';
 import { adminLocalFinderPage, setupAdminLocalFinder } from './pages/admin-local-finder.js';
-import { supabase, toMalaysianE164 } from './supabase.js';
+import { supabase } from './supabase.js';
 import { refreshSharedOutlets } from './pages/outlet-directory.js';
 import { recoverWarehouseStockRequest, submitWarehouseStockRequest } from './warehouse-stock.js';
 import { createTrackingRefreshGuard, stopPortalRecovery, syncFailureMessage, watchPortalData } from './sync-recovery.js';
-import { captureCloudSession, reportSyncIssue, cacheSyncedRecords, createSharedAppDataSaver, loadCloudAppData, marketplaceCheckoutOwner, preserveBrowserMarketplaceHistory, refreshMarketplaceCatalogFromDatabase, refreshGroomingBookings, stopCloudAppData, updateMarketplaceOrder } from './app-data-sync.js';
+import { captureCloudSession, reportSyncIssue, cacheSyncedRecords, saveFavorite, createAddressSaver, createCartSaver, createMaskedPaymentSaver, createSubscriptionPreviewSaver, createPetCareSaver, currentCloudUserId, deletePetWithCare, createSharedAppDataSaver, loadCloudAppData, marketplaceCheckoutOwner, refreshMarketplaceCatalogFromDatabase, refreshGroomingBookings, stopCloudAppData, updateMarketplaceOrder } from './app-data-sync.js';
 import { refreshFurgoCoinBalance } from './coin-wallet.js';
 import { startQRScanner } from './qr-scanner.js';
 import { adminSellerManagementPage, adminSellerPayoutFeePage, sellerPortalPage, setupAdminSellerManagement, setupAdminSellerPayoutFee, setupSellerPortal } from './pages/seller-portal.js';
@@ -72,6 +87,11 @@ let supabaseAuthReady = false;
 let groomingQrSyncListenerInstalled = false;
 let activeSupabaseUserId = '';
 let sessionRestoreAttempt = 0;
+let currentRegistration;
+let registrationUserId = '';
+let justCompletedRegistration = false;
+let loginCaptcha;
+let passwordCaptcha;
 
 // Close any native modal popup when the user clicks outside its visible panel.
 document.addEventListener('click', (event) => {
@@ -91,6 +111,7 @@ function petFromDatabase(row, photo = '', vaccinationCards = [], localPet = {}, 
   return {
     id: row.id,
     ownerId: row.user_id,
+    petDataVersion: row.pet_data_version || '',
     name: row.name || '',
     species: row.species || localPet.species || 'Dog',
     breed: row.breed || '',
@@ -154,18 +175,8 @@ async function loadCloudPetProfiles(userId) {
     || (phone && String(pet.ownerPhone || '').replace(/[\s-]/g, '') === phone));
   const backupKey = `furgo-demo-pet-profiles-backup-${userId}`;
   if (ownedPets.length && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, JSON.stringify(ownedPets));
-  if (!data?.length && ownedPets.length) {
-    for (const pet of ownedPets) {
-      if (!current()) return [];
-      const id = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(pet.id || '') ? pet.id : crypto.randomUUID();
-      await saveCloudPet({ ...pet, id }, userId);
-    }
-    if (ownedPets.length) {
-      const refreshed = await supabase.from('pet_profiles').select('*').eq('user_id', userId).order('created_at');
-      if (refreshed.error) throw refreshed.error;
-      data = refreshed.data;
-    }
-  }
+  // Browser-only profiles remain in the backup for an explicit recovery flow.
+  // Loading an account must never upload an unverified local profile.
   const cachedPetsById = new Map(cachedPets.map((pet) => [String(pet.id), pet]));
   const pets = await Promise.all((data || []).map(async (row) => {
     const photo = await signedPetFile(row.photo_path);
@@ -202,7 +213,8 @@ async function uploadPetDataUrl(userId, petId, label, dataUrl) {
   return path;
 }
 
-async function saveCloudPet(pet, userId) {
+async function saveCloudPet(pet, userId, { isNew = false } = {}) {
+  if (!isNew && !pet.petDataVersion) throw new Error('Reload this pet profile before saving.');
   const petId = pet.id || crypto.randomUUID();
   const previousPhotoPath = pet.photoPath || '';
   const previousAvatarPath = pet.avatarPath || '';
@@ -236,8 +248,11 @@ async function saveCloudPet(pet, userId) {
     vaccination_cards: cards,
     vaccination_valid_until: pet.vaccinationValidUntil || null,
   };
-  const { data, error } = await supabase.from('pet_profiles').upsert(row).select('*').single();
+  const query = isNew ? supabase.from('pet_profiles').insert(row)
+    : supabase.from('pet_profiles').update(row).eq('id', petId).eq('user_id', userId).eq('pet_data_version', pet.petDataVersion);
+  const { data, error } = await query.select('*').maybeSingle();
   if (error) throw error;
+  if (!data?.id) throw new Error('This pet profile changed or was removed. Reload before saving.');
   const replacedPaths = [
     previousPhotoPath && photoPath && previousPhotoPath !== photoPath ? previousPhotoPath : '',
   ].filter(Boolean);
@@ -253,29 +268,19 @@ async function saveCloudPet(pet, userId) {
 
 // Persist only the assistant-avatar selection so avatar choice stays independent
 // from optional pet-profile fields such as species.
-async function saveCloudPetAssistantAvatar(petId, avatarPath, userId) {
+async function saveCloudPetAssistantAvatar(petId, avatarPath, userId, version) {
+  if (!version) throw new Error('Reload this pet profile before saving.');
   const { data, error } = await supabase
     .from('pet_profiles')
     .update({ avatar_path: avatarPath || null })
     .eq('id', petId)
     .eq('user_id', userId)
-    .select('id, avatar_path')
-    .single();
+    .eq('pet_data_version', version)
+    .select('id, avatar_path,pet_data_version')
+    .maybeSingle();
   if (error) throw error;
-  return data.avatar_path || '';
-}
-
-async function deleteCloudPet(petId, userId) {
-  const { data: pet, error: readError } = await supabase.from('pet_profiles').select('photo_path,avatar_path,vaccination_cards').eq('id', petId).eq('user_id', userId).maybeSingle();
-  if (readError) throw readError;
-  const { error } = await supabase.from('pet_profiles').delete().eq('id', petId).eq('user_id', userId);
-  if (error) throw error;
-  const savedAvatars = await listCloudPetAvatars(userId, petId);
-  const paths = [...new Set([pet?.photo_path, ...(pet?.avatar_path && !pet.avatar_path.startsWith('builtin:') ? [pet.avatar_path] : []), ...savedAvatars.map((avatar) => avatar.path), ...(pet?.vaccination_cards || []).map((card) => card.path)].filter(Boolean))];
-  if (paths.length) {
-    const { error: storageError } = await supabase.storage.from('pet-records').remove(paths);
-    if (storageError) console.warn('Pet record files could not be removed:', storageError);
-  }
+  if (!data?.id) throw new Error('This pet profile changed. Reload before saving.');
+  return data;
 }
 
 // Loads customer account records and their pet profiles for the Admin Portal only.
@@ -283,7 +288,7 @@ async function loadCloudAdminCustomers() {
   const current = captureCloudSession();
   const [{ data: profiles, error: profileError }, { data: controls, error: controlsError }, { data: petRows, error: petsError }, { data: roles, error: rolesError }] = await Promise.all([
     supabase.from('profiles').select('id,display_name,email,phone_e164,created_at'),
-    supabase.from('account_controls').select('user_id,status,admin_note,updated_at'),
+    supabase.from('account_controls').select('user_id,status,admin_note,updated_at,status_version'),
     supabase.from('pet_profiles').select('*').order('created_at'),
     supabase.from('user_roles').select('user_id,role'),
   ]);
@@ -303,7 +308,7 @@ async function loadCloudAdminCustomers() {
     const customer = {
       id: localId, authUserId: profile.id, name: profile.display_name || 'Pet Parent', email: profile.email || '',
       phone, status, authChannel: 'Supabase Auth', createdAt: profile.created_at || '',
-      adminNote: control?.admin_note || '',
+      adminNote: control?.admin_note || '', statusVersion: control?.status_version || '',
     };
     customerByUser.set(profile.id, customer);
     return customer;
@@ -327,23 +332,12 @@ async function loadCloudAdminCustomers() {
 
 // Section: Supabase grooming bookings
 // Function: Share grooming schedule, appointment slots, and booking status across customer/admin sessions.
-async function createCloudGroomingBooking(booking, userId) {
-  const { data, error } = await supabase.from('grooming_bookings').insert({
-    user_id: userId,
-    reference: booking.reference,
-    outlet: booking.outlet,
-    appointment_date: booking.date,
-    appointment_time: booking.time,
-    status: booking.status,
-    details: booking,
-  }).select('*').single();
-  if (error) throw error;
-  return { ...data.details, id: data.id, userId: data.user_id, date: data.appointment_date, time: data.appointment_time, outlet: data.outlet, status: data.status, createdAt: data.created_at };
+async function createCloudGroomingBooking() {
+  throw new Error('Service booking changes are temporarily unavailable. Contact support for help.');
 }
 
-async function updateCloudGroomingBooking(booking) {
-  const { error } = await supabase.from('grooming_bookings').update({ status: booking.status, details: booking }).eq('id', booking.id);
-  if (error) throw error;
+async function updateCloudGroomingBooking() {
+  throw new Error('Service booking changes are temporarily unavailable. Contact support for help.');
 }
 
 async function saveCloudGroomingSettings(settings, userId) {
@@ -376,133 +370,10 @@ function recordOnboardingEvent(eventName, channel = 'unknown') {
   sessionStorage.setItem('furgo-demo-onboarding-events', JSON.stringify(events));
 }
 
-// Section: WhatsApp registration verification
-// Function: Request a real Supabase WhatsApp OTP for a new Malaysian phone account.
-function setupPhoneVerification(form) {
-  const phoneInput = form.querySelector('[data-phone-input]');
-  const sendButton = form.querySelector('[data-send-otp]');
-  const otpField = form.querySelector('[data-otp-field]');
-  const otpInput = form.querySelector('[data-otp-input]');
-  const hint = form.querySelector('[data-otp-hint]');
-  const countdown = form.querySelector('[data-otp-countdown]');
-  const feedback = form.querySelector('.form-feedback');
-  if (!phoneInput || !sendButton || !otpInput) return;
-
-  otpInput.required = false;
-  phoneInput.addEventListener('input', () => {
-    let currentPhone = '';
-    try { currentPhone = toMalaysianE164(phoneInput.value); } catch { /* The field validator displays the format error. */ }
-    if (form.dataset.authPhone && currentPhone !== form.dataset.authPhone) {
-      form.dataset.otpSent = 'false';
-      form.dataset.otpVerified = 'false';
-      otpField.hidden = true;
-      otpInput.required = false;
-      otpInput.value = '';
-    }
-  });
-  sendButton.addEventListener('click', async () => {
-    if (sendButton.disabled) return;
-    const otpRequired = otpInput.required;
-    otpInput.required = false;
-    const formIsValid = form.reportValidity();
-    otpInput.required = otpRequired;
-    if (!formIsValid) return;
-    const name = form.querySelector('[name="name"]')?.value.trim() || '';
-    const email = form.querySelector('[name="email"]')?.value.trim().toLowerCase() || '';
-    const password = form.querySelector('[name="password"]')?.value || '';
-    let phone;
-    try { phone = toMalaysianE164(phoneInput.value); }
-    catch (error) { phoneInput.setCustomValidity(error.message); phoneInput.reportValidity(); return; }
-    feedback.textContent = 'Requesting WhatsApp verification code…';
-    feedback.classList.add('visible');
-    sendButton.disabled = true;
-    try {
-      if (form.dataset.otpSent === 'true' && form.dataset.authPhone === phone) {
-        const { error } = await supabase.auth.resend({ type: 'sms', phone, options: { channel: 'whatsapp' } });
-        if (error) throw error;
-      } else {
-        const { data, error } = await supabase.auth.signUp({
-          phone,
-          password,
-          options: { channel: 'whatsapp', data: { display_name: name, email } },
-        });
-        if (error) throw error;
-        if (data.session) {
-          await supabase.auth.signOut();
-          throw new Error('Phone confirmation is disabled in Supabase. Enable phone confirmations before accepting registrations.');
-        }
-      }
-      form.dataset.authPhone = phone;
-      form.dataset.otpSent = 'true';
-      form.dataset.otpVerified = 'false';
-      form.dataset.otpAttempts = '0';
-      otpField.hidden = false;
-      otpInput.disabled = false;
-      otpInput.required = true;
-      hint.hidden = false;
-      hint.textContent = 'Enter the verification code sent to your WhatsApp number.';
-      feedback.textContent = 'WhatsApp verification code sent.';
-      recordOnboardingEvent('whatsapp_otp_sent', 'phone_direct');
-      let secondsLeft = 60;
-      sendButton.textContent = 'Resend WhatsApp code';
-      countdown.textContent = `Resend in ${secondsLeft}s`;
-      const countdownTimer = window.setInterval(() => {
-        secondsLeft -= 1;
-        if (secondsLeft <= 0) {
-          window.clearInterval(countdownTimer);
-          sendButton.disabled = false;
-          countdown.textContent = 'You can request another code.';
-          return;
-        }
-        countdown.textContent = `Resend in ${secondsLeft}s`;
-      }, 1000);
-    } catch (error) {
-      sendButton.disabled = false;
-      feedback.textContent = friendlyAuthError(error);
-    }
-  });
-}
-
-// Section: WhatsApp registration verification
-// Function: Verify the real one-time code sent by Supabase Auth.
-async function verifyPhoneCode(form) {
-  const otpInput = form.querySelector('[data-otp-input]');
-  const feedback = form.querySelector('.form-feedback');
-  if (form.dataset.otpVerified === 'true') return true;
-  if (Number(form.dataset.otpAttempts || 0) >= 5) {
-    feedback.textContent = 'Too many attempts. Wait for the resend timer, then request a new code.';
-    feedback.classList.add('visible');
-    return false;
-  }
-  if (form.dataset.otpSent !== 'true') {
-    feedback.textContent = 'Request a WhatsApp verification code first.';
-    feedback.classList.add('visible');
-    return false;
-  }
-  const attempts = Number(form.dataset.otpAttempts || 0) + 1;
-  form.dataset.otpAttempts = String(attempts);
-  try {
-    const { error } = await supabase.auth.verifyOtp({ phone: form.dataset.authPhone, token: otpInput.value, type: 'sms' });
-    if (error) throw error;
-    form.dataset.otpVerified = 'true';
-    feedback.textContent = 'Phone number verified.';
-    feedback.classList.add('visible');
-    recordOnboardingEvent('whatsapp_otp_verified', 'phone_direct');
-    return true;
-  } catch (error) {
-    const attemptsLeft = Math.max(0, 5 - attempts);
-    feedback.textContent = attemptsLeft ? `${friendlyAuthError(error)} ${attemptsLeft} attempt${attemptsLeft === 1 ? '' : 's'} remaining.` : 'Too many attempts. Wait for the resend timer, then request a new code.';
-    feedback.classList.add('visible');
-    recordOnboardingEvent('whatsapp_otp_failed', 'phone_direct');
-    return false;
-  }
-}
-
 // Section: Authentication feedback
 // Function: Convert common Supabase Auth failures to actionable customer-facing messages.
 function friendlyAuthError(error) {
   const message = String(error?.message || 'Authentication could not be completed.');
-  if (/whatsapp|provider|twilio|sms/i.test(message)) return `${message} Check that a WhatsApp OTP provider and sender are configured in Supabase Auth.`;
   if (/invalid login credentials/i.test(message)) return 'The phone/email or password is incorrect.';
   if (/email.*already|already.*email/i.test(message)) return 'That email address is already linked to an account.';
   return message;
@@ -543,13 +414,13 @@ async function loadSupabaseIdentity(user) {
     id: user.id,
     name: profile?.display_name || user.user_metadata?.display_name || 'Pet Parent',
     email: profile?.email || user.email || user.user_metadata?.email || '',
-    phone: phone.startsWith('+60') ? `0${phone.slice(3)}` : phone,
+    phone: /^\+?60/.test(phone) ? phone.replace(/^\+?60/, '0') : phone,
     role,
     outletId: portalAccessResult.data?.outlet_id || '',
     outletName: portalAccessResult.data?.admin_outlets?.name || '',
     outletShortform: portalAccessResult.data?.admin_outlets?.shortform || '',
     supplierName: supplierAccessResult.data?.supplier_name || '',
-    authChannel: user.phone ? 'phone_password' : 'email_password',
+    authChannel: user.app_metadata?.provider === 'google' ? 'google' : user.email ? 'email_password' : 'phone_password',
   };
   sessionStorage.setItem('furgo-demo-user-profile', JSON.stringify(snapshot));
   sessionStorage.setItem('furgo-demo-auth', 'true');
@@ -557,7 +428,6 @@ async function loadSupabaseIdentity(user) {
   sessionStorage.setItem('furgo-demo-user-role', role);
   sessionStorage.setItem('furgo-demo-auth-channel', snapshot.authChannel);
   if (role === 'supplier' || role === 'seller') {
-    await preserveBrowserMarketplaceHistory();
     return snapshot;
   }
   try {
@@ -565,6 +435,7 @@ async function loadSupabaseIdentity(user) {
   } catch (error) {
     reportSyncIssue(syncFailureMessage(error));
   }
+  await refreshHelpContent();
   if (activeSupabaseUserId !== user.id) return snapshot;
   if (role === 'director') {
     try { await loadCloudAdminCustomers(); }
@@ -580,54 +451,92 @@ async function loadSupabaseIdentity(user) {
   return snapshot;
 }
 
-// Section: Authentication state restoration
-// Function: Restore the Supabase session before routing to protected portal pages.
-async function initializeSupabaseSession() {
+const furgoIdentityKeys = ['furgo-demo-auth', 'furgo-demo-user-profile', 'furgo-demo-user-role',
+  'furgo-demo-profile-complete', 'furgo-director-store-context', 'furgo-customer-portal-view'];
+
+function clearFurgoIdentity() {
+  activeSupabaseUserId = '';
+  stopCloudAppData();
+  for (const key of furgoIdentityKeys) sessionStorage.removeItem(key);
+}
+
+function portalHome(role) {
+  if (['director','manager','executive'].includes(role)) return '#admin';
+  if (role === 'seller') return '#seller-portal';
+  if (role === 'supplier') return '#store';
+  if (role === 'driver') return '#driver';
+  return '#home';
+}
+
+function replaceFurgoRoute(hash) {
+  if (window.location.hash !== hash) window.history.replaceState(null, '', hash);
+}
+
+// Keep unfinished Auth sessions out of the portal and restore their last server-side step.
+async function initializeSupabaseSession({ forceRoute = false, completedHere = false } = {}) {
   const attempt = ++sessionRestoreAttempt;
   try {
     const { data, error } = await supabase.auth.getSession();
     if (attempt !== sessionRestoreAttempt) return;
     if (error) throw error;
-    if (data.session?.user) await loadSupabaseIdentity(data.session.user);
-    else {
-      sessionStorage.removeItem('furgo-demo-auth');
-      sessionStorage.removeItem('furgo-customer-portal-view');
-      sessionStorage.removeItem('furgo-demo-profile-complete');
-      sessionStorage.removeItem('furgo-demo-user-role');
-      sessionStorage.removeItem('furgo-demo-user-profile');
+    const user = data.session?.user;
+    const page = window.location.hash.slice(1).split('?')[0];
+    if (!user) {
+      registrationUserId = '';
+      currentRegistration = null;
+      justCompletedRegistration = false;
+      clearFurgoIdentity();
+      return;
+    }
+    if (registrationUserId !== user.id) justCompletedRegistration = false;
+    registrationUserId = user.id;
+    if (needsRecovery(user.id)) {
+      clearFurgoIdentity();
+      if (!legalRoute(window.location.hash)) replaceFurgoRoute('#auth-reset');
+      return;
+    }
+    const state = await registrationState();
+    if (attempt !== sessionRestoreAttempt) return;
+    currentRegistration = state;
+    if (state.stage !== 'complete') {
+      clearFurgoIdentity();
+      if (!legalRoute(window.location.hash) && (page !== 'auth-link' || forceRoute) && page !== 'auth-email-changed') {
+        const destination = state.stage === 'details' ? '#register-details'
+          : state.stage === 'phone' ? '#register-phone' : '#register';
+        if (forceRoute || !registrationRoute(page) || page === 'auth-callback') replaceFurgoRoute(destination);
+      }
+      return;
+    }
+    if (completedHere) justCompletedRegistration = true;
+    const identity = sessionStorage.getItem('furgo-demo-auth') === 'true' && activeSupabaseUserId === user.id
+      ? { role: sessionStorage.getItem('furgo-demo-user-role') }
+      : await loadSupabaseIdentity(user);
+    if (attempt !== sessionRestoreAttempt) return;
+    if (legalRoute(window.location.hash)) return;
+    if (completedHere && identity.role === 'customer') {
+      recordOnboardingEvent('registration_completed', 'whatsapp');
+      replaceFurgoRoute('#register-success');
+    } else if (forceRoute || page === 'auth-callback' ||
+      (registrationRoute(page) && !['auth-link','auth-email-changed','register-success'].includes(page))) {
+      replaceFurgoRoute(portalHome(identity.role));
     }
   } catch (error) {
     if (attempt !== sessionRestoreAttempt) return;
-    sessionStorage.removeItem('furgo-demo-auth');
-    sessionStorage.removeItem('furgo-demo-profile-complete');
-    sessionStorage.removeItem('furgo-demo-user-role');
-    sessionStorage.removeItem('furgo-demo-user-profile');
+    currentRegistration = null;
+    clearFurgoIdentity();
     reportSyncIssue(syncFailureMessage(error));
   } finally {
     if (attempt === sessionRestoreAttempt) {
       supabaseAuthReady = true;
-      const initialPage = window.location.hash.replace('#', '').split('?')[0];
-      if (!initialPage || initialPage === 'home') showSplash();
-      else render();
+      const initialPage = window.location.hash.slice(1).split('?')[0];
+      if (!forceRoute && (!initialPage || initialPage === 'home')) showSplash();
+      else void render();
     }
   }
 }
 
-// Validates Malaysian mobile numbers in the customer's local 01 format.
-function malaysianMobileError(value) {
-  const phone = value.trim().replace(/[\s-]/g, '');
-  return /^01(?:1[0-9]{8}|[02-9][0-9]{7})$/.test(phone)
-    ? ''
-    : 'Enter a Malaysian mobile number starting with 01 (10 or 11 digits).';
-}
-
-// Validates the single login field as either an email address or a local Malaysian mobile number.
 function loginIdentifierError(value) {
-  const identifier = value.trim();
-  if (identifier.includes('@')) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier) ? '' : 'Enter a valid email address.';
-  }
-  return malaysianMobileError(identifier) ? 'Enter a Malaysian mobile number starting with 01, or use your email address.' : '';
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : 'Enter a valid email address.';
 }
 
 // Compresses a selected pet photo so the local prototype can save it in browser storage.
@@ -675,17 +584,22 @@ async function petAvatarReferenceDataUrl(source, { maxSide = 1024, format = 'ima
 
 // Connects the Home pet carousel to pet-profile links and assistant selection.
 function setupHomePetProfiles() {
+  const pageCurrent = captureCloudSession();
   const carousel = document.querySelector('[data-pet-carousel]');
   if (!carousel) return;
   const icon = (file) => `Image/Icon/${encodeURIComponent(file)}`;
   const savePets = (items) => localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(items));
   let assistantMessageIndex = 0;
-  const updateAssistantDisplay = (assistantPet, pets, saveSelection = false, showPetSpecificMessage = false) => {
+  const updateAssistantDisplay = async (assistantPet, pets, saveSelection = false, showPetSpecificMessage = false) => {
     const assistantLink = document.querySelector('.home-pet-assistant-shortcut');
     const assistantBubble = document.querySelector('.home-pet-assistant-bubble');
     const switchButtons = document.querySelector('[data-assistant-pet-arrows]');
     const messages = homeAssistantBubbleMessages(assistantPet);
-    if (saveSelection && assistantPet) saveSelectedPetAssistantId(assistantPet.id);
+    if (saveSelection && assistantPet) {
+      if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
+      try { await saveSelectedPetAssistantId(assistantPet.id); }
+      catch (error) { window.alert(error.message || 'Pet Assistant selection could not be saved.'); return; }
+    }
     if (assistantLink) {
       const assistantImage = assistantLink.querySelector('.home-pet-art');
       if (assistantImage) assistantImage.src = petAvatarUrl(assistantPet);
@@ -734,14 +648,14 @@ function setupHomePetProfiles() {
     window.setTimeout(() => toast.classList.remove('visible'), 3000);
   };
 
-  const cycleAssistantPet = (direction = 1) => {
+  const cycleAssistantPet = async (direction = 1) => {
     const pets = loadPetProfiles();
     const assistantPets = selectedHomeAssistantPets(pets);
     if (assistantPets.length < 2) return false;
     const currentId = selectedHomeAssistantPet(pets)?.id;
     const currentIndex = Math.max(0, assistantPets.findIndex((pet) => String(pet.id) === String(currentId)));
     const nextPet = assistantPets[(currentIndex + direction + assistantPets.length) % assistantPets.length];
-    updateAssistantDisplay(nextPet, pets, true, true);
+    await updateAssistantDisplay(nextPet, pets, true, true);
     return true;
   };
   const adjacentAssistantPet = (direction = 1) => {
@@ -783,10 +697,12 @@ function setupHomePetProfiles() {
     mascotImage.style.translate = `${-width}px 0`;
     preview.style.transition = 'translate 220ms cubic-bezier(.22,.72,.24,1)';
     preview.style.translate = '0 0';
-    window.setTimeout(() => {
+    const currentSession = captureCloudSession();
+    window.setTimeout(async () => {
+      if (!currentSession()) { clearMascotPreview(preview, mascotImage); return; }
       const currentPets = loadPetProfiles();
       const currentNextPet = currentPets.find((pet) => String(pet.id) === String(nextPet.id));
-      if (currentNextPet) updateAssistantDisplay(currentNextPet, currentPets, true, true);
+      if (currentNextPet) await updateAssistantDisplay(currentNextPet, currentPets, true, true);
       clearMascotPreview(preview, mascotImage);
     }, 230);
   });
@@ -879,10 +795,12 @@ function setupHomePetProfiles() {
         swipe.preview.style.transition = 'translate 220ms cubic-bezier(.22,.72,.24,1)';
         swipe.preview.style.translate = '0 0';
       }
-      window.setTimeout(() => {
+      const currentSession = captureCloudSession();
+      window.setTimeout(async () => {
+        if (!currentSession()) { clearMascotPreview(swipe.preview, mascotImage); return; }
         const pets = loadPetProfiles();
         const updatedPet = pets.find((pet) => String(pet.id) === String(nextPet.id));
-        if (updatedPet) updateAssistantDisplay(updatedPet, pets, true, true);
+        if (updatedPet) await updateAssistantDisplay(updatedPet, pets, true, true);
         clearMascotPreview(swipe.preview, mascotImage);
       }, 225);
     });
@@ -897,7 +815,7 @@ function setupHomePetProfiles() {
         window.setTimeout(() => clearMascotPreview(swipe.preview, mascotImage), 190);
       } else if (mascotImage) clearMascotPreview(null, mascotImage);
     });
-    mascot.addEventListener('click', (event) => {
+    mascot.addEventListener('click', async (event) => {
       if (Date.now() < suppressClickUntil) { event.preventDefault(); return; }
       const pets = loadPetProfiles();
       const assistantPets = selectedHomeAssistantPets(pets);
@@ -906,13 +824,13 @@ function setupHomePetProfiles() {
       if (event.detail > 1) {
         if (mascotClickTimer) window.clearTimeout(mascotClickTimer);
         mascotClickTimer = null;
-        cycleAssistantPet(1);
+        await cycleAssistantPet(1);
         return;
       }
       if (mascotClickTimer) {
         window.clearTimeout(mascotClickTimer);
         mascotClickTimer = null;
-        cycleAssistantPet(1);
+        await cycleAssistantPet(1);
         return;
       }
       mascotClickTimer = window.setTimeout(() => {
@@ -945,6 +863,7 @@ function setupHomePetProfiles() {
 
 // Lets owners update a pet's profile picture or generated mascot from the Pet Profile overview.
 function setupPetOverviewMedia() {
+  const pageCurrent = captureCloudSession();
   const section = document.querySelector('[data-pet-overview-media]');
   if (!section) return;
   const petId = section.dataset.petId;
@@ -975,13 +894,18 @@ function setupPetOverviewMedia() {
   let cropSourceImage = null;
   section.querySelector('[data-open-pet-avatar]')?.addEventListener('click', () => pictureDialog?.showModal());
   const updatePicture = async (changes) => {
+    if (!pageCurrent()) throw new Error('The sign-in session changed. Reload before saving.');
+    const current = captureCloudSession();
+    const actor = currentCloudUserId();
     const pets = loadPetProfiles();
     const oldPet = pets.find((pet) => String(pet.id) === String(petId));
     if (!oldPet) throw new Error('This pet profile could not be found.');
     let updatedPet = { ...oldPet, ...changes };
     const { data: authData } = await supabase.auth.getUser();
+    if (!current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) throw new Error('The sign-in session changed.');
     if (authData.user) {
       updatedPet = await saveCloudPet(updatedPet, authData.user.id);
+      if (!current()) throw new Error('The sign-in session changed. Reload to verify the profile.');
       if (changes.photo === '' && oldPet.photoPath) {
         const { error } = await supabase.storage.from('pet-records').remove([oldPet.photoPath]);
         if (error) console.warn('Removed pet profile picture could not be deleted from storage:', error);
@@ -1169,6 +1093,7 @@ function setupPetOverviewMedia() {
   });
   createButton?.addEventListener('click', () => avatarInput?.click());
   avatarInput?.addEventListener('change', async () => {
+    if (!pageCurrent()) { feedback.textContent = 'The sign-in session changed. Reload before saving.'; return; }
     const file = avatarInput.files?.[0];
     if (!file) return;
     createButton.disabled = true;
@@ -1182,6 +1107,7 @@ function setupPetOverviewMedia() {
         petPhotoDataUrl(file),
         petAvatarReferenceDataUrl('Image/Pet%20Assistant%20Library/optimized/Furgo%20Assistant.png', { maxSide: 1024, format: 'image/png' }),
       ]);
+      if (!pageCurrent()) throw new Error('The sign-in session changed.');
       const { data, error } = await supabase.functions.invoke('pet-avatar-create', { body: { photo, style_reference: styleReference } });
       if (error) {
         let detail = data?.error || '';
@@ -1218,6 +1144,7 @@ function setupPetOverviewMedia() {
 
 // Previews selected avatars and saves the choice for this pet's home assistant.
 function setupPetAvatarPage() {
+  const pageCurrent = captureCloudSession();
   const page = document.querySelector('[data-pet-avatar-page]');
   if (!page) return;
   const preview = page.querySelector('[data-pet-avatar-current-preview]');
@@ -1254,6 +1181,7 @@ function setupPetAvatarPage() {
   }));
   const button = page.querySelector('[data-save-pet-avatar]');
   button?.addEventListener('click', async () => {
+    if (!pageCurrent()) { if (feedback) feedback.textContent = 'The sign-in session changed. Reload before saving.'; return; }
     const choice = page.querySelector('input[name="pet-avatar-choice"]:checked')?.value || 'default';
     const pets = loadPetProfiles();
     const oldPet = pets.find((pet) => String(pet.id) === String(page.dataset.petId));
@@ -1271,28 +1199,37 @@ function setupPetAvatarPage() {
     else if (choice.startsWith('free:')) avatar = [...freePetAssistantAvatars, ...freePetCatAvatars].find((item) => item.id === choice.slice('free:'.length))?.url || defaultPetAvatarPath;
     if (choice.startsWith('free:')) avatarPath = `builtin:${avatar}`;
     const changes = { avatar, avatarPath, activeAvatarIndex };
+    const current = captureCloudSession();
+    const actor = currentCloudUserId();
+    const savePreference = createPetCareSaver('furgo-demo-pet-assistant-preferences');
     button.disabled = true;
     if (feedback) feedback.textContent = 'Saving your avatar…';
+    let avatarProfileSaved = false;
     try {
       let updatedPet = { ...oldPet, ...changes };
       const { data: authData } = await supabase.auth.getUser();
+      if (!current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) throw new Error('The sign-in session changed.');
       if (authData.user) {
-        updatedPet.avatarPath = await saveCloudPetAssistantAvatar(oldPet.id, avatarPath, authData.user.id);
+        const savedAvatar = await saveCloudPetAssistantAvatar(oldPet.id, avatarPath, authData.user.id, oldPet.petDataVersion);
+        updatedPet.avatarPath = savedAvatar.avatar_path || '';
+        updatedPet.petDataVersion = savedAvatar.pet_data_version;
+        avatarProfileSaved = true;
       }
+      if (!current()) throw new Error('The sign-in session changed. Reload to verify the avatar.');
       localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(pets.map((pet) => String(pet.id) === String(oldPet.id) ? updatedPet : pet)));
       const selected = selectedPetAssistantIds() || (selectedHomeAssistantPet(pets) ? [selectedHomeAssistantPet(pets).id] : []);
-      savePetAssistantIds([...selected, String(oldPet.id)]);
-      saveSelectedPetAssistantId(oldPet.id);
+      await savePetAssistantPreferences({ enabledPetIds: [...new Set([...selected.map(String), String(oldPet.id)])], selectedPetId: String(oldPet.id) }, savePreference);
       if (feedback) feedback.textContent = `${oldPet.name}’s avatar is saved and active on the home page.`;
     } catch (error) {
       console.error('Pet assistant avatar could not be saved:', error);
-      if (feedback) feedback.textContent = error.message || 'The avatar could not be saved. Please try again.';
+      if (feedback) feedback.textContent = avatarProfileSaved ? `Avatar saved, but the assistant selection could not be confirmed: ${friendlyAuthError(error)}` : (error.message || 'The avatar could not be saved. Please try again.');
     } finally { button.disabled = false; }
   });
 }
 
 // Lets customers swipe across the current Pet Profile to visit the previous or next pet.
 function setupPetProfileDelete() {
+  const pageCurrent = captureCloudSession();
   const page = document.querySelector('[data-pet-profile-page]');
   const trigger = page?.querySelector('[data-open-pet-profile-delete]');
   const dialog = page?.querySelector('[data-pet-profile-delete-dialog]');
@@ -1306,25 +1243,23 @@ function setupPetProfileDelete() {
   page.querySelector('[data-confirm-pet-profile-delete]')?.addEventListener('click', async (event) => {
     const confirmButton = event.currentTarget;
     const petId = trigger.dataset.deletePetId;
+    const current = captureCloudSession();
+    const actor = currentCloudUserId();
     confirmButton.disabled = true;
     try {
-      const { data: authData } = await supabase.auth.getUser();
-      if (authData.user) await deleteCloudPet(petId, authData.user.id);
-      const storedPets = JSON.parse(localStorage.getItem(petProfilesStorageKeyForCurrentUser()) || '[]');
-      const currentPets = Array.isArray(storedPets) ? storedPets : [];
-      const remainingPets = currentPets.filter((pet) => String(pet.id) !== String(petId));
-      const selectedAssistantId = String(selectedHomeAssistantPet(currentPets)?.id || '');
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !actor || authData?.user?.id !== actor || !current() || !pageCurrent()) throw new Error('The sign-in session changed. Reload before deleting.');
+      const pets = loadPetProfiles();
+      const target = pets.find((pet) => String(pet.id) === String(petId));
+      if (!target?.petDataVersion) throw new Error('Reload the pet profile before deleting.');
+      const remainingPets = pets.filter((pet) => String(pet.id) !== String(petId));
+      await deletePetWithCare(petId, target.petDataVersion);
+      if (!current()) throw new Error('The sign-in session changed. Reload to verify deletion.');
       localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(remainingPets));
-      deletePetCareData(petId);
-      const enabledIds = (selectedPetAssistantIds() || []).filter((id) => String(id) !== String(petId));
-      savePetAssistantIds(enabledIds);
-      if (selectedAssistantId === String(petId)) {
-        saveSelectedPetAssistantId(enabledIds[0] || '');
-      }
       dialog.close();
       window.location.hash = '#home';
     } catch (error) {
-      if (feedback) feedback.textContent = `Could not delete this pet profile: ${friendlyAuthError(error)}`;
+      if (feedback) feedback.textContent = `Pet deletion could not be confirmed: ${friendlyAuthError(error)}`;
       confirmButton.disabled = false;
     }
   });
@@ -1517,6 +1452,7 @@ function setupPetProfileSwipe() {
 
 // Saves a new or edited Pet Profile and its removable remark chips in browser storage.
 function setupPetProfileForm() {
+  const pageCurrent = captureCloudSession();
   const form = document.querySelector('[data-pet-profile-form]');
   if (!form) return;
   const remarksList = form.querySelector('[data-remarks-list]');
@@ -1525,6 +1461,7 @@ function setupPetProfileForm() {
   const breedListbox = form.querySelector('[data-breed-listbox]');
   const speciesInput = form.querySelector('[data-pet-species]');
   const feedback = form.querySelector('.form-feedback');
+  const profileDraft = loadPetProfiles().find((pet) => String(pet.id) === String(form.dataset.petId)) || {};
   const petReturnContext = new URLSearchParams(window.location.hash.split('?')[1] || '').get('from') || 'home';
   const petReturnTo = petReturnContext === 'pet-profile' && form.dataset.petId ? `#pet-profile?id=${encodeURIComponent(form.dataset.petId)}` : petReturnContext === 'profile' ? '#profile' : petReturnContext === 'grooming' ? '#grooming' : petReturnContext === 'hotel' ? '#hotel' : '#home';
   const initialRemarks = [...remarksList.querySelectorAll('[data-remark-value]')].map((chip) => chip.dataset.remarkValue);
@@ -1682,6 +1619,9 @@ function setupPetProfileForm() {
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const current = captureCloudSession();
+    const actor = currentCloudUserId();
+    const saveWeightRecord = createPetCareSaver('furgo-demo-pet-records');
     if (!form.reportValidity()) return;
     const birthParts = [birthMonth.value, birthDay.value, birthYear.value];
     const selectedBirthDateType = form.elements.birthDateType.value;
@@ -1699,8 +1639,9 @@ function setupPetProfileForm() {
     }
     const savedPets = loadPetProfiles();
     const currentId = form.dataset.petId;
-    const existingPet = savedPets.find((pet) => pet.id === currentId) || {};
+    const existingPet = profileDraft;
     const { data: authData } = await supabase.auth.getUser();
+    if (!pageCurrent() || !current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) { feedback.textContent = 'The sign-in session changed. Reload before saving.'; feedback.classList.add('visible'); return; }
     const currentIdIsUuid = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(currentId || '');
     const petId = currentId && (!authData.user || currentIdIsUuid) ? currentId : crypto.randomUUID();
     const pet = {
@@ -1729,7 +1670,8 @@ function setupPetProfileForm() {
     };
     if (authData.user) {
       try {
-        const savedPet = await saveCloudPet(pet, authData.user.id);
+        const savedPet = await saveCloudPet(pet, authData.user.id, { isNew: !existingPet.id });
+        if (!current()) throw new Error('The sign-in session changed. Reload to verify the profile.');
         const updatedPets = existingPet.id ? savedPets.map((item) => item.id === currentId ? savedPet : item) : [...savedPets, savedPet];
         localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(updatedPets));
       } catch (error) {
@@ -1744,7 +1686,8 @@ function setupPetProfileForm() {
     const nextWeight = Number(pet.weight);
     const previousWeight = Number(existingPet.weight);
     if (Number.isFinite(nextWeight) && nextWeight > 0 && (!Number.isFinite(previousWeight) || nextWeight !== previousWeight)) {
-      savePetRecord(petId, { date: localPetDate(), weightKg: String(nextWeight) });
+      try { await savePetRecord(petId, { date: localPetDate(), weightKg: String(nextWeight) }, saveWeightRecord); }
+      catch (error) { feedback.textContent = `Profile saved, but the weight record could not be saved: ${friendlyAuthError(error)}`; feedback.classList.add('visible'); return; }
     }
     window.location.hash = petReturnContext === 'pet-profile' ? `#pet-profile?id=${encodeURIComponent(petId)}` : petReturnTo;
   });
@@ -1752,48 +1695,65 @@ function setupPetProfileForm() {
 
 // Saves a pet's vaccination date and uploaded cards from its dedicated Vaccination page.
 function setupPetVaccinationPage() {
+  const pageCurrent = captureCloudSession();
   const form = document.querySelector('[data-pet-vaccination-form]');
   if (!form) return;
   const petId = form.dataset.petId;
+  setupPetHealthRecords(supabase, petId);
   const input = form.querySelector('[data-vaccination-upload]');
-  const dateInput = form.elements.vaccinationValidUntil;
+  const dayInput = form.elements.vaccinationDay;
+  const monthInput = form.elements.vaccinationMonth;
+  const yearInput = form.elements.vaccinationYear;
   const list = form.querySelector('[data-vaccination-list]');
   const feedback = form.querySelector('.form-feedback');
   const pet = loadPetProfiles().find((item) => String(item.id) === String(petId));
   let cards = Array.isArray(pet?.vaccinationCards) ? [...pet.vaccinationCards] : [];
   let knownCardPaths = new Set(cards.map((card) => card.path).filter(Boolean));
+  let petDataVersion = pet?.petDataVersion || '';
   let cardRevision = 0;
   let saveQueue = Promise.resolve();
+  let lastValidDate = vaccinationDateValue(dayInput.value, monthInput.value, yearInput.value) || '';
   const showFeedback = (message, isError = false) => {
     feedback.textContent = message;
     feedback.classList.toggle('visible', Boolean(message));
     feedback.classList.toggle('is-error', isError);
   };
-  const saveVaccinationDetails = () => {
+  const saveVaccinationDetails = (allowIncompleteDate = false) => {
+    const current = captureCloudSession();
+    const actor = currentCloudUserId();
+    const saveReminder = createPetCareSaver('furgo-demo-pet-reminders');
+    if (!pageCurrent()) { showFeedback('The sign-in session changed. Reload before saving.', true); return; }
     if (!pet) { showFeedback('Pet profile not found.', true); return; }
+    const selectedDate = vaccinationDateValue(dayInput.value, monthInput.value, yearInput.value);
+    if (selectedDate === null && !allowIncompleteDate) { showFeedback('Select a valid day, month, and year before saving.', true); return; }
+    const vaccinationValidUntil = selectedDate === null ? lastValidDate : selectedDate;
+    if (selectedDate !== null) lastValidDate = selectedDate;
     saveQueue = saveQueue.catch(() => {}).then(async () => {
       const cardsToSave = [...cards];
       const savedCardRevision = cardRevision;
-      const vaccinationValidUntil = dateInput.value;
       showFeedback('Saving changes…');
+      let vaccinationProfileSaved = false;
       try {
         const { data: authData } = await supabase.auth.getUser();
+        if (!current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) throw new Error('The sign-in session changed. Reload before saving.');
         let savedCards = cardsToSave;
         if (authData.user) {
           const uploadedPaths = [];
+          let profileCommitted = false;
           try {
             const storedCards = await Promise.all(cardsToSave.map(async (card) => {
               const path = card.path || await uploadPetDataUrl(authData.user.id, petId, 'vaccination', card.data);
               if (!card.path && path) uploadedPaths.push(path);
               return { name: card.name || 'Vaccination record', path };
             }));
-            const { data, error } = await supabase.from('pet_profiles')
-              .update({ vaccination_cards: storedCards, vaccination_valid_until: vaccinationValidUntil || null })
-              .eq('id', petId)
-              .eq('user_id', authData.user.id)
-              .select('vaccination_cards,vaccination_valid_until')
-              .single();
-            if (error) throw error;
+            if (!current()) throw new Error('The sign-in session changed.');
+            if (!petDataVersion) throw new Error('Reload this pet profile before saving.');
+            const data = await saveCloudVaccination({ supabase, userId: authData.user.id, petId,
+              version: petDataVersion, cards: storedCards, date: vaccinationValidUntil, current });
+            petDataVersion = data.pet_data_version;
+            profileCommitted = true;
+            vaccinationProfileSaved = true;
+            if (!current()) throw new Error('The sign-in session changed. Reload to verify vaccination details.');
             const persistedCards = Array.isArray(data.vaccination_cards) ? data.vaccination_cards : [];
             savedCards = await Promise.all(persistedCards.map(async (card) => ({
               name: card.name || 'Vaccination record',
@@ -1808,24 +1768,25 @@ function setupPetVaccinationPage() {
               if (removalError) console.warn('Removed vaccination files could not be deleted:', removalError);
             }
           } catch (error) {
-            if (uploadedPaths.length) await supabase.storage.from('pet-records').remove(uploadedPaths);
+            if (!profileCommitted && current() && uploadedPaths.length) await supabase.storage.from('pet-records').remove(uploadedPaths);
             throw error;
           }
         } else {
           savedCards = cardsToSave;
         }
+        if (!current()) throw new Error('The sign-in session changed. Reload to verify vaccination details.');
         const savedPets = loadPetProfiles();
         const currentPet = savedPets.find((item) => String(item.id) === String(petId)) || pet;
-        const updatedPet = { ...currentPet, vaccinationCards: savedCards, vaccinationValidUntil };
+        const updatedPet = { ...currentPet, vaccinationCards: savedCards, vaccinationValidUntil, petDataVersion };
         localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(savedPets.map((item) => String(item.id) === String(petId) ? updatedPet : item)));
-        savePetReminders(petId, { ...loadPetReminders(petId), vaccinationDate: vaccinationValidUntil });
+        await savePetReminders(petId, { ...loadPetReminders(petId), vaccinationDate: vaccinationValidUntil }, saveReminder);
         if (cardRevision === savedCardRevision) {
           cards = savedCards;
           renderCards();
         }
         showFeedback('Changes saved automatically.');
       } catch (error) {
-        showFeedback(`Could not save vaccination details: ${friendlyAuthError(error)}`, true);
+        showFeedback(vaccinationProfileSaved ? `Vaccination profile saved, but the reminder or refresh could not be confirmed: ${friendlyAuthError(error)}` : `Could not save vaccination details: ${friendlyAuthError(error)}`, true);
       }
     });
   };
@@ -1861,10 +1822,19 @@ function setupPetVaccinationPage() {
     cards.splice(Number(remove.dataset.removeVaccinationCard), 1);
     cardRevision += 1;
     renderCards();
-    saveVaccinationDetails();
+    saveVaccinationDetails(true);
   });
   form.addEventListener('submit', (event) => event.preventDefault());
-  dateInput.addEventListener('change', saveVaccinationDetails);
+  const updateAvailableDays = () => {
+    const maximum = vaccinationDaysInMonth(monthInput.value, yearInput.value);
+    for (const option of dayInput.options) if (option.value) option.disabled = Number(option.value) > maximum;
+    if (Number(dayInput.value) > maximum) dayInput.value = '';
+  };
+  updateAvailableDays();
+  for (const select of [dayInput, monthInput, yearInput]) select.addEventListener('change', () => {
+    updateAvailableDays();
+    saveVaccinationDetails();
+  });
   input.addEventListener('change', async () => {
     const files = Array.from(input.files || []);
     const existingBytes = cards.reduce((total, card) => total + (card.data?.startsWith('data:') ? Math.ceil(card.data.length * 0.75) : 0), 0);
@@ -1896,7 +1866,7 @@ function setupPetVaccinationPage() {
       cards.push(...addedCards);
       cardRevision += 1;
       renderCards();
-      saveVaccinationDetails();
+      saveVaccinationDetails(true);
     } catch (error) {
       showFeedback(error.message || 'That file could not be uploaded.', true);
     } finally {
@@ -1907,6 +1877,8 @@ function setupPetVaccinationPage() {
 
 // Wires customer Marketplace search, product variants, cart, checkout, and order tracking.
 function setupMarketplaceInteractions() {
+  const marketplaceSession = captureCloudSession();
+  let subscriptionPageSave = createSubscriptionPreviewSaver();
   const toast = (message) => {
     const target = document.querySelector('.home-toast');
     if (!target) return;
@@ -1915,7 +1887,7 @@ function setupMarketplaceInteractions() {
     window.setTimeout(() => target.classList.remove('visible'), 2600);
   };
   // Saves and removes customer favourite products across catalog, product detail, and favourites views.
-  document.querySelectorAll('[data-toggle-favorite]').forEach((button) => button.addEventListener('click', (event) => {
+  document.querySelectorAll('[data-toggle-favorite]').forEach((button) => button.addEventListener('click', async (event) => {
     event.preventDefault();
     event.stopPropagation();
     const previousScrollY = window.scrollY;
@@ -1926,7 +1898,10 @@ function setupMarketplaceInteractions() {
     const favoriteIds = loadMarketplaceFavorites();
     const isSaved = favoriteIds.includes(productId);
     const updatedFavorites = isSaved ? favoriteIds.filter((id) => id !== productId) : [...favoriteIds, productId];
-    localStorage.setItem(marketplaceFavoritesKey, JSON.stringify(updatedFavorites));
+    button.disabled = true;
+    try { await saveFavorite(marketplaceFavoritesKey, updatedFavorites, localStorage.getItem(marketplaceFavoritesKey) || '[]'); }
+    catch (error) { toast(error.message || 'Favorites could not be saved.'); return; }
+    finally { button.disabled = false; }
     if (window.location.hash.split('?')[0] === '#favourites') {
       const removedCard = button.closest('.favorite-product-card');
       const favoritesGrid = document.querySelector('.favorite-products-section .market-product-grid');
@@ -1952,15 +1927,20 @@ function setupMarketplaceInteractions() {
     toast(isSaved ? 'Removed from your favourites.' : 'Saved to your favourites.');
     window.requestAnimationFrame(() => window.requestAnimationFrame(restoreScrollPosition));
   }));
-  document.querySelectorAll('[data-favorite-repurchase]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-favorite-repurchase]').forEach((button) => button.addEventListener('click', async () => {
     const product = loadMarketplaceProducts().find((item) => item.id === button.dataset.favoriteRepurchase && !item.hidden && !item.frozenByAdmin);
     const variant = product?.variants.find((item) => !item.frozen && Number(item.stock) > 0);
     if (!variant) return;
+    const saveCart = createCartSaver();
     const cart = loadMarketplaceCart();
     const existing = cart.find((item) => item.productId === product.id && item.variantId === variant.id);
     if (existing) existing.quantity = Math.min(variant.stock, Number(existing.quantity) + 1);
     else cart.push({ productId: product.id, variantId: variant.id, quantity: 1 });
-    localStorage.setItem(marketplaceCartKey, JSON.stringify(cart));
+    const saveButton = button;
+    saveButton.disabled = true;
+    try { await saveCart(cart); }
+    catch (error) { toast(error.message || 'The cart could not be saved.'); return; }
+    finally { saveButton.disabled = false; }
     window.location.hash = '#cart';
   }));
   const productGrid = document.querySelector('[data-market-product-grid]');
@@ -2093,33 +2073,41 @@ function setupMarketplaceInteractions() {
   optionSheet?.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && optionSheet && !optionSheet.hidden) closeOptionSheet();
   });
-  optionSheet?.querySelector('[data-option-sheet-confirm]')?.addEventListener('click', () => {
+  optionSheet?.querySelector('[data-option-sheet-confirm]')?.addEventListener('click', async (event) => {
     const productId = document.querySelector('[data-add-to-cart]')?.dataset.addToCart;
     const variantId = variantSelect?.value;
     const quantity = Math.max(1, Number(document.querySelector('[data-product-quantity]')?.value) || 1);
     const variant = loadMarketplaceProducts().find((product) => product.id === productId)?.variants.find((item) => item.id === variantId);
     if (!variant || variant.frozen || variant.stock < quantity) { toast('That quantity is not currently available.'); return; }
+    const saveCart = createCartSaver();
     const cart = loadMarketplaceCart();
     const existing = cart.find((item) => item.productId === productId && item.variantId === variantId);
     if (existing) existing.quantity = Math.min(variant.stock, Number(existing.quantity) + quantity);
     else cart.push({ productId, variantId, quantity });
-    localStorage.setItem(marketplaceCartKey, JSON.stringify(cart));
+    const saveButton = event.currentTarget;
+    saveButton.disabled = true;
+    try { await saveCart(cart); }
+    catch (error) { toast(error.message || 'The cart could not be saved.'); return; }
+    finally { saveButton.disabled = false; }
     localStorage.removeItem(marketplaceCheckoutSelectionKey);
     closeOptionSheet();
     window.location.hash = purchaseMode === 'buy' ? '#checkout' : '#cart';
   });
-  document.querySelector('[data-add-to-subscription]')?.addEventListener('click', (event) => {
+  document.querySelector('[data-add-to-subscription]')?.addEventListener('click', async (event) => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
     const productId = event.currentTarget.dataset.addToSubscription;
     const variantId = variantSelect?.value;
     const quantity = Math.max(1, Number(document.querySelector('[data-product-quantity]')?.value) || 1);
     const product = loadMarketplaceProducts().find((item) => item.id === productId);
     const variant = product?.variants.find((item) => item.id === variantId);
     if (!variant || variant.frozen || Number(variant.stock) < quantity) { toast('That quantity is not currently available for subscription.'); return; }
+    const savePreview = subscriptionPageSave;
     const subscriptions = loadMarketplaceSubscriptionCart();
     const existing = subscriptions.find((item) => item.productId === productId && item.variantId === variantId);
     if (existing) existing.quantity = Math.min(Number(variant.stock), Number(existing.quantity || 0) + quantity);
     else subscriptions.push({ productId, variantId, quantity, interval: 'day', intervalCount: 1 });
-    localStorage.setItem(marketplaceSubscriptionCartKey, JSON.stringify(subscriptions));
+    try { await savePreview(subscriptions, loadMarketplaceSubscriptions()); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     window.location.hash = '#subscriptions';
   });
   const subscriptionAddress = (group, index) => {
@@ -2137,12 +2125,15 @@ function setupMarketplaceInteractions() {
     if (!address || !address.street) return { error: 'Choose or enter a valid delivery address.' };
     return { address, saveToProfile: select.value === 'manual' && Boolean(card.querySelector('[name="saveAddress"]')?.checked) };
   };
-  const persistSubscriptionAddress = ({ address, saveToProfile }) => {
+  const persistSubscriptionAddress = async ({ address, saveToProfile }) => {
     if (saveToProfile) {
       const addresses = (() => { try { const result = JSON.parse(localStorage.getItem('furgo-demo-addresses') || '[]'); return Array.isArray(result) ? result : []; } catch { return []; } })();
       const existing = addresses.find((entry) => ['name', 'phone', 'street', 'postcode', 'city', 'state'].every((key) => String(entry[key] || '').trim().toLowerCase() === String(address[key] || '').trim().toLowerCase()));
-      if (!existing) addresses.push({ label: 'Delivery', ...address });
-      localStorage.setItem('furgo-demo-addresses', JSON.stringify(addresses));
+      if (!existing) {
+        const save = createAddressSaver();
+        addresses.push({ label: 'Delivery', ...address });
+        await save(addresses);
+      }
     }
   };
   document.querySelectorAll('[data-subscription-address]').forEach((select) => select.addEventListener('change', () => {
@@ -2153,7 +2144,9 @@ function setupMarketplaceInteractions() {
     fields.hidden = useSaved;
     fields.querySelectorAll('input:not([type="checkbox"])').forEach((input) => { input.disabled = useSaved; });
   }));
-  document.querySelectorAll('[data-subscription-confirm]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-subscription-confirm]').forEach((button) => button.addEventListener('click', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const cart = loadMarketplaceSubscriptionCart();
     const item = cart[Number(button.dataset.subscriptionConfirm)];
     const line = item && marketplaceSubscriptionLine(item);
@@ -2163,17 +2156,23 @@ function setupMarketplaceInteractions() {
     item.deliveryAddress = resolvedAddress.address;
     const frequencyText = item.interval === 'day' ? `every ${item.intervalCount || 1} day${Number(item.intervalCount || 1) === 1 ? '' : 's'}` : `every ${item.intervalCount || 1} month${Number(item.intervalCount || 1) === 1 ? '' : 's'}`;
     if (!window.confirm(`Subscribe to ${line.product.name} (${line.variant.label || 'Standard'}) ${frequencyText}? This is a schedule preview; automatic orders and payments are not active yet.`)) return;
-    persistSubscriptionAddress(resolvedAddress);
+    button.disabled = true;
+    try { await persistSubscriptionAddress(resolvedAddress); }
+    catch (error) { toast(error.message || 'The address could not be saved.'); return; }
+    finally { button.disabled = false; }
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
     const active = loadMarketplaceSubscriptions();
     const existing = active.find((entry) => entry.productId === item.productId && entry.variantId === item.variantId);
     if (existing) existing.quantity = Math.min(Number(line.variant.stock), Number(existing.quantity || 0) + Number(item.quantity || 1));
     else active.push({ ...item, startedAt: new Date().toISOString() });
     cart.splice(Number(button.dataset.subscriptionConfirm), 1);
-    localStorage.setItem(marketplaceSubscriptionCartKey, JSON.stringify(cart));
-    localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(active));
+    try { await savePreview(cart, active); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-edit]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-subscription-edit]').forEach((button) => button.addEventListener('click', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const subscriptions = loadMarketplaceSubscriptions();
     const item = subscriptions[Number(button.dataset.subscriptionEdit)];
     if (!item) return;
@@ -2181,10 +2180,13 @@ function setupMarketplaceInteractions() {
     item.draftIntervalCount = Number(item.intervalCount) || 1;
     item.draftQuantity = Number(item.quantity) || 1;
     item.editing = true;
-    localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(subscriptions));
+    try { await savePreview(loadMarketplaceSubscriptionCart(), subscriptions); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-save]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-subscription-save]').forEach((button) => button.addEventListener('click', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const subscriptions = loadMarketplaceSubscriptions();
     const item = subscriptions[Number(button.dataset.subscriptionSave)];
     const line = item && marketplaceSubscriptionLine(item);
@@ -2196,7 +2198,11 @@ function setupMarketplaceInteractions() {
     const unit = item.draftInterval || 'month';
     const frequencyText = unit === 'day' ? `every ${frequency} day${frequency === 1 ? '' : 's'}` : `every ${frequency} month${frequency === 1 ? '' : 's'}`;
     if (!window.confirm(`Save this subscription as ${frequencyText}, quantity ${quantity}?`)) return;
-    persistSubscriptionAddress(resolvedAddress);
+    button.disabled = true;
+    try { await persistSubscriptionAddress(resolvedAddress); }
+    catch (error) { toast(error.message || 'The address could not be saved.'); return; }
+    finally { button.disabled = false; }
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
     item.interval = item.draftInterval || 'month';
     item.intervalCount = frequency;
     item.quantity = quantity;
@@ -2205,10 +2211,13 @@ function setupMarketplaceInteractions() {
     delete item.draftIntervalCount;
     delete item.draftQuantity;
     delete item.editing;
-    localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(subscriptions));
+    try { await savePreview(loadMarketplaceSubscriptionCart(), subscriptions); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-cancel-edit]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-subscription-cancel-edit]').forEach((button) => button.addEventListener('click', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const subscriptions = loadMarketplaceSubscriptions();
     const item = subscriptions[Number(button.dataset.subscriptionCancelEdit)];
     if (!item) return;
@@ -2216,18 +2225,24 @@ function setupMarketplaceInteractions() {
     delete item.draftIntervalCount;
     delete item.draftQuantity;
     delete item.editing;
-    localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(subscriptions));
+    try { await savePreview(loadMarketplaceSubscriptionCart(), subscriptions); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-remove]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-subscription-remove]').forEach((button) => button.addEventListener('click', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const [group, rawIndex] = button.dataset.subscriptionRemove.split(':');
     const isActive = group === 'active-subscription';
     const subscriptions = isActive ? loadMarketplaceSubscriptions() : loadMarketplaceSubscriptionCart();
     subscriptions.splice(Number(rawIndex), 1);
-    localStorage.setItem(isActive ? marketplaceSubscriptionsKey : marketplaceSubscriptionCartKey, JSON.stringify(subscriptions));
+    try { await savePreview(isActive ? loadMarketplaceSubscriptionCart() : subscriptions, isActive ? subscriptions : loadMarketplaceSubscriptions()); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-interval]').forEach((select) => select.addEventListener('change', () => {
+  document.querySelectorAll('[data-subscription-interval]').forEach((select) => select.addEventListener('change', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const [group, rawIndex] = select.dataset.subscriptionInterval.split(':');
     const isActive = group === 'active-subscription';
     const subscriptions = isActive ? loadMarketplaceSubscriptions() : loadMarketplaceSubscriptionCart();
@@ -2237,15 +2252,20 @@ function setupMarketplaceInteractions() {
     if (isActive && item.editing) {
       item.draftInterval = unit;
       item.draftIntervalCount = Number(count);
-      localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(subscriptions));
+      try { await savePreview(loadMarketplaceSubscriptionCart(), subscriptions); }
+      catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
+      subscriptionPageSave = createSubscriptionPreviewSaver();
       return;
     }
     item.interval = unit;
     item.intervalCount = Number(count);
-    localStorage.setItem(isActive ? marketplaceSubscriptionsKey : marketplaceSubscriptionCartKey, JSON.stringify(subscriptions));
+    try { await savePreview(isActive ? loadMarketplaceSubscriptionCart() : subscriptions, isActive ? subscriptions : loadMarketplaceSubscriptions()); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-subscription-quantity]').forEach((input) => input.addEventListener('change', () => {
+  document.querySelectorAll('[data-subscription-quantity]').forEach((input) => input.addEventListener('change', async () => {
+    if (!marketplaceSession()) { toast('The sign-in session changed. Reload before continuing.'); return; }
+    const savePreview = subscriptionPageSave;
     const [group, rawIndex] = input.dataset.subscriptionQuantity.split(':');
     const isActive = group === 'active-subscription';
     const subscriptions = isActive ? loadMarketplaceSubscriptions() : loadMarketplaceSubscriptionCart();
@@ -2255,26 +2275,39 @@ function setupMarketplaceInteractions() {
     const quantity = Math.max(1, Math.min(Number(line.variant.stock), Number(input.value) || 1));
     if (isActive && item.editing) {
       item.draftQuantity = quantity;
-      localStorage.setItem(marketplaceSubscriptionsKey, JSON.stringify(subscriptions));
+      try { await savePreview(loadMarketplaceSubscriptionCart(), subscriptions); }
+      catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
+      subscriptionPageSave = createSubscriptionPreviewSaver();
       return;
     }
     item.quantity = quantity;
-    localStorage.setItem(isActive ? marketplaceSubscriptionsKey : marketplaceSubscriptionCartKey, JSON.stringify(subscriptions));
+    try { await savePreview(isActive ? loadMarketplaceSubscriptionCart() : subscriptions, isActive ? subscriptions : loadMarketplaceSubscriptions()); }
+    catch (error) { toast(error.message || 'Subscription preview could not be saved.'); return; }
     render({ preserveScroll: true });
   }));
-  document.querySelectorAll('[data-cart-quantity]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-cart-quantity]').forEach((button) => button.addEventListener('click', async () => {
+    const saveCart = createCartSaver();
     const cart = loadMarketplaceCart();
     const item = cart[Number(button.dataset.cartQuantity)];
     const line = item && marketplaceLine(item);
     if (!line) return;
     item.quantity = Math.max(1, Math.min(line.variant.stock, Number(item.quantity) + Number(button.dataset.delta)));
-    localStorage.setItem(marketplaceCartKey, JSON.stringify(cart));
+    const saveButton = button;
+    saveButton.disabled = true;
+    try { await saveCart(cart); }
+    catch (error) { toast(error.message || 'The cart could not be saved.'); return; }
+    finally { saveButton.disabled = false; }
     render();
   }));
-  document.querySelectorAll('[data-remove-cart-item]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-remove-cart-item]').forEach((button) => button.addEventListener('click', async () => {
+    const saveCart = createCartSaver();
     const cart = loadMarketplaceCart();
     cart.splice(Number(button.dataset.removeCartItem), 1);
-    localStorage.setItem(marketplaceCartKey, JSON.stringify(cart));
+    const saveButton = button;
+    saveButton.disabled = true;
+    try { await saveCart(cart); }
+    catch (error) { toast(error.message || 'The cart could not be saved.'); return; }
+    finally { saveButton.disabled = false; }
     render();
   }));
 
@@ -6639,12 +6672,8 @@ function setupGroomingBooking() {
       }
     }
     if (paymentMethod === 'wallet') {
-      const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-      if (balance < quote.total) {
-        feedback.textContent = 'Your Furgo Credit balance is not enough. Choose another payment method or top up Furgo Credit.';
-        feedback.classList.add('visible');
-        return;
-      }
+      feedback.textContent = 'Furgo Credit is temporarily unavailable for grooming. Choose another payment method.';
+      feedback.classList.add('visible'); return;
     }
     const remarks = quote.pets.flatMap((item) => {
       const notes = Array.isArray(item.remarks) ? item.remarks : [item.redFlagRemark].filter(Boolean);
@@ -6675,32 +6704,8 @@ function setupGroomingBooking() {
       status: paymentMethod === 'wallet' ? 'Pending / Confirmed' : 'Pending Payment', paymentProof: receipt, receipt: null,
       createdAt: new Date().toISOString(), statusHistory: [{ status: paymentMethod === 'wallet' ? 'Pending / Confirmed' : 'Pending Payment', changedAt: new Date().toISOString(), changedBy: 'Customer' }],
     };
-    const { data: authData } = await supabase.auth.getUser();
-    let savedBooking = booking;
-    if (authData.user) {
-      try {
-        savedBooking = await createCloudGroomingBooking(booking, authData.user.id);
-      } catch (error) {
-        feedback.textContent = error?.code === '23505'
-          ? 'That time was just booked by another customer. Please choose another available slot.'
-          : `We could not save your booking: ${friendlyAuthError(error)}`;
-        feedback.classList.add('visible');
-        refreshSlots();
-        if (error?.code === '23505' && authData.user) {
-          void refreshGroomingBookings(authData.user.id, 'customer').then(refreshSlots).catch((loadError) => console.error('Could not refresh grooming availability:', loadError));
-        }
-        return;
-      }
-    }
-    localStorage.setItem(groomingBookingsKey, JSON.stringify([...loadGroomingBookings(), savedBooking]));
-    if (paymentMethod === 'wallet') {
-      const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0);
-      localStorage.setItem('furgo-demo-credit-balance', String(balance - quote.total));
-      const transactions = JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]');
-      transactions.push({ id: `grooming-${Date.now()}`, type: 'Grooming booking', amount: -quote.total, timestamp: new Date().toISOString() });
-      localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
-    }
-    window.location.hash = '#grooming-orders';
+    feedback.textContent = 'Service bookings are temporarily unavailable. Contact support for help.';
+    feedback.classList.add('visible');
   });
   refreshWeightTier();
   refreshSlots();
@@ -7149,24 +7154,6 @@ async function setupAdminSearchAnalytics() {
   void renderInsights();
 }
 
-async function setupCustomerEnquiryHistory() {
-  const root = document.querySelector('[data-customer-enquiries]');
-  if (!root) return;
-  const { data, error } = await supabase.from('support_enquiries')
-    .select('id,topic,message,created_at,reply,replied_at')
-    .order('created_at', { ascending: false });
-  if (error) {
-    root.textContent = 'Your enquiry history is not available right now.';
-    return;
-  }
-  const enquiries = Array.isArray(data) ? data : [];
-  root.innerHTML = enquiries.length ? enquiries.map((enquiry) => {
-    const received = enquiry.created_at ? new Date(enquiry.created_at) : null;
-    const replied = enquiry.replied_at ? new Date(enquiry.replied_at) : null;
-    const hasReply = Boolean(enquiry.reply && replied);
-    return `<article class="customer-enquiry-entry"><header><strong>${escapeHTML(enquiry.topic || 'General enquiry')}</strong><span class="admin-enquiry-status ${hasReply ? 'is-replied' : 'is-pending'}">${hasReply ? 'Replied' : 'Awaiting reply'}</span></header><time datetime="${escapeHTML(enquiry.created_at || '')}">Sent ${escapeHTML(received && !Number.isNaN(received.getTime()) ? received.toLocaleString('en-MY') : 'date not recorded')}</time><p>${escapeHTML(enquiry.message || '')}</p>${hasReply ? `<section><strong>Furgo replied</strong><time datetime="${escapeHTML(enquiry.replied_at)}">${escapeHTML(!Number.isNaN(replied.getTime()) ? replied.toLocaleString('en-MY') : '')}</time><p>${escapeHTML(enquiry.reply)}</p></section>` : ''}</article>`;
-  }).join('') : '<p>No enquiries yet. Use Share Feedback to send a message to Furgo.</p>';
-}
 
 function fitHomeBalanceValues() {
   document.querySelectorAll('[data-fit-balance]').forEach((element) => {
@@ -7198,19 +7185,6 @@ function wireForms() {
       try { await updateCloudGroomingBooking(booking); }
       catch (error) { console.warn('The grooming QR status could not be saved to Supabase:', error); }
     });
-    document.addEventListener('furgo-customer-status-updated', async (event) => {
-      const customer = event.detail;
-      if (!customer?.authUserId) return;
-      const status = customer.status === 'Blacklisted' ? 'blacklisted' : customer.status === 'Restricted' ? 'restricted' : 'active';
-      const { error } = await supabase.from('account_controls').update({ status, updated_by: activeSupabaseUserId }).eq('user_id', customer.authUserId);
-      if (error) window.alert(`Customer status could not be saved to Supabase: ${friendlyAuthError(error)}`);
-    });
-    document.addEventListener('furgo-admin-pet-remarks-updated', async (event) => {
-      const pet = event.detail;
-      if (!pet?.id) return;
-      const { error } = await supabase.from('pet_profiles').update({ remarks: pet.remarks || [], updated_at: new Date().toISOString() }).eq('id', pet.id);
-      if (error) window.alert(`Pet remarks could not be saved to Supabase: ${friendlyAuthError(error)}`);
-    });
     groomingQrSyncListenerInstalled = true;
   }
   setupHomePetProfiles();
@@ -7225,6 +7199,8 @@ function wireForms() {
   setupAdminPromotionsForm();
   setupMarketplaceInteractions();
   setupAdminMarketplace();
+  setupAdminMarketplaceWhatsApp();
+  setupMarketplaceWhatsAppEnquiry();
   setupMarketplaceSupplierPortal();
   setupGroomingBooking();
   setupAdminGrooming();
@@ -7249,6 +7225,7 @@ function wireForms() {
   setupAdminCoinExchange();
   setupAdminAuditPage();
   setupAdminEnquiries();
+  setupAdminHelpManagement();
   setupAdminCustomers();
   setupAdminProductServiceInsights();
   setupAdminLocalFinder(supabase);
@@ -7309,17 +7286,36 @@ function wireForms() {
 
   // Password changes are shared by customer, admin, driver, and store profile screens.
   document.querySelectorAll('[data-change-password-form]').forEach((passwordForm) => {
+    const captchaContainer = document.createElement('div');
+    passwordForm.querySelector('[type="submit"]').before(captchaContainer);
+    const captcha = registrationSettings().then((settings) => {
+      if (!passwordForm.isConnected) return null;
+      passwordCaptcha = createCaptcha(captchaContainer, settings.captchaSiteKey, 'change_password', (message) => {
+        const feedback = passwordForm.querySelector('[data-password-feedback], .form-feedback');
+        feedback.textContent = message;
+        feedback.classList.add('visible');
+      });
+      return passwordCaptcha;
+    });
+    void captcha.catch(() => {});
     passwordForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (!passwordForm.reportValidity()) return;
+      if (passwordForm.querySelector('[type="submit"]').disabled) return;
       const currentPassword = passwordForm.elements.currentPassword.value;
       const newPassword = passwordForm.elements.newPassword.value;
       const confirmPassword = passwordForm.elements.confirmPassword.value;
       const feedback = passwordForm.querySelector('[data-password-feedback], .form-feedback');
       const submit = passwordForm.querySelector('[type="submit"]');
-      if (newPassword !== confirmPassword) {
-        feedback.textContent = 'The new passwords do not match.';
-        feedback.classList.add('visible');
+      const passwordErrors = {
+        currentPassword: currentPassword ? '' : 'Enter your current password.',
+        newPassword: newPassword.length < 8 ? 'Enter a password with at least 8 characters.'
+          : new TextEncoder().encode(newPassword).length > 72 ? 'Choose a shorter password.' : '',
+        confirmPassword: confirmPassword && newPassword === confirmPassword ? '' : 'Enter the same password again.',
+      };
+      for (const [field,message] of Object.entries(passwordErrors)) authFieldFeedback(passwordForm,field,message);
+      const invalid = Object.keys(passwordErrors).find((field) => passwordErrors[field]);
+      if (invalid) {
+        passwordForm.elements[invalid].focus();
         return;
       }
       submit.disabled = true;
@@ -7327,47 +7323,37 @@ function wireForms() {
       feedback.classList.add('visible');
       try {
         const { data: authData, error: userError } = await supabase.auth.getUser();
-        if (userError || !authData.user?.email) throw new Error('Your account email could not be verified. Sign in again and retry.');
-        const { error: verifyError } = await supabase.auth.signInWithPassword({ email: authData.user.email, password: currentPassword });
-        if (verifyError) throw new Error('Current password is incorrect.');
+        if (userError || !authData.user?.email) throw Object.assign(new Error(), { code:'session_expired' });
+        const captchaToken = (await captcha)?.token();
+        const { error: verifyError } = await supabase.auth.signInWithPassword({
+          email: authData.user.email, password: currentPassword, options: { captchaToken },
+        });
+        if (verifyError?.code === 'invalid_credentials') {
+          authFieldFeedback(passwordForm,'currentPassword','Incorrect current password. Please try again.');
+          passwordForm.elements.currentPassword.focus();
+          feedback.classList.remove('visible');
+          return;
+        }
+        if (verifyError) throw verifyError;
         const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
         if (updateError) throw updateError;
         passwordForm.reset();
         feedback.textContent = 'Your password has been updated.';
       } catch (error) {
-        feedback.textContent = error.message || friendlyAuthError(error);
+        feedback.textContent = registrationError(error);
       } finally {
+        passwordCaptcha?.reset();
         submit.disabled = false;
       }
     });
   });
 
-  // Save feedback in the account's synced app data so it appears in the Admin enquiry inbox.
-  const supportForm = document.querySelector('[data-support-form]');
-  supportForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!supportForm.reportValidity()) return;
-    const message = supportForm.querySelector('.form-feedback');
-    const submitButton = supportForm.querySelector('[type="submit"]');
-    submitButton.disabled = true;
-    message.textContent = 'Sending your enquiry…';
-    message.classList.add('visible');
-    const { error } = await supabase.rpc('submit_support_enquiry', {
-      p_topic: supportForm.elements.topic.value,
-      p_message: supportForm.elements.message.value.trim(),
-    });
-    submitButton.disabled = false;
-    if (error) {
-      message.textContent = error.message || 'Your enquiry could not be sent. Please try again.';
-      return;
-    }
-    message.textContent = 'Your enquiry has been sent. You can check for Furgo’s reply in the Help Center.';
-    supportForm.reset();
-  });
+  setupSupportFeedbackForm(supabase);
 
   // Saves, edits, and removes delivery addresses in browser storage for the customer portal prototype.
   const addressForm = document.querySelector('[data-address-form]');
-  addressForm?.addEventListener('submit', (event) => {
+  let addressDraftSaver = addressForm ? createAddressSaver() : null;
+  addressForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!addressForm.reportValidity()) return;
     const addresses = JSON.parse(localStorage.getItem('furgo-demo-addresses') || '[]');
@@ -7381,7 +7367,11 @@ function wireForms() {
       if (!addresses.length) address.isDefault = true;
       addresses.push(address);
     }
-    localStorage.setItem('furgo-demo-addresses', JSON.stringify(addresses));
+    const button = addressForm.querySelector('[type=submit]');
+    if (button) button.disabled = true;
+    try { await addressDraftSaver(addresses); }
+    catch (error) { window.alert(error.message || 'The address could not be saved.'); return; }
+    finally { if (button) button.disabled = false; }
     render({ preserveScroll: editIndex >= 0 });
   });
   document.querySelectorAll('[data-edit-address]').forEach((button) => button.addEventListener('click', () => {
@@ -7389,6 +7379,7 @@ function wireForms() {
     const index = Number(button.dataset.editAddress);
     const address = addresses[index];
     if (!address) return;
+    addressDraftSaver = createAddressSaver();
     addressForm.elements.editIndex.value = String(index);
     ['label', 'name', 'phone', 'postcode', 'street', 'city', 'state'].forEach((key) => {
       addressForm.elements[key].value = address[key] || '';
@@ -7406,15 +7397,21 @@ function wireForms() {
     addressForm.querySelector('[type="submit"]').textContent = 'Save Address';
     addressForm.querySelector('[data-cancel-address-edit]').hidden = true;
   });
-  document.querySelectorAll('[data-default-address]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-default-address]').forEach((button) => button.addEventListener('click', async () => {
     const addresses = JSON.parse(localStorage.getItem('furgo-demo-addresses') || '[]');
+    const save = createAddressSaver();
     addresses.forEach((address, index) => { address.isDefault = index === Number(button.dataset.defaultAddress); });
-    localStorage.setItem('furgo-demo-addresses', JSON.stringify(addresses));
+    button.disabled = true;
+    try { await save(addresses); }
+    catch (error) { window.alert(error.message || 'The address could not be saved.'); return; }
+    finally { button.disabled = false; }
     render({ preserveScroll: true });
   }));
   const addressDeleteDialog = document.querySelector('[data-address-delete-dialog]');
   let pendingAddressRemoval = null;
+  let pendingAddressSaver = null;
   document.querySelectorAll('[data-remove-address]').forEach((button) => button.addEventListener('click', () => {
+    pendingAddressSaver = createAddressSaver();
     pendingAddressRemoval = Number(button.dataset.removeAddress);
     addressDeleteDialog?.showModal();
   }));
@@ -7422,7 +7419,7 @@ function wireForms() {
     pendingAddressRemoval = null;
     addressDeleteDialog?.close();
   });
-  document.querySelector('[data-confirm-address-delete]')?.addEventListener('click', () => {
+  document.querySelector('[data-confirm-address-delete]')?.addEventListener('click', async (event) => {
     if (!Number.isInteger(pendingAddressRemoval)) return;
     const addresses = JSON.parse(localStorage.getItem('furgo-demo-addresses') || '[]');
     const defaultIndex = Math.max(0, addresses.findIndex((address) => address.isDefault === true));
@@ -7430,56 +7427,54 @@ function wireForms() {
     if (removedIndex < 0 || removedIndex >= addresses.length) return;
     addresses.splice(removedIndex, 1);
     if (removedIndex === defaultIndex && addresses.length) addresses.forEach((address, index) => { address.isDefault = index === 0; });
-    localStorage.setItem('furgo-demo-addresses', JSON.stringify(addresses));
+    const button = event.currentTarget;
+    button.disabled = true;
+    try { await pendingAddressSaver(addresses); }
+    catch (error) { window.alert(error.message || 'The address could not be removed.'); return; }
+    finally { button.disabled = false; }
     pendingAddressRemoval = null;
     addressDeleteDialog?.close();
     render();
   });
 
-  // Stores masked payment method details only; the prototype never processes a payment.
+  // Save only explicitly entered masked metadata; never accept card credentials.
   const paymentForm = document.querySelector('[data-payment-form]');
-  paymentForm?.addEventListener('submit', (event) => {
+  const paymentPageCurrent = captureCloudSession();
+  paymentForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const feedback = paymentForm.querySelector('.form-feedback');
+    if (!paymentPageCurrent()) { feedback.textContent = 'The sign-in session changed. Reload before saving.'; feedback.classList.add('visible'); return; }
     if (!paymentForm.reportValidity()) return;
+    const save = createMaskedPaymentSaver();
     const methods = JSON.parse(localStorage.getItem('furgo-demo-payment-methods') || '[]');
-    const number = paymentForm.elements.number.value.replace(/\D/g, '');
-    const method = { type: 'card', brand: number.startsWith('4') ? 'Visa' : number.startsWith('5') ? 'Mastercard' : 'Payment card', lastFour: number.slice(-4), default: paymentForm.elements.default.checked };
+    const method = { type: 'card', brand: paymentForm.elements.brand.value, lastFour: paymentForm.elements.lastFour.value, default: paymentForm.elements.default.checked };
     if (method.default) methods.forEach((savedMethod) => { savedMethod.default = false; });
     methods.push(method);
-    localStorage.setItem('furgo-demo-payment-methods', JSON.stringify(methods));
-    render();
+    const button = paymentForm.querySelector('[type="submit"]'); button.disabled = true;
+    try { await save(methods); }
+    catch (error) { if (paymentPageCurrent()) { feedback.textContent = error.message || 'Payment method could not be saved.'; feedback.classList.add('visible'); } return; }
+    finally { button.disabled = false; }
+    if (paymentPageCurrent()) render();
   });
-  document.querySelectorAll('[data-remove-payment]').forEach((button) => button.addEventListener('click', () => {
+  document.querySelectorAll('[data-remove-payment]').forEach((button) => button.addEventListener('click', async () => {
+    if (!paymentPageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
+    const save = createMaskedPaymentSaver();
     const methods = JSON.parse(localStorage.getItem('furgo-demo-payment-methods') || '[]');
     methods.splice(Number(button.dataset.removePayment), 1);
-    localStorage.setItem('furgo-demo-payment-methods', JSON.stringify(methods));
-    render();
+    button.disabled = true;
+    try { await save(methods); }
+    catch (error) { if (paymentPageCurrent()) window.alert(error.message || 'Payment method could not be removed.'); return; }
+    finally { button.disabled = false; }
+    if (paymentPageCurrent()) render();
   }));
 
   // Simulates a credit top-up locally so the balance and transaction history can be previewed.
   const creditForm = document.querySelector('[data-credit-form]');
   creditForm?.addEventListener('submit', (event) => {
     event.preventDefault();
-    const amount = Number(creditForm.elements.amount.value);
-    const balance = Number(localStorage.getItem('furgo-demo-credit-balance') || 0) + amount;
-    const transactions = JSON.parse(localStorage.getItem('furgo-demo-credit-transactions') || '[]');
-    transactions.unshift({ label: 'Demo Furgo Credit top-up', amount, date: new Date().toLocaleDateString() });
-    localStorage.setItem('furgo-demo-credit-balance', String(balance));
-    localStorage.setItem('furgo-demo-credit-transactions', JSON.stringify(transactions));
-    document.querySelector('[data-credit-balance]').textContent = `MYR ${balance.toFixed(2)}`;
-    const row = document.createElement('li');
-    const details = document.createElement('span');
-    const label = document.createElement('strong');
-    const date = document.createElement('small');
-    const value = document.createElement('b');
-    label.textContent = 'Demo Furgo Credit top-up';
-    date.textContent = new Date().toLocaleDateString();
-    value.textContent = `+ MYR ${amount.toFixed(2)}`;
-    details.append(label, date);
-    row.append(details, value);
-    document.querySelector('[data-credit-history]').prepend(row);
-    creditForm.querySelector('.form-feedback').textContent = 'Demo Furgo Credit added to your balance.';
-    creditForm.querySelector('.form-feedback').classList.add('visible');
+    const feedback = creditForm.querySelector('.form-feedback');
+    feedback.textContent = 'Credit top-ups are temporarily unavailable. Please contact Furgo Support.';
+    feedback.classList.add('visible');
   });
 
   document.querySelectorAll('[data-logout]').forEach((button) => button.addEventListener('click', (event) => {
@@ -7495,16 +7490,29 @@ function wireForms() {
     });
   }));
 
-  const form = document.querySelector('[data-auth-form], [data-onboarding-form]');
+  const form = document.querySelector('[data-auth-form="login"]');
   if (!form) return;
   const feedback = document.querySelector('.form-feedback');
-
-  // Clear a prior format error as soon as the user edits the shared login identifier.
   const loginIdentifier = form.querySelector('[data-login-identifier]');
-  loginIdentifier?.addEventListener('input', () => loginIdentifier.setCustomValidity(''));
-  form.querySelectorAll('[data-phone-input]').forEach((input) => {
-    input.addEventListener('input', () => input.setCustomValidity(''));
+  const showLoginFeedback = (message) => {
+    feedback.textContent = message;
+    feedback.classList.add('visible');
+  };
+  const captcha = registrationSettings().then((settings) => {
+    if (!form.isConnected) return null;
+    loginCaptcha = createCaptcha(form.querySelector('[data-registration-captcha]'), settings.captchaSiteKey, 'login', showLoginFeedback);
+    document.querySelector('[data-registration-google]')?.addEventListener('click', (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      void startGoogle().catch((error) => showLoginFeedback(registrationError(error))).finally(() => { button.disabled = false; });
+    });
+    return loginCaptcha;
   });
+  // The login form remains available while settings load. The registry only
+  // requires a challenge when the project has a configured CAPTCHA site key.
+  void captcha.catch(() => {});
+  const loginFieldError = (field, message) => authFieldFeedback(form,field.name,message);
+  [loginIdentifier,form.elements.password].forEach((field) => field.addEventListener('input', () => loginFieldError(field, '')));
 
   const showPassword = form.querySelector('.show-password');
   showPassword?.addEventListener('click', () => {
@@ -7517,98 +7525,86 @@ function wireForms() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const mode = form.dataset.authForm;
-    if (mode === 'login' && loginIdentifier) loginIdentifier.setCustomValidity(loginIdentifierError(loginIdentifier.value));
-    const directPhoneInput = form.querySelector('[data-phone-input]');
-    if ((mode === 'register' || form.hasAttribute('data-onboarding-form')) && directPhoneInput) {
-      directPhoneInput.setCustomValidity(malaysianMobileError(directPhoneInput.value));
+    const emailError = loginIdentifierError(loginIdentifier.value);
+    const passwordError = form.elements.password.value ? '' : 'Enter your password.';
+    loginFieldError(loginIdentifier,emailError);
+    loginFieldError(form.elements.password,passwordError);
+    if (emailError || passwordError) {
+      (emailError ? loginIdentifier : form.elements.password).focus();
+      return;
     }
-    if (!form.reportValidity()) return;
-    const loginValue = loginIdentifier?.value.trim() || '';
-    const isPhoneLogin = mode === 'login' && !loginValue.includes('@');
-    const submitButton = form.querySelector('[type="submit"]');
-    if (submitButton) submitButton.disabled = true;
-    feedback.textContent = 'Connecting securely…';
-    feedback.classList.add('visible');
+    const submit = form.querySelector('[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    showLoginFeedback('Connecting securely…');
     try {
-      let identity;
-      if (mode === 'login') {
-        const credentials = { password: form.querySelector('[name="password"]').value };
-        if (isPhoneLogin) {
-          throw new Error('Phone login is temporarily unavailable while phone verification is turned off. Use your email address for development testing.');
-        }
-        credentials.email = loginValue.toLowerCase();
-        const { data, error } = await supabase.auth.signInWithPassword(credentials);
-        if (error) throw error;
-        identity = await loadSupabaseIdentity(data.user);
-        recordOnboardingEvent('login_completed', identity.authChannel);
-      } else if (mode === 'register') {
-        const name = form.querySelector('[name="name"]').value.trim();
-        const email = form.querySelector('[name="email"]').value.trim().toLowerCase();
-        const phone = toMalaysianE164(directPhoneInput.value);
-        const password = form.querySelector('[name="password"]').value;
-        const { data: signupData, error: signupError } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: name, phone_e164: phone } },
-        });
-        if (signupError) throw signupError;
-        if (!signupData.session) {
-          feedback.textContent = 'Account created. Check your email for a confirmation link, then log in with your email and password.';
-          return;
-        }
-        const user = signupData.user;
-        const { error: profileError } = await supabase.from('profiles').update({ display_name: name }).eq('id', user.id);
-        if (profileError) throw profileError;
-        identity = await loadSupabaseIdentity(user);
-        identity.phone = directPhoneInput.value.replace(/[\s-]/g, '');
-        sessionStorage.setItem('furgo-demo-user-profile', JSON.stringify(identity));
-        recordOnboardingEvent('registration_completed', 'phone_password_development');
-      } else {
-        throw new Error('This authentication form is not supported.');
-      }
-      if (identity.role === 'customer') {
-        const customerRecord = saveCustomerRecord(identity);
-        if (customerRecord?.status === 'Blacklisted') {
-          await supabase.auth.signOut();
-          throw new Error('This account is blacklisted. Please contact Furgo Support for assistance.');
-        }
-      }
-      feedback.textContent = mode === 'register'
-        ? 'Account created for development testing. Opening your Furgo home…'
-        : identity.role === 'director' ? 'Director sign-in successful. Opening the Admin Portal…'
-          : identity.role === 'manager' ? 'Manager sign-in successful. Opening the Admin Portal…'
-            : identity.role === 'executive' ? 'Executive sign-in successful. Opening the Admin Portal…'
-          : identity.role === 'supplier' ? 'Store sign-in successful. Opening the Marketplace Store Portal…'
-          : identity.role === 'seller' ? 'Seller sign-in successful. Opening the Seller Portal…'
-          : identity.role === 'driver' ? 'Driver sign-in successful. Opening the Driver Portal…'
-            : 'Sign-in successful. Opening your Furgo home…';
-      window.setTimeout(() => { window.location.hash = ['director', 'manager', 'executive'].includes(identity.role) ? '#admin' : identity.role === 'seller' ? '#seller-portal' : identity.role === 'supplier' ? '#store' : identity.role === 'driver' ? '#driver' : '#home'; }, 500);
+      const email = loginIdentifier.value.trim().toLowerCase();
+      const captchaToken = (await captcha)?.token();
+      const { error } = await supabase.auth.signInWithPassword({
+        email, password: form.elements.password.value, options: { captchaToken },
+      });
+      if (error) throw error;
+      recordOnboardingEvent('login_completed', 'email_password');
+      await initializeSupabaseSession({ forceRoute: true });
     } catch (error) {
-      feedback.textContent = friendlyAuthError(error);
+      showLoginFeedback(registrationError(error));
     } finally {
-      if (submitButton) submitButton.disabled = false;
+      loginCaptcha?.reset();
+      submit.disabled = false;
     }
   });
 
-  document.querySelector('[data-forgot]')?.addEventListener('click', (event) => {
-    event.preventDefault();
-    const email = loginIdentifier?.value.trim() || '';
-    if (!email || !email.includes('@')) {
-      feedback.textContent = 'Enter your email address above to receive a password reset link.';
-      feedback.classList.add('visible');
-      return;
-    }
-    void supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}${window.location.pathname}#login` })
-      .then(({ error }) => {
-        feedback.textContent = error ? friendlyAuthError(error) : 'If an account uses that email, a password reset link has been sent.';
-        feedback.classList.add('visible');
-      });
-  });
+  for (const selector of ['[data-forgot]','[data-email-sign-in]']) {
+    form.querySelector(selector)?.addEventListener('click', async (event) => {
+      event.preventDefault();
+      const email = loginIdentifier?.value.trim().toLowerCase() || '';
+      if (loginIdentifierError(email)) {
+        loginFieldError(loginIdentifier,'Enter a valid email address to receive a link.');
+        loginIdentifier.focus();
+        return;
+      }
+      const submit = form.querySelector('[type="submit"]');
+      if (submit.disabled) return;
+      submit.disabled = true;
+      try {
+        const captchaToken = (await captcha)?.token();
+        if (selector === '[data-forgot]') {
+          const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: recoveryRedirectUrl(), captchaToken });
+          if (['captcha_failed','captcha_verification_failed'].includes(error?.code)) throw error;
+          showLoginFeedback('If an account exists with this email address, you will receive a password reset email shortly.');
+        } else {
+          const { error } = await supabase.auth.signInWithOtp({
+            email, options: { shouldCreateUser: false, emailRedirectTo: emailSignInRedirectUrl(), captchaToken },
+          });
+          if (['captcha_failed','captcha_verification_failed'].includes(error?.code)) throw error;
+          showLoginFeedback('If an account exists with this email address, you will receive a verification link shortly.');
+        }
+      } catch (error) {
+        showLoginFeedback(registrationError(error));
+      } finally {
+        loginCaptcha?.reset();
+        submit.disabled = false;
+      }
+    });
+  }
 }
 
 // Chooses the screen module for the current route and applies the Supabase authentication gate.
 async function render({ preserveScroll = false } = {}) {
+  const legalHash = window.location.hash;
+  if (legalRoute(legalHash)) {
+    disposeRegistrationScreen();
+    passwordCaptcha?.dispose();
+    passwordCaptcha = undefined;
+    loginCaptcha?.dispose();
+    loginCaptcha = undefined;
+    stopPortalRecovery();
+    if (legalHash !== lastRenderedHash || !document.querySelector('.legal-page')) {
+      renderLegalPage(document.querySelector('#app'), legalHash);
+      lastRenderedHash = legalHash;
+    }
+    return;
+  }
   if (!supabaseAuthReady) return;
   if (window.location.hash === '#supplier' || window.location.hash.startsWith('#supplier?')) {
     window.history.replaceState(null, '', `#store${window.location.hash.slice('#supplier'.length)}`);
@@ -7617,6 +7613,43 @@ async function render({ preserveScroll = false } = {}) {
   const requestedHash = window.location.hash;
   const shouldPreserveScroll = preserveScroll || requestedHash === lastRenderedHash;
   const requestedPage = requestedHash.slice(1).split('?')[0];
+  const app = document.querySelector('#app');
+  passwordCaptcha?.dispose();
+  passwordCaptcha = undefined;
+  if (registrationRoute(requestedPage)) {
+    if (requestedPage === 'register' && sessionStorage.getItem('furgo-demo-registration-started') !== 'true') {
+      recordOnboardingEvent('registration_started', 'email_or_google');
+      sessionStorage.setItem('furgo-demo-registration-started', 'true');
+    }
+    loginCaptcha?.dispose();
+    loginCaptcha = undefined;
+    stopPortalRecovery();
+    await renderRegistrationScreen({
+      root: app, page: requestedPage, state: currentRegistration, userId: registrationUserId,
+      completedHere: justCompletedRegistration, onSession: (options = { forceRoute: true }) => initializeSupabaseSession(options),
+      onSignOut: async () => {
+        const { error } = await supabase.auth.signOut({ scope: 'local' });
+        if (error) throw error;
+      },
+    });
+    if (requestedHash === window.location.hash) {
+      lastRenderedHash = requestedHash;
+      if (!shouldPreserveScroll) window.scrollTo(0, 0);
+    }
+    return;
+  }
+  disposeRegistrationScreen();
+  loginCaptcha?.dispose();
+  loginCaptcha = undefined;
+  if (needsRecovery(registrationUserId)) {
+    window.location.hash = '#auth-reset';
+    return;
+  }
+  if (currentRegistration && currentRegistration.stage !== 'complete') {
+    window.location.hash = currentRegistration.stage === 'phone' ? '#register-phone'
+      : currentRegistration.stage === 'details' ? '#register-details' : '#register';
+    return;
+  }
   if (['grooming', 'hotel', 'daycare', 'admin-access', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'admin-pet-taxi'].includes(requestedPage)) {
     await refreshSharedOutlets();
     if (window.location.hash !== requestedHash) return render();
@@ -7628,12 +7661,6 @@ async function render({ preserveScroll = false } = {}) {
   if (['store', 'seller-portal', 'driver', 'admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules', 'admin-coin-exchange', 'admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'login'].includes(page)) sessionStorage.removeItem('furgo-customer-portal-view');
   const isCustomerPortalView = sessionStorage.getItem('furgo-customer-portal-view') === 'true';
   const hasDemoSession = sessionStorage.getItem('furgo-demo-auth') === 'true';
-  if (hasDemoSession && sessionStorage.getItem('furgo-demo-user-role') === 'customer') {
-    try {
-      const currentCustomer = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}');
-      saveCustomerRecord(currentCustomer);
-    } catch { /* Keep the current page usable if local demo profile data is malformed. */ }
-  }
   const directorPages = ['admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules'];
   const managerPages = ['admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-coin-exchange'];
   const serviceAdminPages = ['admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare'];
@@ -7724,25 +7751,10 @@ async function render({ preserveScroll = false } = {}) {
     window.location.hash = '#login';
     return;
   }
-  if (page === 'onboarding' && !hasDemoSession) {
-    window.location.hash = '#login';
-    return;
-  }
-  if (protectedPages.includes(page) && sessionStorage.getItem('furgo-demo-profile-complete') !== 'true') {
-    window.location.hash = '#onboarding';
-    return;
-  }
-  if (page === 'onboarding' && sessionStorage.getItem('furgo-demo-profile-complete') === 'true') {
-    window.location.hash = '#home';
-    return;
-  }
-
   const pageRenderers = {
     home: homePage,
     search: searchPage,
-    login: loginPage,
-    register: registerPage,
-    onboarding: onboardingPage,
+    login: () => loginPage({ verifyMailbox: routeParams.get('verify') === 'mailbox' }),
     profile: profilePage,
     'notification-settings': () => notificationSettingsPage(routeParams.get('from') || ''),
     'edit-profile': () => editProfilePage(routeParams.get('from') || 'profile'),
@@ -7815,8 +7827,6 @@ async function render({ preserveScroll = false } = {}) {
     home: 'Furgo — Better Care For Every Pet',
     search: 'Search — Furgo',
     login: 'Log in — Furgo',
-    register: 'Create an account — Furgo',
-    onboarding: 'Complete your profile — Furgo',
     profile: 'My Profile — Furgo',
     'notification-settings': 'Notification — Furgo',
     'edit-profile': 'Edit Profile — Furgo',
@@ -7850,7 +7860,7 @@ async function render({ preserveScroll = false } = {}) {
     'pet-profile-edit': 'Edit Pet Profile — Furgo',
     'pet-avatar': 'This Pet Avatar — Furgo',
     'pet-reminder': 'Pet Reminder — Furgo',
-    'pet-vaccination': 'Pet Vaccination — Furgo',
+    'pet-vaccination': 'Pet Health Records — Furgo',
     'pet-record': 'Daily Care — Furgo',
     'pet-data': 'Pet Data — Furgo',
     'pet-assistant': 'Pet Assistant — Furgo',
@@ -7870,7 +7880,7 @@ async function render({ preserveScroll = false } = {}) {
     'admin-enquiries': 'Customer Enquiries — Furgo Admin',
     'admin-customers': 'Customer Profiles — Furgo Admin',
     'admin-access': 'Admin Access — Furgo',
-    'admin-home-mvp': 'Manage Home MVP — Furgo Admin',
+    'admin-home-mvp': 'Manage App — Furgo Admin',
     'admin-outlets': 'Manage Outlets — Furgo Admin',
     'admin-users': 'Manage Admin — Furgo Admin',
     'admin-suppliers': 'Manage Store — Furgo Admin',
@@ -7891,6 +7901,7 @@ async function render({ preserveScroll = false } = {}) {
       .select('payload')
       .eq('record_id', 'shared:furgo-demo-marketplace-products:shared')
       .maybeSingle();
+    if (window.location.hash !== requestedHash) return render();
     if (cloudCatalogError) {
       adminCatalogLoadMessage = `Latest Marketplace catalog could not be loaded from Supabase: ${cloudCatalogError.message}`;
       console.warn(adminCatalogLoadMessage);
@@ -7903,12 +7914,18 @@ async function render({ preserveScroll = false } = {}) {
       console.warn(adminCatalogLoadMessage);
     }
   }
+  let publicProduct = null;
+  if (page === 'product' && routeParams.get('id')) {
+    const result = await supabase.rpc('get_public_marketplace_product', { p_id: routeParams.get('id') });
+    if (window.location.hash !== requestedHash) return render();
+    if (!result.error) publicProduct = result.data;
+  }
   const renderPage = pageRenderers[page] || homePage;
   document.title = titles[page] || titles.home;
   stopPortalRecovery();
   document.querySelector('#app').innerHTML = page === 'admin-marketplace-products'
     ? adminMarketplaceProductsPage(adminCatalogLoadMessage)
-    : renderPage();
+    : page === 'product' ? marketplaceProductPage(routeParams.get('id') || '', publicProduct) : renderPage();
   if (['executive', 'manager', 'director'].includes(currentRole) && isCustomerPortalView && !portalPages.includes(page) && !supplierPages.includes(page) && !driverPages.includes(page) && !['notification-settings', 'change-password'].includes(page)) {
     let adminProfile = {};
     try { adminProfile = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}'); } catch { adminProfile = {}; }
@@ -7928,11 +7945,9 @@ async function render({ preserveScroll = false } = {}) {
     const active = page === 'driver' ? (routeParams.get('view') === 'orders' ? 'orders' : 'driver') : page === 'profile' ? 'profile' : ['help-center', 'feedback'].includes(page) ? 'help' : '';
     document.querySelector('#app').insertAdjacentHTML('beforeend', driverBottomNavigation(active));
   }
-  if (page === 'login' || page === 'register') recordOnboardingEvent('auth_portal_opened', page);
-  if (page === 'register' && sessionStorage.getItem('furgo-demo-registration-started') !== 'true') {
-    recordOnboardingEvent('registration_started', 'phone_direct');
-    sessionStorage.setItem('furgo-demo-registration-started', 'true');
-  }
+  setupAdminSupportNotifications(currentRole);
+  setupCustomerReplyNotifications(currentRole, currentCloudUserId());
+  if (page === 'login') recordOnboardingEvent('auth_portal_opened', page);
   wireForms();
   setupPetCarePages();
   lastRenderedHash = requestedHash;
@@ -7975,7 +7990,7 @@ function showSplash() {
 
 window.addEventListener('hashchange', () => {
   if (splashTimer) window.clearTimeout(splashTimer);
-  if (supabaseAuthReady) render();
+  if (supabaseAuthReady || legalRoute(window.location.hash)) render();
 });
 
 // Keep admin back arrows tied to the admin page that opened the current section.
@@ -8009,6 +8024,7 @@ document.addEventListener('click', (event) => {
 
 // Refresh customer and admin screens when a related order changes in another tab.
 window.addEventListener('storage', (event) => {
+  if (event.key === 'furgo-demo-help-center-details' && document.querySelector('[data-help-details-dialog][open], [data-help-order-dirty="true"]')) return;
   if (event.key === 'furgo-service-outlet-directory' || /furgo-demo-(grooming-bookings|hotel-bookings|hotel-settings|pet-hotel-bookings|daycare-bookings|daycare-settings|pet-daycare-bookings|daycare-orders|check-in-tokens|driver-locations|customer-records|help-center-details|support-requests|marketplace-orders|marketplace-products|marketplace-offers|promotions|service-banners|marketplace-cart|marketplace-subscription-cart|marketplace-favorites|local-finder-favorites|addresses|payment-methods|credit-balance|credit-transactions|daycare-passes)/.test(event.key || '')) render();
 });
 
@@ -8021,20 +8037,44 @@ window.addEventListener('furgo-cloud-reconciled', () => {
   if (!document.querySelector('.supplier-portal-page, [data-seller-portal], dialog[open]')
       && !document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')) void render();
 });
-supabase.auth.onAuthStateChange((event, session) => {
-  const switched = session?.user && activeSupabaseUserId && session.user.id !== activeSupabaseUserId;
-  if (event !== 'SIGNED_OUT' && !switched) return;
-  activeSupabaseUserId = '';
-  sessionRestoreAttempt += 1;
-  stopCloudAppData();
-  reportSyncIssue('');
-  for (const key of ['furgo-demo-auth', 'furgo-demo-user-profile', 'furgo-demo-user-role', 'furgo-demo-profile-complete', 'furgo-director-store-context', 'furgo-customer-portal-view']) {
-    sessionStorage.removeItem(key);
+window.addEventListener('furgo-help-content-updated', () => {
+  const page = window.location.hash.slice(1).split('?')[0];
+  if (!['help-center', 'admin-enquiries'].includes(page)) return;
+  if (document.querySelector('[data-help-order-dirty="true"], .admin-help-details-dialog[open], .admin-faq-dialog[open], .admin-detail-dialog[open]')) return;
+  const active = document.activeElement;
+  if (active?.matches('input, select, textarea, [contenteditable="true"]')) {
+    active.addEventListener('blur', () => window.dispatchEvent(new Event('furgo-help-content-updated')), { once: true });
+    return;
   }
-  document.querySelector('#app').replaceChildren();
+  if (supabaseAuthReady) void render({ preserveScroll: true });
+});
+supabase.auth.onAuthStateChange((event, session) => {
+  const onEmailLink = window.location.hash.split('?')[0] === '#auth-link';
+  if (event === 'PASSWORD_RECOVERY' && session?.user) {
+    rememberRecovery(session.user.id);
+    if (!onEmailLink) window.setTimeout(() => { void initializeSupabaseSession({ forceRoute: true }); }, 0);
+    return;
+  }
+  const switched = session?.user && registrationUserId && session.user.id !== registrationUserId;
+  if (event !== 'SIGNED_OUT' && (!switched || onEmailLink)) return;
+  sessionRestoreAttempt += 1;
+  clearFurgoIdentity();
+  clearRecovery();
+  registrationUserId = '';
+  currentRegistration = null;
+  justCompletedRegistration = false;
+  reportSyncIssue('');
+  if (!legalRoute(window.location.hash)) document.querySelector('#app').replaceChildren();
   window.setTimeout(() => {
     if (switched) void initializeSupabaseSession();
-    else { window.location.hash = '#login'; void render(); }
+    else if (!legalRoute(window.location.hash)) { window.location.hash = '#login'; void render(); }
   }, 0);
 });
+const initialAuthUrl = new URL(window.location.href);
+const authErrorFragment = new URLSearchParams(initialAuthUrl.hash.slice(1));
+if (authErrorFragment.has('sb') && authErrorFragment.has('error_code')) {
+  for (const parameter of ['error','error_code','error_description','error_uri']) initialAuthUrl.searchParams.delete(parameter);
+  initialAuthUrl.hash = 'auth-callback';
+  window.history.replaceState(null, '', initialAuthUrl);
+}
 void initializeSupabaseSession();

@@ -18,20 +18,58 @@
     <title>Furgo — Better Care For Every Pet</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="js/registration.css" />
+    <link rel="stylesheet" href="js/legal.css" />
+    <link rel="stylesheet" href="js/beta-ui/home.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
     <!-- js/app.js routes between the screen modules in js/pages/. -->
     <script type="module">
-      let stage = 'recovery module loading';
-      try {
-        const { sealMarketplaceLegacySnapshots } = await import('./js/marketplace-legacy-recovery.js');
-        stage = 'legacy snapshot recovery';
-        await sealMarketplaceLegacySnapshots();
-        stage = 'application module loading';
-        await import('./js/app.js');
-      } catch (error) {
-        const root = document.querySelector('#app');
-        if (root) root.textContent = `Furgo could not start safely (${stage}). Keep this browser profile private and contact Furgo Support. Try reloading after reconnecting.`;
-        console.warn('Furgo startup paused:', stage, error?.name || 'Error');
+      import { legalRoute, renderLegalPage } from './js/legal-pages.js';
+
+      let appStarting = false;
+      const startRoute = () => {
+        if (legalRoute(window.location.hash)) {
+          renderLegalPage(document.querySelector('#app'), window.location.hash);
+        } else if (!appStarting) {
+          appStarting = true;
+          void startApp();
+        }
+      };
+      window.addEventListener('hashchange', startRoute);
+      startRoute();
+
+      async function startApp() {
+        let stage = 'application module loading';
+        // Keep the recovery error available for support in this tab. Evidence is
+        // never removed, and a later reload can retry the same local operation.
+        const markRecovery = (value) => {
+          try { sessionStorage.setItem('furgo-legacy-recovery-status', value); } catch { /* Storage may be unavailable. */ }
+        };
+        try {
+          let timer;
+          let expired = false;
+          try {
+            const recovery = import('./js/marketplace-legacy-recovery.js').then(({ sealMarketplaceLegacySnapshots }) => {
+              if (!expired) return sealMarketplaceLegacySnapshots();
+            });
+            await Promise.race([recovery, new Promise((_, reject) => {
+              timer = setTimeout(() => { expired = true; reject(new Error('Legacy recovery timed out.')); }, 5000);
+            })]);
+            markRecovery('complete');
+          } catch (error) {
+            markRecovery('retry-needed');
+            console.warn('Legacy recovery remains on this device and can be retried:', error?.name || 'Error');
+          } finally {
+            clearTimeout(timer);
+          }
+          await import('./js/app.js');
+        } catch (error) {
+          const root = document.querySelector('#app');
+          if (root && !legalRoute(window.location.hash)) root.textContent = `Furgo could not start safely (${stage}). Keep this browser profile private and contact Furgo Support. Try reloading after reconnecting.`;
+          console.warn('Furgo startup paused:', stage, error?.name || 'Error');
+          return;
+        }
+        window.removeEventListener('hashchange', startRoute);
       }
     </script>
   </head>

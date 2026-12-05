@@ -19,6 +19,10 @@ Deno.serve(async (request) => {
   const client = createClient(supabaseUrl, anonKey, { global: { headers: { Authorization: authorization } } });
   const { data: { user }, error } = await client.auth.getUser();
   if (error || !user) return Response.json({ error: 'Sign in is required.' }, { status: 401, headers: corsHeaders });
+  const { data: registration, error: accessError } = await client.rpc('registration_state');
+  if (accessError || registration?.stage !== 'complete') {
+    return Response.json({ error: 'Complete your Furgo registration first.' }, { status: 403, headers: corsHeaders });
+  }
   if (!vapidPublicKey) return Response.json({ error: 'Push delivery is not configured.' }, { status: 503, headers: corsHeaders });
   return Response.json({ vapidPublicKey }, { headers: { ...corsHeaders, 'Cache-Control': 'no-store' } });
 });
