@@ -14,13 +14,13 @@ export const policies = {
   privacy: {
     currentVersion: '1.0',
     releases: {
-      '1.0': { effectiveDate: '2026-12-12', updatedDate: '2026-12-12', published: false, content: privacyV1 },
+      '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: privacyV1 },
     },
   },
   terms: {
     currentVersion: '1.0',
     releases: {
-      '1.0': { effectiveDate: '2026-12-12', updatedDate: '2026-12-12', published: false, content: termsV1 },
+      '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: termsV1 },
     },
   },
 };

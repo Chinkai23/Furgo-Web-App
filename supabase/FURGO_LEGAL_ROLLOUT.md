@@ -2,9 +2,9 @@
 
 ## Confirmed local configuration
 
-Furgo Tech Sdn. Bhd., SSM 202601041959 (1704054-K), incorporated 12 October 2026. Contact is support@furgo.app and +6014-361 8699. Privacy Policy and Terms of Service are both version 1.0 with effective and last-updated dates of 12 December 2026. English and Bahasa Melayu are available at `/#privacy` and `/#terms`; add `?lang=ms` for Bahasa Melayu. The public footer and policy contact blocks use central company configuration. No company address appears in either policy.
+Furgo Tech Sdn. Bhd., SSM 202601041959 (1704054-K), incorporated 12 October 2026. Contact is support@furgo.app and +6014-361 8699. Privacy Policy and Terms of Service are both version 1.0 with effective and last-updated dates of 5 December 2026. English and Bahasa Melayu are available at `/#privacy` and `/#terms`; add `?lang=ms` for Bahasa Melayu. The public footer and policy contact blocks use central company configuration. No company address appears in either policy. Beta Live remains scheduled for 12 December 2026.
 
-Both policy releases have `published: false` in `js/legal-content.js`. Confirmed dates do not activate them. The registration form also checks the current policy pair and publication state. The database settings remain disabled and without a configured policy pair until an approved manual rollout.
+Both policy releases have `published: true` in `js/legal-content.js` for the approved 5 December 2026 publication. The registration form still checks the current policy pair and database publication state. Keep native signup and Furgo enrollment disabled. After signed-out page verification, apply [the guarded policy configuration update](maintenance/publish_policy_v1_2026_12_05.sql) manually; it updates the hosted date metadata and publication flag without opening enrollment.
 
 CHIP is the planned payment gateway. It is not integrated. Current checkout contains bank transfer, Furgo Credit and a demo online payment path. The approved conditional policy wording is retained.
 
@@ -30,7 +30,7 @@ Migration 0171 itself configures the confirmed v1.0 version pair and URLs. It se
 1. Resolve the release reviews and confirm the publication schedule. Preserve the current frontend revision, Auth settings and hosted SQL baseline. Pause new Auth signups and keep Furgo enrollment disabled.
 2. Apply the required SQL sequence manually, verify all diagnostics, and configure the approved version pair with `enabled = false`. Do not change existing Auth hooks without the registration runbook's staged checks.
 3. Review the exact Git changes, commit and push only after approval. Deploy the matching frontend and any required registration Functions and hooks with enrollment paused. Confirm public routes, English and Bahasa Melayu dates, footer, versioned links and existing account access.
-4. Run staging tests for email and Google signup, both unchecked declarations, WhatsApp phone completion, one receipt per version pair, existing roles and iPhone Safari. Set `published: true` in the frontend only when publication is approved and the confirmed effective date is current. A changed schedule requires date review before release.
+4. Run staging tests for email and Google signup, both unchecked declarations, WhatsApp phone completion, one receipt per version pair, existing roles and iPhone Safari. The approved frontend release sets `published: true` with 5 December 2026 dates. Verify the public routes signed out before running the guarded hosted policy metadata update; enrollment remains closed.
 5. Seek a separate production enrollment approval. Reopen Auth signups and set `furgo_registration.settings.enabled = true` only after the live pages, providers, budget and tests pass. Repeat the read-only diagnostics. Keep `required_terms_version` unset for existing users until a separate approved reacceptance campaign.
 
 ## Rollback and existing accounts
