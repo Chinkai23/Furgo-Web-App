@@ -98,7 +98,7 @@ function loadCaptcha() {
     const finish = (loaded) => {
       window.clearTimeout(timeout);
       if (loaded && window.turnstile) {
-        window.turnstile.ready(() => resolve(window.turnstile));
+        resolve(window.turnstile);
       } else {
         script.remove();
         captchaScript = null;
