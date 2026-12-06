@@ -393,6 +393,7 @@ test('Cloudflare adapter signs its client IP and strips caller-supplied forwardi
     return request;
   };
   const fetcher = async (target, options) => {
+    assert.equal(options.redirect, 'manual');
     const forwarded = new Request(target,options);
     assert.equal(forwarded.headers.get('X-Forwarded-For'),null);
     assert.equal(await verifiedRegistrationIp(forwarded,ingress.FURGO_AUTH_INGRESS_SECRET,'Bearer example',payload),'192.0.2.20');
@@ -400,4 +401,41 @@ test('Cloudflare adapter signs its client IP and strips caller-supplied forwardi
   };
   assert.equal((await forwardRegistration(fixture(),ingress,fetcher)).status,200);
   assert.equal((await forwardRegistration(fixture({ 'CF-Worker':'example.test' }),ingress,fetcher)).status,403);
+});
+
+test('Cloudflare ingress rejects unauthenticated probes and fails closed on upstream errors', async () => {
+  const ingress = { FURGO_WEB_ORIGIN: env('FURGO_WEB_ORIGIN'), FURGO_SUPABASE_URL: env('SUPABASE_URL'),
+    FURGO_SUPABASE_PUBLISHABLE_KEY: env('SUPABASE_ANON_KEY'), FURGO_AUTH_INGRESS_SECRET: env('FURGO_AUTH_INGRESS_SECRET') };
+  const request = (method, headers = {}, action = 'send') => {
+    const value = new Request(ingress.FURGO_WEB_ORIGIN + '/auth/registration-api', {
+      method, headers, ...(method === 'POST' ? { body: JSON.stringify({ action }) } : {}),
+    });
+    Object.defineProperty(value, 'cf', { value: {} });
+    return value;
+  };
+  const base = { Origin: ingress.FURGO_WEB_ORIGIN, Authorization: 'Bearer invalid', 'CF-Connecting-IP': '192.0.2.20' };
+  let forwarded = 0;
+  const rejectInvalidBearer = async (_target, options) => {
+    forwarded++;
+    assert.equal(options.redirect, 'manual');
+    assert.equal(options.headers.Authorization, 'Bearer invalid');
+    assert.equal(await verifiedRegistrationIp(new Request(_target, options), ingress.FURGO_AUTH_INGRESS_SECRET,
+      'Bearer invalid', options.body), '192.0.2.20');
+    return Response.json({ message: 'Your session expired. Sign in again to continue.' }, { status: 401 });
+  };
+  assert.equal((await forwardRegistration(request('GET'), ingress, rejectInvalidBearer)).status, 404);
+  assert.equal((await forwardRegistration(request('POST', { Origin: ingress.FURGO_WEB_ORIGIN }), ingress, rejectInvalidBearer)).status, 403);
+  assert.equal((await forwardRegistration(request('POST', base), ingress, rejectInvalidBearer)).status, 401);
+  assert.equal((await forwardRegistration(request('POST', { ...base, Origin: 'https://other.example.test' }), ingress, rejectInvalidBearer)).status, 403);
+  assert.equal((await forwardRegistration(request('POST', base, 'verify'), ingress, rejectInvalidBearer)).status, 400);
+  assert.equal(forwarded, 1);
+  const redirect = await forwardRegistration(request('POST', base), ingress, async () =>
+    new Response(null, { status: 302, headers: { Location: 'https://other.example.test' } }));
+  assert.equal(redirect.status, 503);
+  assert.deepEqual(await redirect.json(), { code: 'unavailable' });
+  const failure = await forwardRegistration(request('POST', base), ingress, async () => {
+    throw new TypeError('private upstream detail');
+  });
+  assert.equal(failure.status, 503);
+  assert.deepEqual(await failure.json(), { code: 'unavailable' });
 });

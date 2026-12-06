@@ -18,11 +18,19 @@ export async function forwardRegistration(request, env, fetcher = fetch) {
   const signed = await signRegistrationIngress(env.FURGO_AUTH_INGRESS_SECRET,
     request.headers.get('CF-Connecting-IP'), authorization, body);
   if (!signed) return Response.json({ code: 'unavailable' }, { status: 503 });
-  return fetcher(new URL('/functions/v1/furgo-registration', env.FURGO_SUPABASE_URL), {
-    method: 'POST', headers: { ...signed, Authorization: authorization, 'Content-Type': 'application/json',
-      Origin: env.FURGO_WEB_ORIGIN, apikey: env.FURGO_SUPABASE_PUBLISHABLE_KEY },
-    body, redirect: 'error',
-  });
+  try {
+    const response = await fetcher(new URL('/functions/v1/furgo-registration', env.FURGO_SUPABASE_URL), {
+      method: 'POST', headers: { ...signed, Authorization: authorization, 'Content-Type': 'application/json',
+        Origin: env.FURGO_WEB_ORIGIN, apikey: env.FURGO_SUPABASE_PUBLISHABLE_KEY },
+      body, redirect: 'manual',
+    });
+    if (response.status >= 300 && response.status < 400) {
+      return Response.json({ code: 'unavailable' }, { status: 503 });
+    }
+    return response;
+  } catch {
+    return Response.json({ code: 'unavailable' }, { status: 503 });
+  }
 }
 
 export default { fetch: (request, env) => forwardRegistration(request, env) };
