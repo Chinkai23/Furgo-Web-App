@@ -146,7 +146,7 @@ try {
     await wait('.legal-page[lang=ms]');
     assert(doc().querySelector('h1').textContent === 'Terma Perkhidmatan', 'direct Bahasa Melayu Terms URL');
     assert(doc().querySelectorAll('.legal-contents li').length === 23, 'all Terms sections');
-    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-12'),
+    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-05'),
       'Malay Terms shows confirmed dates');
     assert(doc().querySelector('#legal-section-13').textContent.includes('Local Finder'), 'deep link');
     assert(doc().activeElement.id === 'legal-section-13', 'deep link moves keyboard focus');
@@ -156,7 +156,7 @@ try {
     doc().querySelector('.legal-languages a[lang=en]').click();
     await wait('.legal-page[lang=en]');
     assert(doc().querySelector('h1').textContent === 'Terms of Service', 'language switch');
-    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-12'),
+    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-05'),
       'English Terms shows confirmed dates');
     assert(doc().querySelector('section[aria-labelledby=legal-section-13]').textContent.includes(
       'Information is based on community contributions and public sources. Contact us for any concerns or corrections.'
@@ -165,7 +165,7 @@ try {
     await wait('.legal-page[data-policy=privacy] h2#legal-section-17');
     assert(doc().querySelector('h1').textContent === 'Privacy Policy', 'policy footer navigation');
     assert(doc().querySelectorAll('.legal-contents li').length === 17, 'all Privacy sections');
-    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-12'),
+    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-05'),
       'English Privacy shows confirmed dates');
     assert(doc().querySelector('a[href="mailto:support@furgo.app"]').textContent === 'support@furgo.app', 'email link');
     assert(doc().querySelector('a[href="tel:+60143618699"]').textContent === '+6014-361 8699', 'phone link');
@@ -174,13 +174,13 @@ try {
     legalCompany.ssmRegistrationNumber = 'synthetic-registration-fixture';
     doc().querySelector('.legal-languages a[lang=ms]').click();
     await wait('.legal-page[lang=ms]');
-    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-12'),
+    assert([...doc().querySelectorAll('time')].every(value => value.dateTime === '2026-12-05'),
       'Malay Privacy shows confirmed dates');
     assert(doc().querySelector('footer .legal-company').textContent.includes('synthetic-registration-fixture'),
       'configured SSM number renders with the company name');
     doc().querySelector('.legal-languages a[lang=en]').click();
     await wait('.legal-page[lang=en]');
-    assert(doc().querySelectorAll('time').length === 2 && doc().querySelector('.legal-preview'), 'confirmed future dates remain in preview');
+    assert(doc().querySelectorAll('time').length === 2 && !doc().querySelector('.legal-preview'), 'published dates show without a future preview');
     doc().querySelector('.legal-contents a[href$="section=17"]').click();
     for (let count = 0; count < 50 && doc().activeElement.id !== 'legal-section-17'; count++) {
       await new Promise(resolve => setTimeout(resolve, 25));

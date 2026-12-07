@@ -28,7 +28,7 @@ function emailHtml(origin, title, message, url, label) {
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#fff;border-radius:20px">
 <tr><td style="padding:30px 24px"><img width="112" src="${escapeHtml(logo)}" alt="Furgo" style="display:block;width:112px;height:auto">
 <h1 style="margin:24px 0 10px;font-size:26px;line-height:1.2">${escapeHtml(title)}</h1><p>${escapeHtml(message)}</p>
-${url ? `<p style="margin:24px 0"><a href="${escapeHtml(url)}" style="display:inline-block;background:#FE7801;color:#241a14;padding:12px 20px;border-radius:12px;font-weight:bold;text-decoration:none;mso-padding-alt:0">${escapeHtml(label)}</a></p>` : ''}
+${url ? `<p style="margin:24px 0"><a href="${escapeHtml(url)}" style="display:inline-block;background:#FE7801;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;padding:12px 20px;border-radius:12px;font-weight:bold;text-decoration:none;mso-padding-alt:0"><span style="color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF">${escapeHtml(label)}</span></a></p>` : ''}
 ${url ? `<p style="font-size:13px;overflow-wrap:anywhere;word-break:break-all">If the button does not open, copy this link into your browser.<br><a href="${escapeHtml(url)}">${escapeHtml(url)}</a></p>` : ''}
 <p style="font-size:13px;color:#59483d"><a href="${escapeHtml(help)}">Help Centre</a> · <a href="mailto:${supportEmail}">${supportEmail}</a></p>
 </td></tr></table></td></tr></table></body></html>`;

@@ -222,6 +222,8 @@ export function registrationError(error) {
   const code = error?.code;
   if (code === 'invalid_credentials' || code === 'email_not_confirmed') return 'Incorrect email or password. Please try again.';
   if (['captcha_failed','captcha_verification_failed'].includes(code)) return 'Security verification failed. Please try again.';
+  if (code === 'same_password') return 'Your new password must be different from your current password.';
+  if (code === 'password_save_failed') return 'Your password could not be saved. Choose a stronger password or open a fresh email link.';
   if (code === 'weak_password') return 'Choose a stronger password and try again.';
   if (code === 'otp_incorrect') return `Incorrect verification code. Please try again.${Number.isInteger(error.remaining) ? ` ${error.remaining} attempts remaining.` : ''}`;
   if (code === 'otp_locked') return 'Too many incorrect attempts. Please request a new code.';
@@ -230,7 +232,7 @@ export function registrationError(error) {
     const seconds = Math.max(1, Math.ceil((Date.parse(error.retryAt) - Date.now()) / 1000));
     return `Please wait ${seconds} seconds before requesting a new code.`;
   }
-  if (code === 'flow_state_not_found') return 'This link has expired or has already been used. Request a fresh link.';
+  if (['flow_state_not_found','otp_expired','otp_disabled','token_expired','invalid_token','invalid_link'].includes(code)) return 'This link has expired or is invalid. Request a fresh link.';
   if (code === 'provider_disabled') return 'Google sign-in is temporarily unavailable.';
   if (code === 'session_expired') return 'Your session expired. Please log in again.';
   return 'Verification is temporarily unavailable. Please try again later.';

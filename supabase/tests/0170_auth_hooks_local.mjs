@@ -250,6 +250,27 @@ test('first password routes only a verified email session to native Auth and sto
   assert.equal(proofCalls, 1);
 });
 
+test('native same-password rejection retains a safe code and a different password saves', async () => {
+  let saves = 0;
+  const fetcher = async (target, options) => {
+    const url = String(target);
+    if (url.endsWith('auth/v1/user') && options.method === 'GET') return Response.json({ id: actor, email: 'signed@example.test' });
+    if (url.endsWith('registration_state')) return Response.json({ stage: 'details', canSetPassword: true, email: 'signed@example.test' });
+    if (url.endsWith('auth/v1/user')) {
+      saves += 1;
+      return saves === 1 ? Response.json({ error_code: 'same_password' }, { status: 422 }) : Response.json({ id: actor });
+    }
+    if (url.endsWith('record_registration_password')) return Response.json(true);
+    throw new Error('Unexpected request');
+  };
+  const reused = await registrationRequest(browserRequest('password', { password: 'Synthetic safe password 46#' }), env, fetcher);
+  assert.equal(reused.status, 400);
+  assert.equal((await reused.json()).code, 'same_password');
+  const different = await registrationRequest(browserRequest('password', { password: 'Different safe password 47#' }), env, fetcher);
+  assert.equal(different.status, 200);
+  assert.equal(saves, 2);
+});
+
 test('every known Auth mail action is admitted before delivery and fails closed at quota', async () => {
   const verificationActions = ['signup','magiclink','invite','recovery','email_change','reauthentication'];
   const notificationActions = ['password_changed','email_changed','phone_changed',
@@ -304,6 +325,7 @@ test('password reset refuses expired Turnstile tokens and accepts an official lo
   let hostname = 'localhost';
   let changed = 0;
   let recorded = 0;
+  let samePassword = false;
   let stage = 'complete';
   let enrollmentEnabled = false;
   const testEnv = (key) => ({
@@ -312,7 +334,7 @@ test('password reset refuses expired Turnstile tokens and accepts an official lo
   const fetcher = async (target, options) => {
     const url = String(target);
     if (url.endsWith('registration_state')) {
-      return Response.json({ stage, enrollmentEnabled, canSetPassword: true, managed: false, email: 'signed@example.test' });
+      return Response.json({ stage, enrollmentEnabled, canSetPassword: true, passwordIsSet: true, managed: false, email: 'signed@example.test' });
     }
     if (url.endsWith('record_registration_password')) {
       assert.deepEqual(JSON.parse(options.body), { actor, email: 'signed@example.test' });
@@ -326,7 +348,10 @@ test('password reset refuses expired Turnstile tokens and accepts an official lo
         : { success: false, 'error-codes': ['timeout-or-duplicate'] });
     }
     assert.ok(url.endsWith('auth/v1/user'));
-    if (options.method === 'PUT') changed += 1;
+    if (options.method === 'PUT') {
+      changed += 1;
+      if (samePassword) return Response.json({ error_code: 'same_password' }, { status: 422 });
+    }
     return Response.json({ id: actor, email: 'signed@example.test' });
   };
   const attempt = () => registrationRequest(browserRequest('reset-password', {
@@ -336,15 +361,20 @@ test('password reset refuses expired Turnstile tokens and accepts an official lo
   secret = dummyPass;
   assert.equal((await attempt()).status, 200);
   assert.equal(changed, 1);
+  samePassword = true;
+  const reused = await attempt();
+  assert.equal(reused.status, 400);
+  assert.equal((await reused.json()).code, 'same_password');
+  samePassword = false;
   hostname = 'furgo.app';
   assert.equal((await attempt()).status, 400);
-  assert.equal(changed, 1);
+  assert.equal(changed, 2);
   hostname = 'localhost';
   stage = 'phone';
   assert.equal((await attempt()).status, 503);
   enrollmentEnabled = true;
   assert.equal((await attempt()).status, 200);
-  assert.equal(changed, 2);
+  assert.equal(changed, 3);
   assert.equal(recorded, 1);
 });
 

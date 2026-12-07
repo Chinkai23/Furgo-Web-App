@@ -75,8 +75,8 @@
   border-radius: 14px;
   text-align: center;
 }
-.registration-primary { background: #fe7801; color: #291b13; font-weight: 700; }
-.registration-primary:hover { background: #f27508; color: #291b13; }
+.registration-primary { background: #fe7801; color: #fff; font-weight: 700; }
+.registration-primary:hover { background: #f27508; color: #fff; }
 .registration-secondary { border: 1px solid #ddc9ba; color: #463228; background: #fff; font-weight: 700; }
 .registration-secondary:hover { background: #fff7ef; color: #463228; }
 .registration-primary:disabled, .registration-text-button:disabled { opacity: .65; cursor: default; }

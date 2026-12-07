@@ -54,21 +54,21 @@ export async function registrationRequest(request, env, fetcher = fetch) {
     if (body.action === 'password' || body.action === 'reset-password') {
       const recovering = body.action === 'reset-password';
       if (recovering && !await verifyCaptcha(body.captchaToken, 'reset_password', env, fetcher)) {
-        return respond(400, { message: 'Complete the security check and try again.' });
+        return respond(400, { code: 'captcha_failed', message: 'Complete the security check and try again.' });
       }
       if (typeof body.password !== 'string' || body.password.length < 8 || new TextEncoder().encode(body.password).length > 72) {
         return respond(400, { message: 'Choose a password with at least 8 characters and at most 72 bytes.' });
       }
       const allowedStages = recovering ? ['details','phone','complete'] : ['details'];
       if (!state.canSetPassword || !allowedStages.includes(state.stage) || state.email !== email) {
-        return respond(403, { message: 'Open a fresh email link before setting a password.' });
+        return respond(403, { code: 'invalid_link', message: 'Open a fresh email link before setting a password.' });
       }
       const saved = await auth('user', { authorization, method: 'PUT', body: { password: body.password } });
       if (!saved.ok) {
         const error = await saved.json().catch(() => ({}));
         const code = error.error_code || error.code;
-        if (code === 'same_password' && state.passwordIsSet) return respond(200, { passwordSet: true });
-        return respond(400, { message: code === 'same_password'
+        if (code === 'same_password' && state.passwordIsSet && !recovering) return respond(200, { passwordSet: true });
+        return respond(400, { code: code === 'same_password' ? 'same_password' : 'password_save_failed', message: code === 'same_password'
           ? 'Choose a different password to finish setting up the account.'
           : 'The password could not be saved. Choose a stronger password or open a fresh email link.' });
       }
