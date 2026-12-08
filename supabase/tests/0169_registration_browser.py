@@ -14,6 +14,7 @@ MOCK = r'''
 const phase = new URL(location.href).searchParams.get('phase') || 'email';
 const portal = new URL(location.href).searchParams.get('portal');
 const user = { id: '10000000-0000-4000-8000-000000000000', email: 'ready@example.test' };
+const otherUser = { id: '20000000-0000-4000-8000-000000000000', email: 'other@example.test' };
 const lists = { executive: 'staff', director: 'admin', driver: 'driver' };
 const subscribers = [];
 const returning = ['google','google-existing','google-resume','google-paused','resume','hold','admin-auth'].includes(phase);
@@ -46,11 +47,12 @@ export const supabase = {
     },
     updateUser: async (input) => { mock.calls.push(['password',input]); return { data: { user } }; },
     signInWithPassword: async (input) => {
-      mock.calls.push(['login',input]); mock.session = { user }; mock.stage = 'complete'; return { data: { user } };
+      mock.calls.push(['login',input]); mock.session = { user: input.email === otherUser.email ? otherUser : user };
+      mock.stage = 'complete'; return { data: { user: mock.session.user } };
     },
     signInWithOAuth: async (input) => { mock.calls.push(['oauth',input]); return {}; },
     resetPasswordForEmail: async (email, options) => { mock.calls.push(['recovery',email,options]); return {}; },
-    signOut: async () => { mock.session = null; subscribers.forEach(fn=>fn('SIGNED_OUT',null)); return {}; },
+    signOut: async () => { mock.calls.push(['signout']); mock.session = null; subscribers.forEach(fn=>fn('SIGNED_OUT',null)); return {}; },
   },
   rpc: async (method, input) => {
     if (method === 'registration_settings') return { data: settings };
@@ -95,6 +97,7 @@ HTML = r'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="w
 <div id="furgo-sync-status" hidden></div><div id="app"></div>
 <script type="module">
 import { mock } from './js/supabase.js';
+const otherUser = { id: '20000000-0000-4000-8000-000000000000', email: 'other@example.test' };
 const phase = new URL(location.href).searchParams.get('phase') || 'email';
 const root = document.querySelector('#app');
 const assert = (condition, message) => { if (!condition) throw Error(message); };
@@ -107,6 +110,13 @@ const step = async (selector, message = selector) => {
   throw Error('Missing ' + message + ' at ' + location.hash + ': ' + root.textContent.slice(0,130));
 };
 const assertFits = () => assert(document.documentElement.scrollWidth <= innerWidth+1, 'Screen overflows viewport');
+const assertAuthHeading = () => {
+  const heading = root.querySelector('.registration-card h1[tabindex="-1"]');
+  assert(heading, 'Authentication heading retains programmatic focus target');
+  heading.focus({ preventScroll: true });
+  assert(document.activeElement === heading && getComputedStyle(heading).outlineStyle === 'none',
+    'non-interactive authentication heading is focused without an outline');
+};
 const submit = (form) => form.requestSubmit();
 const hash = 'a'.repeat(56);
 const challenges = new Map();
@@ -201,10 +211,30 @@ try {
     assert(!root.querySelector('[data-registration-form=email], [data-registration-google]'), 'new enrollment stays closed');
     if (phase === 'google-paused') {
       assert(mock.session?.user && location.hash === '#register-details', 'paused OAuth still returns an Auth session');
+      assertAuthHeading();
       location.hash = '#home';
       await new Promise(resolve => setTimeout(resolve, 80));
       assert(location.hash === '#register-details' && !root.querySelector('[data-registration-form=details]'),
         'paused Google callback cannot reach the customer home or save details');
+      const back = await step('[data-registration-action="return-login"]');
+      back.click();
+      const login = await step('[data-auth-form=login]');
+      assert(location.hash === '#login' && !mock.session && mock.calls.some(call => call[0] === 'signout'),
+        'return to login clears the incomplete Auth session');
+      login.elements.identifier.value = otherUser.email;
+      login.elements.password.value = 'Another valid password 12#';
+      submit(login);
+      for (let count = 0; count < 80 && location.hash !== '#home'; count++) await new Promise(resolve => setTimeout(resolve, 25));
+      assert(mock.session?.user.id === otherUser.id && location.hash === '#home'
+        && mock.calls.some(call => call[0] === 'login' && call[1].email === otherUser.email
+          && call[1].options.captchaToken === 'captcha-fixture'),
+        'a different completed account signs in with CAPTCHA after session cleanup');
+    } else {
+      assertAuthHeading();
+      (await step('[data-registration-action="return-login"]')).click();
+      await step('[data-auth-form=login]');
+      assert(location.hash === '#login' && !mock.calls.some(call => call[0] === 'signout'),
+        'return to login without an Auth session does not request sign-out');
     }
   } else if (phase === 'google-email-fallback') {
     const link = await step('a.registration-primary[href="#login?verify=mailbox"]');
@@ -313,6 +343,7 @@ try {
     location.hash = '#auth-link?type=recovery&token_hash=' + hash;
     submit(await step('[data-registration-form=link]'));
     const reset = await step('[data-registration-form=reset]');
+    assertAuthHeading();
     reset.elements.password.value = reset.elements['confirm-password'].value = 'Password QA 999#';
     await new Promise(resolve => setTimeout(resolve, 30));
     submit(reset);
@@ -350,6 +381,7 @@ try {
       submit(await step('[data-registration-form=link]'));
     }
     const details = await step('[data-registration-form=details]');
+    assertAuthHeading();
     assert(root.querySelector('#registration-verified-email').readOnly && root.querySelector('#registration-verified-email').value === 'ready@example.test', 'verified email');
     assert(root.querySelector('[aria-current=step]').textContent.includes('Details'), 'step indicator');
     const consentLinks = [...root.querySelectorAll('.registration-terms a')];

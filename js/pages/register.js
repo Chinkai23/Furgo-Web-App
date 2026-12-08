@@ -138,6 +138,6 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
     intro: screen === 'loading' ? '<p>One moment…</p>' : '<p>Try again later or sign in to your existing account.</p>',
     content: screen === 'loading' ? '' : state.stage === 'blocked' || state.stage === 'unverified'
       ? '<button type="button" class="button registration-secondary" data-registration-action="sign-out">Sign out</button>'
-      : '<a class="button registration-secondary" href="#login">Back to Log In</a>',
+      : '<button type="button" class="button registration-secondary" data-registration-action="return-login">Back to Log In</button>',
   });
 }

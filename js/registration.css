@@ -27,6 +27,7 @@
   font: 700 clamp(26px, 6vw, 34px)/1.16 'Avenir Next', Avenir, Arial, sans-serif;
   letter-spacing: -.035em;
 }
+.registration-card h1[tabindex="-1"]:focus { outline: none; }
 .registration-intro p { margin: 0 auto 20px; color: #645349; overflow-wrap: anywhere; }
 .registration-intro strong { color: #291b13; }
 .registration-progress {

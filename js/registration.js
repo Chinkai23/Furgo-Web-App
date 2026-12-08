@@ -435,6 +435,16 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
     void run(event.currentTarget, startGoogle);
   });
   panel.querySelectorAll('[data-registration-action]').forEach((button) => button.addEventListener('click', () => {
+    if (button.dataset.registrationAction === 'return-login') {
+      void run(button, async () => {
+        if (userId && state?.stage !== 'complete') {
+          await onSignOut();
+          await onSession({ forceRoute: false });
+        }
+        navigate('#login');
+      });
+      return;
+    }
     if (button.dataset.registrationAction === 'sign-out') {
       void run(button, async () => {
         await onSignOut();
