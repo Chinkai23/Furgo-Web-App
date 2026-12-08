@@ -19,7 +19,27 @@ function readArray(key) {
 
 function normalizeEmail(value) { return String(value || '').trim().toLowerCase(); }
 function normalizePhone(value) { return String(value || '').replace(/\D/g, ''); }
+let directorySearch = '';
+let directoryStatus = 'all';
+
+function searchablePhone(value) {
+  const digits = normalizePhone(value);
+  return digits.startsWith('60') && (!digits[2] || digits[2] === '1') ? `0${digits.slice(2)}` : digits;
+}
+
+export function filterCustomerDirectory(customers, search = '', status = 'all') {
+  const term = String(search).trim().toLowerCase();
+  const phoneTerm = /^[+\d\s().-]+$/.test(term) ? searchablePhone(term) : '';
+  return customers.filter((customer) => {
+    if (status === 'active' && customer.status !== 'Active') return false;
+    if (status === 'inactive' && !['Blacklisted', 'Restricted'].includes(customer.status)) return false;
+    return !term || String(customer.name || '').toLowerCase().includes(term)
+      || normalizeEmail(customer.email).includes(term)
+      || Boolean(phoneTerm && searchablePhone(customer.phone).includes(phoneTerm));
+  });
+}
 function customerId(profile) {
+  if (profile.authUserId) return `auth-${profile.authUserId}`;
   const phone = normalizePhone(profile.phone);
   const email = normalizeEmail(profile.email);
   return phone ? `phone-${phone}` : `email-${encodeURIComponent(email)}`;
@@ -29,27 +49,30 @@ function customerId(profile) {
 export function getCustomerRecordId(profile) { return customerId(profile); }
 
 function identityMatches(first, second) {
-  const firstPhone = normalizePhone(first.phone);
-  const secondPhone = normalizePhone(second.phone);
-  const firstEmail = normalizeEmail(first.email);
-  const secondEmail = normalizeEmail(second.email);
-  return Boolean((firstPhone && secondPhone && firstPhone === secondPhone) || (firstEmail && secondEmail && firstEmail === secondEmail));
+  const firstUserId = first.authUserId || '';
+  const secondUserId = second.authUserId || second.id || '';
+  if (firstUserId || secondUserId) return Boolean(firstUserId && secondUserId && firstUserId === secondUserId);
+  return Boolean(first.id && second.id && first.id === second.id);
 }
 
 // Saves a customer record while retaining the Admin-managed account status.
 export function saveCustomerRecord(profile) {
   if (!profile || profile.role === 'admin' || (!profile.email && !profile.phone)) return null;
+  const account = { ...profile, authUserId: profile.authUserId || profile.id || '' };
   const customers = readArray(customerRecordsKey);
-  let customer = customers.find((item) => identityMatches(item, profile));
+  let customer = customers.find((item) => identityMatches(item, account));
   let changed = false;
   if (!customer) {
-    customer = { id: customerId(profile), status: 'Active', createdAt: new Date().toISOString() };
+    customer = { id: customerId(account), authUserId: account.authUserId, status: 'Active', createdAt: new Date().toISOString() };
     customers.push(customer);
     changed = true;
   }
   const updatedFields = {
+    id: customerId(account),
+    authUserId: account.authUserId,
+    emailAuthority: account.authUserId ? 'auth' : '',
     name: String(profile.name || customer.name || 'Pet Parent').trim(),
-    email: String(profile.email || customer.email || '').trim(),
+    email: account.authUserId ? String(profile.email || '').trim() : String(profile.email || customer.email || '').trim(),
     phone: String(profile.phone || customer.phone || '').trim(),
     authChannel: profile.authChannel || customer.authChannel || '',
   };
@@ -72,23 +95,26 @@ export function getCustomerAccountStatus(profile) {
 
 function collectCustomerData() {
   const customerMap = new Map();
-  const aliases = new Map();
   const register = (profile) => {
     if (!profile || (!profile.email && !profile.phone)) return null;
-    const existing = [normalizePhone(profile.phone), normalizeEmail(profile.email)].filter(Boolean).map((alias) => aliases.get(alias)).find(Boolean);
-    const customer = existing || { id: profile.id || customerId(profile), name: 'Pet Parent', email: '', phone: '', status: 'Active', createdAt: '' };
+    const id = profile.authUserId ? customerId(profile) : profile.id || customerId(profile);
+    const customer = customerMap.get(id) || { id, name: 'Pet Parent', email: '', phone: '', status: 'Active', createdAt: '' };
+    const useAccountEmail = profile.emailAuthority === 'auth'
+      || profile.emailAuthority === 'profile' && customer.emailAuthority !== 'auth';
     Object.assign(customer, {
       name: profile.name || customer.name,
-      email: profile.email || customer.email,
+      email: profile.authUserId
+        ? useAccountEmail ? profile.email || '' : customer.emailAuthority ? customer.email : ''
+        : profile.email || customer.email,
       phone: profile.phone || customer.phone,
       authUserId: profile.authUserId || customer.authUserId,
+      emailAuthority: useAccountEmail ? profile.emailAuthority : customer.emailAuthority,
       statusVersion: profile.statusVersion || customer.statusVersion,
       status: profile.status || customer.status || 'Active',
       createdAt: profile.createdAt || customer.createdAt,
       authChannel: profile.authChannel || customer.authChannel,
     });
     customerMap.set(customer.id, customer);
-    for (const alias of [normalizePhone(customer.phone), normalizeEmail(customer.email)].filter(Boolean)) aliases.set(alias, customer);
     return customer;
   };
 
@@ -105,7 +131,9 @@ function collectCustomerData() {
       const email = order.customerEmail || order.email || '';
       const phone = order.customerPhone || order.phone || order.deliveryPhone || '';
       if (!email && !phone) continue;
-      const customer = register({ name: order.customerName || order.name, email, phone });
+      const ownerId = order.userId || order._cloudOwnerId || '';
+      const customer = ownerId && customerMap.get(`auth-${ownerId}`)
+        || register({ id: `historical-${source.service}-${order.id || orders.length}`, name: order.customerName || order.name, email, phone });
       if (!customer) continue;
       const amount = Number(order.total ?? order.packagePrice ?? order.amount ?? 0) || 0;
       const serviceId = source.service === 'Marketplace' ? 'marketplace' : source.service === 'Grooming' ? 'grooming' : source.service === 'Pet Hotel' ? 'hotel' : 'daycare';
@@ -118,10 +146,9 @@ function collectCustomerData() {
 
   const pets = readArray(adminCustomerPetProfilesKey);
   const customers = [...customerMap.values()].map((customer) => {
-    const matchedPets = pets.filter((pet) => pet.ownerUserId === customer.authUserId
-      || pet.ownerId === customer.id
-      || (pet.ownerEmail && normalizeEmail(pet.ownerEmail) === normalizeEmail(customer.email))
-      || (pet.ownerPhone && normalizePhone(pet.ownerPhone) === normalizePhone(customer.phone)));
+    const matchedPets = pets.filter((pet) => customer.authUserId
+      ? pet.ownerUserId === customer.authUserId
+      : !pet.ownerUserId && pet.ownerId === customer.id);
     const customerOrders = customer.orders || [];
     const serviceSummary = ['Marketplace', 'Grooming', 'Pet Hotel', 'Pet Daycare'].map((service) => {
       const serviceOrders = customerOrders.filter((order) => order.service === service);
@@ -134,6 +161,10 @@ function collectCustomerData() {
 }
 
 function money(value) { return `MYR ${Number(value || 0).toFixed(2)}`; }
+
+function customerDirectoryRows(customers) {
+  return customers.map((customer) => `<a class="admin-customer-directory-row" href="#admin-customers?id=${encodeURIComponent(customer.id)}"><span class="admin-customer-avatar">${escapeHTML((customer.name || 'P').trim().slice(0, 1).toUpperCase())}</span><span class="admin-customer-directory-copy"><strong>${escapeHTML(customer.name || 'Pet Parent')}</strong><small>${escapeHTML(customer.phone || customer.email || 'Contact details not provided')}</small></span><span class="admin-customer-directory-meta"><b class="admin-customer-status-badge status-${String(customer.status).toLowerCase()}">${escapeHTML(customer.status)}</b><small>${customer.pets.length} pets · ${customer.orders.length} orders</small></span><span aria-hidden="true">›</span></a>`).join('') || '<p class="admin-market-empty">No customers match the current search and status.</p>';
+}
 
 function customerDetail(customer) {
   const serviceRows = customer.serviceSummary.map((summary) => `<article class="admin-customer-analytics-card"><span>${escapeHTML(summary.service)}</span><strong>${summary.count} ${summary.count === 1 ? 'order' : 'orders'}</strong><small>${money(summary.spend)} total</small></article>`).join('');
@@ -152,13 +183,23 @@ export function adminCustomersPage(routeParams = new URLSearchParams()) {
   const customers = collectCustomerData();
   const selectedId = routeParams.get('id');
   const selected = customers.find((customer) => customer.id === selectedId);
-  const body = selected ? customerDetail(selected) : `<header class="admin-market-heading"><a href="#admin" aria-label="Back to Admin Dashboard">‹</a><div><span>Customer management</span><h1>Customers</h1></div></header><section class="admin-market-stats"><article><span>Customer accounts</span><strong>${customers.length}</strong></article><article><span>Active</span><strong>${customers.filter((customer) => customer.status === 'Active').length}</strong></article><article><span>Restricted / blacklisted</span><strong>${customers.filter((customer) => customer.status !== 'Active').length}</strong></article></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Customer directory</span><h2>Customer Profiles</h2></div><p>Open a customer to review account details, pet profiles, care remarks, and service activity.</p></div><div class="admin-customer-directory">${customers.map((customer) => `<a class="admin-customer-directory-row" href="#admin-customers?id=${encodeURIComponent(customer.id)}"><span class="admin-customer-avatar">${escapeHTML((customer.name || 'P').trim().slice(0, 1).toUpperCase())}</span><span class="admin-customer-directory-copy"><strong>${escapeHTML(customer.name || 'Pet Parent')}</strong><small>${escapeHTML(customer.phone || customer.email || 'Contact details not provided')}</small></span><span class="admin-customer-directory-meta"><b class="admin-customer-status-badge status-${String(customer.status).toLowerCase()}">${escapeHTML(customer.status)}</b><small>${customer.pets.length} pets · ${customer.orders.length} orders</small></span><span aria-hidden="true">›</span></a>`).join('') || '<p class="admin-market-empty">Customer profiles will appear after customers register or place an order in this browser prototype.</p>'}</div></section>`;
+  const body = selected ? customerDetail(selected) : `<header class="admin-market-heading"><a href="#admin" aria-label="Back to Admin Dashboard">‹</a><div><span>Customer management</span><h1>Customers</h1></div></header><section class="admin-market-stats"><article><span>Customer accounts</span><strong>${customers.length}</strong></article><article><span>Active</span><strong>${customers.filter((customer) => customer.status === 'Active').length}</strong></article><article><span>Restricted / blacklisted</span><strong>${customers.filter((customer) => customer.status !== 'Active').length}</strong></article></section><section class="admin-market-panel"><div class="admin-market-panel-heading"><div><span>Customer directory</span><h2>Customer Profiles</h2></div><p>Open a customer to review account details, pet profiles, care remarks, and service activity.</p></div><div class="admin-customer-directory-controls"><label class="admin-customer-directory-search"><span class="sr-only">Search customers</span><input type="search" data-customer-directory-search placeholder="Search by name, email or phone..." aria-label="Search customers" value="${escapeHTML(directorySearch)}" /></label><label class="admin-customer-directory-filter"><span class="sr-only">Customer status</span><select data-customer-directory-status aria-label="Customer status"><option value="all" ${directoryStatus === 'all' ? 'selected' : ''}>All Status</option><option value="active" ${directoryStatus === 'active' ? 'selected' : ''}>Active</option><option value="inactive" ${directoryStatus === 'inactive' ? 'selected' : ''}>Inactive</option></select></label></div><div class="admin-customer-directory" data-customer-directory>${customerDirectoryRows(filterCustomerDirectory(customers, directorySearch, directoryStatus))}</div></section>`;
   const searchInsights = `<section class="admin-search-analytics" data-admin-search-analytics aria-labelledby="admin-search-title"><div class="admin-search-analytics-heading"><div><span>Customer demand</span><h2 id="admin-search-title">Search Insights</h2><p>Search volume, no-result demand, and the services or products customers select.</p></div><label>Period<select data-search-analytics-period><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select></label></div><div class="admin-search-analytics-content" data-search-analytics-content role="status" aria-live="polite">Loading search insights…</div></section>`;
   return `<main class="admin-portal-page admin-customers-page"><header class="admin-portal-header"><a class="admin-portal-brand" href="#admin"><img src="Image/Icon/Logo.png" alt="Furgo" /><span>Admin Portal</span></a><div class="admin-portal-account"><a href="#admin">Dashboard</a><a class="admin-customer-portal-link" href="#home?portal=customer">Open Customer Portal</a></div></header>${body}${searchInsights}</main>`;
 }
 
 // Saves Admin-managed customer status and pet care remarks.
 export function setupAdminCustomers() {
+  const directory = document.querySelector('[data-customer-directory]');
+  const searchInput = document.querySelector('[data-customer-directory-search]');
+  const statusFilter = document.querySelector('[data-customer-directory-status]');
+  const refreshDirectory = () => {
+    if (!directory) return;
+    directory.innerHTML = customerDirectoryRows(filterCustomerDirectory(collectCustomerData(), directorySearch, directoryStatus));
+  };
+  searchInput?.addEventListener('input', () => { directorySearch = searchInput.value; refreshDirectory(); });
+  statusFilter?.addEventListener('change', () => { directoryStatus = statusFilter.value; refreshDirectory(); });
+
   const statusPageCurrent = captureCloudSession();
   const statusPageActor = currentCloudUserId();
   document.querySelector('[data-save-customer-status]')?.addEventListener('click', async (event) => {

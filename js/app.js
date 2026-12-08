@@ -167,12 +167,7 @@ async function loadCloudPetProfiles(userId) {
     (Array.isArray(currentUserPets) ? currentUserPets : []).forEach((pet) => petsById.set(String(pet.id), pet));
     cachedPets = [...petsById.values()];
   } catch { cachedPets = []; }
-  const profile = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}');
-  const email = String(profile.email || '').toLowerCase();
-  const phone = String(profile.phone || '').replace(/[\s-]/g, '');
-  const ownedPets = cachedPets.filter((pet) =>
-    (email && String(pet.ownerEmail || '').toLowerCase() === email)
-    || (phone && String(pet.ownerPhone || '').replace(/[\s-]/g, '') === phone));
+  const ownedPets = cachedPets.filter((pet) => pet.ownerUserId === userId);
   const backupKey = `furgo-demo-pet-profiles-backup-${userId}`;
   if (ownedPets.length && !localStorage.getItem(backupKey)) localStorage.setItem(backupKey, JSON.stringify(ownedPets));
   // Browser-only profiles remain in the backup for an explicit recovery flow.
@@ -301,12 +296,12 @@ async function loadCloudAdminCustomers() {
   const customerByUser = new Map();
   const customers = (profiles || []).filter((profile) => !adminUserIds.has(profile.id)).map((profile) => {
     const phone = profile.phone_e164?.startsWith('+60') ? `0${profile.phone_e164.slice(3)}` : profile.phone_e164 || '';
-    const localId = getCustomerRecordId({ phone, email: profile.email });
+    const localId = getCustomerRecordId({ authUserId: profile.id, phone, email: profile.email });
     const control = controlByUser.get(profile.id);
     const existingStatus = String(control?.status || 'active');
     const status = existingStatus === 'blacklisted' ? 'Blacklisted' : existingStatus === 'restricted' ? 'Restricted' : 'Active';
     const customer = {
-      id: localId, authUserId: profile.id, name: profile.display_name || 'Pet Parent', email: profile.email || '',
+      id: localId, authUserId: profile.id, name: profile.display_name || 'Pet Parent', email: profile.email || '', emailAuthority: 'profile',
       phone, status, authChannel: 'Supabase Auth', createdAt: profile.created_at || '',
       adminNote: control?.admin_note || '', statusVersion: control?.status_version || '',
     };
@@ -385,7 +380,8 @@ async function loadSupabaseIdentity(user) {
   if (marketplaceCheckoutOwner() !== user.id) stopCloudAppData();
   activeSupabaseUserId = user.id;
   const identityCurrent = captureCloudSession();
-  const [{ data: roleRows, error: roleError }, { data: profile, error: profileError }, { data: account, error: accountError }, portalAccessResult, supplierAccessResult, sellerAccessResult] = await Promise.all([
+  const [{ data: authData, error: authError }, { data: roleRows, error: roleError }, { data: profile, error: profileError }, { data: account, error: accountError }, portalAccessResult, supplierAccessResult, sellerAccessResult] = await Promise.all([
+    supabase.auth.getUser(),
     supabase.from('user_roles').select('role').eq('user_id', user.id),
     supabase.from('profiles').select('display_name,email,phone_e164').eq('id', user.id).maybeSingle(),
     supabase.from('account_controls').select('status').eq('user_id', user.id).maybeSingle(),
@@ -394,6 +390,7 @@ async function loadSupabaseIdentity(user) {
     supabase.rpc('seller_portal_has_access'),
   ]);
   if (!identityCurrent() || activeSupabaseUserId !== user.id) throw new Error('The sign-in session changed.');
+  if (authError || authData?.user?.id !== user.id) throw authError || new Error('The sign-in session changed.');
   if (roleError) throw roleError;
   if (profileError) throw profileError;
   if (accountError) throw accountError;
@@ -413,7 +410,7 @@ async function loadSupabaseIdentity(user) {
   const snapshot = {
     id: user.id,
     name: profile?.display_name || user.user_metadata?.display_name || 'Pet Parent',
-    email: profile?.email || user.email || user.user_metadata?.email || '',
+    email: authData.user.email || '',
     phone: /^\+?60/.test(phone) ? phone.replace(/^\+?60/, '0') : phone,
     role,
     outletId: portalAccessResult.data?.outlet_id || '',
@@ -7104,6 +7101,7 @@ function wireForms() {
     const updatedName = profileForm.querySelector('[name="name"]').value.trim();
     const { data: authData } = await supabase.auth.getUser();
     if (authData.user) {
+      profile.email = authData.user.email || '';
       const { error } = await supabase.from('profiles').update({ display_name: updatedName }).eq('id', authData.user.id);
       if (error) {
         message.textContent = `Could not update your name: ${friendlyAuthError(error)}`;

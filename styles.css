@@ -2826,6 +2826,10 @@ body.market-option-sheet-open { overflow: hidden; }
 .admin-footer-scan-dialog [data-close-admin-scan] { width: 36px; height: 36px; border: 0; border-radius: 50%; color: var(--ink); background: #f5e8dd; font-size: 24px; cursor: pointer; }
 .admin-footer-scan-dialog video { width: 100%; max-height: 54vh; aspect-ratio: 4 / 3; border-radius: 15px; background: #201e1d; object-fit: cover; }
 .admin-footer-scan-dialog p { margin: 13px 0 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.admin-customer-directory-controls { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 190px); gap: 10px; margin-bottom: 12px; }
+.admin-customer-directory-controls label { min-width: 0; }
+.admin-customer-directory-controls input, .admin-customer-directory-controls select { width: 100%; min-height: 42px; padding: 0 12px; border: 1px solid #ebdcd0; border-radius: 11px; color: var(--ink); background: #fff; font: inherit; }
+.admin-customer-directory-controls input:focus-visible, .admin-customer-directory-controls select:focus-visible { outline: 2px solid var(--orange-dark); outline-offset: 2px; }
 .admin-customer-directory { display: grid; }
 .admin-customer-directory-row { min-width: 0; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto 18px; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid #f1e7df; color: var(--ink); }
 .admin-customer-directory-row:last-child { border-bottom: 0; }
@@ -2834,6 +2838,7 @@ body.market-option-sheet-open { overflow: hidden; }
 .admin-customer-directory-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
 .admin-customer-directory-copy small, .admin-customer-directory-meta small { color: var(--muted); font-size: 11px; }
 .admin-customer-directory-meta { justify-items: end; }
+@media (max-width: 560px) { .admin-customer-directory-controls { grid-template-columns: minmax(0, 1fr); } }
 .admin-customer-status-badge { padding: 4px 8px; border-radius: 999px; color: #23623a; background: #e8f6ec; font-size: 10px; }
 .admin-customer-status-badge.status-blacklisted { color: #9d3131; background: #fde8e7; }
 .admin-customer-status-badge.status-restricted { color: #8a5600; background: #fff1cf; }

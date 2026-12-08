@@ -25,7 +25,7 @@ export const mock = { session: returning ? { user } : null, calls: [],
 const settings = { enabled: !['paused','google-paused','google-email-fallback','portal'].includes(phase), policyPublished: true, termsEffectiveDate: '2020-01-01', termsUpdatedDate: '2020-01-01', privacyEffectiveDate: '2020-01-01', privacyUpdatedDate: '2020-01-01', termsVersion: '1.0', privacyPolicyVersion: '1.0', captchaSiteKey: '1x00000000000000000000AA' };
 function query(table) {
   let result = { data: [] };
-  if (table === 'profiles') result = { data: { display_name: 'Furgo QA', email: user.email, phone_e164: mock.phone } };
+  if (table === 'profiles') result = { data: { display_name: 'Furgo QA', email: phase === 'portal' ? 'stale@example.test' : user.email, phone_e164: mock.phone } };
   if (table === 'user_roles' && lists[portal]) result = { data: [{ role: lists[portal] }] };
   if (table === 'account_controls') result = { data: { status: 'active' } };
   if (table === 'portal_access' && ['manager','director','executive'].includes(portal)) result = { data: { level: portal } };
@@ -306,6 +306,8 @@ try {
     }
     assert(location.hash === expectedHash, 'portal login route ' + location.hash);
     assert(mock.calls.some(call => call[0] === 'login' && call[1].options.captchaToken === 'captcha-fixture'), 'portal CAPTCHA');
+    assert(JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').email === mock.session.user.email,
+      'all portal account snapshots prefer current Auth email over stale profile email');
     if (mock.portal === 'customer') {
       location.hash = '#change-password';
       const change = await step('[data-change-password-form]');
