@@ -1,6 +1,6 @@
 import { escapeHTML } from '../shared.js';
 import { formatPetDate, localPetDate } from './pet-care-data.js';
-import { vaccinationDateParts, vaccinationDateValue, vaccinationDaysInMonth } from '../pet-vaccination-date.js';
+import { vaccinationDateParts, vaccinationDateValue, vaccinationDaysInMonth, vaccinationYearChoices } from '../pet-vaccination-date.js';
 import { createPetReminderInboxNotification, showPortalBrowserNotification } from '../portal-notifications.js';
 
 const careTypes = [
@@ -48,9 +48,12 @@ export async function scanHealthRecordReminders(supabase, petIds) {
     if (!delivered) await showPortalBrowserNotification('pet_reminder', 'Health Record Reminder', message, { tag: key });
   }
 }
-function dateFields(prefix, value = '') {
-  const selected = vaccinationDateParts(value);
-  return `<div class="pet-health-date-row" data-health-date="${prefix}"><select name="${prefix}Day" aria-label="${prefix} day"><option value="">Day</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}" ${selected.day === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select><select name="${prefix}Month" aria-label="${prefix} month"><option value="">Month</option>${months.map((month, i) => `<option value="${i + 1}" ${selected.month === i + 1 ? 'selected' : ''}>${month}</option>`).join('')}</select><select name="${prefix}Year" aria-label="${prefix} year"><option value="">Year</option>${Array.from({ length: 9999 }, (_, i) => `<option value="${i + 1}" ${selected.year === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select></div>`;
+function yearOptions(prefix, selectedYear = new Date().getFullYear()) {
+  return vaccinationYearChoices(30, prefix === 'completed' ? 0 : 30, selectedYear)
+    .map(year => `<option value="${year}" ${year === selectedYear ? 'selected' : ''}>${year}</option>`).join('');
+}
+function dateFields(prefix) {
+  return `<div class="pet-health-date-row" data-health-date="${prefix}"><select name="${prefix}Day" aria-label="${prefix} day"><option value="">Day</option>${Array.from({ length: 31 }, (_, i) => `<option value="${i + 1}">${i + 1}</option>`).join('')}</select><select name="${prefix}Month" aria-label="${prefix} month"><option value="">Month</option>${months.map((month, i) => `<option value="${i + 1}">${month}</option>`).join('')}</select><select name="${prefix}Year" aria-label="${prefix} year">${yearOptions(prefix)}</select></div>`;
 }
 export function healthRecordsMarkup() {
   return `<div class="pet-health-records" data-health-records>
@@ -71,7 +74,10 @@ export function setupPetHealthRecords(supabase, petId) {
   const form = root.querySelector('[data-health-form]');
   let ownerId = '', records = [], editing = null, removedPaths = new Set();
   const feedback = message => { root.querySelector('[data-health-feedback]').textContent = message; };
-  const selectedDate = prefix => vaccinationDateValue(form.elements[`${prefix}Day`].value, form.elements[`${prefix}Month`].value, form.elements[`${prefix}Year`].value);
+  const selectedDate = prefix => {
+    const day = form.elements[`${prefix}Day`].value, month = form.elements[`${prefix}Month`].value;
+    return !day && !month ? '' : vaccinationDateValue(day, month, form.elements[`${prefix}Year`].value);
+  };
   const refreshDays = prefix => {
     const day = form.elements[`${prefix}Day`], month = form.elements[`${prefix}Month`], year = form.elements[`${prefix}Year`];
     const maximum = vaccinationDaysInMonth(month.value, year.value);
@@ -120,7 +126,10 @@ export function setupPetHealthRecords(supabase, petId) {
     for (const [field, value] of [['careType',record?.care_type],['careName',record?.care_name],['productName',record?.product_name],['clinic',record?.clinic],['notes',record?.notes]]) form.elements[field].value = value || '';
     for (const [prefix, value] of [['completed',record?.completed_on],['due',record?.next_due_on]]) {
       const parts = vaccinationDateParts(value);
+      const year = parts.year || new Date().getFullYear();
+      form.elements[`${prefix}Year`].innerHTML = yearOptions(prefix, year);
       for (const part of ['Day','Month','Year']) form.elements[`${prefix}${part}`].value = parts[part.toLowerCase()] || '';
+      form.elements[`${prefix}Year`].value = String(year);
       refreshDays(prefix);
     }
     for (const box of form.querySelectorAll('[name="reminderDays"]')) box.checked = (record?.reminder_days || []).includes(Number(box.value));
