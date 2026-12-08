@@ -1,4 +1,5 @@
 import { saveCloudVaccination } from './pet-vaccination-save.js';
+import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { vaccinationDateValue, vaccinationDaysInMonth } from './pet-vaccination-date.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
@@ -30,7 +31,7 @@ import { setupPortalNotifications } from './portal-notifications.js';
 import { loadMarketplaceCart, loadMarketplaceCartSelection, loadMarketplaceFavorites, loadMarketplaceOfferSettings, loadMarketplaceOrders, loadMarketplaceProducts, loadMarketplaceSubscriptionCart, loadMarketplaceSubscriptions, marketplaceCartKey, marketplaceCartLineKey, marketplaceCartSelectionKey, marketplaceCheckoutSelectionKey, marketplaceFavoritesKey, marketplaceLine, marketplaceOfferSettingsKey, marketplaceProductsKey, marketplaceSubscriptionCartKey, marketplaceSubscriptionsKey, marketplaceSubscriptionLine, safeMarketplaceImage } from './pages/marketplace-data.js';
 import { marketplaceSubscriptionsPage } from './pages/marketplace-subscriptions.js';
 import { petProfileEditPage } from './pages/pet-profile.js';
-import { petAvatarPage, petDataPage, petProfileAddCardPage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, setupPetCarePages } from './pages/pet-care-pages.js';
+import { disposePetProfileInteractions, petAvatarPage, petDataPage, petExercisePage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, setupPetCarePages } from './pages/pet-care-pages.js';
 import { loadPetReminders, localPetDate, savePetRecord, savePetReminders } from './pages/pet-care-data.js';
 import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumPromotions, normalizePromotionDestination, promotionStorageKey } from './pages/admin-promotions.js';
 import { adminPortalPage, setupAdminPortal } from './pages/admin.js';
@@ -602,7 +603,7 @@ function setupHomePetProfiles() {
     if (assistantLink) {
       const assistantImage = assistantLink.querySelector('.home-pet-art');
       if (assistantImage) assistantImage.src = petAvatarUrl(assistantPet);
-      assistantLink.href = assistantPet ? `#pet-profile?id=${encodeURIComponent(assistantPet.id)}&section=settings` : '#pet-profile?mode=add';
+      assistantLink.href = assistantPet ? `#pet-profile?id=${encodeURIComponent(assistantPet.id)}` : '#pet-profile?mode=add';
       assistantLink.setAttribute('aria-label', `Open ${assistantPet ? `${assistantPet.name}'s` : 'a pet'} profile. Double-click to switch Pet Assistant.`);
       assistantLink.dataset.assistantPetIds = JSON.stringify(selectedHomeAssistantPets(pets).map((pet) => String(pet.id)));
     }
@@ -836,7 +837,7 @@ function setupHomePetProfiles() {
         mascotClickTimer = null;
         const latestPets = loadPetProfiles();
         const currentPet = selectedHomeAssistantPet(latestPets);
-        if (currentPet) window.location.hash = `#pet-profile?id=${encodeURIComponent(currentPet.id)}&section=settings`;
+        if (currentPet) window.location.hash = `#pet-profile?id=${encodeURIComponent(currentPet.id)}`;
       }, 260);
     });
   }
@@ -1226,10 +1227,10 @@ function setupPetAvatarPage() {
   });
 }
 
-// Lets customers swipe across the current Pet Profile to visit the previous or next pet.
+// Connects the Edit Pet Profile confirmation to the existing owner and version checks.
 function setupPetProfileDelete() {
   const pageCurrent = captureCloudSession();
-  const page = document.querySelector('[data-pet-profile-page]');
+  const page = document.querySelector('[data-pet-profile-edit-page]');
   const trigger = page?.querySelector('[data-open-pet-profile-delete]');
   const dialog = page?.querySelector('[data-pet-profile-delete-dialog]');
   if (!page || !trigger || !dialog) return;
@@ -1264,190 +1265,7 @@ function setupPetProfileDelete() {
   });
 }
 
-function setupPetProfileSwipe() {
-  const page = document.querySelector('[data-pet-profile-page]');
-  if (!page) return;
-  const placeSwapArrows = () => {
-    if (!page.isConnected) {
-      window.removeEventListener('scroll', placeSwapArrows);
-      window.removeEventListener('resize', placeSwapArrows);
-      return;
-    }
-    const viewport = page.querySelector('[data-pet-profile-swipe-viewport]');
-    if (!viewport) return;
-    const bounds = viewport.getBoundingClientRect();
-    page.querySelectorAll('.pet-profile-swap-arrow').forEach((arrow) => {
-      if (arrow.classList.contains('is-previous')) {
-        arrow.style.left = `${Math.max(8, bounds.left + 10)}px`;
-        arrow.style.right = 'auto';
-      } else {
-        arrow.style.right = `${Math.max(8, window.innerWidth - bounds.right + 10)}px`;
-        arrow.style.left = 'auto';
-      }
-    });
-  };
-  placeSwapArrows();
-  window.addEventListener('scroll', placeSwapArrows, { passive: true });
-  window.addEventListener('resize', placeSwapArrows);
-  let startPoint = null;
-  let activeSwipe = null;
-  let isChangingPet = false;
-  const getTarget = (direction) => {
-    const pets = loadPetProfiles();
-    const routeParams = new URLSearchParams(window.location.hash.split('?')[1] || '');
-    if (routeParams.get('mode') === 'add-card') {
-      const previousPet = direction < 0 ? pets[pets.length - 1] : null;
-      return previousPet ? { destination: `#pet-profile?id=${encodeURIComponent(previousPet.id)}`, nextPet: previousPet } : null;
-    }
-    const currentId = routeParams.get('id');
-    const currentIndex = pets.findIndex((pet) => String(pet.id) === String(currentId));
-    if (currentIndex < 0) return null;
-    let destination = '';
-    let nextPet = null;
-    if (direction > 0) {
-      nextPet = pets[currentIndex + 1] || null;
-      destination = nextPet
-        ? `#pet-profile?id=${encodeURIComponent(nextPet.id)}`
-        : '#pet-profile?mode=add-card';
-    } else if (currentIndex > 0) {
-      nextPet = pets[currentIndex - 1];
-      destination = `#pet-profile?id=${encodeURIComponent(nextPet.id)}`;
-    }
-    return destination ? { destination, nextPet } : null;
-  };
-  const prepareSwipe = (direction) => {
-    const target = getTarget(direction);
-    if (!target) return null;
-    const viewport = page.querySelector('[data-pet-profile-swipe-viewport]');
-    const track = viewport?.querySelector('[data-pet-profile-swipe-track]');
-    const currentPanel = page.querySelector('[data-pet-profile-transition-content]');
-    if (!viewport || !track || !currentPanel) return null;
-
-    let nextPanel;
-    if (target.nextPet) {
-      const template = document.createElement('template');
-      template.innerHTML = petProfileOverviewPage(target.nextPet.id);
-      nextPanel = template.content.querySelector('[data-pet-profile-transition-content]');
-      if (!nextPanel) return null;
-    } else {
-      const template = document.createElement('template');
-      template.innerHTML = petProfileAddCardPage();
-      nextPanel = template.content.querySelector('[data-pet-profile-transition-content]');
-      if (!nextPanel) return null;
-    }
-    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 16;
-    const width = viewport.getBoundingClientRect().width || page.clientWidth;
-    const travel = width + gap;
-    track.style.width = `calc(200% + ${gap}px)`;
-    track.style.gap = `${gap}px`;
-    currentPanel.style.flex = `0 0 calc(50% - ${gap / 2}px)`;
-    currentPanel.style.minWidth = '0';
-    nextPanel.style.flex = `0 0 calc(50% - ${gap / 2}px)`;
-    nextPanel.style.minWidth = '0';
-    if (direction > 0) track.append(nextPanel);
-    else track.prepend(nextPanel);
-    nextPanel.querySelectorAll('.pet-profile-swap-arrow').forEach((arrow) => { arrow.style.visibility = 'hidden'; });
-    const startX = direction > 0 ? 0 : -travel;
-    track.style.transition = 'none';
-    track.style.transform = `translateX(${startX}px)`;
-    track.getBoundingClientRect();
-    return { direction, destination: target.destination, viewport, track, currentPanel, nextPanel, width, travel, startX, deltaX: 0 };
-  };
-  const resetSwipe = (swipe) => {
-    if (!swipe) return;
-    swipe.nextPanel.remove();
-    swipe.track.style.width = '';
-    swipe.track.style.gap = '';
-    swipe.track.style.transform = '';
-    swipe.track.style.transition = '';
-    swipe.currentPanel.style.flex = '';
-    swipe.currentPanel.style.minWidth = '';
-    swipe.viewport.style.pointerEvents = '';
-  };
-  const animateTrack = (swipe, endX, onFinish) => {
-    const endTransform = `translateX(${endX}px)`;
-    if (typeof swipe.track.animate === 'function') {
-      const animation = swipe.track.animate(
-        [{ transform: swipe.track.style.transform }, { transform: endTransform }],
-        { duration: 220, easing: 'cubic-bezier(.22,.72,.24,1)', fill: 'forwards' },
-      );
-      animation.onfinish = onFinish;
-    } else {
-      swipe.track.style.transition = 'transform 220ms cubic-bezier(.22,.72,.24,1)';
-      swipe.track.style.transform = endTransform;
-      window.setTimeout(onFinish, 240);
-    }
-  };
-  const movePet = (direction) => {
-    if (isChangingPet) return;
-    const swipe = prepareSwipe(direction);
-    if (!swipe) return;
-    isChangingPet = true;
-    swipe.viewport.style.pointerEvents = 'none';
-    const endX = direction > 0 ? -swipe.travel : 0;
-    const finish = () => { window.location.hash = swipe.destination; };
-    animateTrack(swipe, endX, finish);
-  };
-  const finishFingerSwipe = (commit) => {
-    const swipe = activeSwipe;
-    activeSwipe = null;
-    if (!swipe) return;
-    const endX = commit ? (swipe.direction > 0 ? -swipe.travel : 0) : swipe.startX;
-    if (commit) {
-      isChangingPet = true;
-      swipe.viewport.style.pointerEvents = 'none';
-      animateTrack(swipe, endX, () => { window.location.hash = swipe.destination; });
-    } else {
-      animateTrack(swipe, endX, () => resetSwipe(swipe));
-    }
-  };
-  page.addEventListener('click', (event) => {
-    const nextButton = event.target.closest('[data-pet-profile-next]');
-    const previousButton = event.target.closest('[data-pet-profile-previous]');
-    if (!nextButton && !previousButton) return;
-    event.preventDefault();
-    movePet(nextButton ? 1 : -1);
-  });
-  page.addEventListener('touchstart', (event) => {
-    if (isChangingPet || event.target.closest('.bottom-nav, dialog, input, textarea, select')) { startPoint = null; return; }
-    const touch = event.changedTouches[0];
-    startPoint = touch ? { x: touch.clientX, y: touch.clientY, time: performance.now() } : null;
-  }, { passive: true });
-  page.addEventListener('touchmove', (event) => {
-    if (!startPoint || isChangingPet) return;
-    const touch = event.changedTouches[0];
-    if (!touch) return;
-    const deltaX = touch.clientX - startPoint.x;
-    const deltaY = touch.clientY - startPoint.y;
-    if (!activeSwipe) {
-      if (Math.abs(deltaX) < 8 || Math.abs(deltaX) < Math.abs(deltaY) * 1.15) return;
-      activeSwipe = prepareSwipe(deltaX < 0 ? 1 : -1);
-      if (!activeSwipe) return;
-    }
-    event.preventDefault();
-    activeSwipe.deltaX = deltaX;
-    const boundedDelta = activeSwipe.direction > 0
-      ? Math.max(-activeSwipe.travel, Math.min(0, deltaX))
-      : Math.max(0, Math.min(activeSwipe.travel, deltaX));
-    activeSwipe.track.style.transform = `translateX(${activeSwipe.startX + boundedDelta}px)`;
-  }, { passive: false });
-  page.addEventListener('touchend', (event) => {
-    if (!startPoint) return;
-    const touch = event.changedTouches[0];
-    const deltaX = touch ? touch.clientX - startPoint.x : 0;
-    const elapsed = performance.now() - startPoint.time;
-    startPoint = null;
-    if (!activeSwipe) return;
-    if (event.cancelable) event.preventDefault();
-    const passedDistance = Math.abs(deltaX) >= activeSwipe.width * 0.22;
-    const quickFlick = elapsed < 220 && Math.abs(deltaX) >= 48;
-    finishFingerSwipe(passedDistance || quickFlick);
-  }, { passive: false });
-  page.addEventListener('touchcancel', () => {
-    startPoint = null;
-    if (activeSwipe) finishFingerSwipe(false);
-  }, { passive: true });
-}
+let pendingPetProfileSave;
 
 // Saves a new or edited Pet Profile and its removable remark chips in browser storage.
 function setupPetProfileForm() {
@@ -1460,6 +1278,10 @@ function setupPetProfileForm() {
   const breedListbox = form.querySelector('[data-breed-listbox]');
   const speciesInput = form.querySelector('[data-pet-species]');
   const feedback = form.querySelector('.form-feedback');
+  const submit = form.querySelector('.pet-save-profile');
+  const formRoute = window.location.hash;
+  let draftPetId;
+
   const profileDraft = loadPetProfiles().find((pet) => String(pet.id) === String(form.dataset.petId)) || {};
   const petReturnContext = new URLSearchParams(window.location.hash.split('?')[1] || '').get('from') || 'home';
   const petReturnTo = petReturnContext === 'pet-profile' && form.dataset.petId ? `#pet-profile?id=${encodeURIComponent(form.dataset.petId)}` : petReturnContext === 'profile' ? '#profile' : petReturnContext === 'grooming' ? '#grooming' : petReturnContext === 'hotel' ? '#hotel' : '#home';
@@ -1618,6 +1440,7 @@ function setupPetProfileForm() {
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (pendingPetProfileSave?.()) return;
     const current = captureCloudSession();
     const actor = currentCloudUserId();
     const saveWeightRecord = createPetCareSaver('furgo-demo-pet-records');
@@ -1636,59 +1459,78 @@ function setupPetProfileForm() {
       birthDateTypeChoice?.focus();
       return;
     }
-    const savedPets = loadPetProfiles();
-    const currentId = form.dataset.petId;
-    const existingPet = profileDraft;
-    const { data: authData } = await supabase.auth.getUser();
-    if (!pageCurrent() || !current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) { feedback.textContent = 'The sign-in session changed. Reload before saving.'; feedback.classList.add('visible'); return; }
-    const currentIdIsUuid = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(currentId || '');
-    const petId = currentId && (!authData.user || currentIdIsUuid) ? currentId : crypto.randomUUID();
-    const pet = {
-      ...existingPet,
-      id: petId,
-      ownerId: existingPet.ownerId || getCustomerRecordId(JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}')),
-      ownerEmail: existingPet.ownerEmail || JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').email || '',
-      ownerPhone: existingPet.ownerPhone || JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').phone || '',
-      name: form.elements.name.value.trim(),
-      species: speciesInput.value === 'Cat' ? 'Cat' : 'Dog',
-      breed: form.elements.breed.value.trim(),
-      sex: form.elements.sex.value,
-      birthDate: form.elements.birthDate.value,
-      birthDateType: selectedBirthDateType === 'adoption' ? 'adoption' : selectedBirthDateType === 'birthday' ? 'birthday' : '',
-      neutered: form.elements.neutered.value,
-      weight: form.elements.weight.value,
-      colour: existingPet.colour || '',
-      photo: existingPet.photo || '',
-      avatar: existingPet.avatar || '',
-      avatarPath: existingPet.avatarPath || '',
-      profilePictureMode,
-      photoPath: existingPet.photoPath || '',
-      vaccinationCards: existingPet.vaccinationCards || [],
-      vaccinationValidUntil: existingPet.vaccinationValidUntil || '',
-      remarks,
-    };
-    if (authData.user) {
-      try {
-        const savedPet = await saveCloudPet(pet, authData.user.id, { isNew: !existingPet.id });
-        if (!current()) throw new Error('The sign-in session changed. Reload to verify the profile.');
-        const updatedPets = existingPet.id ? savedPets.map((item) => item.id === currentId ? savedPet : item) : [...savedPets, savedPet];
+    pendingPetProfileSave = current;
+    submit.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    try {
+      const currentId = form.dataset.petId;
+      const existingPet = profileDraft;
+      const { data: authData } = await supabase.auth.getUser();
+      if (!form.isConnected || window.location.hash !== formRoute) return;
+      if (!pageCurrent() || !current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) { feedback.textContent = 'The sign-in session changed. Reload before saving.'; feedback.classList.add('visible'); return; }
+      const currentIdIsUuid = /^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(currentId || '');
+      const petId = currentId && (!authData.user || currentIdIsUuid) ? currentId : (draftPetId ||= crypto.randomUUID());
+      const pet = {
+        ...existingPet,
+        id: petId,
+        ownerId: existingPet.ownerId || getCustomerRecordId(JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}')),
+        ownerEmail: existingPet.ownerEmail || JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').email || '',
+        ownerPhone: existingPet.ownerPhone || JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').phone || '',
+        name: form.elements.name.value.trim(),
+        species: speciesInput.value === 'Cat' ? 'Cat' : 'Dog',
+        breed: form.elements.breed.value.trim(),
+        sex: form.elements.sex.value,
+        birthDate: form.elements.birthDate.value,
+        birthDateType: selectedBirthDateType === 'adoption' ? 'adoption' : selectedBirthDateType === 'birthday' ? 'birthday' : '',
+        neutered: form.elements.neutered.value,
+        weight: form.elements.weight.value,
+        colour: existingPet.colour || '',
+        photo: existingPet.photo || '',
+        avatar: existingPet.avatar || '',
+        avatarPath: existingPet.avatarPath || '',
+        profilePictureMode,
+        photoPath: existingPet.photoPath || '',
+        vaccinationCards: existingPet.vaccinationCards || [],
+        vaccinationValidUntil: existingPet.vaccinationValidUntil || '',
+        remarks,
+      };
+      if (authData.user) {
+        try {
+          const savedPet = await saveCloudPet(pet, authData.user.id, { isNew: !existingPet.id });
+          if (!current()) throw new Error('The sign-in session changed. Reload to verify the profile.');
+          const savedPets = loadPetProfiles();
+          const updatedPets = existingPet.id ? savedPets.map((item) => item.id === currentId ? savedPet : item)
+            : [...savedPets.filter((item) => item.id !== savedPet.id), savedPet];
+          localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(updatedPets));
+        } catch (error) {
+          feedback.textContent = `Could not save this pet profile: ${friendlyAuthError(error)}`;
+          feedback.classList.add('visible');
+          return;
+        }
+      } else {
+        const savedPets = loadPetProfiles();
+        const updatedPets = existingPet.id ? savedPets.map((item) => item.id === currentId ? pet : item) : [...savedPets, pet];
         localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(updatedPets));
-      } catch (error) {
-        feedback.textContent = `Could not save this pet profile: ${friendlyAuthError(error)}`;
-        feedback.classList.add('visible');
-        return;
       }
-    } else {
-      const updatedPets = existingPet.id ? savedPets.map((item) => item.id === currentId ? pet : item) : [...savedPets, pet];
-      localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(updatedPets));
+      const fromDeck = !existingPet.id && petReturnContext === 'pet-profile-deck';
+      const nextWeight = Number(pet.weight);
+      const previousWeight = Number(existingPet.weight);
+      if (Number.isFinite(nextWeight) && nextWeight > 0 && (!Number.isFinite(previousWeight) || nextWeight !== previousWeight)) {
+        try { await savePetRecord(petId, { date: localPetDate(), weightKg: String(nextWeight) }, saveWeightRecord); }
+        catch (error) {
+          const message = `Profile saved, but the weight record could not be saved: ${friendlyAuthError(error)}`;
+          if (!fromDeck) { feedback.textContent = message; feedback.classList.add('visible'); return; }
+          if (current()) reportSyncIssue(message);
+        }
+      }
+      if (form.isConnected && current() && window.location.hash === formRoute) {
+        window.location.hash = fromDeck || petReturnContext === 'pet-profile' ? `#pet-profile?id=${encodeURIComponent(petId)}` : petReturnTo;
+      }
+    } finally {
+      if (pendingPetProfileSave === current) pendingPetProfileSave = null;
+      submit.disabled = false;
+      form.removeAttribute('aria-busy');
     }
-    const nextWeight = Number(pet.weight);
-    const previousWeight = Number(existingPet.weight);
-    if (Number.isFinite(nextWeight) && nextWeight > 0 && (!Number.isFinite(previousWeight) || nextWeight !== previousWeight)) {
-      try { await savePetRecord(petId, { date: localPetDate(), weightKg: String(nextWeight) }, saveWeightRecord); }
-      catch (error) { feedback.textContent = `Profile saved, but the weight record could not be saved: ${friendlyAuthError(error)}`; feedback.classList.add('visible'); return; }
-    }
-    window.location.hash = petReturnContext === 'pet-profile' ? `#pet-profile?id=${encodeURIComponent(petId)}` : petReturnTo;
   });
 }
 
@@ -1698,6 +1540,7 @@ function setupPetVaccinationPage() {
   const form = document.querySelector('[data-pet-vaccination-form]');
   if (!form) return;
   const petId = form.dataset.petId;
+  setupPetHealthRecords(supabase, petId);
   const input = form.querySelector('[data-vaccination-upload]');
   const dayInput = form.elements.vaccinationDay;
   const monthInput = form.elements.vaccinationMonth;
@@ -7190,7 +7033,6 @@ function wireForms() {
   setupHomeShortcutLiveRefresh();
   setupPetOverviewMedia();
   setupPetAvatarPage();
-  setupPetProfileSwipe();
   setupPetProfileDelete();
   setupPetProfileForm();
   setupPetVaccinationPage();
@@ -7727,7 +7569,7 @@ async function render({ preserveScroll = false } = {}) {
     window.location.hash = '#login';
     return;
   }
-  const protectedPages = ['home', 'search', 'services', 'about', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'pet-profile', 'pet-profile-edit', 'pet-reminder', 'pet-vaccination', 'pet-record', 'pet-data', 'pet-avatar', 'pet-assistant', 'ai-nutritionist', 'address', 'payment-method', 'credit', 'tokens', 'marketplace', 'local-finder', 'local-finder-list', 'local-finder-search', 'local-finder-place', 'local-finder-favourites', 'product', 'seller', 'cart', 'checkout', 'orders', 'check-in', 'favourites', 'subscriptions', 'grooming', 'grooming-orders', 'hotel', 'daycare', 'seller-portal'];
+  const protectedPages = ['home', 'search', 'services', 'about', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'pet-profile', 'pet-profile-edit', 'pet-reminder', 'pet-vaccination', 'pet-record', 'pet-exercise', 'pet-data', 'pet-avatar', 'pet-assistant', 'ai-nutritionist', 'address', 'payment-method', 'credit', 'tokens', 'marketplace', 'local-finder', 'local-finder-list', 'local-finder-search', 'local-finder-place', 'local-finder-favourites', 'product', 'seller', 'cart', 'checkout', 'orders', 'check-in', 'favourites', 'subscriptions', 'grooming', 'grooming-orders', 'hotel', 'daycare', 'seller-portal'];
   const driverAllowedPages = ['driver', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'notification-settings', 'login'];
   if (hasDemoSession && sessionStorage.getItem('furgo-demo-user-role') === 'driver' && !isCustomerPortalView && !driverAllowedPages.includes(page)) {
     window.location.hash = '#driver';
@@ -7783,11 +7625,14 @@ async function render({ preserveScroll = false } = {}) {
     'grooming-orders': groomingOrdersPage,
     hotel: petHotelPage,
     daycare: petDaycarePage,
-    'pet-profile': () => routeParams.get('mode') === 'add-card' ? petProfileAddCardPage() : routeParams.get('mode') === 'add' || !routeParams.get('id') ? petProfileEditPage({ petId: '', mode: 'add', returnTo: routeParams.get('from') || 'home' }) : petProfileOverviewPage(routeParams.get('id')),
+    'pet-profile': () => routeParams.get('mode') === 'add'
+      ? petProfileEditPage({ mode: 'add', returnTo: routeParams.get('from') || 'home' })
+      : petProfileOverviewPage(routeParams.get('mode') === 'add-card' ? '' : routeParams.get('id') || ''),
     'pet-profile-edit': () => petProfileEditPage({ petId: routeParams.get('id') || '', returnTo: routeParams.get('from') || 'pet-profile' }),
     'pet-reminder': () => petReminderPage(routeParams.get('id') || ''),
     'pet-vaccination': () => petVaccinationPage(routeParams.get('id') || ''),
-    'pet-record': () => petRecordPage(routeParams.get('id') || ''),
+    'pet-record': () => (routeParams.get('section') === 'exercise' ? petExercisePage : petRecordPage)(routeParams.get('id') || ''),
+    'pet-exercise': () => petExercisePage(routeParams.get('id') || ''),
     'pet-data': () => petDataPage(routeParams.get('id') || ''),
     'pet-avatar': () => petAvatarPage(routeParams.get('id') || ''),
     'pet-assistant': () => petAssistantPage(routeParams.get('pet') || ''),
@@ -7859,7 +7704,8 @@ async function render({ preserveScroll = false } = {}) {
     'pet-avatar': 'This Pet Avatar — Furgo',
     'pet-reminder': 'Pet Reminder — Furgo',
     'pet-vaccination': 'Pet Health Records — Furgo',
-    'pet-record': 'Daily Care — Furgo',
+    'pet-record': routeParams.get('section') === 'exercise' ? 'Pet Exercise — Furgo' : 'Daily Care — Furgo',
+    'pet-exercise': 'Pet Exercise — Furgo',
     'pet-data': 'Pet Data — Furgo',
     'pet-assistant': 'Pet Assistant — Furgo',
     'ai-nutritionist': 'AI Nutritionist — Furgo',
@@ -7921,6 +7767,7 @@ async function render({ preserveScroll = false } = {}) {
   const renderPage = pageRenderers[page] || homePage;
   document.title = titles[page] || titles.home;
   stopPortalRecovery();
+  disposePetProfileInteractions();
   document.querySelector('#app').innerHTML = page === 'admin-marketplace-products'
     ? adminMarketplaceProductsPage(adminCatalogLoadMessage)
     : page === 'product' ? marketplaceProductPage(routeParams.get('id') || '', publicProduct) : renderPage();
@@ -7951,7 +7798,7 @@ async function render({ preserveScroll = false } = {}) {
   lastRenderedHash = requestedHash;
   window.scrollTo(0, shouldPreserveScroll ? previousScrollY : 0);
   if (page === 'pet-profile' && routeParams.get('section') === 'settings') {
-    window.requestAnimationFrame(() => document.querySelector('.pet-profile-page .pet-care-menu')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    window.requestAnimationFrame(() => document.querySelector('[data-pet-deck-active] [data-pet-feature-carousel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
   if (page === 'pet-profile-edit' && routeParams.get('section') === 'weight') {
     window.requestAnimationFrame(() => document.getElementById('pet-weight-field')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
@@ -7962,7 +7809,7 @@ async function render({ preserveScroll = false } = {}) {
     if (target) window.requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
   if (page === 'pet-record') {
-    const recordSectionIds = { intake: 'pet-record-intake', medicine: 'pet-record-medicine', exercise: 'pet-record-exercise' };
+    const recordSectionIds = { intake: 'pet-record-intake', medicine: 'pet-record-medicine' };
     const target = recordSectionIds[routeParams.get('section') || ''];
     if (target) window.requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
@@ -8032,7 +7879,7 @@ window.addEventListener('furgo-sync-status', (event) => {
   status.hidden = !event.detail;
 });
 window.addEventListener('furgo-cloud-reconciled', () => {
-  if (!document.querySelector('.supplier-portal-page, [data-seller-portal], dialog[open]')
+  if (!document.querySelector('.supplier-portal-page, [data-seller-portal], dialog[open], .pet-profile-deck.is-switching, [data-pet-profile-form][aria-busy="true"]')
       && !document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')) void render();
 });
 window.addEventListener('furgo-help-content-updated', () => {

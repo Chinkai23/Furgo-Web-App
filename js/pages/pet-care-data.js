@@ -14,6 +14,57 @@ export function localPetDate(date = new Date()) {
   return `${year}-${month}-${day}`;
 }
 
+const malaysiaDateFormat = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Asia/Kuala_Lumpur', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+
+export function malaysiaPetDate(date = new Date()) {
+  const parts = Object.fromEntries(malaysiaDateFormat.formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+}
+
+export function petWeightHistory(records, dateForTimestamp = localPetDate) {
+  const points = records.flatMap((record) => {
+    if (!record) return [];
+    if (Array.isArray(record.weightHistory) && record.weightHistory.length) {
+      const history = record.weightHistory.flatMap((entry) => {
+        const value = Number(entry?.value ?? entry?.weightKg ?? entry?.weight);
+        if (!Number.isFinite(value) || value <= 0) return [];
+        const timestamp = entry.changedAt || record.date;
+        // Older measurements without an offset keep their original calendar day.
+        const hasOffset = /(?:Z|[+-]\d{2}:?\d{2})$/i.test(entry.changedAt || '');
+        const changedAt = new Date(entry.changedAt);
+        let date = record.date;
+        if (entry.changedAt && Number.isFinite(changedAt.getTime())) date = hasOffset ? dateForTimestamp(changedAt) : localPetDate(changedAt);
+        return [{ date, timestamp, value }];
+      });
+      if (history.length) return history;
+    }
+    const value = Number(record.weightKg ?? record.weight);
+    return Number.isFinite(value) && value > 0 ? [{ date: record.date, value }] : [];
+  });
+  points.sort((a, b) => String(a.date || '').localeCompare(String(b.date || ''))
+    || Date.parse(a.timestamp || a.date) - Date.parse(b.timestamp || b.date));
+  const byDay = new Map();
+  points.forEach((point) => byDay.set(point.date || '', point));
+  return [...byDay.values()];
+}
+
+export function petExerciseMinutes(records, date = malaysiaPetDate()) {
+  const seconds = records.reduce((total, record) => {
+    const sessions = Array.isArray(record?.exerciseSessions) ? record.exerciseSessions : [];
+    return sessions.reduce((sum, session) => {
+      const duration = Number(session?.durationSeconds);
+      if (!Number.isFinite(duration) || duration <= 0) return sum;
+      const end = Date.parse(session.startedAt) + duration * 1000;
+      // Existing trackers save the session on the day it ends.
+      const day = Number.isFinite(new Date(end).getTime()) ? malaysiaPetDate(new Date(end)) : record.date;
+      return day === date ? sum + duration : sum;
+    }, total);
+  }, 0);
+  return Math.round(seconds / 60);
+}
+
 export function loadPetReminders(petId) {
   const id = String(petId || '');
   try {

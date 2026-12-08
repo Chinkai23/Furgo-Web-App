@@ -1,3 +1,4 @@
+import { emptyPetProfileRoute } from './pet-profile-deck.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { petProfilesStorageKeyForCurrentUser } from './home.js';
 
@@ -65,8 +66,8 @@ export function petProfileEditPage({ petId = '', mode = '', returnTo = 'home' } 
   ].join('');
   const remarkChips = remarks.map((remark, index) => `<span class="pet-remark-chip" data-remark-value="${escapeHTML(remark)}">${escapeHTML(remark)}<button type="button" data-remove-remark="${index}" aria-label="Delete remark: ${escapeHTML(remark)}">×</button></span>`).join('');
 
-  return `<main class="pet-profile-page">
-    <header class="profile-heading"><a class="profile-back" href="${returnTo === 'pet-profile' && pet.id ? `#pet-profile?id=${encodeURIComponent(pet.id)}` : returnTo === 'profile' ? '#profile' : returnTo === 'grooming' ? '#grooming' : returnTo === 'hotel' ? '#hotel' : '#home'}" aria-label="${returnTo === 'pet-profile' ? 'Back to Pet Profile' : returnTo === 'profile' ? 'Back to My Profile' : returnTo === 'grooming' ? 'Back to Grooming' : returnTo === 'hotel' ? 'Back to Pet Hotel' : 'Back to Home'}">‹</a><h1>${isNew ? 'Add Pet Profile' : 'Edit Pet Profile'}</h1></header>
+  return `<main class="pet-profile-page" data-pet-profile-edit-page>
+    <header class="profile-heading"><a class="profile-back" href="${returnTo === 'pet-profile-deck' ? emptyPetProfileRoute : returnTo === 'pet-profile' && pet.id ? `#pet-profile?id=${encodeURIComponent(pet.id)}` : returnTo === 'profile' ? '#profile' : returnTo === 'grooming' ? '#grooming' : returnTo === 'hotel' ? '#hotel' : '#home'}" aria-label="${returnTo === 'pet-profile-deck' ? 'Back to Empty Profile' : returnTo === 'pet-profile' ? 'Back to Pet Profile' : returnTo === 'profile' ? 'Back to My Profile' : returnTo === 'grooming' ? 'Back to Grooming' : returnTo === 'hotel' ? 'Back to Pet Hotel' : 'Back to Home'}">‹</a><h1>${isNew ? 'Add Pet Profile' : 'Edit Pet Profile'}</h1></header>
     <form class="pet-profile-form" data-pet-profile-form data-pet-id="${escapeHTML(pet.id || '')}" data-is-new="${isNew}" data-profile-picture-mode="${escapeHTML(pet.profilePictureMode || (pet.photo ? 'photo' : 'default'))}">
       <!-- Profile picture and avatar controls live on the Pet Profile overview. -->
       <!-- Pet details section: owners edit identity, breed, age, gender, and care measurements. -->
@@ -100,6 +101,15 @@ export function petProfileEditPage({ petId = '', mode = '', returnTo = 'home' } 
       <section class="pet-remarks-section" aria-labelledby="pet-remarks-title"><h2 id="pet-remarks-title">Remark:</h2><p class="pet-remarks-help">Specify behavioral traits, medical history, sensitivities, or aggression alerts (e.g., severe anxiety, skin allergies, biting risk).</p><div class="pet-remark-entry"><input name="remarkDraft" data-remark-draft maxlength="160" aria-label="New pet remark" /><button type="button" class="pet-add-remark" data-add-remark>Add Remark</button></div><div class="pet-remarks-list" data-remarks-list>${remarkChips}</div></section>
       <div class="form-feedback" role="status" aria-live="polite"></div><button class="button button-primary pet-save-profile" type="submit">Save Profile</button>
     </form>
+    ${isNew ? '' : `<div class="pet-profile-delete-area">
+      <button class="pet-profile-delete-link" type="button" data-open-pet-profile-delete data-delete-pet-id="${escapeHTML(pet.id)}">Delete ${escapeHTML(pet.name || 'Pet')}’s Profile</button>
+      <dialog class="pet-delete-dialog" data-pet-profile-delete-dialog aria-labelledby="delete-pet-profile-title">
+        <h2 id="delete-pet-profile-title">Confirm Delete Profile?</h2>
+        <p>Are you sure you want to delete this pet profile?</p>
+        <p class="pet-profile-delete-feedback" data-pet-profile-delete-feedback role="status" aria-live="polite"></p>
+        <div class="pet-delete-actions"><button type="button" data-cancel-pet-profile-delete>Cancel</button><button type="button" data-confirm-pet-profile-delete>Yes, delete</button></div>
+      </dialog>
+    </div>`}
     ${bottomNavigation(returnTo === 'profile' ? 'profile' : returnTo === 'grooming' ? 'grooming' : returnTo === 'hotel' ? 'hotel' : 'home', icon)}
   </main>`;
 }
