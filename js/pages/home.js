@@ -4,6 +4,7 @@ import { bottomNavigation, escapeHTML } from '../shared.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
+import { hasVaccinationDocument, healthRecordsForPet, outstandingDue } from './pet-health-data.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, petServiceReminders } from './pet-care-data.js';
 
 const petStorageKey = 'furgo-demo-pet-profiles';
@@ -191,12 +192,13 @@ export function homeAssistantBubbleMessages(pet) {
   const messages = ['Hi! Chat with me now'];
   if (!pet) return [...messages, 'Add a pet profile so I can meet you'];
   const petReminders = loadPetReminders(pet.id);
-  const show = { service: true, vaccination: true, foodWater: true, exercise: true, medicine: true, foodWeight: true, milestone: true, custom: true, ...(petReminders.showInAssistant || {}) };
+  const show = { service: true, foodWater: true, exercise: true, medicine: true, foodWeight: true, milestone: true, custom: true, ...(petReminders.showInAssistant || {}) };
   if (show.service) {
     petServiceReminders(pet).slice(0, 2).forEach((booking) => messages.push(`My ${booking.service} will be on ${formatPetDate(booking.date)}`));
   }
-  const vaccinationDate = petReminders.vaccinationDate || pet.vaccinationValidUntil;
-  if (show.vaccination && vaccinationDate) messages.push(`My next vaccine will be on ${formatPetDate(vaccinationDate)}`);
+  if (petReminders.showInAssistant?.health !== false) healthRecordsForPet(pet.id)
+    .filter(outstandingDue).sort((a, b) => a.next_due_on.localeCompare(b.next_due_on)).slice(0, 2)
+    .forEach(record => messages.push(`My next ${record.care_type === 'other' ? record.care_name : record.care_type.replaceAll('_', ' ')} is due on ${formatPetDate(record.next_due_on)}`));
   const today = localPetDate();
   const record = loadPetRecords(pet.id).find((item) => item.date === today);
   if (record) {
@@ -237,7 +239,7 @@ export function petCarouselMarkup(icon, pets = loadPetProfiles()) {
     const hasProfilePicture = Boolean(pet.photo || pet.profilePictureMode === 'avatar');
     const remarks = Array.isArray(pet.remarks) ? pet.remarks : [...(pet.tags || []), ...(pet.redFlagRemark ? [pet.redFlagRemark] : [])];
     const profileUrl = `#pet-profile?id=${encodeURIComponent(pet.id)}`;
-    const hasVaccinationCards = (pet.vaccinationCards || []).length > 0;
+    const hasVaccinationCards = hasVaccinationDocument(pet.id);
     return `<article class="pet-card"><div class="pet-photo-trigger"><img class="pet-avatar" src="${escapeHTML(profilePicture)}" alt="${hasProfilePicture ? `${escapeHTML(pet.name)}'s profile picture` : 'Default pet profile picture'}" /></div><div class="pet-info"><h3>${escapeHTML(pet.name)}</h3><p class="pet-description"><span>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` • ${escapeHTML(pet.sex)}` : ''}</span></p><p class="pet-vaccination-status ${hasVaccinationCards ? 'has-vaccination-cards' : 'no-vaccination-cards'}">Vaccination Cards: ${hasVaccinationCards ? 'Yes' : 'No'}</p><p class="pet-weight">${pet.weight ? `${escapeHTML(pet.weight)}kg` : 'Weight not added'}</p></div><div class="pet-tags">${remarks.map((remark) => `<span data-pet-remark title="${escapeHTML(remark)}">${escapeHTML(remark)}</span>`).join('')}<a class="pet-view-more" data-pet-view-more href="${profileUrl}" hidden>View more</a></div><a class="pet-profile-button" href="${profileUrl}">Check Profile</a></article>`;
   }).join('');
   return `${cards}<a class="add-pet-card" href="#pet-profile?mode=add" aria-label="Add a new pet"><img class="add-pet-plus" src="${icon('Icon-12.png')}" alt="" /><small>Add New Pet</small></a>`;

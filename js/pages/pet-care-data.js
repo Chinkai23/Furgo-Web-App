@@ -83,7 +83,9 @@ export async function savePetReminders(petId, value, save = createPetCareSaver(p
   const id = String(petId || '');
   const all = safePetCollection(petRemindersCloudKey);
   if (!Object.prototype.hasOwnProperty.call(all, id) && localStorage.getItem(petReminderStorageKey(id)) !== null) throw new Error('Legacy reminders require review before they can be saved.');
-  all[id] = value;
+  const { vaccinationDate: _retiredDate, ...reminders } = value;
+  const { vaccination: _retiredVisibility, ...showInAssistant } = reminders.showInAssistant || {};
+  all[id] = { ...reminders, showInAssistant };
   await save(all);
 }
 

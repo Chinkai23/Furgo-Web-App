@@ -61,8 +61,11 @@ function cleanHistory(value: unknown): Array<{ role: 'user' | 'assistant'; conte
   });
 }
 
-function petContext(row: Record<string, unknown>) {
-  const cards = Array.isArray(row.vaccination_cards) ? row.vaccination_cards : [];
+function petContext(row: Record<string, unknown>, health: Record<string, unknown>[]) {
+  const healthDate = (value: unknown) => {
+    const date = safeString(value, 32);
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) && Number(date.slice(0, 4)) >= 1900 ? date : '';
+  };
   return {
     name: safeString(row.name),
     breed: safeString(row.breed),
@@ -72,8 +75,14 @@ function petContext(row: Record<string, unknown>) {
     weight_kg: row.weight_kg,
     colour: safeString(row.colour),
     remarks: Array.isArray(row.remarks) ? row.remarks.map((item) => safeString(item, 100)).slice(0, 20) : [],
-    vaccination_valid_until: safeString(row.vaccination_valid_until, 32),
-    vaccination_record_names: cards.map((card) => safeString((card as Record<string, unknown>)?.name || 'Vaccination record', 100)).slice(0, 20),
+    health_records: health.slice(0, 30).map((record) => ({
+      care_type: safeString(record.care_type, 30),
+      care_name: safeString(record.care_name, 100),
+      product_name: safeString(record.product_name, 100),
+      completed_on: healthDate(record.completed_on),
+      next_due_on: record.due_state === 'outstanding' ? healthDate(record.next_due_on) : '',
+      due_state: safeString(record.due_state, 20),
+    })),
   };
 }
 
@@ -181,7 +190,7 @@ Deno.serve(async (request) => {
     if (!/^[0-9a-f-]{36}$/i.test(userId)) return jsonResponse(401, { error: 'Could not verify your Furgo account.' });
 
     const petUrl = new URL('/rest/v1/pet_profiles', supabaseUrl);
-    petUrl.searchParams.set('select', 'id,user_id,name,breed,sex,birth_date,neutered,weight_kg,colour,remarks,vaccination_valid_until,vaccination_cards');
+    petUrl.searchParams.set('select', 'id,user_id,name,breed,sex,birth_date,neutered,weight_kg,colour,remarks');
     petUrl.searchParams.set('id', `eq.${petId}`);
     petUrl.searchParams.set('user_id', `eq.${userId}`);
     const petResponse = await fetch(petUrl, {
@@ -195,7 +204,17 @@ Deno.serve(async (request) => {
     if (!Array.isArray(pets) || !pets[0] || pets[0].user_id !== userId) {
       return jsonResponse(404, { error: 'That pet profile was not found in your account.' });
     }
-    const selectedPet = petContext(pets[0]);
+    const healthUrl = new URL('/rest/v1/pet_health_records', supabaseUrl);
+    healthUrl.searchParams.set('select', 'care_type,care_name,product_name,completed_on,next_due_on,due_state');
+    healthUrl.searchParams.set('pet_id', `eq.${petId}`);
+    healthUrl.searchParams.set('order', 'completed_on.desc.nullslast,created_at.desc');
+    healthUrl.searchParams.set('limit', '30');
+    const healthResponse = await fetch(healthUrl, {
+      headers: { apikey: publishableKey, Authorization: `Bearer ${accessToken}` },
+    });
+    if (!healthResponse.ok) return jsonResponse(500, { error: 'Could not load this pet’s health records. Please try again.' });
+    const health = await healthResponse.json();
+    const selectedPet = petContext(pets[0], Array.isArray(health) ? health : []);
 
     const requestCount = await recentRequestCount(supabaseUrl, supabaseSecretKey, userId);
     if (requestCount >= MAX_REQUESTS_PER_MINUTE) {

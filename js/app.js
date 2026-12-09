@@ -1,6 +1,5 @@
-import { saveCloudVaccination } from './pet-vaccination-save.js';
 import { setupPetHealthRecords } from './pages/pet-health-records.js';
-import { vaccinationDateValue, vaccinationDaysInMonth } from './pet-vaccination-date.js';
+import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
 import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, savePetAssistantPreferences, selectedHomeAssistantPet, selectedHomeAssistantPets, selectedPetAssistantIds } from './pages/home.js';
@@ -107,7 +106,7 @@ document.addEventListener('click', (event) => {
 // Function: Convert the signed-in owner's browser pet model to and from their pet_profiles rows.
 const petProfilesStorageKey = 'furgo-demo-pet-profiles';
 
-function petFromDatabase(row, photo = '', vaccinationCards = [], localPet = {}, avatar = '') {
+function petFromDatabase(row, photo = '', localPet = {}, avatar = '') {
   return {
     id: row.id,
     ownerId: row.user_id,
@@ -129,8 +128,6 @@ function petFromDatabase(row, photo = '', vaccinationCards = [], localPet = {}, 
     avatarPath: row.avatar_path || localPet.avatarPath || '',
     profilePictureMode: row.profile_picture_mode || localPet.profilePictureMode || (photo ? 'photo' : 'default'),
     photoPath: row.photo_path || '',
-    vaccinationCards,
-    vaccinationValidUntil: row.vaccination_valid_until || '',
   };
 }
 
@@ -177,21 +174,18 @@ async function loadCloudPetProfiles(userId) {
     const photo = await signedPetFile(row.photo_path);
     const avatar = row.avatar_path?.startsWith('builtin:') ? row.avatar_path.slice('builtin:'.length) : await signedPetFile(row.avatar_path);
     const avatars = await listCloudPetAvatars(userId, row.id);
-    const vaccinationCards = await Promise.all((Array.isArray(row.vaccination_cards) ? row.vaccination_cards : []).map(async (card) => ({
-      name: card.name || 'Vaccination record',
-      path: card.path || '',
-      data: card.path ? await signedPetFile(card.path) : '',
-    })));
     const cachedPet = cachedPetsById.get(String(row.id)) || {};
     const cloudActiveAvatarIndex = row.avatar_path && !row.avatar_path.startsWith('builtin:')
       ? avatars.findIndex((item) => item.path === row.avatar_path)
       : -1;
-    return petFromDatabase(row, photo, vaccinationCards, {
+    return petFromDatabase(row, photo, {
       ...cachedPet,
       avatars,
       activeAvatarIndex: avatars.length ? (cloudActiveAvatarIndex >= 0 ? cloudActiveAvatarIndex : null) : null,
     }, avatar);
   }));
+  if (!current()) return [];
+  await loadPetHealthData(supabase, userId, pets.map(pet => pet.id));
   if (!current()) return [];
   localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(pets));
   return pets;
@@ -218,10 +212,6 @@ async function saveCloudPet(pet, userId, { isNew = false } = {}) {
   let avatarPath = pet.avatarPath || '';
   if (pet.avatar?.startsWith('data:')) avatarPath = await uploadPetDataUrl(userId, petId, 'avatar', pet.avatar);
   else if (pet.avatar?.startsWith('Image/')) avatarPath = `builtin:${pet.avatar}`;
-  const cards = await Promise.all((pet.vaccinationCards || []).map(async (card) => ({
-    name: card.name || 'Vaccination record',
-    path: card.path || await uploadPetDataUrl(userId, petId, 'vaccination', card.data),
-  })));
   const row = {
     id: petId,
     user_id: userId,
@@ -240,8 +230,6 @@ async function saveCloudPet(pet, userId, { isNew = false } = {}) {
     profile_picture_mode: ['photo', 'avatar', 'default'].includes(pet.profilePictureMode)
       ? pet.profilePictureMode
       : (photoPath ? 'photo' : 'default'),
-    vaccination_cards: cards,
-    vaccination_valid_until: pet.vaccinationValidUntil || null,
   };
   const query = isNew ? supabase.from('pet_profiles').insert(row)
     : supabase.from('pet_profiles').update(row).eq('id', petId).eq('user_id', userId).eq('pet_data_version', pet.petDataVersion);
@@ -257,8 +245,7 @@ async function saveCloudPet(pet, userId, { isNew = false } = {}) {
   }
   const photo = await signedPetFile(data.photo_path);
   const avatar = data.avatar_path?.startsWith('builtin:') ? data.avatar_path.slice('builtin:'.length) : await signedPetFile(data.avatar_path);
-  const vaccinationCards = await Promise.all(cards.map(async (card) => ({ ...card, data: await signedPetFile(card.path) })));
-  return petFromDatabase(data, photo, vaccinationCards, pet, avatar);
+  return petFromDatabase(data, photo, pet, avatar);
 }
 
 // Persist only the assistant-avatar selection so avatar choice stays independent
@@ -312,14 +299,26 @@ async function loadCloudAdminCustomers() {
     const owner = customerByUser.get(row.user_id);
     if (!owner) return null;
     const photo = await signedPetFile(row.photo_path);
-    const vaccinationCards = await Promise.all((Array.isArray(row.vaccination_cards) ? row.vaccination_cards : []).map(async (card) => ({
-      name: card.name || 'Vaccination record', path: card.path || '', data: card.path ? await signedPetFile(card.path) : '',
-    })));
     return {
-      ...petFromDatabase(row, photo, vaccinationCards), ownerId: owner.id, ownerUserId: owner.authUserId,
+      ...petFromDatabase(row, photo), ownerId: owner.id, ownerUserId: owner.authUserId,
       ownerEmail: owner.email, ownerPhone: owner.phone,
     };
   }));
+  const petIds = pets.filter(Boolean).map((pet) => pet.id);
+  if (petIds.length) {
+    const { data: healthRows, error: healthError } = await supabase.rpc('admin_pet_health_records', { _pet_ids: petIds });
+    if (healthError) throw healthError;
+    const byPet = new Map();
+    for (const row of healthRows || []) {
+      const attachments = await Promise.all((row.attachments || []).map(async (file) => ({
+        name: file.name || 'Health document',
+        url: file.path ? await signedPetFile(file.path).catch(() => '') : '',
+      })));
+      if (!byPet.has(row.pet_id)) byPet.set(row.pet_id, []);
+      byPet.get(row.pet_id).push({ ...row, attachments: attachments.filter((file) => file.url) });
+    }
+    for (const pet of pets) if (pet) pet.healthRecords = byPet.get(pet.id) || [];
+  }
   if (!current()) return;
   localStorage.setItem('furgo-demo-customer-records', JSON.stringify(customers));
   localStorage.setItem('furgo-demo-admin-customer-pet-profiles', JSON.stringify(pets.filter(Boolean)));
@@ -438,7 +437,12 @@ async function loadSupabaseIdentity(user) {
     try { await loadCloudAdminCustomers(); }
     catch (error) { console.warn('Could not load customer management records from Supabase:', error); }
   }
-  await loadCloudPetProfiles(user.id);
+  try {
+    await loadCloudPetProfiles(user.id);
+  } catch (error) {
+    if (!['FURGO_HEALTH_SCHEMA_REQUIRED', 'FURGO_HEALTH_SYNC_UNAVAILABLE'].includes(error.code)) throw error;
+    reportSyncIssue(error.message);
+  }
   try {
     await loadCloudGroomingSettings();
   } catch (error) {
@@ -454,6 +458,7 @@ const furgoIdentityKeys = ['furgo-demo-auth', 'furgo-demo-user-profile', 'furgo-
 function clearFurgoIdentity() {
   activeSupabaseUserId = '';
   stopCloudAppData();
+  clearPetHealthData();
   for (const key of furgoIdentityKeys) sessionStorage.removeItem(key);
 }
 
@@ -1487,8 +1492,6 @@ function setupPetProfileForm() {
         avatarPath: existingPet.avatarPath || '',
         profilePictureMode,
         photoPath: existingPet.photoPath || '',
-        vaccinationCards: existingPet.vaccinationCards || [],
-        vaccinationValidUntil: existingPet.vaccinationValidUntil || '',
         remarks,
       };
       if (authData.user) {
@@ -1531,186 +1534,10 @@ function setupPetProfileForm() {
   });
 }
 
-// Saves a pet's vaccination date and uploaded cards from its dedicated Vaccination page.
-function setupPetVaccinationPage() {
-  const pageCurrent = captureCloudSession();
-  const form = document.querySelector('[data-pet-vaccination-form]');
-  if (!form) return;
-  const petId = form.dataset.petId;
-  setupPetHealthRecords(supabase, petId);
-  const input = form.querySelector('[data-vaccination-upload]');
-  const dayInput = form.elements.vaccinationDay;
-  const monthInput = form.elements.vaccinationMonth;
-  const yearInput = form.elements.vaccinationYear;
-  const list = form.querySelector('[data-vaccination-list]');
-  const feedback = form.querySelector('.form-feedback');
-  const pet = loadPetProfiles().find((item) => String(item.id) === String(petId));
-  let cards = Array.isArray(pet?.vaccinationCards) ? [...pet.vaccinationCards] : [];
-  let knownCardPaths = new Set(cards.map((card) => card.path).filter(Boolean));
-  let petDataVersion = pet?.petDataVersion || '';
-  let cardRevision = 0;
-  let saveQueue = Promise.resolve();
-  let lastValidDate = vaccinationDateValue(dayInput.value, monthInput.value, yearInput.value) || '';
-  const showFeedback = (message, isError = false) => {
-    feedback.textContent = message;
-    feedback.classList.toggle('visible', Boolean(message));
-    feedback.classList.toggle('is-error', isError);
-  };
-  const saveVaccinationDetails = (allowIncompleteDate = false) => {
-    const current = captureCloudSession();
-    const actor = currentCloudUserId();
-    const saveReminder = createPetCareSaver('furgo-demo-pet-reminders');
-    if (!pageCurrent()) { showFeedback('The sign-in session changed. Reload before saving.', true); return; }
-    if (!pet) { showFeedback('Pet profile not found.', true); return; }
-    const selectedDate = vaccinationDateValue(dayInput.value, monthInput.value, yearInput.value);
-    if (selectedDate === null && !allowIncompleteDate) { showFeedback('Select a valid day, month, and year before saving.', true); return; }
-    const vaccinationValidUntil = selectedDate === null ? lastValidDate : selectedDate;
-    if (selectedDate !== null) lastValidDate = selectedDate;
-    saveQueue = saveQueue.catch(() => {}).then(async () => {
-      const cardsToSave = [...cards];
-      const savedCardRevision = cardRevision;
-      showFeedback('Saving changes…');
-      let vaccinationProfileSaved = false;
-      try {
-        const { data: authData } = await supabase.auth.getUser();
-        if (!current() || (actor && authData?.user?.id !== actor) || (!actor && authData?.user)) throw new Error('The sign-in session changed. Reload before saving.');
-        let savedCards = cardsToSave;
-        if (authData.user) {
-          const uploadedPaths = [];
-          let profileCommitted = false;
-          try {
-            const storedCards = await Promise.all(cardsToSave.map(async (card) => {
-              const path = card.path || await uploadPetDataUrl(authData.user.id, petId, 'vaccination', card.data);
-              if (!card.path && path) uploadedPaths.push(path);
-              return { name: card.name || 'Vaccination record', path };
-            }));
-            if (!current()) throw new Error('The sign-in session changed.');
-            if (!petDataVersion) throw new Error('Reload this pet profile before saving.');
-            const data = await saveCloudVaccination({ supabase, userId: authData.user.id, petId,
-              version: petDataVersion, cards: storedCards, date: vaccinationValidUntil, current });
-            petDataVersion = data.pet_data_version;
-            profileCommitted = true;
-            vaccinationProfileSaved = true;
-            if (!current()) throw new Error('The sign-in session changed. Reload to verify vaccination details.');
-            const persistedCards = Array.isArray(data.vaccination_cards) ? data.vaccination_cards : [];
-            savedCards = await Promise.all(persistedCards.map(async (card) => ({
-              name: card.name || 'Vaccination record',
-              path: card.path || '',
-              data: card.path ? await signedPetFile(card.path) : '',
-            })));
-            const retainedPaths = new Set(persistedCards.map((card) => card.path).filter(Boolean));
-            const removedPaths = [...knownCardPaths].filter((path) => !retainedPaths.has(path));
-            knownCardPaths = retainedPaths;
-            if (removedPaths.length) {
-              const { error: removalError } = await supabase.storage.from('pet-records').remove(removedPaths);
-              if (removalError) console.warn('Removed vaccination files could not be deleted:', removalError);
-            }
-          } catch (error) {
-            if (!profileCommitted && current() && uploadedPaths.length) await supabase.storage.from('pet-records').remove(uploadedPaths);
-            throw error;
-          }
-        } else {
-          savedCards = cardsToSave;
-        }
-        if (!current()) throw new Error('The sign-in session changed. Reload to verify vaccination details.');
-        const savedPets = loadPetProfiles();
-        const currentPet = savedPets.find((item) => String(item.id) === String(petId)) || pet;
-        const updatedPet = { ...currentPet, vaccinationCards: savedCards, vaccinationValidUntil, petDataVersion };
-        localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(savedPets.map((item) => String(item.id) === String(petId) ? updatedPet : item)));
-        await savePetReminders(petId, { ...loadPetReminders(petId), vaccinationDate: vaccinationValidUntil }, saveReminder);
-        if (cardRevision === savedCardRevision) {
-          cards = savedCards;
-          renderCards();
-        }
-        showFeedback('Changes saved automatically.');
-      } catch (error) {
-        showFeedback(vaccinationProfileSaved ? `Vaccination profile saved, but the reminder or refresh could not be confirmed: ${friendlyAuthError(error)}` : `Could not save vaccination details: ${friendlyAuthError(error)}`, true);
-      }
-    });
-  };
-  const renderCards = () => {
-    list.replaceChildren();
-    if (!cards.length) {
-      const empty = document.createElement('li');
-      empty.className = 'pet-vaccination-empty';
-      empty.textContent = 'No vaccination cards uploaded.';
-      list.append(empty);
-      return;
-    }
-    cards.forEach((card, index) => {
-      const row = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = card.data || '#';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = card.name || `Vaccination card ${index + 1}`;
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.dataset.removeVaccinationCard = String(index);
-      remove.setAttribute('aria-label', `Remove ${card.name || 'vaccination card'}`);
-      remove.textContent = '×';
-      row.append(link, remove);
-      list.append(row);
-    });
-  };
-  renderCards();
-  list.addEventListener('click', (event) => {
-    const remove = event.target.closest('[data-remove-vaccination-card]');
-    if (!remove) return;
-    cards.splice(Number(remove.dataset.removeVaccinationCard), 1);
-    cardRevision += 1;
-    renderCards();
-    saveVaccinationDetails(true);
-  });
-  form.addEventListener('submit', (event) => event.preventDefault());
-  const updateAvailableDays = () => {
-    const maximum = vaccinationDaysInMonth(monthInput.value, yearInput.value);
-    for (const option of dayInput.options) if (option.value) option.disabled = Number(option.value) > maximum;
-    if (Number(dayInput.value) > maximum) dayInput.value = '';
-  };
-  updateAvailableDays();
-  for (const select of [dayInput, monthInput, yearInput]) select.addEventListener('change', () => {
-    updateAvailableDays();
-    saveVaccinationDetails();
-  });
-  input.addEventListener('change', async () => {
-    const files = Array.from(input.files || []);
-    const existingBytes = cards.reduce((total, card) => total + (card.data?.startsWith('data:') ? Math.ceil(card.data.length * 0.75) : 0), 0);
-    if (cards.length + files.length > 3) {
-      showFeedback('You can add up to 3 vaccination card files.', true);
-      input.value = '';
-      return;
-    }
-    if (existingBytes + files.reduce((total, file) => total + file.size, 0) > 2.5 * 1024 * 1024) {
-      showFeedback('Vaccination card uploads have a combined 2.5 MB limit. Remove a file or choose smaller files.', true);
-      input.value = '';
-      return;
-    }
-    try {
-      const addedCards = [];
-      for (const file of files) {
-        if (file.size > 1.5 * 1024 * 1024) throw new Error(`${file.name} is larger than 1.5 MB.`);
-        const isImage = file.type.startsWith('image/');
-        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-        if (!isImage && !isPdf) throw new Error(`${file.name} is not an image or PDF.`);
-        const data = isImage ? await petPhotoDataUrl(file) : await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
-          reader.readAsDataURL(file);
-        });
-        addedCards.push({ name: file.name, type: isImage ? 'image/jpeg' : 'application/pdf', data });
-      }
-      cards.push(...addedCards);
-      cardRevision += 1;
-      renderCards();
-      saveVaccinationDetails(true);
-    } catch (error) {
-      showFeedback(error.message || 'That file could not be uploaded.', true);
-    } finally {
-      input.value = '';
-    }
-  });
+// Connect the Health Records page to the signed-in pet's records.
+function setupPetHealthRecordsPage() {
+  const root = document.querySelector('[data-health-records]');
+  if (root?.dataset.petId) setupPetHealthRecords(supabase, root.dataset.petId);
 }
 
 // Wires customer Marketplace search, product variants, cart, checkout, and order tracking.
@@ -6154,9 +5981,7 @@ function setupGroomingBooking() {
       name.textContent = selected.name || 'Pet profile';
       const details = document.createElement('span');
       details.textContent = `${selected.breed || 'Breed not added'} · ${selected.weight || 'Weight not added'} kg`;
-      const vaccine = document.createElement('small');
-      vaccine.textContent = (selected.vaccinationCards || []).length ? 'Vaccination record uploaded' : 'No vaccination record on file';
-      summary.append(name, details, vaccine);
+      summary.append(name, details);
       return summary;
     }));
     form.querySelector('[data-grooming-tier-summary]').textContent = selectedPets().map((item) => `${item.name}: ${groomingWeightTier(item.weight, settings)} tier · ${item.weight || '—'} kg`).join(' | ');
@@ -6527,8 +6352,8 @@ function setupGroomingBooking() {
       customerName: profile.name || 'Furgo Customer', customerEmail: profile.email || '', customerPhone: profile.phone || '',
       emergencyName: form.elements.emergencyName.value.trim(), emergencyPhone: form.elements.emergencyPhone.value.trim(),
       petId: quote.pet.id, petIds: quote.pets.map((item) => item.id), petName: quote.pets.map((item) => item.name).join(' | '), petBreed: quote.pets.map((item) => item.breed || 'Not provided').join(' | '), petWeight: quote.pets.map((item) => item.weight || '0').join(' | '), petSex: quote.pets.map((item) => item.gender || item.sex || '').join(' | '),
-      pets: quote.pets.map((item) => ({ id: item.id, name: item.name, species: item.species || 'Dog', breed: item.breed || 'Not provided', weight: item.weight || '0', sex: item.gender || item.sex || '', vaccinationOnFile: (item.vaccinationCards || []).length > 0, vaccinationCards: item.vaccinationCards || [], redFlags: (Array.isArray(item.remarks) ? item.remarks : [item.redFlagRemark].filter(Boolean)).join(' · ') })),
-      vaccinationOnFile: quote.pets.every((item) => (item.vaccinationCards || []).length > 0), vaccinationCards: quote.pets.flatMap((item) => item.vaccinationCards || []), redFlags: remarks.join(' · '),
+      pets: quote.pets.map((item) => ({ id: item.id, name: item.name, species: item.species || 'Dog', breed: item.breed || 'Not provided', weight: item.weight || '0', sex: item.gender || item.sex || '', redFlags: (Array.isArray(item.remarks) ? item.remarks : [item.redFlagRemark].filter(Boolean)).join(' · ') })),
+      redFlags: remarks.join(' · '),
       packageId: quote.packageItem.id, packageName: quote.petPackages.map((item) => `${item.pet.name}: ${item.packageItem.name}`).join(' | '), packagePrice: quote.packagePrice, petPackages: quote.petPackages.map((item) => ({ petId: item.pet.id, petName: item.pet.name, packageId: item.packageItem.id, packageName: item.packageItem.name, price: item.price })),
       date: appointmentDate.value, time: appointmentTime.value, outlet: form.elements.outlet.value,
       daycareHours: form.elements.includeDaycare.checked ? Number(form.elements.daycareHours.value) : 0,
@@ -7032,7 +6857,7 @@ function wireForms() {
   setupPetAvatarPage();
   setupPetProfileDelete();
   setupPetProfileForm();
-  setupPetVaccinationPage();
+  setupPetHealthRecordsPage();
   setupAdminPromotionsForm();
   setupMarketplaceInteractions();
   setupAdminMarketplace();

@@ -211,7 +211,7 @@ function checkInPreviewMarkup(preview) {
     ['Payment', order.paymentStatus || order.paymentMethod || order.payment?.status],
     ['Total', order.total || order.totalAmount || order.amount],
     ['Current Status', order.status || order.adminStatus],
-    ['Vaccination Cards', (pet?.vaccinationCards || order.vaccinationCards || []).length ? 'Uploaded' : (order.vaccinationStatus || '')],
+    ['Historical Vaccination Snapshot', order.vaccinationCards?.length ? 'Uploaded' : (order.vaccinationStatus || '')],
     ['Notes', order.notes || order.remark || order.specialRequests],
   ].filter(([, value]) => value !== undefined && value !== null && String(value).trim() !== '');
   const rows = fields.map(([label, value]) => `<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(Array.isArray(value) ? value.join(', ') : String(value))}</dd></div>`).join('');

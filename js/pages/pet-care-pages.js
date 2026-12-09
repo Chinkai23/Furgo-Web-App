@@ -6,7 +6,7 @@ import { loadGroomingBookings } from './grooming-data.js';
 import { loadHotelBookings } from './hotel-data.js';
 import { loadDaycareBookings } from './daycare-data.js';
 import { createPetReminderInboxNotification, showPortalBrowserNotification } from '../portal-notifications.js';
-import { vaccinationDateParts, vaccinationYearChoices } from '../pet-vaccination-date.js';
+import { hasVaccinationDocument, healthRecordsForPet, outstandingDue, validHealthDate } from './pet-health-data.js';
 import { healthRecordsMarkup, scanHealthRecordReminders } from './pet-health-records.js';
 import { supabase } from '../supabase.js';
 import { disposePetProfileDeck, petProfileDeck, setupPetProfileDeck, petSwitchTrigger } from './pet-profile-deck.js';
@@ -98,7 +98,7 @@ function aboutPet(pet, name, today, weight, petIdQuery, preview) {
   const fields = [
     ['Breed', pet ? pet.breed || 'Not added' : '—'],
     ['Birthday / Adoption Day', pet ? formatPetDate(pet.birthDate) || 'Not added' : '—'],
-    ['Vaccination Cards', pet ? (pet.vaccinationCards || []).length ? 'Yes' : 'No' : '—'],
+    ['Vaccination Cards', pet ? hasVaccinationDocument(pet.id) ? 'Yes' : 'No' : '—'],
     ['Type of Pet', pet ? pet.species : '—'],
     ['Neutered / Spayed', pet ? { yes: 'Yes', no: 'No' }[pet.neutered] : '—'],
     ['Colour', pet ? pet.colour : '—'],
@@ -255,7 +255,7 @@ export function petDataPage(petId = '') {
     }
     else weightPoints.push({ date: '', value: currentWeight, current: true });
   }
-  const vaccinationCards = Array.isArray(pet.vaccinationCards) ? pet.vaccinationCards : [];
+  const vaccinationRecords = healthRecordsForPet(pet.id).filter(row => row.care_type === 'vaccination');
   const medicineEvents = records.flatMap((record) => {
     const loggedIntakes = (Array.isArray(record.medicineIntakes) ? record.medicineIntakes : []).map((entry) => {
       const details = medicineIntakeEntry(entry, reminders);
@@ -284,7 +284,7 @@ export function petDataPage(petId = '') {
     const dateRange = medicine.startDate ? `${formatPetDate(medicine.startDate)} – ${formatPetDate(medicine.endDate || medicine.startDate)}` : '—';
     return `<tr><td>${escapeHTML(medicine.name)}</td><td>${escapeHTML(dateRange)}</td></tr>`;
   }).join('');
-  const vaccineRows = vaccinationCards.map((card, index) => `<tr><td>${escapeHTML(card.name || `Vaccination record ${index + 1}`)}</td><td>${escapeHTML(card.date || card.uploadedAt ? formatPetDate(card.date || card.uploadedAt) : 'Date not recorded')}</td><td>${escapeHTML(reminders.vaccinationDate || pet.vaccinationValidUntil ? formatPetDate(reminders.vaccinationDate || pet.vaccinationValidUntil) : 'Not set')}</td><td>${card.data ? `<a href="${escapeHTML(card.data)}" target="_blank" rel="noopener">View file</a>` : 'File unavailable'}</td></tr>`).join('');
+  const vaccineRows = vaccinationRecords.map(record => `<tr><td>${escapeHTML(record.product_name || 'Vaccination')}</td><td>${validHealthDate(record.completed_on) ? escapeHTML(formatPetDate(record.completed_on)) : 'Not recorded'}</td><td>${validHealthDate(record.next_due_on) ? escapeHTML(formatPetDate(record.next_due_on)) : 'Not set'}</td><td>${record.attachments?.length ? `<a href="#pet-vaccination?id=${encodeURIComponent(pet.id)}">${record.attachments.length} attachment(s) in Health Records</a>` : 'No attachment'}</td></tr>`).join('');
   const serviceBookings = [
     ...loadGroomingBookings().filter((booking) => petBookingMatches(booking, pet.id)).map((booking) => ({ ...booking, _service: 'Grooming', _date: booking.date })),
     ...loadHotelBookings().filter((booking) => petBookingMatches(booking, pet.id)).map((booking) => ({ ...booking, _service: 'Pet Hotel', _date: booking.checkIn || booking.startDate || booking.date, _dateEnd: booking.checkOut || booking.endDate })),
@@ -407,11 +407,14 @@ export function petReminderPage(petId = '') {
   const reminders = loadPetReminders(pet.id);
   const services = petServiceReminders(pet);
   const serviceRows = services.map((booking) => `<li><span>${escapeHTML(booking.service)}</span><strong>${escapeHTML(formatPetDate(booking.date))}</strong></li>`).join('');
-  const bubbleSettings = { service: true, vaccination: true, foodWater: true, exercise: true, medicine: true, foodWeight: true, milestone: true, ...(reminders.showInAssistant || {}) };
+  const healthRows = healthRecordsForPet(pet.id).filter(outstandingDue)
+    .sort((a, b) => a.next_due_on.localeCompare(b.next_due_on))
+    .map((record) => `<li><span>${escapeHTML(record.care_type === 'other' ? record.care_name : record.care_type.replaceAll('_', ' '))}</span><strong>${escapeHTML(formatPetDate(record.next_due_on))}</strong></li>`).join('');
+  const bubbleSettings = { service: true, health: true, foodWater: true, exercise: true, medicine: true, foodWeight: true, milestone: true, ...(reminders.showInAssistant || {}) };
   const customReminders = Array.isArray(reminders.customReminders) ? reminders.customReminders : [];
   const bubbleOptions = [
     ['service', 'Grooming / Pet Hotel / Pet Daycare reminders'],
-    ['vaccination', 'Vaccination reminders'],
+    ['health', 'Health Records reminders'],
     ['foodWater', 'Food and water intake'],
     ['medicine', 'Medicine & Supplement reminders'],
     ['exercise', 'Exercise updates'],
@@ -428,7 +431,7 @@ export function petReminderPage(petId = '') {
         <p class="pet-care-note">Grooming, Pet Hotel, and Pet Daycare reminders appear here automatically from your bookings.</p>
         <div class="form-feedback" role="status" aria-live="polite"></div><button class="button button-primary" type="submit">Save Reminders</button>
       </form>
-      <ul class="pet-care-list">${serviceRows || '<li><span>Service reminder</span><strong>No upcoming bookings</strong></li>'}</ul>
+      <ul class="pet-care-list">${serviceRows || '<li><span>Service reminder</span><strong>No upcoming bookings</strong></li>'}${healthRows || '<li><span>Health Records</span><strong>No outstanding due dates</strong></li>'}</ul>
     </section>
     ${bottomNavigation('home', icon)}
   </main>`;
@@ -437,23 +440,9 @@ export function petReminderPage(petId = '') {
 export function petVaccinationPage(petId = '') {
   const pet = getPet(petId);
   if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('This Pet Health Records', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
-  const cards = Array.isArray(pet.vaccinationCards) ? pet.vaccinationCards : [];
-  const rows = cards.map((card, index) => `<li><a href="${escapeHTML(card.data || '#')}" target="_blank" rel="noopener">${escapeHTML(card.name || `Vaccination card ${index + 1}`)}</a><button type="button" data-remove-vaccination-card="${index}" aria-label="Remove ${escapeHTML(card.name || 'vaccination card')}">×</button></li>`).join('');
-  const reminders = loadPetReminders(pet.id);
-  const nextVaccination = vaccinationDateParts(reminders.vaccinationDate || pet.vaccinationValidUntil || '');
-  const vaccinationMonthNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   return `<main class="pet-profile-page pet-care-page">
     ${pageHeader(petSettingTitle(pet, 'Health Records'), pet)}
-    <section class="pet-care-panel pet-vaccination-page-panel">
-      ${healthRecordsMarkup()}
-      <details class="pet-health-legacy"><summary>Existing Vaccination Date &amp; Cards</summary><p>Your previous vaccination date and documents remain available here.</p>
-      <form class="pet-care-form" data-pet-vaccination-form data-pet-id="${escapeHTML(pet.id)}">
-        <div class="pet-vaccination-date-field"><span>Next vaccination date</span><div class="pet-vaccination-date-selects"><select name="vaccinationDay" aria-label="Next vaccination day"><option value="">Day</option>${Array.from({ length: 31 }, (_, index) => `<option value="${index + 1}" ${nextVaccination.day === index + 1 ? 'selected' : ''}>${index + 1}</option>`).join('')}</select><select name="vaccinationMonth" aria-label="Next vaccination month"><option value="">Month</option>${vaccinationMonthNames.map((name, index) => `<option value="${index + 1}" ${nextVaccination.month === index + 1 ? 'selected' : ''}>${name}</option>`).join('')}</select><select name="vaccinationYear" aria-label="Next vaccination year">${vaccinationYearChoices(30, 30, nextVaccination.year).map(year => `<option value="${year}" ${year === (nextVaccination.year || new Date().getFullYear()) ? 'selected' : ''}>${year}</option>`).join('')}</select></div></div>
-        <section class="pet-vaccination-section" aria-labelledby="pet-vaccination-title"><h2 id="pet-vaccination-title">Vaccination Cards</h2><p>Upload vaccination card images or PDF documents. Up to 3 files, 1.5 MB each (2.5 MB total).</p><label class="pet-vaccination-upload"><span>Choose files</span><input type="file" name="vaccinationCards" accept="image/*,.pdf,application/pdf" multiple data-vaccination-upload /></label><ul class="pet-vaccination-list" data-vaccination-list>${rows || '<li class="pet-vaccination-empty">No vaccination cards uploaded.</li>'}</ul></section>
-        <p class="form-feedback pet-vaccination-feedback" role="status" aria-live="polite"></p>
-      </form>
-      </details>
-    </section>
+    <section class="pet-care-panel pet-vaccination-page-panel">${healthRecordsMarkup(pet.id)}</section>
     ${bottomNavigation('home', icon)}
   </main>`;
 }
@@ -778,7 +767,7 @@ export function setupPetCarePages() {
       ...current,
       showInAssistant: {
         service: reminderForm.elements['show-service'].checked,
-        vaccination: reminderForm.elements['show-vaccination'].checked,
+        health: reminderForm.elements['show-health'].checked,
         foodWater: reminderForm.elements['show-foodWater'].checked,
         medicine: reminderForm.elements['show-medicine'].checked,
         exercise: reminderForm.elements['show-exercise'].checked,

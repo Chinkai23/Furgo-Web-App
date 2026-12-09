@@ -7,6 +7,7 @@ import { saveAdminPetRemarks } from '../admin-pet-remarks-save.js';
 import { saveCustomerStatus } from '../customer-status-save.js';
 import { supabase } from '../supabase.js';
 import { captureCloudSession, currentCloudUserId } from '../app-data-sync.js';
+import { validHealthDate } from './pet-health-data.js';
 
 // Customer directory storage shared by customer sign-in and Admin customer management.
 export const customerRecordsKey = 'furgo-demo-customer-records';
@@ -171,7 +172,12 @@ function customerDetail(customer) {
   const pets = customer.pets.map((pet) => {
     const remarks = Array.isArray(pet.remarks) ? pet.remarks : [...(pet.tags || []), ...(pet.redFlagRemark ? [pet.redFlagRemark] : [])];
     const remarkRows = remarks.map((remark) => `<div class="admin-customer-remark-row"><input data-customer-remark-value value="${escapeHTML(remark)}" maxlength="160" aria-label="Pet remark" /><button type="button" data-remove-customer-remark aria-label="Delete remark">×</button></div>`).join('');
-    const vaccinationLinks = (pet.vaccinationCards || []).map((card) => `<a href="${escapeHTML(card.data)}" target="_blank" rel="noopener">${escapeHTML(card.name)}</a>`).join('');
+    const vaccinationLinks = (pet.healthRecords || []).filter((record) => record.care_type === 'vaccination').map((record) => {
+      const label = escapeHTML(record.product_name || 'Vaccination');
+      const dates = [validHealthDate(record.completed_on) && `Completed ${record.completed_on}`, record.due_state === 'outstanding' && validHealthDate(record.next_due_on) && `Due ${record.next_due_on}`].filter(Boolean).join(' · ');
+      const files = (record.attachments || []).map((file) => `<a href="${escapeHTML(file.url)}" target="_blank" rel="noopener">${escapeHTML(file.name)}</a>`).join('');
+      return `<span>${label}${dates ? ` · ${escapeHTML(dates)}` : ''}${files ? ` · ${files}` : ''}</span>`;
+    }).join('');
     return `<article class="admin-customer-pet-card"><header><img src="${escapeHTML(pet.photo || 'Image/Other%20Image/Pet%20Profile%20Picture.png')}" alt="${escapeHTML(pet.name || 'Pet profile')}" /><div><span>Pet Profile</span><h3>${escapeHTML(pet.name || 'Unnamed pet')}</h3><p>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` · ${escapeHTML(pet.sex)}` : ''}</p></div></header><dl><div><dt>Birth date</dt><dd>${escapeHTML(pet.birthDate || 'Not provided')}</dd></div><div><dt>Neutered / spayed</dt><dd>${escapeHTML(pet.neutered || 'Not provided')}</dd></div><div><dt>Weight</dt><dd>${pet.weight ? `${escapeHTML(pet.weight)} kg` : 'Not provided'}</dd></div><div><dt>Colour</dt><dd>${escapeHTML(pet.colour || 'Not provided')}</dd></div></dl><div class="admin-customer-vaccination-links">${vaccinationLinks || '<span>No vaccination documents uploaded</span>'}</div><section class="admin-customer-pet-remarks" data-customer-pet-remarks="${escapeHTML(pet.id)}" data-pet-version="${escapeHTML(pet.petDataVersion || '')}"><h4>Pet Remarks</h4><p>Edit, add, or remove care and safety remarks.</p><div data-customer-remark-list>${remarkRows}</div><button class="button button-light" type="button" data-add-customer-remark>Add remark</button><button class="button button-primary" type="button" data-save-customer-remarks="${escapeHTML(pet.id)}">Save remarks</button><span class="admin-customer-save-message" role="status"></span></section></article>`;
   }).join('');
   const orders = customer.orders.map((order) => `<li><span><strong>${escapeHTML(order.service)}</strong><small>${escapeHTML(order.reference || order.id || 'Order')} · ${escapeHTML(order.createdAt ? new Date(order.createdAt).toLocaleDateString() : order.date || 'Date not recorded')}</small></span><span><b>${escapeHTML(order.status || 'New')}</b><small>${money(order.amount)}</small></span></li>`).join('');

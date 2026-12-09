@@ -9,6 +9,7 @@ const year = new Date().getFullYear();
 const dateSource = fs.readFileSync(path.join(root, 'js/pet-vaccination-date.js'), 'utf8').replace(/^export /gm, '');
 const healthSource = fs.readFileSync(path.join(root, 'js/pages/pet-health-records.js'), 'utf8')
   .replace(/^import .*;\n/gm, '').replace(/^export /gm, '');
+const healthDataSource = fs.readFileSync(path.join(root, 'js/pages/pet-health-data.js'), 'utf8').replace(/^export /gm, '');
 const css = fs.readFileSync(path.join(root, 'styles.css'), 'utf8');
 
 test('Health Records add, edit, validation, and mobile date selectors', async () => {
@@ -19,14 +20,16 @@ test('Health Records add, edit, validation, and mobile date selectors', async ()
     await page.addScriptTag({ content: `
       const escapeHTML = value => String(value ?? '');
       const formatPetDate = value => value;
-      const localPetDate = () => '2026-12-08';
+      const malaysiaPetDate = () => '2026-12-08';
       const createPetReminderInboxNotification = async () => true;
       const showPortalBrowserNotification = async () => true;
       ${dateSource}
+      ${healthDataSource}
       ${healthSource}
       const records = [{id:'old', pet_id:'pet', care_type:'checkup', care_name:'', product_name:'', completed_on:'1990-02-28', next_due_on:'2060-03-01', clinic:'', notes:'', attachments:[], reminder_days:[], created_at:'2026-01-01'}];
       const supabase = {
         auth:{getUser:async()=>({data:{user:{id:'owner'}}})},
+        rpc:async()=>({data:[],error:null}),
         from(table){
           let payload, recordId;
           const query = {
@@ -66,7 +69,7 @@ test('Health Records add, edit, validation, and mobile date selectors', async ()
     await page.locator('[name="dueDay"]').selectOption('1');
     await page.locator('[data-health-form] [type="submit"]').click();
     assert.equal(await page.evaluate(() => window.qa.records.some(item=>item.id==='new')), false);
-    assert.match(await page.locator('[data-health-feedback]').textContent(), /valid due date/);
+    assert.match(await page.locator('[data-health-feedback]').textContent(), /valid later due date/);
     await page.locator('[name="dueDay"]').selectOption('');
     await page.locator('[data-health-form] [type="submit"]').click();
     await page.waitForFunction(() => window.qa.records.some(item => item.id==='new'));
@@ -96,5 +99,6 @@ test('Health Records add, edit, validation, and mobile date selectors', async ()
     await page.locator('[name="completedYear"]').selectOption('2025');
     assert.equal(await page.locator('[name="completedDay"]').inputValue(), '');
     assert.equal(await page.evaluate(() => window.qa.vaccinationDateValue('29','2','2025')), null);
+    assert.equal(await page.evaluate(() => window.qa.vaccinationDateValue('5','7','8')), null);
   } finally { await browser.close(); }
 });
