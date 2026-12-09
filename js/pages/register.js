@@ -74,7 +74,7 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
         <div class="form-field"><label for="registration-phone">Mobile number</label><div class="registration-phone-field">
           <span aria-label="Malaysia country code">+60</span><input id="registration-phone" type="tel" name="phone" inputmode="tel" autocomplete="tel-national" maxlength="23" value="${escapeHTML(phone)}" placeholder="12 345 6789" required aria-describedby="registration-phone-error" />
         </div><small id="registration-phone-error" data-auth-field-error="phone"></small></div>
-        ${state.google || state.stage === 'phone' || state.passwordIsSet ? '' : `${passwordField('password', 'Password')}${passwordField('confirm-password', 'Confirm password')}`}
+        ${state.passwordIsSet ? '' : `${passwordField('password', 'Password')}${passwordField('confirm-password', 'Confirm password')}`}
         ${captchaMarkup()}
         <p id="registration-details-help" class="registration-details-help" role="status">${policiesReady ? 'Complete all fields and accept the policies to create your account.' : 'Registration policies are temporarily unavailable. Please try again later.'}</p>
         <div class="registration-terms"><input id="registration-age-confirmation" type="checkbox" name="ageConfirmation" required aria-describedby="registration-details-help"${policiesReady ? '' : ' disabled'} />

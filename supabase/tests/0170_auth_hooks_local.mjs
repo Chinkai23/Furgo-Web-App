@@ -250,6 +250,32 @@ test('first password routes only a verified email session to native Auth and sto
   assert.equal(proofCalls, 1);
 });
 
+test('Google password setup requires mailbox authority and open enrollment before native Auth writes', async () => {
+  let state = { stage: 'mailbox_required' };
+  let nativeWrites = 0;
+  let proofs = 0;
+  const fetcher = async (target, options) => {
+    const url = String(target);
+    if (url.endsWith('auth/v1/user') && options.method === 'GET') return Response.json({ id: actor, email: 'trusted@gmail.com' });
+    if (url.endsWith('registration_state')) return Response.json(state);
+    if (url.endsWith('auth/v1/user')) { nativeWrites += 1; return Response.json({ id: actor }); }
+    if (url.endsWith('record_registration_password')) { proofs += 1; return Response.json(true); }
+    throw new Error('Unexpected request');
+  };
+  const attempt = () => registrationRequest(browserRequest('password', { password: 'Synthetic Google password 63#' }), env, fetcher);
+  assert.equal((await attempt()).status, 403);
+  state = { stage: 'details', google: true, email: 'trusted@gmail.com', canSetPassword: false, enrollmentEnabled: true };
+  assert.equal((await attempt()).status, 403);
+  state.canSetPassword = true;
+  state.enrollmentEnabled = false;
+  assert.equal((await attempt()).status, 503);
+  state.enrollmentEnabled = true;
+  assert.equal((await attempt()).status, 200);
+  assert.equal(nativeWrites, 1);
+  assert.equal(proofs, 1);
+  assert.equal((await registrationRequest(browserRequest('verify', { code: '123456' }), env, fetcher)).status, 403);
+});
+
 test('native same-password rejection retains a safe code and a different password saves', async () => {
   let saves = 0;
   const fetcher = async (target, options) => {

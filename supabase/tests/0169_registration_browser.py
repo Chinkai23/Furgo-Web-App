@@ -19,7 +19,7 @@ const lists = { executive: 'staff', director: 'admin', driver: 'driver' };
 const subscribers = [];
 const returning = ['google','google-existing','google-resume','google-paused','resume','hold','admin-auth'].includes(phase);
 const resuming = ['resume','google-resume'].includes(phase);
-export const mock = { session: returning ? { user } : null, calls: [],
+export const mock = { session: returning ? { user } : null, calls: [], passwordSet: resuming,
   stage: ['google-existing','admin-auth'].includes(phase) ? 'complete' : resuming ? 'phone' : 'details',
   phone: resuming ? '+60123456789' : '', sent: resuming, portal };
 const settings = { enabled: !['paused','google-paused','google-email-fallback','portal'].includes(phase), policyPublished: true, termsEffectiveDate: '2020-01-01', termsUpdatedDate: '2020-01-01', privacyEffectiveDate: '2020-01-01', privacyUpdatedDate: '2020-01-01', termsVersion: '1.0', privacyPolicyVersion: '1.0', captchaSiteKey: '1x00000000000000000000AA' };
@@ -70,6 +70,7 @@ export const supabase = {
     }
     if (method === 'registration_state') return { data: { stage: mock.stage, email: user.email, name: 'Google QA',
       google: phase.startsWith('google'), phone: mock.phone, attemptsLeft: 5,
+      canSetPassword: true, passwordIsSet: mock.passwordSet,
       expiresAt: mock.sent ? new Date(Date.now()+300000).toISOString() : null,
       resendAt: mock.sent ? new Date(Date.now()+60000).toISOString() : null,
       completedAt: mock.stage === 'complete' && !portal ? new Date().toISOString() : null,
@@ -82,6 +83,7 @@ export const supabase = {
   },
   functions: { invoke: async (name, { body }) => {
     mock.calls.push([body.action,body]);
+    if (body.action === 'password') mock.passwordSet = true;
     if (body.action === 'send') mock.sent = true;
     if (body.action === 'verify' && body.code === '823456') mock.stage = 'complete';
     return { data: {} };
@@ -392,12 +394,12 @@ try {
     assert(root.querySelector('label[for=registration-accept]').textContent ===
       'I agree to the Terms of Service and acknowledge that I have read the Privacy Policy.', 'approved acceptance wording');
     assertFits();
-    assert(Boolean(details.elements.password) === (phase === 'email'), 'password fields conditional');
+    assert(Boolean(details.elements.password), 'new Email and Google registrations require a password');
     details.elements.name.value = 'Furgo Customer';
     details.elements.phone.value = '012 345 6789';
     const create = details.querySelector('button[type=submit]');
     assert(!details.elements.terms.checked && create.disabled, 'unchecked consent blocks submission');
-    if (phase === 'email') {
+    if (phase === 'email' || phase === 'google') {
       details.elements.password.value = 'Good password 92#';
       details.elements['confirm-password'].value = 'Different password 95#';
       details.elements['confirm-password'].dispatchEvent(new Event('input', { bubbles: true }));
@@ -418,6 +420,8 @@ try {
     assert(!create.disabled, 'valid checked form enables Create Account');
     create.click();
     const verify = await step('[data-registration-form=verify-phone]');
+    assert(mock.calls.some(call => call[0] === 'password' && call[1].password === 'Good password 92#'),
+      'password setup precedes registration details for Email and Google');
     assert(mock.calls.some(call => call[0] === 'details' && call[1].accepted === true &&
       call[1].confirmed_age_18 === true && call[1].accepted_terms_version === '1.0' && call[1].acknowledged_privacy_policy_version === '1.0'),
       'both versions sent explicitly');
