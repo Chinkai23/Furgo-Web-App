@@ -13,8 +13,7 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 const deckEasing = 'cubic-bezier(.2,.76,.25,1)';
 const deckDuration = 400;
 const foreground = { x: 0, y: 0, scale: 1, opacity: 1, z: 2 };
-const parkedAt = (direction) => ({ x: direction * 70, y: 13, scale: .92, opacity: .4, z: 1 });
-const shadowAt = (strength) => `inset 0 0 0 1px #ffffffd1, inset 0 2px 4px white, inset 0 -5px 12px #a0674411, inset 0 8px 14px rgba(255, 255, 255, ${(.72 * strength).toFixed(3)}), inset 0 -12px 22px rgba(141, 90, 57, ${(.15 * strength).toFixed(3)}), inset -7px 0 16px rgba(117, 76, 48, ${(.125 * strength).toFixed(3)}), 0 ${Math.round(8 + 4 * strength)}px ${Math.round(18 + 9 * strength)}px rgba(65, 39, 22, ${(.12 + .58 * strength).toFixed(3)}), 0 4px 10px rgba(45, 29, 18, ${(.08 + .235 * strength).toFixed(3)})`;
+const shadowAt = (strength) => `inset 0 0 0 1px #ffffffd1, inset 0 2px 4px white, inset 0 -5px 12px #a0674411, inset 0 8px 14px rgba(255, 255, 255, ${(.72 * strength).toFixed(3)}), inset 0 -12px 22px rgba(141, 90, 57, ${(.15 * strength).toFixed(3)}), inset -7px 0 16px rgba(117, 76, 48, ${(.125 * strength).toFixed(3)}), 0 ${Math.round(8 + 4 * strength)}px ${Math.round(18 + 9 * strength)}px rgba(65, 39, 22, ${(.35 * strength).toFixed(3)}), 0 4px 10px rgba(45, 29, 18, ${(.1575 * strength).toFixed(3)})`;
 const mix = (start, end, progress) => start + (end - start) * progress;
 const transform = ({ x, y, scale }) => `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
 const motionFrame = (pose) => ({ transform: transform(pose), opacity: pose.opacity, zIndex: pose.z });
@@ -28,7 +27,7 @@ const clearPose = (element) => {
   element.style.removeProperty('opacity');
   element.style.removeProperty('z-index');
 };
-const swipeExclusions = '[data-pet-feature-carousel], a, button, input, textarea, select, label, dialog, [contenteditable]';
+const swipeExclusions = '[data-pet-feature-carousel], dialog, [contenteditable]';
 let focusAfterSwitch = '';
 let cleanupDeck;
 
@@ -148,6 +147,7 @@ export function setupPetProfileDeck(renderCard, pauseFeatures) {
   let switching = false;
   let gesture;
   let recovery;
+  let positionFrame = 0;
   let suppressClick = false;
   const animations = [];
   const directions = [-1, 1].map((direction) => {
@@ -161,10 +161,39 @@ export function setupPetProfileDeck(renderCard, pauseFeatures) {
   const neighbor = (direction) => directions.find((entry) => entry.direction === direction && entry.preview);
   const stillOnDeck = () => !signal.aborted && deck.isConnected && sessionCurrent() && window.location.hash === origin;
   const canAnimate = () => !reducedMotion() && typeof active.animate === 'function';
-  const parkedPose = ({ direction }) => parkedAt(direction);
+  const parkedPose = ({ direction, preview }) => {
+    const bounds = stage.getBoundingClientRect();
+    const available = Math.min(bounds.left, window.innerWidth - bounds.right);
+    const peek = Math.max(12, Math.min(115, available - 12));
+    const halfHeight = preview.offsetHeight * .15;
+    const viewportCenter = window.innerHeight / 2;
+    const center = Math.max(bounds.top + halfHeight, Math.min(viewportCenter, bounds.bottom - halfHeight));
+    return { x: direction * (active.offsetWidth * .65 - peek), y: center - bounds.top - preview.offsetHeight / 2, scale: .3, opacity: .2, z: 1 };
+  };
+  const positionPreviews = () => directions.forEach((side) => {
+    if (!side.preview) return;
+    const parked = parkedPose(side);
+    side.preview.style.setProperty('--pet-deck-x', `${parked.x}px`);
+    side.preview.style.setProperty('--pet-deck-y', `${parked.y}px`);
+    stage.querySelector(`.pet-deck-edge.is-${side.direction < 0 ? 'left' : 'right'}`)?.style.setProperty('--pet-deck-peek', `${Math.max(12, active.offsetWidth * .65 - Math.abs(parked.x))}px`);
+  });
+  positionPreviews();
+  const previewResize = new ResizeObserver(() => { if (!switching && !gesture?.locked) positionPreviews(); });
+  previewResize.observe(active);
+  directions.forEach(({ preview }) => { if (preview) previewResize.observe(preview); });
+  window.addEventListener('resize', positionPreviews, { signal });
+  window.addEventListener('scroll', () => {
+    if (positionFrame || switching || gesture?.locked) return;
+    positionFrame = requestAnimationFrame(() => {
+      positionFrame = 0;
+      if (stillOnDeck() && !switching && !gesture?.locked) positionPreviews();
+    });
+  }, { passive: true, signal });
 
   cleanupDeck = () => {
     events.abort();
+    cancelAnimationFrame(positionFrame);
+    previewResize.disconnect();
     recovery?.animations.forEach((animation) => animation.cancel());
     animations.forEach((animation) => animation.cancel());
   };
@@ -257,7 +286,7 @@ export function setupPetProfileDeck(renderCard, pauseFeatures) {
       pauseFeatures?.(false);
       return;
     }
-    const motion = { duration: 260, easing: deckEasing };
+    const motion = { duration: deckDuration, easing: deckEasing };
     const returnAnimations = [
       active.animate([motionFrame(drag.outgoing), motionFrame(foreground)], motion),
     ];
@@ -286,10 +315,10 @@ export function setupPetProfileDeck(renderCard, pauseFeatures) {
     drag.parked = parked;
     drag.progress = progress;
     // Keep the foreground attached to the pointer while its neighbor grows into place.
-    drag.outgoing = { ...foreground, x: distance, y: mix(0, 13, progress), scale: mix(1, .92, progress), opacity: mix(1, .4, progress) };
+    drag.outgoing = { ...foreground, x: distance, y: mix(0, parked.y, progress), scale: mix(1, .3, progress), opacity: mix(1, .2, progress) };
     drag.incoming = {
       ...parked, x: mix(parked.x, 0, progress), y: mix(parked.y, 0, progress),
-      scale: mix(parked.scale, 1, progress), opacity: mix(.4, 1, progress),
+      scale: mix(parked.scale, 1, progress), opacity: mix(.2, 1, progress),
     };
     showPose(active, drag.outgoing);
     showPose(side.preview, drag.incoming);
@@ -301,6 +330,7 @@ export function setupPetProfileDeck(renderCard, pauseFeatures) {
     if (switching || !event.isPrimary || event.button !== 0 || event.target.closest(swipeExclusions)) return;
     gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, time: performance.now(), velocity: 0, locked: false };
   }, { signal });
+  active.addEventListener('dragstart', (event) => event.preventDefault(), { signal });
   active.addEventListener('pointermove', (event) => {
     if (!gesture || switching || event.pointerId !== gesture.id) return;
     const dx = event.clientX - gesture.x;

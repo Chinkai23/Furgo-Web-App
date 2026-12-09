@@ -2,7 +2,7 @@ import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
-import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, savePetAssistantPreferences, selectedHomeAssistantPet, selectedHomeAssistantPets, selectedPetAssistantIds } from './pages/home.js';
+import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, selectedHomeAssistantPet, selectedHomeAssistantPets } from './pages/home.js';
 import { petAssistantPage, setupPetAssistant } from './pages/pet-assistant.js';
 import { aiNutritionistPage, setupAiNutritionist } from './pages/ai-nutritionist.js';
 import { adminHomeMvpPage, setupHomeShortcutLiveRefresh } from './pages/home-shortcuts.js';
@@ -621,16 +621,17 @@ function setupHomePetProfiles() {
       switchButtons.replaceChildren(...(hint ? [hint] : []));
     }
     if (assistantBubble) {
-      assistantBubble.href = assistantPet ? `#pet-assistant?pet=${encodeURIComponent(assistantPet.id)}` : '#pet-assistant';
-      assistantBubble.setAttribute('aria-label', `Open AI Pet Assistant${assistantPet ? ` for ${assistantPet.name}` : ''}`);
+      assistantBubble.dataset.petId = assistantPet?.id || '';
+      assistantBubble.setAttribute('aria-label', 'Show next pet reminder');
       assistantBubble.dataset.messages = JSON.stringify(messages);
+      assistantBubble.querySelector('[data-next-assistant-reminder]')?.toggleAttribute('hidden', messages.length < 2);
       const name = assistantBubble.querySelector('[data-assistant-pet-name]');
       const text = assistantBubble.querySelector('[data-assistant-bubble-text]');
       if (name) name.textContent = assistantPet?.name || 'Furgo Assistant';
       if (text) {
         assistantMessageIndex = showPetSpecificMessage && messages.length > 1 ? 1 : 0;
         text.classList.remove('is-fading');
-        text.textContent = messages[assistantMessageIndex] || 'Hi! Chat with me now';
+        text.textContent = messages[assistantMessageIndex] || 'No reminders yet';
       }
     }
   };
@@ -847,17 +848,38 @@ function setupHomePetProfiles() {
   const assistantBubble = document.querySelector('[data-assistant-bubble]');
   const bubbleText = assistantBubble?.querySelector('[data-assistant-bubble-text]');
   if (assistantBubble && bubbleText) {
-    const bubbleTimer = window.setInterval(() => {
-      if (!assistantBubble.isConnected) { window.clearInterval(bubbleTimer); return; }
+    let transitionPending = false;
+    const advanceReminder = () => {
       let messages = [];
       try { messages = JSON.parse(assistantBubble.dataset.messages || '[]'); } catch { messages = []; }
-      if (messages.length < 2) return;
+      if (messages.length < 2 || transitionPending) return;
+      transitionPending = true;
       bubbleText.classList.add('is-fading');
       window.setTimeout(() => {
         assistantMessageIndex = (assistantMessageIndex + 1) % messages.length;
         bubbleText.textContent = messages[assistantMessageIndex];
         bubbleText.classList.remove('is-fading');
+        transitionPending = false;
       }, 420);
+    };
+    assistantBubble.querySelector('[data-next-assistant-reminder]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      advanceReminder();
+    });
+    assistantBubble.querySelector('[data-open-pet-reminders]')?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const petId = assistantBubble.dataset.petId;
+      if (petId) window.location.hash = `#pet-reminder?id=${encodeURIComponent(petId)}&from=home`;
+    });
+    assistantBubble.addEventListener('click', advanceReminder);
+    assistantBubble.addEventListener('keydown', (event) => {
+      if (event.target !== assistantBubble || !['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      advanceReminder();
+    });
+    const bubbleTimer = window.setInterval(() => {
+      if (!assistantBubble.isConnected) { window.clearInterval(bubbleTimer); return; }
+      advanceReminder();
     }, 3600);
   }
 
@@ -1203,7 +1225,6 @@ function setupPetAvatarPage() {
     const changes = { avatar, avatarPath, activeAvatarIndex };
     const current = captureCloudSession();
     const actor = currentCloudUserId();
-    const savePreference = createPetCareSaver('furgo-demo-pet-assistant-preferences');
     button.disabled = true;
     if (feedback) feedback.textContent = 'Saving your avatar…';
     let avatarProfileSaved = false;
@@ -1219,12 +1240,10 @@ function setupPetAvatarPage() {
       }
       if (!current()) throw new Error('The sign-in session changed. Reload to verify the avatar.');
       localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(pets.map((pet) => String(pet.id) === String(oldPet.id) ? updatedPet : pet)));
-      const selected = selectedPetAssistantIds() || (selectedHomeAssistantPet(pets) ? [selectedHomeAssistantPet(pets).id] : []);
-      await savePetAssistantPreferences({ enabledPetIds: [...new Set([...selected.map(String), String(oldPet.id)])], selectedPetId: String(oldPet.id) }, savePreference);
       if (feedback) feedback.textContent = `${oldPet.name}’s avatar is saved and active on the home page.`;
     } catch (error) {
       console.error('Pet assistant avatar could not be saved:', error);
-      if (feedback) feedback.textContent = avatarProfileSaved ? `Avatar saved, but the assistant selection could not be confirmed: ${friendlyAuthError(error)}` : (error.message || 'The avatar could not be saved. Please try again.');
+      if (feedback) feedback.textContent = avatarProfileSaved ? `Avatar saved, but the display could not be refreshed: ${friendlyAuthError(error)}` : (error.message || 'The avatar could not be saved. Please try again.');
     } finally { button.disabled = false; }
   });
 }
@@ -7452,7 +7471,7 @@ async function render({ preserveScroll = false } = {}) {
       ? petProfileEditPage({ mode: 'add', returnTo: routeParams.get('from') || 'home' })
       : petProfileOverviewPage(routeParams.get('mode') === 'add-card' ? '' : routeParams.get('id') || ''),
     'pet-profile-edit': () => petProfileEditPage({ petId: routeParams.get('id') || '', returnTo: routeParams.get('from') || 'pet-profile' }),
-    'pet-reminder': () => petReminderPage(routeParams.get('id') || ''),
+    'pet-reminder': () => petReminderPage(routeParams.get('id') || '', routeParams.get('from') || ''),
     'pet-vaccination': () => petVaccinationPage(routeParams.get('id') || ''),
     'pet-record': () => (routeParams.get('section') === 'exercise' ? petExercisePage : petRecordPage)(routeParams.get('id') || ''),
     'pet-exercise': () => petExercisePage(routeParams.get('id') || ''),

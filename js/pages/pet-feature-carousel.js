@@ -1,18 +1,14 @@
-const flowSpeed = 12 / 1000;
-const resumeDelay = 2500;
 const momentumDecay = 220;
 const cycleOffset = (position, length) => ((position % length) + length) % length;
-let userPaused = false;
 
 export function mountPetFeatureCarousel(carousel) {
   const viewport = carousel.querySelector('[data-pet-feature-viewport]');
   const track = viewport.querySelector('[data-pet-feature-track]');
-  const manualOnly = carousel.dataset.petFeatureCarousel === 'manual';
+  const manualOnly = !track.querySelector('a');
   const cards = [...track.children].map((slot) => ({
     slot, element: slot.querySelector('.pet-feature-card'), image: slot.querySelector('img'), shift: 0, scale: 1,
   }));
   const indicators = [...carousel.querySelectorAll('[data-pet-feature-position]')];
-  const toggle = carousel.querySelector('[data-pet-feature-motion]');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const events = new AbortController();
   const { signal } = events;
@@ -27,10 +23,7 @@ export function mountPetFeatureCarousel(carousel) {
   let pendingPop = false;
   let frame = 0;
   let lastFrame = 0;
-  let resumeTimer = 0;
-  let resumeAt = 0;
   let visible = false;
-  let hovered = false;
   let deckPaused = false;
   let suppressClick = false;
   let pointer;
@@ -39,11 +32,9 @@ export function mountPetFeatureCarousel(carousel) {
 
   const canRender = () => !signal.aborted && visible && !deckPaused && !document.hidden;
   const normalize = (offset) => manualOnly ? Math.max(0, Math.min(end, offset)) : cycleOffset(offset, length);
-  const canAutoPlay = () => !manualOnly && !motion.matches && !userPaused && !hovered && !pointer && !carousel.contains(document.activeElement);
   const stopFrame = () => {
     cancelAnimationFrame(frame);
-    clearTimeout(resumeTimer);
-    frame = resumeTimer = lastFrame = 0;
+    frame = lastFrame = 0;
   };
   const stopPops = () => cards.forEach((card) => card.pop?.cancel());
 
@@ -115,41 +106,22 @@ export function mountPetFeatureCarousel(carousel) {
       position = normalize(position + glide * momentumDecay * (1 - decay));
       const atEnd = manualOnly && (position === 0 || position === end);
       glide = !atEnd && Math.abs(glide * decay) >= .025 ? glide * decay : 0;
-    } else if (canAutoPlay() && time >= resumeAt) {
-      position = normalize(position + flowSpeed * elapsed);
     }
     paint();
     schedule();
   }
 
   function schedule() {
-    clearTimeout(resumeTimer);
-    resumeTimer = 0;
-    const auto = canAutoPlay();
-    if (!canRender() || !length || (!auto && !move && !glide)) { stopFrame(); return; }
-    if (auto && !move && !glide && resumeAt > performance.now()) {
-      stopFrame();
-      resumeTimer = setTimeout(schedule, Math.max(0, resumeAt - performance.now()));
-      return;
-    }
+    if (!canRender() || !length || (!move && !glide)) { stopFrame(); return; }
     if (!frame) frame = requestAnimationFrame(tick);
   }
 
-  const showAfterInteraction = () => { resumeAt = performance.now() + resumeDelay; };
   const stopMovement = () => { move = null; glide = 0; };
-  const syncToggle = () => {
-    if (!toggle) return;
-    toggle.hidden = motion.matches;
-    toggle.querySelector('[data-pet-feature-pause-icon]').toggleAttribute('hidden', userPaused);
-    toggle.querySelector('[data-pet-feature-play-icon]').toggleAttribute('hidden', !userPaused);
-    toggle.setAttribute('aria-label', userPaused ? 'Resume automatic feature scrolling' : 'Pause automatic feature scrolling');
-  };
   function centerOn(index, immediate = false) {
     if (!length || deckPaused) return;
     const target = manualOnly ? index / (cards.length - 1) * end : index * pitch + (width - viewWidth) / 2;
     const distance = manualOnly ? target - position : cycleOffset(target - position + length / 2, length) - length / 2;
     glide = 0;
-    showAfterInteraction();
     if (immediate || motion.matches || !canRender()) {
       move = null;
       position = normalize(target);
@@ -198,7 +170,7 @@ export function mountPetFeatureCarousel(carousel) {
     const dx = event.clientX - pointer.x;
     const dy = event.clientY - pointer.y;
     if (!pointer.dragging) {
-      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) { pointer = null; showAfterInteraction(); schedule(); return; }
+      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) { pointer = null; schedule(); return; }
       if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy) * 1.2) return;
       pointer.dragging = true;
       const focusedElement = document.activeElement;
@@ -228,7 +200,6 @@ export function mountPetFeatureCarousel(carousel) {
         glide = Math.max(-1.6, Math.min(1.6, finished.velocity));
       }
     }
-    showAfterInteraction();
     if (!glide) popFocusedCard();
     schedule();
   };
@@ -250,13 +221,10 @@ export function mountPetFeatureCarousel(carousel) {
     event.preventDefault();
     stopMovement();
     position = normalize(position + event.deltaX * (event.deltaMode === 1 ? 16 : 1));
-    showAfterInteraction();
     paint();
     schedule();
   }, { passive: false, signal });
 
-  carousel.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { hovered = true; schedule(); } }, { signal });
-  carousel.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') { hovered = false; schedule(); } }, { signal });
   carousel.addEventListener('focusin', (event) => {
     const index = cards.findIndex(({ element }) => element === event.target);
     if (index >= 0 && !pointer) centerOn(index, true);
@@ -272,12 +240,10 @@ export function mountPetFeatureCarousel(carousel) {
     else cards[index].element.focus({ preventScroll: true });
   }, { signal });
   indicators.forEach((button, index) => button.addEventListener('click', () => centerOn(index), { signal }));
-  toggle?.addEventListener('click', () => { userPaused = !userPaused; syncToggle(); schedule(); }, { signal });
   motion.addEventListener('change', () => {
     stopMovement();
     stopPops();
     pendingPop = false;
-    syncToggle();
     paint(false);
     schedule();
   }, { signal });
@@ -295,7 +261,6 @@ export function mountPetFeatureCarousel(carousel) {
     intersection.disconnect();
   }
 
-  syncToggle();
   return {
     dispose,
     pause(paused) {

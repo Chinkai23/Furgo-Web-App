@@ -4,7 +4,7 @@ import { bottomNavigation, escapeHTML } from '../shared.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
-import { hasVaccinationDocument, healthRecordsForPet, outstandingDue } from './pet-health-data.js';
+import { healthRecordsForPet, outstandingDue } from './pet-health-data.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, petServiceReminders } from './pet-care-data.js';
 
 const petStorageKey = 'furgo-demo-pet-profiles';
@@ -143,12 +143,8 @@ export async function savePetAssistantIds(petIds) {
 }
 
 export async function saveSelectedPetAssistantId(petId) {
-  const preferences = readAssistantPreferences();
   const selectedPetId = petId ? String(petId) : '';
-  const enabledPetIds = Array.isArray(preferences.enabledPetIds)
-    ? [...new Set([...preferences.enabledPetIds.map(String), ...(selectedPetId ? [selectedPetId] : [])])]
-    : preferences.enabledPetIds;
-  return savePetAssistantPreferences({ selectedPetId, ...(enabledPetIds ? { enabledPetIds } : {}) });
+  return savePetAssistantPreferences({ selectedPetId });
 }
 
 export function petAvatarUrl(pet) {
@@ -163,19 +159,11 @@ export function petProfilePictureUrl(pet) {
 
 export function selectedHomeAssistantPet(pets = loadPetProfiles()) {
   const selectedId = selectedPetAssistantId();
-  const selectedIds = selectedPetAssistantIds();
-  if (selectedIds) {
-    return pets.find((pet) => String(pet.id) === String(selectedId) && selectedIds.includes(String(pet.id)))
-      || pets.find((pet) => selectedIds.includes(String(pet.id))) || null;
-  }
   return pets.find((pet) => String(pet.id) === String(selectedId)) || pets[0] || null;
 }
 
 export function selectedHomeAssistantPets(pets = loadPetProfiles()) {
-  const selectedIds = selectedPetAssistantIds();
-  if (selectedIds) return pets.filter((pet) => selectedIds.includes(String(pet.id)));
-  const selectedPet = selectedHomeAssistantPet(pets);
-  return selectedPet ? [selectedPet] : [];
+  return pets;
 }
 
 function nextAnnualPetDate(value) {
@@ -189,7 +177,7 @@ function nextAnnualPetDate(value) {
 }
 
 export function homeAssistantBubbleMessages(pet) {
-  const messages = ['Hi! Chat with me now'];
+  const messages = [];
   if (!pet) return [...messages, 'Add a pet profile so I can meet you'];
   const petReminders = loadPetReminders(pet.id);
   const show = { service: true, foodWater: true, exercise: true, medicine: true, foodWeight: true, milestone: true, custom: true, ...(petReminders.showInAssistant || {}) };
@@ -229,7 +217,7 @@ export function homeAssistantBubbleMessages(pet) {
       .slice(0, 3)
       .forEach((reminder) => messages.push(`I have ${reminder.title} coming up on ${formatPetDate(reminder.date)}${reminder.time ? ` at ${reminder.time}` : ''}`));
   }
-  return messages;
+  return messages.length ? messages : ['No reminders yet'];
 }
 
 // Builds the horizontal pet cards, remark previews, and final add-pet card.
@@ -239,8 +227,7 @@ export function petCarouselMarkup(icon, pets = loadPetProfiles()) {
     const hasProfilePicture = Boolean(pet.photo || pet.profilePictureMode === 'avatar');
     const remarks = Array.isArray(pet.remarks) ? pet.remarks : [...(pet.tags || []), ...(pet.redFlagRemark ? [pet.redFlagRemark] : [])];
     const profileUrl = `#pet-profile?id=${encodeURIComponent(pet.id)}`;
-    const hasVaccinationCards = hasVaccinationDocument(pet.id);
-    return `<article class="pet-card"><div class="pet-photo-trigger"><img class="pet-avatar" src="${escapeHTML(profilePicture)}" alt="${hasProfilePicture ? `${escapeHTML(pet.name)}'s profile picture` : 'Default pet profile picture'}" /></div><div class="pet-info"><h3>${escapeHTML(pet.name)}</h3><p class="pet-description"><span>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` • ${escapeHTML(pet.sex)}` : ''}</span></p><p class="pet-vaccination-status ${hasVaccinationCards ? 'has-vaccination-cards' : 'no-vaccination-cards'}">Vaccination Cards: ${hasVaccinationCards ? 'Yes' : 'No'}</p><p class="pet-weight">${pet.weight ? `${escapeHTML(pet.weight)}kg` : 'Weight not added'}</p></div><div class="pet-tags">${remarks.map((remark) => `<span data-pet-remark title="${escapeHTML(remark)}">${escapeHTML(remark)}</span>`).join('')}<a class="pet-view-more" data-pet-view-more href="${profileUrl}" hidden>View more</a></div><a class="pet-profile-button" href="${profileUrl}">Check Profile</a></article>`;
+    return `<article class="pet-card"><div class="pet-photo-trigger"><img class="pet-avatar" src="${escapeHTML(profilePicture)}" alt="${hasProfilePicture ? `${escapeHTML(pet.name)}'s profile picture` : 'Default pet profile picture'}" /></div><div class="pet-info"><h3>${escapeHTML(pet.name)}</h3><p class="pet-description"><span>${escapeHTML(pet.breed || 'Breed not added')}${pet.sex ? ` • ${escapeHTML(pet.sex)}` : ''}</span></p><p class="pet-weight">${pet.weight ? `${escapeHTML(pet.weight)}kg` : 'Weight not added'}</p></div><div class="pet-tags">${remarks.map((remark) => `<span data-pet-remark title="${escapeHTML(remark)}">${escapeHTML(remark)}</span>`).join('')}<a class="pet-view-more" data-pet-view-more href="${profileUrl}" hidden>View more</a></div><a class="pet-profile-button" href="${profileUrl}">Check Profile</a></article>`;
   }).join('');
   return `${cards}<a class="add-pet-card" href="#pet-profile?mode=add" aria-label="Add a new pet"><img class="add-pet-plus" src="${icon('Icon-12.png')}" alt="" /><small>Add New Pet</small></a>`;
 }
@@ -281,7 +268,6 @@ export function homePage() {
   const assistantPets = selectedHomeAssistantPets(pets);
   const assistantAvatar = petAvatarUrl(assistantPet);
   const mascotProfileRoute = assistantPet ? `#pet-profile?id=${encodeURIComponent(assistantPet.id)}` : '#pet-profile?mode=add';
-  const assistantRoute = assistantPet ? `#pet-assistant?pet=${encodeURIComponent(assistantPet.id)}` : '#pet-assistant';
   const assistantBubbleMessages = homeAssistantBubbleMessages(assistantPet);
   const promotions = loadPromotions();
   const promotionMarkup = promotions.length
@@ -296,7 +282,7 @@ export function homePage() {
     <section class="home-orange" aria-label="Furgo dashboard">
       <div class="home-topline"><div${betaBadge ? ' class="furgo-beta-greeting"' : ''}><span class="home-kicker">Better Care For Every Pet</span><div class="home-greeting-title"><h1>Hey, ${escapeHTML(userName)}</h1>${betaBadge}<svg class="home-greeting-rays" viewBox="0 0 40 34" aria-hidden="true"><path d="M8 18 2 16M17 12 15 2M25 15 33 9" /></svg></div></div>${portalNotificationsMarkup('customer')}</div>
       <a class="home-search" href="#search" aria-label="Search products, services, or pet-friendly places"><span class="search-symbol" aria-hidden="true"></span><span class="home-search-placeholder">Search products, services, or places</span><span class="search-hint">Try “parks”</span></a>
-      <div class="credit-row"><a class="home-pet-assistant-bubble" href="${escapeHTML(assistantRoute)}" aria-label="Open AI Pet Assistant${assistantPet ? ` for ${escapeHTML(assistantPet.name)}` : ''}" data-assistant-bubble data-messages="${escapeHTML(JSON.stringify(assistantBubbleMessages))}"><span class="home-pet-assistant-copy"><span class="home-pet-assistant-name" data-assistant-pet-name>${escapeHTML(assistantPet?.name || 'Furgo Assistant')}</span><span data-assistant-bubble-text>${escapeHTML(assistantBubbleMessages[0])}</span></span><span class="home-pet-assistant-arrow" aria-hidden="true">›</span></a><div class="home-balance-cards"><a class="home-pet-assistant-shortcut" data-assistant-pet-ids="${escapeHTML(JSON.stringify(assistantPets.map((pet) => String(pet.id))))}" href="${escapeHTML(mascotProfileRoute)}" aria-label="Open ${assistantPet ? `${escapeHTML(assistantPet.name)}'s` : 'a pet'} profile"><img class="home-pet-art" src="${escapeHTML(assistantAvatar)}" alt="" /></a><div class="home-pet-mascot-arrows" data-assistant-pet-arrows aria-live="polite"></div><a class="home-balance-card token-card" href="#tokens" aria-label="Furgo Coins: ${tokenBalance}"><span class="home-token-stack"><img class="home-token-art" src="Image/Other%20Image/Pet%20Token-2.png" alt="" /><span class="home-token-copy"><span class="home-balance-label">Furgo Coins</span><strong data-fit-balance data-furgo-coins-balance>${tokenBalance.toLocaleString()}</strong></span></span></a><a class="credit-card home-balance-card" href="#credit?from=home"><span class="credit-label">Furgo Credit</span><span class="credit-balance-row"><strong data-fit-balance>${creditBalance.toFixed(2)}</strong><small class="credit-currency">MYR</small><img class="wallet-mark" src="${icon('Icon-11.png')}" alt="" /></span></a></div></div>
+      <div class="credit-row"><div class="home-pet-assistant-bubble" role="button" tabindex="0" aria-label="Show next pet reminder" data-assistant-bubble data-messages="${escapeHTML(JSON.stringify(assistantBubbleMessages))}"><span class="home-pet-assistant-copy"><span class="home-pet-assistant-name" data-assistant-pet-name>${escapeHTML(assistantPet?.name || 'Furgo Assistant')}</span><span data-assistant-bubble-text>${escapeHTML(assistantBubbleMessages[0])}</span><button class="home-pet-assistant-next" type="button" data-next-assistant-reminder${assistantBubbleMessages.length < 2 ? ' hidden' : ''}>Next Reminder &gt;</button></span><button class="home-pet-assistant-arrow" type="button" aria-label="Open pet reminders" data-open-pet-reminders>›</button></div><div class="home-balance-cards"><a class="home-pet-assistant-shortcut" data-assistant-pet-ids="${escapeHTML(JSON.stringify(assistantPets.map((pet) => String(pet.id))))}" href="${escapeHTML(mascotProfileRoute)}" aria-label="Open ${assistantPet ? `${escapeHTML(assistantPet.name)}'s` : 'a pet'} profile"><img class="home-pet-art" src="${escapeHTML(assistantAvatar)}" alt="" /></a><div class="home-pet-mascot-arrows" data-assistant-pet-arrows aria-live="polite"></div><a class="home-balance-card token-card" href="#tokens" aria-label="Furgo Coins: ${tokenBalance}"><span class="home-token-stack"><img class="home-token-art" src="Image/Other%20Image/Pet%20Token-2.png" alt="" /><span class="home-token-copy"><span class="home-balance-label">Furgo Coins</span><strong data-fit-balance data-furgo-coins-balance>${tokenBalance.toLocaleString()}</strong></span></span></a><a class="credit-card home-balance-card" href="#credit?from=home"><span class="credit-label">Furgo Credit</span><span class="credit-balance-row"><strong data-fit-balance>${creditBalance.toFixed(2)}</strong><small class="credit-currency">MYR</small><img class="wallet-mark" src="${icon('Icon-11.png')}" alt="" /></span></a></div></div>
       ${serviceShortcuts ? `<nav class="service-shortcuts" id="services" aria-label="Pet services">${serviceShortcuts}</nav>` : ''}
     </section>
     <div class="home-content">

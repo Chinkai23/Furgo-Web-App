@@ -1,12 +1,12 @@
 import { createPetCareSaver, captureCloudSession, reportSyncIssue } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
-import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, isPetAssistantSelected, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, savePetAssistantPreferences, selectedPetAssistantId, selectedPetAssistantIds } from './home.js';
+import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl } from './home.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, malaysiaPetDate, petExerciseMinutes, petServiceReminders, petWeightHistory, savePetRecord, savePetReminders } from './pet-care-data.js';
 import { loadGroomingBookings } from './grooming-data.js';
 import { loadHotelBookings } from './hotel-data.js';
 import { loadDaycareBookings } from './daycare-data.js';
 import { createPetReminderInboxNotification, showPortalBrowserNotification } from '../portal-notifications.js';
-import { hasVaccinationDocument, healthRecordsForPet, outstandingDue, validHealthDate } from './pet-health-data.js';
+import { healthRecordsForPet, outstandingDue, validHealthDate } from './pet-health-data.js';
 import { healthRecordsMarkup, scanHealthRecordReminders } from './pet-health-records.js';
 import { supabase } from '../supabase.js';
 import { disposePetProfileDeck, petProfileDeck, setupPetProfileDeck, petSwitchTrigger } from './pet-profile-deck.js';
@@ -51,7 +51,7 @@ const petFeatures = [
 function petFeatureCarousel(name, petIdQuery, preview) {
   const manualOnly = !petIdQuery;
   const trackTag = manualOnly || preview ? 'div' : 'nav';
-  return `<section class="pet-dashboard-space"${preview ? '' : ` data-pet-feature-carousel="${manualOnly ? 'manual' : 'flow'}" aria-labelledby="pet-space-heading"`}>
+  return `<section class="pet-dashboard-space"${preview ? '' : ` data-pet-feature-carousel="manual" aria-labelledby="pet-space-heading"`}>
     <h2${preview ? '' : ' id="pet-space-heading"'}>${name}’s Space</h2>
     <div class="pet-feature-row">
       <div class="pet-feature-viewport" data-pet-feature-viewport${preview ? '' : ' tabindex="0" role="group" aria-label="Pet features. Use left and right arrows to browse."'}>
@@ -70,14 +70,11 @@ function petFeatureCarousel(name, petIdQuery, preview) {
       <div class="pet-feature-pagination" aria-label="Browse pet features" role="group">
         ${petFeatures.map(([first, second], index) => preview ? `<span${index === 0 ? ' class="is-current"' : ''}></span>` : `<button type="button" data-pet-feature-position="${index}" aria-label="Show ${first} ${second}"${index === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
       </div>
-      ${manualOnly || preview ? '' : `<button class="pet-feature-motion" type="button" data-pet-feature-motion aria-label="Pause automatic feature scrolling">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path data-pet-feature-pause-icon d="M5 3.5v9m6-9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path data-pet-feature-play-icon d="m5 3 8 5-8 5Z" fill="currentColor" hidden/></svg>
-      </button>`}
     </div>
   </section>`;
 }
 
-const petAssistantButtonLabel = (selected) => selected ? '✓ Home Pet Assistant' : 'Set as Home Pet Assistant';
+const petAssistantButtonLabel = (name) => `<span class="pet-dashboard-action-kicker">Pet Assistant</span><span>Chat With ${name}</span>`;
 
 function petProfileAge(pet, today) {
   if (pet.birthDateType !== 'birthday' || !/^\d{4}-\d{2}-\d{2}$/.test(pet.birthDate || '') || pet.birthDate > today) return 'Unknown';
@@ -98,7 +95,6 @@ function aboutPet(pet, name, today, weight, petIdQuery, preview) {
   const fields = [
     ['Breed', pet ? pet.breed || 'Not added' : '—'],
     ['Birthday / Adoption Day', pet ? formatPetDate(pet.birthDate) || 'Not added' : '—'],
-    ['Vaccination Cards', pet ? hasVaccinationDocument(pet.id) ? 'Yes' : 'No' : '—'],
     ['Type of Pet', pet ? pet.species : '—'],
     ['Neutered / Spayed', pet ? { yes: 'Yes', no: 'No' }[pet.neutered] : '—'],
     ['Colour', pet ? pet.colour : '—'],
@@ -129,7 +125,7 @@ function emptyPetDashboardCard(canSwitch, preview) {
         <dl class="pet-dashboard-metrics"><div class="pet-dashboard-metric"><dt>${petSettingIcon('Weight')}Weight</dt><dd>—</dd></div><div class="pet-dashboard-metric"><dt>${petSettingIcon('Exercise')}Exercise</dt><dd>—</dd></div></dl>
       </div>
     </section>
-    ${preview ? '<span class="pet-dashboard-action pet-empty-assistant">Set as Home Pet Assistant</span>' : '<button class="pet-dashboard-action pet-empty-assistant" type="button" disabled>Set as Home Pet Assistant</button>'}
+    ${preview ? '<span class="pet-dashboard-action pet-empty-assistant">Pet Assistant</span>' : '<button class="pet-dashboard-action pet-empty-assistant" type="button" disabled>Pet Assistant</button>'}
     ${petFeatureCarousel('Your New Pet', '', preview)}
     ${aboutPet(null, 'Your New Pet', '', null, '', preview)}
   </section>`;
@@ -148,7 +144,6 @@ function petDashboardCard(pet, canSwitch, preview = false) {
   const weight = latest?.value ?? (Number.isFinite(profileWeight) && profileWeight > 0 ? profileWeight : null);
   const weightLabel = !weight ? 'Weight' : latest?.date === today ? 'Today’s Weight' : 'Latest Weight';
   const exercise = petExerciseMinutes(records, today);
-  const assistantSelected = isPetAssistantSelected(pet.id);
   const breed = String(pet.breed || '').trim();
   const gender = String(pet.sex || '').trim();
   const age = petProfileAge(pet, today);
@@ -187,7 +182,7 @@ function petDashboardCard(pet, canSwitch, preview = false) {
         </dl>
       </div>
     </section>
-    <${preview ? 'span' : 'button'} class="pet-dashboard-action"${preview ? '' : ` type="button" data-toggle-pet-assistant="${escapeHTML(pet.id)}" aria-pressed="${assistantSelected}"`}>${petAssistantButtonLabel(assistantSelected)}</${preview ? 'span' : 'button'}>
+    <${preview ? 'span' : 'a'} class="pet-dashboard-action pet-dashboard-chat"${preview ? '' : ` href="#pet-assistant?pet=${petIdQuery}"`}>${petAssistantButtonLabel(name)}</${preview ? 'span' : 'a'}>
     ${petFeatureCarousel(name, petIdQuery, preview)}
     ${aboutPet(pet, name, today, weight, petIdQuery, preview)}
   </section>`;
@@ -401,7 +396,7 @@ function petIntakeHistoryChart(records = [], reminders = {}) {
   return `<div class="pet-intake-chart-legend" aria-label="Intake chart legend">${legend}</div><div class="pet-intake-chart-scroll" tabindex="0" role="region" aria-label="Daily intake bar chart. Latest date first; scroll horizontally for older records."><svg style="width:${chartWidth}px;min-width:${chartWidth}px" viewBox="0 0 ${chartWidth} ${chartHeight}" role="img" aria-label="Daily food, water, medicine, and supplement intake counts by date, latest date first"><text x="10" y="${(plotTop + axisY) / 2}" text-anchor="middle" transform="rotate(-90 10 ${(plotTop + axisY) / 2})" class="pet-intake-chart-axis-label">Intakes / day</text>${grid}<line x1="${axisLeft}" y1="${axisY}" x2="${chartWidth - 8}" y2="${axisY}" class="pet-intake-chart-axis"/>${bars}</svg></div><p class="pet-intake-chart-detail" data-intake-chart-detail aria-live="polite">Click a bar to view the intake details.</p><p class="pet-data-caption">Dates run left to right. The latest date is on the left; scroll right for older records.</p>`;
 }
 
-export function petReminderPage(petId = '') {
+export function petReminderPage(petId = '', from = '') {
   const pet = getPet(petId);
   if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('This Pet Reminder', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
   const reminders = loadPetReminders(pet.id);
@@ -423,7 +418,7 @@ export function petReminderPage(petId = '') {
     ['custom', 'Custom reminders'],
   ];
   return `<main class="pet-profile-page pet-care-page">
-    ${pageHeader(petSettingTitle(pet, 'Reminder'), pet)}
+    ${pageHeader(petSettingTitle(pet, 'Reminder'), pet, from === 'home' ? '#home' : `#pet-profile?id=${encodeURIComponent(pet.id)}`)}
     <section class="pet-care-panel pet-reminder-panel"><div class="profile-menu-group"><h2>${escapeHTML(pet.name)}’s Reminders</h2></div>
       <form class="pet-care-form" data-pet-reminder-form data-pet-id="${escapeHTML(pet.id)}">
         <fieldset class="pet-reminder-visibility"><legend>Show in the home speech bubble</legend>${bubbleOptions.map(([key, label]) => `<label><input type="checkbox" name="show-${key}" ${bubbleSettings[key] !== false ? 'checked' : ''} /><span>${label}</span></label>`).join('')}</fieldset>
@@ -644,21 +639,6 @@ export function setupPetCarePages() {
       event.target.click();
     }
   });
-  document.querySelectorAll('[data-pet-deck-active] [data-toggle-pet-assistant]').forEach((button) => button.addEventListener('click', async () => {
-    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
-    const petId = String(button.dataset.togglePetAssistant || '');
-    const selected = selectedPetAssistantIds() || (selectedPetAssistantId() ? [selectedPetAssistantId()] : []);
-    const enabling = !selected.includes(petId);
-    const next = enabling ? [...selected, petId] : selected.filter((id) => id !== petId);
-    const selectedPetId = enabling ? petId : String(selectedPetAssistantId()) === petId ? (next[0] || '') : selectedPetAssistantId();
-    button.disabled = true;
-    try { await savePetAssistantPreferences({ enabledPetIds: next, selectedPetId }); }
-    catch (error) { window.alert(error.message || 'Pet Assistant preferences could not be saved.'); return; }
-    finally { button.disabled = false; }
-    button.setAttribute('aria-pressed', String(enabling));
-    button.textContent = petAssistantButtonLabel(enabling);
-  }));
-
   const reminderForm = document.querySelector('[data-pet-reminder-form]');
   let reminderDraft = reminderForm ? createPetCareSaver('furgo-demo-pet-reminders') : null;
   const medicineForm = document.querySelector('[data-pet-medicine-form]');
