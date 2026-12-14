@@ -22,13 +22,22 @@ self.addEventListener('push', (event) => {
     icon: payload.icon || 'Image/Icon/Logo.png',
     badge: payload.badge || 'Image/Icon/Logo.png',
     tag: payload.tag || undefined,
+    renotify: false,
     data: payload.data || {},
   }));
 });
 
+self.addEventListener('pushsubscriptionchange', (event) => {
+  // Refresh needs the signed-in page's token. The worker never keeps one.
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+    .then((clients) => clients.forEach((client) => client.postMessage({ type: 'furgo-push-subscription-changed' }))));
+});
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const target = new URL(event.notification.data?.url || './#home', self.location.origin).href;
+  const requested = String(event.notification.data?.url || '#home');
+  const route = /^#[A-Za-z0-9/?=&%_-]+$/.test(requested) ? requested : '#home';
+  const target = new URL(route, self.registration.scope).href;
   event.waitUntil((async () => {
     const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     for (const client of clients) {

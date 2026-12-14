@@ -1,4 +1,5 @@
 import { bottomNavigation, escapeHTML } from '../shared.js';
+import { betaConfig } from '../beta-ui/config.js';
 import { cachedFurgoCoinBalance, refreshFurgoCoinBalance } from '../coin-wallet.js';
 
 function formatLastCheckinDate(dateKey, today) {
@@ -56,7 +57,7 @@ export function tokensPage() {
         <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">♡</span><div><h3>Shop the Marketplace</h3><p>Eligible purchases may earn coins. Details are coming soon.</p></div></article>
         <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">⌂</span><div><h3>Book a Furgo Service</h3><p>Eligible service bookings may earn coins. Details are coming soon.</p></div></article>
       </div>
-      <article class="token-topup-entry"><div><h3>Top Up Furgo Coins</h3><p>Top-ups will launch once online payments are connected.</p></div><a class="button button-primary" href="#coin-topup">Coming Soon</a></article>
+      ${betaConfig.restrictCoinTopups ? '' : `<article class="token-topup-entry"><div><h3>Top Up Furgo Coins</h3><p>Top-ups will launch once online payments are connected.</p></div><a class="button button-primary" href="#coin-topup">Coming Soon</a></article>`}
     </section>
     <section class="profile-card account-card token-info-section" aria-labelledby="token-exchange-heading">
       <h2 id="token-exchange-heading">Exchange Furgo Coins</h2>
@@ -98,7 +99,8 @@ export function setupTokensPage(supabase) {
         }).join('')}</ul>`
         : '<p class="token-info-empty">Your redeemed rewards will appear here.</p>';
     } catch (error) {
-      exchangeHistory.innerHTML = `<p class="token-info-empty">Redemption history is unavailable. ${escapeHTML(error?.message || '')}</p>`;
+      console.warn('Furgo Coins redemption history could not load:', error);
+      exchangeHistory.innerHTML = '<p class="token-info-empty">Your redemptions are unavailable right now. Please try again later.</p>';
     }
   };
   void loadExchangeHistory();
@@ -126,7 +128,8 @@ export function setupTokensPage(supabase) {
         return `<article class="token-exchange-card" data-token-exchange-card tabindex="0" aria-expanded="false" aria-label="Show details for ${escapeHTML(item.name)}">${image}<div class="token-exchange-copy"><span class="token-exchange-type">${rewardType}</span><h3>${escapeHTML(item.name)}</h3><small>${stock} available · Limit ${Number(item.per_user_limit)} per customer</small><button class="button button-primary" type="button" data-redeem-coin-item="${escapeHTML(item.id)}" data-name="${escapeHTML(item.name)}" data-cost="${Number(item.coin_cost)}">Redeem for ${Number(item.coin_cost).toLocaleString()} Coins</button><span class="token-exchange-feedback" data-redeem-feedback="${escapeHTML(item.id)}" role="status" aria-live="polite"></span><div class="token-exchange-details" data-token-exchange-details hidden><p>${escapeHTML(item.description || 'Redeem this reward with Furgo Coins.')}</p>${voucherTerms}${availability ? `<small>${escapeHTML(availability)}</small>` : ''}${item.terms ? `<div><strong>Redemption details</strong><p>${escapeHTML(item.terms)}</p></div>` : ''}</div></div></article>`;
       }).join('');
     } catch (error) {
-      exchangeList.innerHTML = `<p class="token-info-empty">Rewards are unavailable right now. ${escapeHTML(error?.message || '')} Apply the Furgo Coins exchange Supabase setup if it has not been run.</p>`;
+      console.warn('Furgo Coins rewards could not load:', error);
+      exchangeList.innerHTML = '<p class="token-info-empty">Rewards are unavailable right now. Please try again later.</p>';
     }
   };
   void loadExchangeRewards();
@@ -167,7 +170,8 @@ export function setupTokensPage(supabase) {
       const nextFeedback = exchangeList.querySelector(`[data-redeem-feedback="${CSS.escape(button.dataset.redeemCoinItem)}"]`);
       if (nextFeedback) nextFeedback.textContent = 'Reward redeemed. Your Furgo Coins balance has been updated.';
     } catch (error) {
-      if (feedback) feedback.textContent = error?.message || 'This reward could not be redeemed.';
+      console.warn('Furgo Coins reward redemption failed:', error);
+      if (feedback) feedback.textContent = 'This reward could not be redeemed. Please try again later.';
       button.disabled = false;
     }
   });

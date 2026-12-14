@@ -230,8 +230,8 @@ h1, h2, h3, p { margin-top: 0; }
 .account-form { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
 .account-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
 .account-form-wide { grid-column: 1 / -1; }
-.account-form input { width: 100%; height: 50px; padding: 0 13px; border: 1px solid #e9e5e1; border-radius: 12px; outline: 0; color: var(--ink); background: #fff; font: inherit; }
-.account-form input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px #fe78011c; }
+.account-form input, [data-address-form] select { width: 100%; height: 50px; padding: 0 13px; border: 1px solid #e9e5e1; border-radius: 12px; outline: 0; color: var(--ink); background: #fff; font: inherit; }
+.account-form input:focus, [data-address-form] select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px #fe78011c; }
 .account-submit { width: 100%; min-height: 50px; margin-top: 4px; }
 .account-address-form-actions { display: flex; align-items: center; gap: 10px; }
 .account-address-form-actions .account-submit { flex: 1; }
@@ -1820,12 +1820,13 @@ body.market-option-sheet-open { overflow: hidden; }
 .portal-notification-panel { width: min(440px, calc(100vw - 36px)); max-height: min(70vh, 560px); overflow-y: auto; position: absolute; top: calc(100% + 8px); right: 0; padding: 15px; border: 1px solid #f0dfd2; border-radius: 17px; background: #fff; box-shadow: 0 16px 40px rgba(58, 37, 22, .16); }
 .portal-notification-panel h2 { margin: 0 0 9px; font-size: 16px; }
 .portal-notification-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid #f3e9e2; }
+.portal-notification-item > div:first-child { min-width: 0; overflow-wrap: anywhere; }
 .portal-notification-item.is-unread { background: linear-gradient(90deg, #fff8f0, #fff 75%); }
 .portal-notification-item strong { font-size: 12px; }
 .portal-notification-item p { margin: 4px 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
 .portal-notification-item time { color: #9b918b; font-size: 10px; }
 .portal-notification-actions { display: flex; flex: 0 0 auto; flex-direction: column; align-items: flex-end; gap: 7px; }
-.portal-notification-actions a, .portal-notification-actions button { padding: 0; border: 0; color: var(--orange-dark); background: transparent; font: 700 10px 'Avenir Next'; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.portal-notification-actions a, .portal-notification-actions button { min-height: 44px; display: inline-flex; align-items: center; justify-content: flex-end; padding: 0; border: 0; color: var(--orange-dark); background: transparent; font: 700 10px 'Avenir Next'; text-align: right; text-decoration: none; cursor: pointer; overflow-wrap: anywhere; }
 .portal-notification-empty { margin: 8px 0 4px; color: var(--muted); font-size: 12px; }
 .portal-notification-preferences { margin-top: 19px; }
 .notification-settings-content { width: min(100%, 620px); margin: 0 auto; }
@@ -1846,6 +1847,13 @@ body.market-option-sheet-open { overflow: hidden; }
 .portal-notification-preference input[type="checkbox"]:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 .portal-notification-preference-note, .portal-notification-preference-feedback { margin: 11px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
 .portal-notification-preference-feedback:empty { display: none; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-preference-list { grid-template-columns: minmax(0, 1fr); }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-preference { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-preference h3 { margin: 0; color: var(--ink); font-size: 14px; line-height: 1.35; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-preference p { min-width: 0; margin: 0; overflow-wrap: anywhere; font-size: 12px; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-channels { display: flex; flex-wrap: wrap; gap: 10px 20px; width: 100%; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-channels label { min-width: 0; min-height: 44px; white-space: normal; }
+.notification-settings-page:not(.driver-profile-page):not(.admin-portal-page) .portal-notification-preference input[type="checkbox"]:checked { border-color: #fe7801; background: #fe7801; }
 /* Marketplace Store Portal: product review submissions and supplier-scoped order lines. */
 .supplier-portal-page { min-height: 100vh; min-height: 100svh; padding: 20px 18px 100px; color: var(--ink); background: #fff7ef; font-family: 'Avenir Next'; }
 .supplier-portal-view[hidden], .supplier-product-editor[hidden] { display: none !important; }
@@ -2497,15 +2505,22 @@ body.market-option-sheet-open { overflow: hidden; }
 .admin-promotions-heading span { color: var(--orange-dark); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .admin-promotions-heading h1 { margin: 2px 0 0; font: 700 28px/1.2 'Avenir Next'; }
 .admin-promotions-panel { width: min(100%, 900px); margin: auto; padding: 24px; border: 1px solid #f1dfd0; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px #4c26100d; }
+.admin-promotion-notifications { margin-top: 18px; }
+.admin-promotion-notifications [data-promotion-usage] { margin: 12px 0 18px; color: var(--orange-dark); font-weight: 700; line-height: 1.5; }
+.admin-promotion-notifications [data-promotion-notification-preview] { margin-top: 18px; padding: 18px; border: 1px solid #f1dfd0; border-radius: 14px; background: #fff9f2; }
+.admin-promotion-notifications [data-promotion-notification-preview][hidden] { display: none; }
+.admin-promotion-notifications [data-promotion-notification-preview] h3 { margin: 0 0 10px; }
+.admin-promotion-notifications [data-promotion-notification-preview] p { overflow-wrap: anywhere; }
+.admin-promotion-notifications [data-promotion-notification-preview] small { display: block; overflow-wrap: anywhere; }
 .admin-promotions-panel > h2 { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 7px; font: 700 20px 'Avenir Next'; }
 .admin-promotions-panel > h2 span { color: var(--orange-dark); font-size: 14px; white-space: nowrap; }
 .admin-promo-guidance { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.admin-promo-form { display: grid; gap: 14px; }
-.admin-promo-form > label { display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
-.admin-promo-form input:not([type="file"]) { width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #e8ded7; border-radius: 12px; color: var(--ink); background: white; font: 15px 'Avenir Next'; }
+.admin-promo-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.admin-promo-form > label { min-width: 0; display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+.admin-promo-form input:not([type="file"]) { box-sizing: border-box; min-width: 0; width: 100%; min-height: 48px; padding: 0 14px; border: 1px solid #e8ded7; border-radius: 12px; color: var(--ink); background: white; font: 15px 'Avenir Next'; }
 .admin-promo-file { min-height: 48px; position: relative; display: flex !important; align-items: center; justify-content: space-between; padding: 12px 14px; border: 1px dashed #e0bfa8; border-radius: 12px; background: #fffaf6; }
 .admin-promo-file span { color: var(--muted); font-size: 11px; font-weight: 500; }
-.admin-promo-file input { max-width: 60%; font-size: 12px; }
+.admin-promo-file input { min-width: 0; max-width: 60%; font-size: 12px; }
 .admin-promo-preview { width: min(100%, 480px); aspect-ratio: 2 / 1; object-fit: cover; border-radius: 14px; background: #fff1e5; }
 .admin-promo-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .admin-promo-previews .admin-promo-preview { width: 100%; }
@@ -8743,3 +8758,32 @@ body.seller-allocation-modal-open { overflow: hidden; }
 @media (prefers-contrast: more) {
   .pet-dashboard-action, .pet-feature-orange { background: #ad4400; }
 }
+.pet-dashboard-metric[data-open-pet-weight] { cursor: pointer; }
+.pet-dashboard-metric[data-open-pet-weight]:focus-visible { outline: 2px solid #fe7801; outline-offset: 3px; border-radius: 8px; }
+.pet-current-weight { padding: 22px; border-radius: 18px; background: #fe7801; color: #fff; }
+.pet-current-weight h2 { margin: 0 0 12px; color: inherit; }
+.pet-current-weight label { display: flex; align-items: baseline; gap: 8px; font-size: 20px; }
+.pet-current-weight input { width: min(220px, 70%); border: 0; border-bottom: 1px solid #fff9; border-radius: 0; background: transparent; color: #fff; font: inherit; font-size: clamp(32px, 8vw, 48px); font-weight: 700; }
+.pet-current-weight input::placeholder { color: #fff; }
+#app .pet-weight-form .pet-current-weight input, .pet-weight-popup .pet-current-weight input { background: transparent !important; color: #fff !important; -webkit-text-fill-color: #fff; box-shadow: none; }
+.pet-weight-form .pet-current-weight label span, .pet-weight-popup .pet-current-weight label span { color: #fff; }
+.pet-current-weight p { margin: 12px 0 0; color: #fff; }
+.pet-weight-settings { display: grid; gap: 14px; margin-top: 20px; }
+.pet-weight-settings h2 { margin: 0; }
+.pet-weight-settings label { display: flex; align-items: center; gap: 10px; }
+.pet-weight-form .pet-weight-settings input[type="checkbox"] { width: 20px; height: 20px; min-width: 20px; margin: 0; flex: none; }
+.pet-weight-settings select { margin-left: auto; }
+.portal-notification-master { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin: 14px 0; padding: 14px 16px; border-radius: 13px; background: #fff4e9; font-weight: 700; }
+.portal-notification-preference:has(input:disabled) { opacity: .55; }
+.pet-weight-popup { width: min(430px, calc(100vw - 30px)); max-height: calc(100dvh - 30px); overflow: auto; padding: 24px; border: 0; border-radius: 22px; box-shadow: 0 20px 60px #28140445; text-align: center; animation: furgo-weight-popup-spring .52s cubic-bezier(.2,.9,.2,1.1) both; }
+.pet-weight-popup::backdrop { background: #20150c88; animation: furgo-weight-backdrop .25s ease both; }
+.pet-weight-popup img { display: block; width: 110px; height: 110px; object-fit: contain; margin: 0 auto 10px; }
+.pet-weight-popup h2 { margin: 0 25px 8px; }
+.pet-weight-popup p { line-height: 1.5; }
+.pet-weight-popup .pet-current-weight { text-align: left; margin: 18px 0; }
+.pet-weight-popup .pet-current-weight h3 { margin: 0 0 8px; }
+.pet-weight-popup-actions { display: grid; gap: 10px; }
+.pet-weight-popup-close { position: absolute; top: 13px; right: 13px; border: 0; background: transparent; font-size: 25px; cursor: pointer; }
+@keyframes furgo-weight-popup-spring { 0% { opacity: 0; transform: translateY(16px) scale(.88); } 60% { opacity: 1; transform: translateY(-3px) scale(1.035); } 100% { transform: translateY(0) scale(1); } }
+@keyframes furgo-weight-backdrop { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pet-weight-popup, .pet-weight-popup::backdrop { animation: none; } }

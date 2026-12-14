@@ -8,5 +8,10 @@ enable_confirmations = true
 otp_expiry = 3600
 max_frequency = "1m0s"
 
+[functions.notification-push]
+# The function authenticates webhook and retry calls with distinct server-only
+# secrets before any service-role access. Database Cron cannot supply a user JWT.
+verify_jwt = false
+
 [auth.rate_limit]
 email_sent = 30

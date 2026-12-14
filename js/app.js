@@ -1,6 +1,7 @@
 import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
+import { betaConfig } from './beta-ui/config.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
 import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, selectedHomeAssistantPet, selectedHomeAssistantPets } from './pages/home.js';
 import { petAssistantPage, setupPetAssistant } from './pages/pet-assistant.js';
@@ -26,13 +27,13 @@ import { setupMarketplaceCheckout } from './marketplace-checkout.js';
 import { marketplaceCartPage, marketplaceCheckoutPage } from './pages/cart.js';
 import { adminMarketplaceManagePage, adminMarketplacePage, adminMarketplaceProductsPage } from './pages/admin-marketplace.js';
 import { marketplaceSupplierPage, marketplaceSupplierProductEditPage, matchesSupplierOrderStatus, supplierDefaultCourierStorageKey, supplierOrderRows, supplierTrackingForm, supplierProductRows } from './pages/marketplace-supplier.js';
-import { setupPortalNotifications } from './portal-notifications.js';
+import { reconcileExistingPushSubscription, setupPortalNotifications, unsubscribeFromPush } from './portal-notifications.js';
 import { loadMarketplaceCart, loadMarketplaceCartSelection, loadMarketplaceFavorites, loadMarketplaceOfferSettings, loadMarketplaceOrders, loadMarketplaceProducts, loadMarketplaceSubscriptionCart, loadMarketplaceSubscriptions, marketplaceCartKey, marketplaceCartLineKey, marketplaceCartSelectionKey, marketplaceCheckoutSelectionKey, marketplaceFavoritesKey, marketplaceLine, marketplaceOfferSettingsKey, marketplaceProductsKey, marketplaceSubscriptionCartKey, marketplaceSubscriptionsKey, marketplaceSubscriptionLine, safeMarketplaceImage } from './pages/marketplace-data.js';
 import { marketplaceSubscriptionsPage } from './pages/marketplace-subscriptions.js';
 import { petProfileEditPage } from './pages/pet-profile.js';
-import { disposePetProfileInteractions, petAvatarPage, petDataPage, petExercisePage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, setupPetCarePages } from './pages/pet-care-pages.js';
+import { disposePetProfileInteractions, petAvatarPage, petDataPage, petExercisePage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, petWeightPage, setupPetCarePages, setupWeightCheckinPopup } from './pages/pet-care-pages.js';
 import { loadPetReminders, localPetDate, savePetRecord, savePetReminders } from './pages/pet-care-data.js';
-import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumPromotions, normalizePromotionDestination, promotionStorageKey } from './pages/admin-promotions.js';
+import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumPromotions, normalizePromotionDestination, promotionStorageKey, setupPromotionNotifications } from './pages/admin-promotions.js';
 import { adminPortalPage, setupAdminPortal } from './pages/admin.js';
 import { groomingBookingPage, groomingOrdersPage } from './pages/grooming.js';
 import { adminGroomingPage } from './pages/admin-grooming.js';
@@ -394,6 +395,7 @@ async function loadSupabaseIdentity(user) {
   if (profileError) throw profileError;
   if (accountError) throw accountError;
   if (account?.status === 'blacklisted') {
+    await unsubscribeFromPush(user.id);
     await supabase.auth.signOut();
     sessionStorage.removeItem('furgo-demo-auth');
     sessionStorage.removeItem('furgo-demo-profile-complete');
@@ -6878,6 +6880,7 @@ function wireForms() {
   setupPetProfileForm();
   setupPetHealthRecordsPage();
   setupAdminPromotionsForm();
+  setupPromotionNotifications();
   setupMarketplaceInteractions();
   setupAdminMarketplace();
   setupAdminMarketplaceWhatsApp();
@@ -7151,6 +7154,13 @@ function wireForms() {
   }));
 
   // Simulates a credit top-up locally so the balance and transaction history can be previewed.
+  document.querySelector('[data-beta-payment-method]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.querySelector('[data-beta-payment-dialog]')?.showModal();
+  });
+  document.querySelector('[data-beta-payment-ok]')?.addEventListener('click', () => {
+    document.querySelector('[data-beta-payment-dialog]')?.close();
+  });
   const creditForm = document.querySelector('[data-credit-form]');
   creditForm?.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -7159,9 +7169,15 @@ function wireForms() {
     feedback.classList.add('visible');
   });
 
-  document.querySelectorAll('[data-logout]').forEach((button) => button.addEventListener('click', (event) => {
+  document.querySelectorAll('[data-logout]').forEach((button) => button.addEventListener('click', async (event) => {
     event.preventDefault();
     stopCloudAppData();
+    try {
+      const { data: currentAuth } = await supabase.auth.getUser();
+      if (currentAuth.user?.id) await unsubscribeFromPush(currentAuth.user.id);
+    } catch (error) {
+      console.warn('Push subscription cleanup could not complete:', error);
+    }
     void supabase.auth.signOut().finally(() => {
       sessionStorage.removeItem('furgo-demo-auth');
       sessionStorage.removeItem('furgo-customer-portal-view');
@@ -7338,6 +7354,10 @@ async function render({ preserveScroll = false } = {}) {
   }
   const [routeName = '', routeQuery = ''] = window.location.hash.slice(1).split('?');
   const page = routeName || 'home';
+  if ((betaConfig.restrictPaymentMethods && page === 'payment-method') || (betaConfig.restrictCoinTopups && page === 'coin-topup')) {
+    window.location.hash = '#profile';
+    return;
+  }
   const routeParams = new URLSearchParams(routeQuery);
   if (page === 'home' && routeParams.get('portal') === 'customer') sessionStorage.setItem('furgo-customer-portal-view', 'true');
   if (['store', 'seller-portal', 'driver', 'admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules', 'admin-coin-exchange', 'admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'login'].includes(page)) sessionStorage.removeItem('furgo-customer-portal-view');
@@ -7411,7 +7431,7 @@ async function render({ preserveScroll = false } = {}) {
     window.location.hash = '#login';
     return;
   }
-  const protectedPages = ['home', 'search', 'services', 'about', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'pet-profile', 'pet-profile-edit', 'pet-reminder', 'pet-vaccination', 'pet-record', 'pet-exercise', 'pet-data', 'pet-avatar', 'pet-assistant', 'ai-nutritionist', 'address', 'payment-method', 'credit', 'tokens', 'marketplace', 'local-finder', 'local-finder-list', 'local-finder-search', 'local-finder-place', 'local-finder-favourites', 'product', 'seller', 'cart', 'checkout', 'orders', 'check-in', 'favourites', 'subscriptions', 'grooming', 'grooming-orders', 'hotel', 'daycare', 'seller-portal'];
+  const protectedPages = ['home', 'search', 'services', 'about', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'pet-profile', 'pet-profile-edit', 'pet-reminder', 'pet-weight', 'pet-vaccination', 'pet-record', 'pet-exercise', 'pet-data', 'pet-avatar', 'pet-assistant', 'ai-nutritionist', 'address', 'payment-method', 'credit', 'tokens', 'marketplace', 'local-finder', 'local-finder-list', 'local-finder-search', 'local-finder-place', 'local-finder-favourites', 'product', 'seller', 'cart', 'checkout', 'orders', 'check-in', 'favourites', 'subscriptions', 'grooming', 'grooming-orders', 'hotel', 'daycare', 'seller-portal'];
   const driverAllowedPages = ['driver', 'profile', 'edit-profile', 'change-password', 'help-center', 'feedback', 'notification-settings', 'login'];
   if (hasDemoSession && sessionStorage.getItem('furgo-demo-user-role') === 'driver' && !isCustomerPortalView && !driverAllowedPages.includes(page)) {
     window.location.hash = '#driver';
@@ -7472,6 +7492,7 @@ async function render({ preserveScroll = false } = {}) {
       : petProfileOverviewPage(routeParams.get('mode') === 'add-card' ? '' : routeParams.get('id') || ''),
     'pet-profile-edit': () => petProfileEditPage({ petId: routeParams.get('id') || '', returnTo: routeParams.get('from') || 'pet-profile' }),
     'pet-reminder': () => petReminderPage(routeParams.get('id') || '', routeParams.get('from') || ''),
+    'pet-weight': () => petWeightPage(routeParams.get('id') || ''),
     'pet-vaccination': () => petVaccinationPage(routeParams.get('id') || ''),
     'pet-record': () => (routeParams.get('section') === 'exercise' ? petExercisePage : petRecordPage)(routeParams.get('id') || ''),
     'pet-exercise': () => petExercisePage(routeParams.get('id') || ''),
@@ -7516,7 +7537,7 @@ async function render({ preserveScroll = false } = {}) {
     'notification-settings': 'Notification — Furgo',
     'edit-profile': 'Edit Profile — Furgo',
     'change-password': 'Change Password — Furgo',
-    'help-center': 'Help Center — Furgo',
+    'help-center': 'Help Centre — Furgo',
     feedback: 'Share Feedback — Furgo',
     address: 'Address — Furgo',
     'payment-method': 'Payment Method — Furgo',
@@ -7545,6 +7566,7 @@ async function render({ preserveScroll = false } = {}) {
     'pet-profile-edit': 'Edit Pet Profile — Furgo',
     'pet-avatar': 'This Pet Avatar — Furgo',
     'pet-reminder': 'Pet Reminder — Furgo',
+    'pet-weight': 'Weight Check-in — Furgo',
     'pet-vaccination': 'Pet Health Records — Furgo',
     'pet-record': routeParams.get('section') === 'exercise' ? 'Pet Exercise — Furgo' : 'Daily Care — Furgo',
     'pet-exercise': 'Pet Exercise — Furgo',
@@ -7626,7 +7648,7 @@ async function render({ preserveScroll = false } = {}) {
     else if (currentRole === 'supplier') document.querySelector('#app').insertAdjacentHTML('beforeend', '<nav class="bottom-nav supplier-bottom-nav" aria-label="Store Portal navigation"><a class="bottom-item" href="#store?tab=home"><img src="Image/Icon/Icon-01.png" alt="" /><span>Home</span></a><a class="bottom-item" href="#store?tab=packaging"><img src="Image/Icon/Icon-23.png" alt="" /><span>Pack &amp; Ship</span></a><a class="bottom-item" href="#store?tab=inventory"><img src="Image/Icon/Icon-25.png" alt="" /><span>Inventory</span></a><a class="bottom-item active" href="#store?tab=profile"><img src="Image/Icon/Icon-08.png" alt="" /><span>Profile</span></a></nav>');
     else if (currentRole === 'seller') document.querySelector('#app').insertAdjacentHTML('beforeend', '<nav class="bottom-nav supplier-bottom-nav seller-bottom-nav" aria-label="Seller Portal navigation"><a class="bottom-item" href="#seller-portal?section=overview"><img src="Image/Icon/Icon-01.png" alt=""/><span>Home</span></a><a class="bottom-item" href="#seller-portal?section=products"><img src="Image/Icon/Icon-23.png" alt=""/><span>My Products</span></a><a class="bottom-item" href="#seller-portal?section=inventory"><img src="Image/Icon/Icon-25.png" alt=""/><span>Inventory</span></a><a class="bottom-item active" href="#seller-portal?section=profile"><img src="Image/Icon/Icon-08.png" alt=""/><span>My Profile</span></a></nav>');
     else if (currentRole === 'driver') document.querySelector('#app').insertAdjacentHTML('beforeend', driverBottomNavigation('profile'));
-    else document.querySelector('#app').insertAdjacentHTML('beforeend', bottomNavigation('profile', (file) => `Image/Icon/${encodeURIComponent(file)}`));
+    else if (page === 'change-password') document.querySelector('#app').insertAdjacentHTML('beforeend', bottomNavigation('profile', (file) => `Image/Icon/${encodeURIComponent(file)}`));
   }
   if (currentRole === 'driver' && ['driver', 'profile', 'help-center', 'feedback'].includes(page)) {
     const active = page === 'driver' ? (routeParams.get('view') === 'orders' ? 'orders' : 'driver') : page === 'profile' ? 'profile' : ['help-center', 'feedback'].includes(page) ? 'help' : '';
@@ -7637,6 +7659,7 @@ async function render({ preserveScroll = false } = {}) {
   if (page === 'login') recordOnboardingEvent('auth_portal_opened', page);
   wireForms();
   setupPetCarePages();
+  if (page === 'home') void setupWeightCheckinPopup();
   lastRenderedHash = requestedHash;
   window.scrollTo(0, shouldPreserveScroll ? previousScrollY : 0);
   if (page === 'pet-profile' && routeParams.get('section') === 'settings') {
@@ -7736,6 +7759,14 @@ window.addEventListener('furgo-help-content-updated', () => {
   if (supabaseAuthReady) void render({ preserveScroll: true });
 });
 supabase.auth.onAuthStateChange((event, session) => {
+  const previousPushOwner = activeSupabaseUserId;
+  if (session?.user && ['INITIAL_SESSION', 'SIGNED_IN'].includes(event)) {
+    window.setTimeout(() => { void reconcileExistingPushSubscription(session.user.id); }, 0);
+  }
+  if (previousPushOwner && (event === 'SIGNED_OUT'
+    || (session?.user && session.user.id !== previousPushOwner))) {
+    window.setTimeout(() => { void unsubscribeFromPush(previousPushOwner); }, 0);
+  }
   const onEmailLink = window.location.hash.split('?')[0] === '#auth-link';
   if (event === 'PASSWORD_RECOVERY' && session?.user) {
     rememberRecovery(session.user.id);

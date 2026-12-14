@@ -32,10 +32,11 @@ export function setupSupportFeedbackForm(supabase) {
     });
     button.disabled = false;
     if (error) {
-      feedback.textContent = error.message || 'Your enquiry could not be sent. Please try again.';
+      console.warn('Support enquiry submission failed:', error);
+      feedback.textContent = 'Your enquiry could not be sent. Please try again.';
       return;
     }
-    feedback.textContent = 'Your enquiry has been sent. You can check for Furgo’s reply in the Help Center.';
+    feedback.textContent = 'Your enquiry has been sent. You can check for Furgo’s reply in the Help Centre.';
     form.reset();
     syncCustomTopic();
   });

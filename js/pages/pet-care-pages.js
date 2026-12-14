@@ -1,6 +1,6 @@
 import { createPetCareSaver, captureCloudSession, reportSyncIssue } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
-import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl } from './home.js';
+import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petProfilesStorageKeyForCurrentUser } from './home.js';
 import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, malaysiaPetDate, petExerciseMinutes, petServiceReminders, petWeightHistory, savePetRecord, savePetReminders } from './pet-care-data.js';
 import { loadGroomingBookings } from './grooming-data.js';
 import { loadHotelBookings } from './hotel-data.js';
@@ -141,7 +141,7 @@ function petDashboardCard(pet, canSwitch, preview = false) {
     /^\d{4}-\d{2}-\d{2}$/.test(date || '') && date <= today && Number.isFinite(Date.parse(date)));
   const latest = weights.at(-1);
   const profileWeight = Number(pet.weight);
-  const weight = latest?.value ?? (Number.isFinite(profileWeight) && profileWeight > 0 ? profileWeight : null);
+  const weight = Number.isFinite(profileWeight) && profileWeight > 0 ? profileWeight : null;
   const weightLabel = !weight ? 'Weight' : latest?.date === today ? 'Today’s Weight' : 'Latest Weight';
   const exercise = petExerciseMinutes(records, today);
   const breed = String(pet.breed || '').trim();
@@ -169,7 +169,7 @@ function petDashboardCard(pet, canSwitch, preview = false) {
           ${identityDetails ? `<p class="pet-dashboard-identity-meta">${escapeHTML(identityDetails)}</p>` : ''}
         </div>
         <dl class="pet-dashboard-metrics">
-          <div class="pet-dashboard-metric">
+          <div class="pet-dashboard-metric"${preview ? '' : ` role="link" tabindex="0" data-open-pet-weight="${escapeHTML(pet.id)}" aria-label="Open ${name}’s weight page"`}>
             <dt>${petSettingIcon('Weight')}${weightLabel}</dt>
             <dd>
               ${weight ? `<strong>${weight}</strong> <small>kg</small>` : '<span>Not recorded</span>'}
@@ -422,6 +422,7 @@ export function petReminderPage(petId = '', from = '') {
     <section class="pet-care-panel pet-reminder-panel"><div class="profile-menu-group"><h2>${escapeHTML(pet.name)}’s Reminders</h2></div>
       <form class="pet-care-form" data-pet-reminder-form data-pet-id="${escapeHTML(pet.id)}">
         <fieldset class="pet-reminder-visibility"><legend>Show in the home speech bubble</legend>${bubbleOptions.map(([key, label]) => `<label><input type="checkbox" name="show-${key}" ${bubbleSettings[key] !== false ? 'checked' : ''} /><span>${label}</span></label>`).join('')}</fieldset>
+        <a class="button button-outline" href="#pet-weight?id=${encodeURIComponent(pet.id)}">Weight Check-in Settings</a>
         <section class="pet-custom-reminder-editor" aria-labelledby="custom-reminder-title"><div class="pet-custom-reminder-heading"><div><h3 id="custom-reminder-title">Custom Reminders</h3><p>Add one or more reminders for ${escapeHTML(pet.name)}.</p></div><button class="button button-outline" type="button" data-add-custom-reminder>Add Reminder</button></div><div class="pet-custom-reminder-list" data-custom-reminder-list>${customReminders.length ? customReminders.map((reminder) => customReminderEditorRow(reminder)).join('') : '<p class="pet-custom-reminder-empty" data-custom-reminder-empty>No custom reminders yet.</p>'}</div></section>
         <p class="pet-care-note">Grooming, Pet Hotel, and Pet Daycare reminders appear here automatically from your bookings.</p>
         <div class="form-feedback" role="status" aria-live="polite"></div><button class="button button-primary" type="submit">Save Reminders</button>
@@ -430,6 +431,89 @@ export function petReminderPage(petId = '', from = '') {
     </section>
     ${bottomNavigation('home', icon)}
   </main>`;
+}
+
+export function petWeightPage(petId = '') {
+  const pet = getPet(petId);
+  if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('Weight', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
+  const lastRecorded = petWeightHistory(loadPetRecords(pet.id), malaysiaPetDate).at(-1)?.date;
+  return `<main class="pet-profile-page pet-care-page">
+    ${pageHeader(petSettingTitle(pet, 'Weight'), pet)}
+    <section class="pet-care-panel"><form class="pet-care-form pet-weight-form" data-pet-weight-form data-pet-id="${escapeHTML(pet.id)}" data-pet-version="${escapeHTML(pet.petDataVersion || '')}">
+      <div class="pet-current-weight"><h2>Current Weight</h2><label><span class="sr-only">Current weight in kilograms</span><input type="number" name="weight" min="0.01" max="9999.99" step="0.01" inputmode="decimal" value="${escapeHTML(pet.weight || '')}" placeholder="—" /> <span>kg</span></label><p data-weight-last-date>${lastRecorded ? `Last check-in: ${escapeHTML(formatPetDate(lastRecorded))}` : 'Last check-in date not available'}</p></div>
+      <section class="pet-weight-settings"><h2>Weight Check-in Reminder</h2><label><input type="checkbox" name="enabled" /> Enable weight check-ins</label><label>Check-in interval<select name="interval"><option value="7">7 days</option><option value="14">14 days</option><option value="30" selected>30 days</option><option value="60">60 days</option><option value="90">90 days</option></select></label><p data-weight-next-date>Next check-in: Not scheduled</p></section>
+      <p class="form-feedback" data-weight-feedback role="status" aria-live="polite"></p><button class="button button-primary" type="submit" disabled>Save Changes</button>
+    </form></section>${bottomNavigation('home', icon)}
+  </main>`;
+}
+
+let weightPopupActive = false;
+export async function setupWeightCheckinPopup() {
+  if (weightPopupActive || window.location.hash.split('?')[0] !== '#home' || document.querySelector('dialog[open]')) return;
+  weightPopupActive = true;
+  try {
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) return;
+    const owner = auth.user.id;
+    const { data: due, error } = await supabase.from('pet_weight_checkin_settings')
+      .select('pet_id,enabled,interval_days,next_due_on,version')
+      .eq('user_id', owner).eq('enabled', true).lte('next_due_on', malaysiaPetDate())
+      .order('next_due_on', { ascending: true }).limit(20);
+    if (error) { console.warn('Weight check-ins could not load:', error); return; }
+    for (const setting of due || []) {
+      if (window.location.hash.split('?')[0] !== '#home') break;
+      const pet = getPet(setting.pet_id);
+      if (!pet || pet.ownerId && pet.ownerId !== owner) continue;
+      const done = await new Promise((resolve) => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'pet-weight-popup';
+        dialog.innerHTML = `<form method="dialog"><button type="button" class="pet-weight-popup-close" aria-label="Close weight check-in">×</button><img src="Image/Other%20Image/pet%20profile-05.webp" alt="" /><h2>Time for a Weight Check!</h2><p>Let's keep track of ${escapeHTML(pet.name)}'s health and growth.</p><div class="pet-current-weight"><h3>Current Weight</h3><label><span class="sr-only">${escapeHTML(pet.name)}'s weight in kilograms</span><input type="number" min="0.01" max="9999.99" step="0.01" inputmode="decimal" value="${escapeHTML(pet.weight || '')}" placeholder="—" /> <span>kg</span></label></div><p class="form-feedback" role="status" aria-live="polite"></p><div class="pet-weight-popup-actions"><button class="button button-primary" type="button" data-weight-update>Update Weight</button><button class="button button-outline" type="button" data-weight-keep>Keep Current Weight</button></div></form>`;
+        document.body.append(dialog);
+        dialog.showModal();
+        const close = (force = false) => { if (saving && !force) return; window.removeEventListener('hashchange', onHash); dialog.close(); dialog.remove(); resolve(false); };
+        dialog.querySelector('.pet-weight-popup-close').addEventListener('click', close);
+        dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); });
+        const onHash = () => { if (window.location.hash.split('?')[0] !== '#home') close(true); };
+        window.addEventListener('hashchange', onHash, { once: true });
+        let saving = false;
+        dialog.querySelectorAll('[data-weight-update],[data-weight-keep]').forEach((button) => button.addEventListener('click', async () => {
+          if (saving) return;
+          const weight = dialog.querySelector('input').value.trim();
+          const update = button.hasAttribute('data-weight-update');
+          if (update && (!Number.isFinite(Number(weight)) || Number(weight) <= 0 || Number(weight) > 9999.99)) {
+            dialog.querySelector('.form-feedback').textContent = 'Enter a valid weight in kilograms.';
+            dialog.querySelector('.form-feedback').classList.add('visible'); return;
+          }
+          if (!update && (!pet.weight || Number(pet.weight) <= 0)) {
+            dialog.querySelector('.form-feedback').textContent = 'Enter a weight before completing this check-in.';
+            dialog.querySelector('.form-feedback').classList.add('visible'); return;
+          }
+          saving = true; button.disabled = true;
+          const { data, error: saveError } = await supabase.rpc('wp05_save_weight_checkin', {
+            p_pet_id: pet.id, p_expected_pet_version: pet.petDataVersion,
+            p_expected_settings_version: setting.version, p_enabled: true,
+            p_interval_days: setting.interval_days,
+            p_weight_kg: update && Number(weight) !== Number(pet.weight) ? Number(weight) : null,
+            p_confirm: true,
+          });
+          saving = false; button.disabled = false;
+          if (!dialog.isConnected) return;
+          if (saveError) { console.warn('Weight check-in could not save:', saveError);
+            dialog.querySelector('.form-feedback').textContent = saveError.code === 'PT409' ? 'This check-in changed on another device. Reload to continue.' : 'Could not save the check-in. Please try again.';
+            dialog.querySelector('.form-feedback').classList.add('visible'); return; }
+          localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(loadPetProfiles().map((item) =>
+            item.id === pet.id ? { ...item, weight: String(data.weight_kg || ''), petDataVersion: data.pet_data_version } : item)));
+          if (update && Number(weight) !== Number(pet.weight)) {
+            try { await savePetRecord(pet.id, { date: localPetDate(), weightKg: String(data.weight_kg) }); }
+            catch (recordError) { console.warn('Weight record could not sync:', recordError); reportSyncIssue('Weight saved, but the daily record could not sync.'); }
+          }
+          window.removeEventListener('hashchange', onHash);
+          dialog.close(); dialog.remove(); resolve(true);
+        }));
+      });
+      if (!done) break;
+    }
+  } finally { weightPopupActive = false; }
 }
 
 export function petVaccinationPage(petId = '') {
@@ -502,7 +586,7 @@ export function petRecordPage(petId = '') {
       <form class="pet-care-form pet-medicine-editor" data-pet-medicine-form data-pet-id="${escapeHTML(pet.id)}" ${medicines.length ? 'hidden' : ''}>
         <input type="hidden" name="medicineId" value="" />
         <label>Medicine or supplement name<input name="medicineName" value="" maxlength="80" placeholder="e.g. Joint supplement" required /></label>
-        <div class="pet-medicine-period"><strong>Medicine or Supplement Period</strong><p>Select the first and last active dates. Reminders and the intake card are active only within this period. Reminders run while Furgo is open; allow browser notifications to see alerts when the tab is in the background.</p><div class="hotel-range-display pet-medicine-range-display"><div><small>Start date</small><strong data-medicine-start-display>Choose date</strong></div><span aria-hidden="true">→</span><div><small>End date</small><strong data-medicine-end-display>Choose date</strong></div></div><input type="hidden" name="medicineStartDate" data-medicine-start value="" required /><input type="hidden" name="medicineEndDate" data-medicine-end value="" required /><div class="hotel-calendar pet-medicine-calendar" data-medicine-calendar aria-label="Select medicine or supplement active dates"><div class="hotel-calendar-heading"><button type="button" data-medicine-calendar-nav="previous" aria-label="Previous month">‹</button><strong data-medicine-calendar-month></strong><button type="button" data-medicine-calendar-nav="next" aria-label="Next month">›</button></div><div class="hotel-calendar-grid" data-medicine-calendar-grid role="grid"></div></div></div>
+        <div class="pet-medicine-period"><strong>Medicine or Supplement Period</strong><p>Select the first and last active dates. Reminders and the intake card are active only within this period. Reminders appear in Furgo and can alert you on your browser or phone when enabled.</p><div class="hotel-range-display pet-medicine-range-display"><div><small>Start date</small><strong data-medicine-start-display>Choose date</strong></div><span aria-hidden="true">→</span><div><small>End date</small><strong data-medicine-end-display>Choose date</strong></div></div><input type="hidden" name="medicineStartDate" data-medicine-start value="" required /><input type="hidden" name="medicineEndDate" data-medicine-end value="" required /><div class="hotel-calendar pet-medicine-calendar" data-medicine-calendar aria-label="Select medicine or supplement active dates"><div class="hotel-calendar-heading"><button type="button" data-medicine-calendar-nav="previous" aria-label="Previous month">‹</button><strong data-medicine-calendar-month></strong><button type="button" data-medicine-calendar-nav="next" aria-label="Next month">›</button></div><div class="hotel-calendar-grid" data-medicine-calendar-grid role="grid"></div></div></div>
         <div class="pet-care-inline-fields"><label>Frequency<div class="pet-medicine-frequency"><span>Every</span><input name="medicineFrequencyInterval" type="number" min="1" max="24" value="1" required /><select name="medicineFrequencyUnit" aria-label="Medicine frequency unit"><option value="hours">hours</option><option value="days" selected>days</option></select></div></label><label>Dosage<input name="medicineDosage" value="" maxlength="80" placeholder="e.g. 1 tablet" required /></label></div>
         <div class="pet-medicine-notification-setting"><button class="button button-light" type="button" data-enable-medicine-notifications>Enable Browser Reminders</button><span data-medicine-notification-status role="status" aria-live="polite"></span></div>
         <div class="form-feedback" role="status" aria-live="polite"></div><div class="pet-medicine-editor-actions"><button class="button button-primary" type="submit">Save Details</button><button class="button button-light" type="button" data-cancel-medicine-edit>Cancel</button></div>
@@ -617,6 +701,62 @@ let cleanupPetExercise;
 
 export function setupPetCarePages() {
   const pageCurrent = captureCloudSession();
+  document.querySelectorAll('[data-open-pet-weight]').forEach((area) => {
+    const open = () => { window.location.hash = `#pet-weight?id=${encodeURIComponent(area.dataset.openPetWeight)}`; };
+    area.addEventListener('click', open);
+    area.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  });
+  const weightForm = document.querySelector('[data-pet-weight-form]');
+  if (weightForm) {
+    const petId = weightForm.dataset.petId;
+    const feedback = weightForm.querySelector('[data-weight-feedback]');
+    let settingsVersion = null;
+    let initialWeight = String(getPet(petId)?.weight || '');
+    supabase.from('pet_weight_checkin_settings').select('enabled,interval_days,last_checkin_on,next_due_on,version')
+      .eq('pet_id', petId).maybeSingle().then(({ data, error }) => {
+        if (!pageCurrent() || !weightForm.isConnected) return;
+        if (error) { feedback.textContent = 'Weight check-in settings are unavailable right now.'; feedback.classList.add('visible'); weightForm.querySelector('[type="submit"]').disabled = true; return; }
+        settingsVersion = data?.version || null;
+        weightForm.querySelector('[type="submit"]').disabled = false;
+        weightForm.elements.enabled.checked = data?.enabled === true;
+        weightForm.elements.interval.value = String(data?.interval_days || 30);
+        if (data?.last_checkin_on) weightForm.querySelector('[data-weight-last-date]').textContent = `Last check-in: ${formatPetDate(data.last_checkin_on)}`;
+        weightForm.querySelector('[data-weight-next-date]').textContent = data?.next_due_on ? `Next check-in: ${formatPetDate(data.next_due_on)}` : 'Next check-in: Not scheduled';
+      });
+    weightForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!pageCurrent()) return;
+      const weight = weightForm.elements.weight.value.trim();
+      if (weight && (!Number.isFinite(Number(weight)) || Number(weight) <= 0 || Number(weight) > 9999.99)) {
+        feedback.textContent = 'Enter a valid weight in kilograms.'; feedback.classList.add('visible'); return;
+      }
+      feedback.textContent = 'Saving changes…'; feedback.classList.add('visible');
+      const { data, error } = await supabase.rpc('wp05_save_weight_checkin', {
+        p_pet_id: petId, p_expected_pet_version: weightForm.dataset.petVersion,
+        p_expected_settings_version: settingsVersion,
+        p_enabled: weightForm.elements.enabled.checked,
+        p_interval_days: Number(weightForm.elements.interval.value),
+        p_weight_kg: weight && weight !== initialWeight ? Number(weight) : null,
+        p_confirm: false,
+      });
+      if (!pageCurrent() || !weightForm.isConnected) return;
+      if (error) { console.warn('Weight check-in could not save:', error);
+        feedback.textContent = error.code === 'PT409' ? 'This pet changed on another device. Reload before saving.' : 'Could not save changes. Please try again.'; return; }
+      settingsVersion = data.settings_version;
+      weightForm.dataset.petVersion = data.pet_data_version;
+      const changedWeight = weight && Number(weight) !== Number(initialWeight);
+      initialWeight = String(data.weight_kg || '');
+      localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(loadPetProfiles().map((pet) =>
+        pet.id === petId ? { ...pet, weight: initialWeight, petDataVersion: data.pet_data_version } : pet)));
+      weightForm.querySelector('[data-weight-last-date]').textContent = data.last_checkin_on ? `Last check-in: ${formatPetDate(data.last_checkin_on)}` : 'Last check-in date not available';
+      weightForm.querySelector('[data-weight-next-date]').textContent = data.next_due_on ? `Next check-in: ${formatPetDate(data.next_due_on)}` : 'Next check-in: Not scheduled';
+      if (changedWeight) {
+        try { await savePetRecord(petId, { date: localPetDate(), weightKg: initialWeight }); }
+        catch (recordError) { console.warn('Weight record could not sync:', recordError); reportSyncIssue('Weight saved, but the daily record could not sync.'); }
+      }
+      feedback.textContent = 'Changes saved.';
+    });
+  }
   disposePetProfileInteractions();
   const featureCarousel = document.querySelector('[data-pet-deck-active] [data-pet-feature-carousel]');
   if (featureCarousel) petFeatureCarouselController = mountPetFeatureCarousel(featureCarousel);
@@ -913,7 +1053,6 @@ function setupMedicineReminderScheduler() {
       if (!current()) return;
       const saveReminder = createPetCareSaver('furgo-demo-pet-reminders');
       const settings = loadPetReminders(pet.id);
-      if (settings.showInAssistant?.medicine === false) continue;
       let changed = false;
       const medicines = [];
       for (const medicine of medicineDetailsList(settings)) {
