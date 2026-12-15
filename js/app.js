@@ -10,7 +10,7 @@ import { adminHomeMvpPage, setupHomeShortcutLiveRefresh } from './pages/home-sho
 import { loginPage } from './pages/login.js';
 import {
   clearRecovery, authFieldFeedback, createCaptcha, disposeRegistrationScreen, emailSignInRedirectUrl, needsRecovery, recoveryRedirectUrl,
-  registrationError, registrationRoute, registrationSettings, registrationState, rememberRecovery,
+  registrationCaptchaEnabled, registrationError, registrationRoute, registrationSettings, registrationState, rememberRecovery,
   renderRegistrationScreen, startGoogle,
 } from './registration.js';
 import { profilePage } from './pages/profile.js';
@@ -6973,7 +6973,7 @@ function wireForms() {
   document.querySelectorAll('[data-change-password-form]').forEach((passwordForm) => {
     const captchaContainer = document.createElement('div');
     passwordForm.querySelector('[type="submit"]').before(captchaContainer);
-    const captcha = registrationSettings().then((settings) => {
+    const captcha = registrationCaptchaEnabled ? registrationSettings().then((settings) => {
       if (!passwordForm.isConnected) return null;
       passwordCaptcha = createCaptcha(captchaContainer, settings.captchaSiteKey, 'change_password', (message) => {
         const feedback = passwordForm.querySelector('[data-password-feedback], .form-feedback');
@@ -6981,7 +6981,7 @@ function wireForms() {
         feedback.classList.add('visible');
       });
       return passwordCaptcha;
-    });
+    }) : Promise.resolve(null);
     void captcha.catch(() => {});
     passwordForm.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -7196,15 +7196,15 @@ function wireForms() {
     feedback.textContent = message;
     feedback.classList.add('visible');
   };
-  const captcha = registrationSettings().then((settings) => {
+  const captcha = registrationCaptchaEnabled ? registrationSettings().then((settings) => {
     if (!form.isConnected) return null;
     loginCaptcha = createCaptcha(form.querySelector('[data-registration-captcha]'), settings.captchaSiteKey, 'login', showLoginFeedback);
-    document.querySelector('[data-registration-google]')?.addEventListener('click', (event) => {
-      const button = event.currentTarget;
-      button.disabled = true;
-      void startGoogle().catch((error) => showLoginFeedback(registrationError(error))).finally(() => { button.disabled = false; });
-    });
     return loginCaptcha;
+  }) : Promise.resolve(null);
+  document.querySelector('[data-registration-google]')?.addEventListener('click', (event) => {
+    const button = event.currentTarget;
+    button.disabled = true;
+    void startGoogle().catch((error) => showLoginFeedback(registrationError(error))).finally(() => { button.disabled = false; });
   });
   // The login form remains available while settings load. The registry only
   // requires a challenge when the project has a configured CAPTCHA site key.

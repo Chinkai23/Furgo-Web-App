@@ -22,6 +22,7 @@ async function verifyCaptcha(token, action, env, fetcher) {
 }
 
 export async function registrationRequest(request, env, fetcher = fetch) {
+  const captchaEnabled = env('FURGO_CAPTCHA_ENABLED') === 'true';
   const origin = env('FURGO_WEB_ORIGIN');
   const cors = origin && request.headers.get('Origin') === origin ? {
     'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Headers': 'authorization, apikey, content-type, x-client-info, x-supabase-api-version, x-region',
@@ -53,7 +54,7 @@ export async function registrationRequest(request, env, fetcher = fetch) {
     }
     if (body.action === 'password' || body.action === 'reset-password') {
       const recovering = body.action === 'reset-password';
-      if (recovering && !await verifyCaptcha(body.captchaToken, 'reset_password', env, fetcher)) {
+      if (recovering && captchaEnabled && !await verifyCaptcha(body.captchaToken, 'reset_password', env, fetcher)) {
         return respond(400, { code: 'captcha_failed', message: 'Complete the security check and try again.' });
       }
       if (typeof body.password !== 'string' || body.password.length < 8 || new TextEncoder().encode(body.password).length > 72) {
@@ -87,7 +88,7 @@ export async function registrationRequest(request, env, fetcher = fetch) {
         await noteBlock('untrusted_network');
         return respond(503, { code: 'unavailable' });
       }
-      if (!await verifyCaptcha(body.captchaToken, 'registration_phone', env, fetcher)) {
+      if (captchaEnabled && !await verifyCaptcha(body.captchaToken, 'registration_phone', env, fetcher)) {
         await noteBlock('captcha');
         return respond(400, { code: 'captcha_failed' });
       }

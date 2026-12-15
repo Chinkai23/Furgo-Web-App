@@ -3,6 +3,7 @@ import { supabase } from './supabase.js';
 import { registrationPoliciesReady } from './legal-content.js';
 
 const productionTurnstileSiteKey = '0x4AAAAAAGfVV9dxkQAoXB7C';
+export const registrationCaptchaEnabled = false;
 const emailMemoKey = 'furgo-registration-email';
 const recoveryKey = 'furgo-registration-reset';
 const callbackTypes = new Set(['email', 'recovery', 'invite', 'email_change']);
@@ -25,7 +26,7 @@ async function readRegistrationSettings() {
   const settings = data || {};
   return {
     ...settings,
-    captchaSiteKey: window.location.hostname === 'furgo.app'
+    captchaSiteKey: !registrationCaptchaEnabled ? '' : window.location.hostname === 'furgo.app'
       ? productionTurnstileSiteKey : settings.captchaSiteKey,
   };
 }
@@ -113,7 +114,7 @@ function loadCaptcha() {
 }
 
 export function createCaptcha(element, siteKey, action, onError, onChange = () => {}) {
-  if (!element || !siteKey) return { token: () => undefined, ready: () => true, reset() {}, dispose() {} };
+  if (!registrationCaptchaEnabled || !element || !siteKey) return { token: () => undefined, ready: () => true, reset() {}, dispose() {} };
   let widget;
   let response;
   let disposed = false;
@@ -221,7 +222,8 @@ export function authFieldFeedback(form, name, message) {
 export function registrationError(error) {
   const code = error?.code;
   if (code === 'invalid_credentials' || code === 'email_not_confirmed') return 'Incorrect email or password. Please try again.';
-  if (['captcha_failed','captcha_verification_failed'].includes(code)) return 'Security verification failed. Please try again.';
+  if (['captcha_failed','captcha_verification_failed'].includes(code)) return registrationCaptchaEnabled
+    ? 'Security verification failed. Please try again.' : 'Authentication is temporarily unavailable. Please try again later.';
   if (code === 'same_password') return 'Your new password must be different from your current password.';
   if (code === 'password_save_failed') return 'Your password could not be saved. Choose a stronger password or open a fresh email link.';
   if (code === 'weak_password') return 'Choose a stronger password and try again.';
@@ -526,7 +528,7 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
           throw new Error('The registration policies have changed. Reload this page to review the current versions.');
         }
         if (error) throw error;
-        if (captchaToken) {
+        if (phoneNeedsCaptcha(phone)) {
           try { await registrationRequest('send', { captchaToken }); }
           catch (sendError) { pageMessage = registrationError(sendError); }
           finally { captcha.reset(); }

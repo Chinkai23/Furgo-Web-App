@@ -24,6 +24,7 @@ const envValues = {
   FURGO_WEB_ORIGIN: 'https://furgo.example.test',
   FURGO_TURNSTILE_HOSTNAME: 'furgo.example.test',
   FURGO_TURNSTILE_SECRET: 'synthetic-captcha',
+  FURGO_CAPTCHA_ENABLED: 'true',
   FURGO_WHATSAPP_MODE: 'live',
   FURGO_META_ACCESS_TOKEN: 'synthetic-meta-token',
   FURGO_META_PHONE_NUMBER_ID: '123',
@@ -203,6 +204,42 @@ test('phone send checks Turnstile action and hostname before arming', async () =
   turnstileAction = 'registration_phone';
   assert.equal((await attempt(signature)).status, 200);
   assert.equal(armed, true);
+});
+
+test('server-controlled CAPTCHA off permits tokenless phone and recovery while retaining ingress and database gates', async () => {
+  const withoutCaptcha = (key) => key === 'FURGO_CAPTCHA_ENABLED' ? undefined : env(key);
+  let siteverify = 0;
+  let armed = 0;
+  let recorded = 0;
+  const fetcher = async (target, options) => {
+    const url = String(target);
+    if (url.includes('siteverify')) { siteverify += 1; throw new Error('CAPTCHA was contacted while disabled'); }
+    if (url.endsWith('registration_state')) return Response.json({ stage: 'phone', enrollmentEnabled: true, email: 'signed@example.test' });
+    if (url.endsWith('auth/v1/user') && options.method === 'GET') return Response.json({ id: actor, email: 'signed@example.test' });
+    if (url.endsWith('arm_registration_phone')) { armed += 1; return Response.json({ result: 'ready', phone }); }
+    if (url.endsWith('record_auth_messaging_block')) return Response.json(null);
+    if (url.endsWith('auth/v1/user')) return Response.json({ id: actor });
+    if (url.endsWith('record_registration_password')) { recorded += 1; return Response.json(true); }
+    throw new Error(`Unexpected ${url}`);
+  };
+  const payload = { action: 'send', captchaEnabled: true };
+  const signature = await signRegistrationIngress(env('FURGO_AUTH_INGRESS_SECRET'), '192.0.2.20',
+    'Bearer synthetic-session', JSON.stringify(payload));
+  assert.equal((await registrationRequest(browserRequest('send', { captchaEnabled: true }, signature), withoutCaptcha, fetcher)).status, 200);
+  assert.equal(armed, 1);
+  assert.equal((await registrationRequest(browserRequest('send', {}), withoutCaptcha, fetcher)).status, 503);
+  assert.equal(armed, 1);
+  const resetFetcher = async (target, options) => {
+    const url = String(target);
+    if (url.includes('siteverify')) { siteverify += 1; throw new Error('CAPTCHA was contacted while disabled'); }
+    if (url.endsWith('registration_state')) return Response.json({ stage: 'complete', enrollmentEnabled: false,
+      canSetPassword: true, managed: false, email: 'signed@example.test' });
+    return fetcher(target, options);
+  };
+  assert.equal((await registrationRequest(browserRequest('reset-password', { password: 'Fresh safe password 43#' }),
+    withoutCaptcha, resetFetcher)).status, 200);
+  assert.equal(recorded, 0);
+  assert.equal(siteverify, 0);
 });
 
 test('Meta callback authenticates the signature and records only delivery status', async () => {

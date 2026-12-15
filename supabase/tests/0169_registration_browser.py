@@ -229,8 +229,8 @@ try {
       for (let count = 0; count < 80 && location.hash !== '#home'; count++) await new Promise(resolve => setTimeout(resolve, 25));
       assert(mock.session?.user.id === otherUser.id && location.hash === '#home'
         && mock.calls.some(call => call[0] === 'login' && call[1].email === otherUser.email
-          && call[1].options.captchaToken === 'captcha-fixture'),
-        'a different completed account signs in with CAPTCHA after session cleanup');
+          && !call[1].options.captchaToken),
+        'a different completed account signs in without CAPTCHA after session cleanup');
     } else {
       assertAuthHeading();
       (await step('[data-registration-action="return-login"]')).click();
@@ -255,18 +255,10 @@ try {
     await step('[data-email-sign-in]');
     const login = root.querySelector('[data-auth-form=login]');
     login.elements.identifier.value = 'ready@example.test';
-    for (let count = 0; count < 80 && challenges.size === 0; count++) await new Promise(resolve => setTimeout(resolve, 25));
-    const [challenge] = challenges.values();
-    challenge['expired-callback']();
-    login.querySelector('[data-email-sign-in]').click();
-    await step('.form-feedback.visible');
-    assert(!mock.calls.some(call => call[0] === 'email'), 'expired challenge cannot request a mailbox link');
-    login.querySelector('[data-registration-captcha] button').click();
-    await new Promise(resolve => setTimeout(resolve, 10));
     login.querySelector('[data-email-sign-in]').click();
     await new Promise(resolve => setTimeout(resolve, 30));
     assert(mock.calls.some(call => call[0] === 'email' && call[2].shouldCreateUser === false &&
-      call[2].captchaToken === 'captcha-fixture'), 'mailbox-link retry uses a fresh CAPTCHA and existing accounts only');
+      !call[2].captchaToken), 'mailbox link uses no CAPTCHA and existing accounts only');
   } else if (phase === 'admin-auth') {
     const title = await step('h1');
     if (mock.portal === 'director') {
@@ -307,7 +299,7 @@ try {
       await new Promise(resolve => setTimeout(resolve, 25));
     }
     assert(location.hash === expectedHash, 'portal login route ' + location.hash);
-    assert(mock.calls.some(call => call[0] === 'login' && call[1].options.captchaToken === 'captcha-fixture'), 'portal CAPTCHA');
+    assert(mock.calls.some(call => call[0] === 'login' && !call[1].options.captchaToken), 'portal login needs no CAPTCHA');
     assert(JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').email === mock.session.user.email,
       'all portal account snapshots prefer current Auth email over stale profile email');
     if (mock.portal === 'customer') {
@@ -315,17 +307,14 @@ try {
       const change = await step('[data-change-password-form]');
       change.elements.currentPassword.value = 'Login QA 985#';
       change.elements.newPassword.value = change.elements.confirmPassword.value = 'Changed QA 958#';
-      for (let count = 0; count < 100 && ![...challenges.values()].some(options => options.action === 'change_password'); count++) {
-        await new Promise(resolve => setTimeout(resolve, 25));
-      }
       submit(change);
       await step('[data-password-feedback].visible, [data-change-password-form] .form-feedback.visible');
       for (let count = 0; count < 100 && !mock.calls.some(call => call[0] === 'password'); count++) {
         await new Promise(resolve => setTimeout(resolve, 25));
       }
-      assert(mock.calls.filter(call => call[0] === 'login').at(-1)[1].options.captchaToken === 'captcha-fixture'
+      assert(!mock.calls.filter(call => call[0] === 'login').at(-1)[1].options.captchaToken
         && mock.calls.some(call => call[0] === 'password' && call[1].password === 'Changed QA 958#'),
-        'password change reauthenticates with CAPTCHA before updating');
+        'password change reauthenticates without CAPTCHA before updating');
       location.hash = '#home';
       const terms = await step('footer .legal-links a[href="#terms"]');
       assert(root.querySelectorAll('footer .legal-links').length === 1, 'customer footer appears once');
@@ -353,7 +342,7 @@ try {
     submit(reset);
     await new Promise(resolve => setTimeout(resolve, 80));
     assert(location.hash === '#home', 'reset preserves the authenticated session');
-    assert(mock.calls.some(call => call[0] === 'reset-password' && call[1].captchaToken === 'captcha-fixture'), 'password recovery sends a fresh CAPTCHA for the reset');
+    assert(mock.calls.some(call => call[0] === 'reset-password' && !call[1].captchaToken), 'password recovery needs no CAPTCHA');
   } else if (phase === 'resume' || phase === 'google-resume') {
     await step('[data-registration-form=verify-phone]');
     assert(location.hash === '#register-phone' && root.textContent.includes('+60123456789'), 'stored session restores step 3');
@@ -425,7 +414,7 @@ try {
     assert(mock.calls.some(call => call[0] === 'details' && call[1].accepted === true &&
       call[1].confirmed_age_18 === true && call[1].accepted_terms_version === '1.0' && call[1].acknowledged_privacy_policy_version === '1.0'),
       'both versions sent explicitly');
-    assert(mock.calls.some(call => call[0] === 'send' && call[1].captchaToken === 'captcha-fixture'), 'step 2 requests WhatsApp OTP');
+    assert(mock.calls.some(call => call[0] === 'send' && !call[1].captchaToken), 'step 2 requests WhatsApp OTP without CAPTCHA');
     assert(root.querySelector('[data-registration-cooldown]').disabled, 'phone resend cooldown');
     assertFits();
     location.hash = '#home';
@@ -445,6 +434,7 @@ try {
     if (phase === 'email') assert(mock.calls.find(call => call[0] === 'link')[1].type === 'email', 'cross-device link accepts token hash');
   }
   const result = document.createElement('pre');
+  assert(challenges.size === 0, 'Turnstile script and widget stay unused while CAPTCHA is disabled');
   result.id = 'result'; result.textContent = 'PASS ' + (mock.portal || phase) + ' at ' + innerWidth;
   document.body.append(result);
 } catch (error) {
