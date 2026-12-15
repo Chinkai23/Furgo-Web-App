@@ -32,7 +32,6 @@ const customerKeys = new Set([
   'furgo-demo-pet-assistant-preferences',
   'furgo-demo-pet-reminders',
   'furgo-demo-pet-records',
-  'furgo-pet-assistant-preview-history',
   'furgo-demo-marketplace-subscription-cart',
   'furgo-demo-marketplace-active-subscriptions',
 ]);
@@ -68,7 +67,7 @@ const blockedFinancialKeys = new Set(['furgo-demo-credit-balance', 'furgo-demo-c
 const containedServiceKeys = new Set(['furgo-demo-grooming-bookings', 'furgo-demo-hotel-bookings', 'furgo-demo-daycare-bookings', 'furgo-demo-pet-hotel-bookings', 'furgo-demo-pet-daycare-bookings', 'furgo-demo-daycare-orders', 'furgo-demo-check-in-tokens', 'furgo-demo-driver-locations']);
 const serviceUnavailable = 'Service booking changes, check-in and live location are temporarily unavailable. Contact support for help.';
 const marketplaceSupplierContactsKey = 'furgo-demo-marketplace-suppliers';
-const petCareKeys = new Set(['furgo-demo-pet-assistant-preferences', 'furgo-demo-pet-reminders', 'furgo-demo-pet-records', 'furgo-pet-assistant-preview-history']);
+const petCareKeys = new Set(['furgo-demo-pet-assistant-preferences', 'furgo-demo-pet-reminders', 'furgo-demo-pet-records']);
 const petDeleteKeys = ['furgo-demo-pet-assistant-preferences', 'furgo-demo-pet-reminders', 'furgo-demo-pet-records'];
 const petCareBaselines = new Map();
 const petCareSnapshots = new Map();
@@ -105,7 +104,6 @@ const personalCustomerKeys = new Set([
   'furgo-demo-pet-assistant-preferences',
   'furgo-demo-pet-reminders',
   'furgo-demo-pet-records',
-  'furgo-pet-assistant-preview-history',
   'furgo-demo-marketplace-subscription-cart',
   'furgo-demo-marketplace-active-subscriptions',
 ]);

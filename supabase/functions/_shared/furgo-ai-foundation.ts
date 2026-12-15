@@ -16,7 +16,7 @@ export type RequestEnvelope = {
   mode: AiMode;
   clientRequestId: string;
   message: string;
-  parentId?: string;
+  parentId?: string; petId?: string;
 };
 export type RequestReceipt = {
   id: string;
@@ -37,19 +37,22 @@ export function validateEnvelope(value: unknown): RequestEnvelope {
   if (!AI_SERVICES.includes(v.service as AiService) || !AI_MODES.includes(v.mode as AiMode)
     || typeof v.clientRequestId !== "string" || !uuid.test(v.clientRequestId)
     || typeof v.message !== "string" || !v.message.trim() || Array.from(v.message).length > 1200
+    || (v.petId !== undefined && (typeof v.petId !== "string" || !uuid.test(v.petId)))
+    || (v.service === "pet_assistant" && !v.petId)
     || (v.parentId !== undefined && (typeof v.parentId !== "string" || !uuid.test(v.parentId)))) {
     throw new Error("invalid_request");
   }
   return {
     service: v.service as AiService, mode: v.mode as AiMode,
     clientRequestId: v.clientRequestId.toLowerCase(), message: v.message,
+    ...(v.petId ? { petId: (v.petId as string).toLowerCase() } : {}),
     ...(v.parentId ? { parentId: (v.parentId as string).toLowerCase() } : {}),
   };
 }
 
 export async function requestFingerprint(input: RequestEnvelope): Promise<string> {
   const bytes = new TextEncoder().encode(JSON.stringify([
-    input.service, input.mode, input.parentId ?? null, input.message,
+    input.service, input.mode, input.parentId ?? null, input.petId ?? null, input.message,
   ]));
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
@@ -64,8 +67,11 @@ export async function beginAiRequest(
   if (identity.error || !identity.data?.user?.id) throw new Error("unauthorized");
   const access = await userClient.rpc("furgo_ai_access", { p_service: input.service });
   if (access.error || access.data !== true) throw new Error("access_denied");
-  const result = await serverClient.rpc("furgo_ai_begin_request", {
-    p_user: identity.data.user.id, p_service: input.service,
+  const consent = await userClient.rpc("furgo_ai_consent_status", { p_service: input.service });
+  if (consent.error || !consent.data || typeof consent.data !== "object" ||
+    (consent.data as { valid?: boolean }).valid !== true) throw new Error("consent_required");
+  const result = await serverClient.rpc("furgo_ai_begin_context_request", {
+    p_user: identity.data.user.id, p_service: input.service, p_pet: input.petId ?? null,
     p_client_request_id: input.clientRequestId, p_mode: input.mode,
     p_fingerprint: await requestFingerprint(input), p_parent: input.parentId ?? null,
   });

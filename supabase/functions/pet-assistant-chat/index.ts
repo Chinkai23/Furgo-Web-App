@@ -152,6 +152,11 @@ Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (request.method !== 'POST') return jsonResponse(405, { error: 'Use POST for chat messages.' });
 
+  // The legacy provider path cannot enforce WP03 request generations or WP02
+  // accounting. WP04 must replace it before this endpoint is enabled again.
+  const legacyExecutionEnabled: boolean = false;
+  if (!legacyExecutionEnabled) return jsonResponse(503, { error: 'Pet Assistant is temporarily unavailable.' });
+
   const authorization = request.headers.get('authorization') || '';
   const accessToken = authorization.match(/^Bearer\s+(.+)$/i)?.[1] || '';
   if (!accessToken) return jsonResponse(401, { error: 'Sign in to use Pet Assistant.' });

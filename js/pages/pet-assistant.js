@@ -1,27 +1,12 @@
-import { captureCloudSession, createPetCareSaver } from '../app-data-sync.js';
+import { captureCloudSession } from '../app-data-sync.js';
+import { createAiHistoryClient } from '../furgo-ai-history.js';
 import { escapeHTML } from '../shared.js';
 import { defaultPetAvatarPath, loadPetProfiles, petAvatarUrl, saveSelectedPetAssistantId, selectedPetAssistantId } from './home.js';
 import { applyFurgoCoinBalance, cachedFurgoCoinBalance, readFurgoCoinEnergyBalance } from '../coin-wallet.js';
 
-const petAssistantHistoryKey = 'furgo-pet-assistant-preview-history';
 
 function petAssistantPetPhoto(pet) {
   return petAvatarUrl(pet);
-}
-
-function readPetAssistantHistory(petId) {
-  try {
-    const history = JSON.parse(localStorage.getItem(petAssistantHistoryKey) || '{}');
-    return Array.isArray(history[petId]) ? history[petId] : [];
-  } catch { return []; }
-}
-
-async function savePetAssistantHistory(petId, messages, save) {
-  const raw = localStorage.getItem(petAssistantHistoryKey) || '{}';
-  const history = JSON.parse(raw);
-  if (!history || typeof history !== 'object' || Array.isArray(history)) throw new Error('Chat history could not be verified.');
-  history[petId] = messages;
-  await save(history);
 }
 
 function petAssistantMessageMarkup(message, pet) {
@@ -35,7 +20,7 @@ export function petAssistantPage(selectedPetId = '') {
   const selectedPet = pets.find((pet) => String(pet.id) === String(selectedPetId))
     || pets.find((pet) => String(pet.id) === String(selectedPetAssistantId()))
     || pets[0];
-  const messages = selectedPet ? readPetAssistantHistory(selectedPet.id) : [];
+  const messages = [];
   const messageMarkup = messages.map((message) => petAssistantMessageMarkup(message, selectedPet)).join('');
   const petMenu = pets.map((pet) => `<button class="pet-assistant-pet-menu-option ${selectedPet?.id === pet.id ? 'is-selected' : ''}" type="button" data-pet-assistant-option="${escapeHTML(pet.id)}" role="option" aria-selected="${selectedPet?.id === pet.id}"><img src="${escapeHTML(petAssistantPetPhoto(pet))}" alt="" /><span>${escapeHTML(pet.name)}</span></button>`).join('');
   const petProfileLinkMarkup = selectedPet ? `<a class="pet-assistant-profile-link" href="#pet-profile?id=${encodeURIComponent(selectedPet.id)}&amp;from=home" aria-label="Open ${escapeHTML(selectedPet.name)}’s profile"><img src="Image/Icon/Icon-19.png" alt="" /></a>` : '';
@@ -65,6 +50,7 @@ export function setupPetAssistant(supabase) {
   let energyBalance = 0;
   let coinBalance = cachedFurgoCoinBalance();
   let energyBusy = false;
+  let exchangeOperation = null;
   let energyLoaded = false;
   const renderEnergy = () => {
     if (energyValue) energyValue.textContent = energyBalance.toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -98,11 +84,15 @@ export function setupPetAssistant(supabase) {
     if (energyStatus) energyStatus.textContent = 'Adding 100 Energy…';
     renderEnergy();
     try {
-      const { data, error } = await supabase.rpc('purchase_pet_assistant_energy');
+      exchangeOperation ||= crypto.randomUUID();
+      const { data, error } = await supabase.rpc('furgo_ai_exchange', {
+        p_service: 'pet_assistant', p_coins: 1, p_operation: exchangeOperation,
+      });
       if (error) throw error;
-      if (!pageCurrent() || selectedPetId !== requestPetId) throw new Error('The session or selected pet changed. Reload to review the reply.');
-      energyBalance = Math.max(0, Number(data?.energy_balance) || 0);
-      coinBalance = Math.max(0, Number(data?.coin_balance) || 0);
+      exchangeOperation = null;
+      if (!pageCurrent()) return;
+      energyBalance = Math.max(0, Number(data?.energy) || 0);
+      coinBalance = Math.max(0, Number(data?.coins) || 0);
       applyFurgoCoinBalance(coinBalance);
       if (energyStatus) energyStatus.textContent = '100 Energy added.';
     } catch (error) {
@@ -113,7 +103,7 @@ export function setupPetAssistant(supabase) {
     }
   });
   let selectedPetId = root.dataset.selectedPet;
-  let messages = selectedPetId ? readPetAssistantHistory(selectedPetId) : [];
+  let messages = [];
 
   const getSelectedPet = () => loadPetProfiles().find((pet) => String(pet.id) === String(selectedPetId));
   const closePetMenu = () => {
@@ -129,6 +119,31 @@ export function setupPetAssistant(supabase) {
     messagesElement.innerHTML = `${greeting}${messages.map((message) => petAssistantMessageMarkup(message, pet)).join('')}<p class="pet-assistant-status" data-pet-assistant-status role="status" aria-live="polite"></p>`;
     messagesElement.scrollTop = messagesElement.scrollHeight;
   };
+
+  const historyClient = supabase?.rpc ? createAiHistoryClient(supabase) : null;
+  let historyLoad = 0;
+  const loadServerHistory = async () => {
+    const petId = selectedPetId;
+    const load = ++historyLoad;
+    messages = [];
+    renderMessages();
+    if (!historyClient || !petId) return;
+    try {
+      const conversations = await historyClient.conversations('pet_assistant');
+      const conversation = conversations.find(item => item.pet_id === petId);
+      const rows = conversation ? await historyClient.page(conversation.id) : [];
+      if (!pageCurrent() || load !== historyLoad || selectedPetId !== petId) return;
+      messages = rows.map(row => ({ role: row.role === 'legacy_user' ? 'user' :
+        row.role === 'legacy_assistant' ? 'assistant' : row.role, text: row.content }));
+      renderMessages();
+    } catch {
+      if (pageCurrent() && load === historyLoad) {
+        const status = root.querySelector('[data-pet-assistant-status]');
+        if (status) status.textContent = 'Chat history is unavailable right now.';
+      }
+    }
+  };
+  void loadServerHistory();
 
   petToggle?.addEventListener('click', () => {
     const isOpen = petToggle.getAttribute('aria-expanded') === 'true';
@@ -159,8 +174,7 @@ export function setupPetAssistant(supabase) {
       item.setAttribute('aria-selected', String(isSelected));
     });
     closePetMenu();
-    messages = readPetAssistantHistory(selectedPetId);
-    renderMessages();
+    await loadServerHistory();
   }));
 
   root.addEventListener('click', (event) => {
@@ -175,65 +189,10 @@ export function setupPetAssistant(supabase) {
   input?.addEventListener('input', syncComposerButton);
   syncComposerButton();
 
-  form?.addEventListener('submit', async (event) => {
+  form?.addEventListener('submit', (event) => {
     event.preventDefault();
-    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before sending.'); return; }
-    const requestPetId = selectedPetId;
-    const saveHistory = createPetCareSaver(petAssistantHistoryKey);
-    const text = String(input?.value || '').trim();
-    if (!text || !selectedPetId) return;
-    if (!energyLoaded) {
-      if (energyStatus) energyStatus.textContent = 'Checking your Energy balance…';
-      return;
-    }
-    if (energyBalance <= 0) {
-      if (energyStatus) energyStatus.textContent = 'You’re out of Energy. Add 100 Energy with 1 Furgo Coin to continue.';
-      return;
-    }
-    messages.push({ role: 'user', text, createdAt: new Date().toISOString() });
-    input.value = '';
-    syncComposerButton();
-    const submit = form.querySelector('button[type="submit"]');
-    if (submit) submit.disabled = true;
-    renderMessages();
-    const currentStatus = root.querySelector('[data-pet-assistant-status]');
-    if (currentStatus) currentStatus.textContent = 'Thinking…';
-    try {
-      if (!supabase?.functions) throw new Error('The secure AI service is not connected yet.');
-      const history = messages.slice(0, -1).slice(-10).map(({ role, text: content }) => ({ role, content }));
-      const { data, error } = await supabase.functions.invoke('pet-assistant-chat', { body: { pet_id: requestPetId, message: text, history } });
-      if (error) throw error;
-      if (!pageCurrent() || selectedPetId !== requestPetId) throw new Error('The session or selected pet changed. Reload to review the reply.');
-      energyBalance = Math.max(0, Number(data?.usage?.energy_balance) || 0);
-      if (energyStatus) energyStatus.textContent = `Used ${Number(data?.usage?.energy_deducted || 0).toLocaleString(undefined, { maximumFractionDigits: 4 })} Energy for this reply.`;
-      renderEnergy();
-      const answer = String(data?.reply || '').trim();
-      if (!answer) throw new Error('Pet Assistant did not return a reply.');
-      messages.push({ role: 'assistant', text: answer, createdAt: new Date().toISOString() });
-      renderMessages();
-      try { await savePetAssistantHistory(requestPetId, messages, saveHistory); }
-      catch (saveError) {
-        if (pageCurrent()) { const status = root.querySelector('[data-pet-assistant-status]'); if (status) status.textContent = `Reply received, but chat history could not be saved: ${saveError.message || 'Reload to retry.'}`; }
-      }
-    } catch (error) {
-      const feedback = root.querySelector('[data-pet-assistant-status]');
-      let errorMessage = error?.message || 'Pet Assistant could not reply. Please try again.';
-      try {
-        const response = error?.context;
-        if (response?.json) {
-          const payload = await response.json();
-          if (payload?.energy_balance != null) {
-            energyBalance = Math.max(0, Number(payload.energy_balance) || 0);
-            renderEnergy();
-          }
-          errorMessage = payload?.error || errorMessage;
-        }
-      } catch { /* Keep the Supabase error message if its response body is unavailable. */ }
-      if (feedback) feedback.textContent = errorMessage;
-      console.info('Pet Assistant reply could not be completed:', error?.message || error);
-    } finally {
-      if (submit) submit.disabled = false;
-    }
+    const status = root.querySelector('[data-pet-assistant-status]');
+    if (status) status.textContent = 'Secure AI responses are not available yet.';
   });
 
   renderMessages();
