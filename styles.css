@@ -8787,3 +8787,7 @@ body.seller-allocation-modal-open { overflow: hidden; }
 @keyframes furgo-weight-popup-spring { 0% { opacity: 0; transform: translateY(16px) scale(.88); } 60% { opacity: 1; transform: translateY(-3px) scale(1.035); } 100% { transform: translateY(0) scale(1); } }
 @keyframes furgo-weight-backdrop { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .pet-weight-popup, .pet-weight-popup::backdrop { animation: none; } }
+
+/* Keep lifecycle actions available while the composer is empty. */
+.pet-assistant-composer button.furgo-ai-lifecycle-button:not([hidden]) { display: grid; }
+.pet-assistant-composer button.furgo-ai-lifecycle-button[hidden] { display: none; }

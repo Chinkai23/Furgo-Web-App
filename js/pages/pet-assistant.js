@@ -1,3 +1,4 @@
+import { createAiClient, attachAiLifecycle } from '../furgo-ai-client.js';
 import { captureCloudSession } from '../app-data-sync.js';
 import { createAiHistoryClient } from '../furgo-ai-history.js';
 import { escapeHTML } from '../shared.js';
@@ -61,11 +62,15 @@ export function setupPetAssistant(supabase) {
     if (energyTopup) energyTopup.disabled = energyBusy || coinBalance < 1;
   };
   const refreshEnergy = async () => {
-    if (!energyBanner || !supabase?.rpc) return;
+    if (!energyBanner || !supabase?.rpc || !pageCurrent()) return;
     try {
-      const wallet = await readFurgoCoinEnergyBalance(supabase);
-      energyBalance = wallet.energyBalance;
-      coinBalance = wallet.coinBalance;
+      const {data:wallet,error}=await supabase.rpc('furgo_ai_wallet',{p_service:'pet_assistant'});
+      if (error) throw error;
+      if (!pageCurrent()) return;
+      energyBalance = Number(wallet.energy);
+      const coins=await readFurgoCoinEnergyBalance(supabase);
+      if (!pageCurrent()) return;
+      coinBalance=coins.coinBalance;
       applyFurgoCoinBalance(coinBalance);
       energyLoaded = true;
       if (energyStatus) energyStatus.textContent = '';
@@ -96,7 +101,7 @@ export function setupPetAssistant(supabase) {
       applyFurgoCoinBalance(coinBalance);
       if (energyStatus) energyStatus.textContent = '100 Energy added.';
     } catch (error) {
-      if (energyStatus) energyStatus.textContent = error?.message || 'Could not add Energy. Please try again.';
+      if (energyStatus) energyStatus.textContent = 'Could not add Energy. Please try again.';
     } finally {
       energyBusy = false;
       renderEnergy();
@@ -155,9 +160,12 @@ export function setupPetAssistant(supabase) {
     if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
     const nextId = option.dataset.petAssistantOption;
     option.disabled = true;
+    let preferenceSaved=true;
     try { await saveSelectedPetAssistantId(nextId); }
-    catch (error) { window.alert(error.message || 'Pet Assistant selection could not be saved.'); return; }
+    catch { preferenceSaved=false; }
     finally { option.disabled = false; }
+    if (!pageCurrent()) return;
+    // A failed preference save must not prevent selecting an owned pet for this chat.
     selectedPetId = nextId;
     root.dataset.selectedPet = selectedPetId;
     const pet = getSelectedPet();
@@ -175,6 +183,10 @@ export function setupPetAssistant(supabase) {
     });
     closePetMenu();
     await loadServerHistory();
+    if (!preferenceSaved && pageCurrent() && selectedPetId===nextId) {
+      const status=root.querySelector('[data-pet-assistant-status]');
+      if (status) status.textContent='Pet selected for this chat. The preference could not be saved.';
+    }
   }));
 
   root.addEventListener('click', (event) => {
@@ -189,10 +201,39 @@ export function setupPetAssistant(supabase) {
   input?.addEventListener('input', syncComposerButton);
   syncComposerButton();
 
-  form?.addEventListener('submit', (event) => {
+  const ai = supabase?.functions ? createAiClient(supabase, 'pet_assistant') : null;
+  let sending=false;
+  const mode=document.createElement('select');
+  mode.setAttribute('aria-label','AI mode');
+  for (const value of ['instant','think']) { const opt=document.createElement('option'); opt.value=value; opt.textContent=value==='instant'?'Instant':'Think'; mode.append(opt); }
+  form?.prepend(mode);
+  const lifecycle=ai && attachAiLifecycle({form,client:ai,getPet:()=>selectedPetId,getMode:()=>mode.value,onComplete:refreshEnergy,
+    onText:(text,replace)=>{ if (!messages.length || messages.at(-1).role!=='assistant') messages.push({role:'assistant',text:''});
+      messages.at(-1).text=replace?text:messages.at(-1).text+text; renderMessages(); },
+    onStatus:text=>{const el=root.querySelector('[data-pet-assistant-status]'); if(el) el.textContent=text;}});
+  form?.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const status = root.querySelector('[data-pet-assistant-status]');
-    if (status) status.textContent = 'Secure AI responses are not available yet.';
+    const text=String(input?.value || '').trim(), petId=selectedPetId;
+    if (!ai || !text || !petId || sending || !pageCurrent()) return;
+    sending=true;
+    try {
+      await ai.send({petId,mode:mode.value,message:text}, event => {
+        if (!pageCurrent() || selectedPetId!==petId) return;
+        if (event.type==='request') form.dispatchEvent(new CustomEvent('furgo-ai-request',{detail:{requestId:event.id,conversationId:event.conversationId}}));
+        if (event.type==='text') {
+          if (!messages.length || messages.at(-1).role!=='assistant') messages.push({role:'assistant',text:''});
+          messages.at(-1).text+=event.text; renderMessages();
+        }
+      });
+      if (pageCurrent() && selectedPetId===petId) {
+        await loadServerHistory(); await refreshEnergy();
+        if (lifecycle) await lifecycle.inspect(await ai.saved(petId));
+        if (pageCurrent() && selectedPetId===petId) input.value='';
+      }
+    } catch {
+      const status=root.querySelector('[data-pet-assistant-status]');
+      if (status && pageCurrent()) status.textContent='AI service is unavailable right now.';
+    } finally { sending=false; syncComposerButton(); }
   });
 
   renderMessages();
