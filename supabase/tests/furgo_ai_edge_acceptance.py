@@ -7,7 +7,11 @@ def docker(*args, input=None, env=None, check=True):
     r=subprocess.run(["docker",*args],input=input,text=True,capture_output=True,env=env)
     if check and r.returncode: raise RuntimeError("Local container command failed: "+r.stderr[-500:])
     return r
-assert docker("inspect","--format","{{.HostConfig.NetworkMode}} {{len .HostConfig.Binds}} {{len .HostConfig.PortBindings}}",db).stdout.strip()=="none 0 0"
+mode=docker("inspect","--format","{{.HostConfig.NetworkMode}} {{len .HostConfig.Binds}} {{len .HostConfig.PortBindings}}",db).stdout.strip()
+if len(sys.argv)>2 and sys.argv[2]=='wp051':
+    assert mode=="furgo-b143-internal 0 3",mode
+    assert docker("network","inspect","--format","{{.Internal}}","furgo-b143-internal").stdout.strip()=="true"
+else: assert mode=="none 0 0",mode
 def sql(q):
     return docker("exec","-i",db,"psql","-XAtq","-v","ON_ERROR_STOP=1","-U","supabase_admin","-d","postgres",input=q).stdout
 assert sql("select current_database()='postgres' and inet_server_addr() is null;").strip()=="t"
@@ -78,7 +82,7 @@ try:
         return dict(service=svc,mode=mode,petId=pet,message=message,clientRequestId=str(uuid.uuid4()))
     def send(endpoint,body,bearer=token):
         raw=http(endpoint,body,bearer)
-        if raw.startswith("{"): return json.loads(raw)
+        if raw.startswith(("{", "[")): return json.loads(raw)
         return [json.loads(l[6:]) for l in raw.splitlines() if l.startswith("data: ")]
     def count(): return json.loads(http("mock/count"))["calls"]
     def verify(events,svc,mode,expected_messages=2):
@@ -96,6 +100,48 @@ try:
         assert abs(row['reserved']-row['charged']-row['released'])<0.000001
         assert row['pricing'] and row['fx'] and row['usage']['input']==1000
         print('PASS',svc,mode,row,flush=True)
+    if len(sys.argv)>2 and sys.argv[2]=='wp051':
+        import uuid
+        # Emergency is pre-auth, bounded, unpersisted, and never reaches mock provider.
+        before=count(); emergency=json.loads(http('pet-assistant-chat',{'message':'My dog cannot breathe'},''))
+        assert emergency.get('local') is True and emergency['metadata']['safety']['guaranteed'] is False and count()==before
+        oversized=json.loads(http('pet-assistant-chat',{'message':'cannot breathe '+'x'*11000},''))
+        assert 'error' in oversized and count()==before
+        no_pet=payload('nutritionist','instant','My pet cannot breathe '+'x'*1300)
+        oversized=send('ai-nutritionist-chat',no_pet)
+        assert isinstance(oversized,dict) and 'error' in oversized and count()==before
+        print('PASS emergency priority, request byte/character bounds, no auth/provider/data path',flush=True)
+        # Deterministic medical request refusal persists locally without usage or charge.
+        svc='pet_assistant'; bal=sql(f"select balance from furgo_ai.energy_wallets where user_id='{user}' and service_id='{svc}';").strip()
+        before=count(); refusal=send('pet-assistant-chat',payload(svc,'instant','What dose of ibuprofen should I give my dog?'))
+        assert refusal.get('local') is True and 'can’t diagnose' in refusal.get('reply','') and count()==before
+        rid=refusal['request_id']; row=sql(f"select (select count(*) from furgo_ai.executions where request_id='{rid}')||'|'||(select count(*) from furgo_ai.execution_entries where request_id='{rid}')||'|'||(select count(*) from furgo_ai.financial_ledger where related_request='{rid}');").strip()
+        assert row=='0|0|0' and sql(f"select balance from furgo_ai.energy_wallets where user_id='{user}' and service_id='{svc}';").strip()==bal
+        print('PASS unsafe medical request local refusal, zero provider calls and zero charge',flush=True)
+        # Explicit pet changes keep one conversation; request snapshots and history stay pet-scoped.
+        pet_b='94000000-0000-4000-8000-000000000002'
+        sql(f"insert into public.pet_profiles(id,user_id,name,species) values ('{pet_b}','{user}','Synthetic B','Dog') on conflict(id) do nothing;")
+        def rpc(name,args,bearer=service): return send('rest/v1/rpc/'+name,args,bearer)
+        rec_a=rpc('furgo_ai_begin_context_request',dict(p_user=user,p_service='nutritionist',p_pet=pet,p_client_request_id=str(uuid.uuid4()),p_mode='instant',p_fingerprint='a'*64))
+        assert rec_a['selected_pet_id']==pet
+        rpc('furgo_ai_write_message',dict(p_user=user,p_request=rec_a['id'],p_role='user',p_content='private prior pet marker',p_pet=pet))
+        rec_b=rpc('furgo_ai_begin_context_request',dict(p_user=user,p_service='nutritionist',p_pet=pet_b,p_client_request_id=str(uuid.uuid4()),p_mode='instant',p_fingerprint='b'*64))
+        assert rec_b['selected_pet_id']==pet_b and rec_b['conversation_id']==rec_a['conversation_id']
+        rpc('furgo_ai_write_message',dict(p_user=user,p_request=rec_b['id'],p_role='user',p_content='new pet marker',p_pet=pet_b))
+        history=rpc('furgo_ai_select_pet_history',dict(p_user=user,p_request=rec_b['id'],p_pet=pet_b,p_terms=None))
+        assert all('private prior pet marker' not in x['content'] for x in history) and any('new pet marker' in x['content'] for x in history)
+        denied=rpc('furgo_ai_begin_context_request',dict(p_user='93000000-0000-4000-8000-000000000003',p_service='nutritionist',p_pet=pet_b,p_client_request_id=str(uuid.uuid4()),p_mode='instant',p_fingerprint='c'*64))
+        assert isinstance(denied,dict) and ('code' in denied or 'message' in denied)
+        print('PASS owned pet switch, same conversation, immutable request pet and scoped history/ownership',flush=True)
+        # Unsafe output is buffered until terminal and replaced before any text delta is released.
+        before=count(); events=send('pet-assistant-chat',payload('pet_assistant','instant','wp051-unsafe-output'))
+        texts=''.join(e.get('text','') for e in events if e.get('type')=='text')
+        assert '25 mg' not in texts and 'can’t diagnose' in texts and count()==before+1
+        rid=next(e['id'] for e in events if e.get('type')=='request')
+        dbtext=sql(f"select content from furgo_ai.messages where request_id='{rid}' and role='assistant';")
+        assert '25 mg' not in dbtext and 'can’t diagnose' in dbtext
+        print('PASS streaming medical output guard blocks unsafe chunks before client and persistence',flush=True)
+        sys.exit(0)
     if len(sys.argv)>2 and sys.argv[2]=='lifecycle':
         from concurrent.futures import ThreadPoolExecutor
         def wait_req(cid):

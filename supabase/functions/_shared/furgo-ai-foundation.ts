@@ -23,6 +23,7 @@ export type RequestReceipt = {
   state: RequestState;
   created: boolean;
   conversation_id: string;
+  selected_pet_id: string | null;
   config_version: number;
   pricing_version: number | null;
   configuration: unknown;
@@ -79,6 +80,7 @@ export async function beginAiRequest(
   const receipt = result.data as RequestReceipt;
   if (typeof receipt.id !== "string" || !uuid.test(receipt.id)
     || typeof receipt.conversation_id !== "string" || !uuid.test(receipt.conversation_id)
+    || (receipt.selected_pet_id !== null && (typeof receipt.selected_pet_id !== "string" || !uuid.test(receipt.selected_pet_id)))
     || !states.includes(receipt.state) || typeof receipt.created !== "boolean"
     || !Number.isSafeInteger(receipt.config_version)) throw new Error("invalid_receipt");
   return receipt;

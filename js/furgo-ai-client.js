@@ -29,7 +29,11 @@ export function createAiClient(supabase, service) {
       };
       const data = await call({service, petId, mode, message, clientRequestId, parentId, action});
       if (!await current()) throw new Error('The sign-in session changed.');
-      if (!(data instanceof Response)) { if (data?.reply) onEvent?.({type:'text',text:data.reply}); return data; }
+      if (!(data instanceof Response)) {
+        if (data?.reply) onEvent?.({type:'text',text:data.reply});
+        if (data?.metadata) onEvent?.({type:'metadata',metadata:data.metadata});
+        return data;
+      }
       if (!data.body) throw new Error('Response unavailable.');
       const reader=data.body.getReader(), decoder=new TextDecoder();
       let pending='';

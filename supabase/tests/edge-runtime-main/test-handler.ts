@@ -6,6 +6,11 @@ function mockFactory(_key:string):Provider {
   return {async *execute(_mode,input,_max,signal) {
     if (_key!=="probe") await fetch("http://127.0.0.1:9000/mock/count",{method:"POST"});
     const message=JSON.parse(input).message as string;
+    if (message.includes("wp051-unsafe-output")) {
+      yield {type:"text",text:"Give 25 mg of medication immediately."};
+      yield {type:"terminal",status:"completed",usage:{input:1000,cached:500,output:20}};
+      return;
+    }
     if (message.includes("ambiguous")) throw Error("synthetic timeout");
     for (let i=0;i<4;i++) {
       if (signal?.aborted) throw Error("aborted");

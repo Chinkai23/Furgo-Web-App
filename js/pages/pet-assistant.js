@@ -217,16 +217,18 @@ export function setupPetAssistant(supabase) {
     if (!ai || !text || !petId || sending || !pageCurrent()) return;
     sending=true;
     try {
-      await ai.send({petId,mode:mode.value,message:text}, event => {
+      const result=await ai.send({petId,mode:mode.value,message:text}, event => {
         if (!pageCurrent() || selectedPetId!==petId) return;
         if (event.type==='request') form.dispatchEvent(new CustomEvent('furgo-ai-request',{detail:{requestId:event.id,conversationId:event.conversationId}}));
+        if (event.type==='metadata') form.dispatchEvent(new CustomEvent('furgo-ai-metadata',{detail:event.metadata}));
         if (event.type==='text') {
           if (!messages.length || messages.at(-1).role!=='assistant') messages.push({role:'assistant',text:''});
           messages.at(-1).text+=event.text; renderMessages();
         }
       });
       if (pageCurrent() && selectedPetId===petId) {
-        await loadServerHistory(); await refreshEnergy();
+        if (!(result?.local && !result?.request_id)) await loadServerHistory();
+        await refreshEnergy();
         if (lifecycle) await lifecycle.inspect(await ai.saved(petId));
         if (pageCurrent() && selectedPetId===petId) input.value='';
       }

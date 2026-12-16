@@ -83,7 +83,9 @@ export function setupAiNutritionist(supabase) {
   const ai=supabase?.functions ? createAiClient(supabase,'nutritionist') : null;
   const getPet=()=>{
     const pets=loadPetProfiles();
-    return pets.find(p=>String(p.id)===String(selectedPetAssistantId()))?.id || pets[0]?.id;
+    const selected=selectedPetAssistantId();
+    if (selected) return pets.find(p=>String(p.id)===String(selected))?.id;
+    return pets.length===1 ? pets[0]?.id : undefined;
   };
   let preview=null;
   const lifecycle=ai && attachAiLifecycle({form,client:ai,getPet,getMode:()=>mode.value,onComplete:refreshEnergy,
@@ -94,8 +96,8 @@ export function setupAiNutritionist(supabase) {
     event.preventDefault();
     const petId=getPet();
     const message=input?.value.trim();
-    if (!petId || !message || sending || !supabase?.functions) {
-      if (status) status.textContent='Select a pet profile to continue.';
+    if (!message || sending || !supabase?.functions) {
+      if (status) status.textContent='Enter a message to continue.';
       return;
     }
     sending=true;
@@ -104,6 +106,7 @@ export function setupAiNutritionist(supabase) {
       await ai.send({petId, message,mode:mode.value}, e=>{
         if (!pageCurrent() || getPet()!==petId) return;
         if (e.type==='request') form.dispatchEvent(new CustomEvent('furgo-ai-request',{detail:{requestId:e.id,conversationId:e.conversationId}}));
+        if (e.type==='metadata') form.dispatchEvent(new CustomEvent('furgo-ai-metadata',{detail:e.metadata}));
         if (e.type==='text') preview.textContent+=e.text;
       });
       if (!pageCurrent() || getPet()!==petId) return;
