@@ -55,19 +55,19 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
       <p class="registration-aside">Already have an account? <a class="text-link" href="#login">Log in</a></p>`,
   });
   if (screen === 'email') return shell({
-    title: 'Check Your Email', step: 1, mark: 'mail', tone: 'registration-orange',
+    title: 'Check Your Email', step: 1,
     intro: `<p>We sent a confirmation link to <strong>${email}</strong>. Click the link to continue your registration.</p>`,
-    content: `<div class="registration-app-links"><a class="button registration-primary" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener noreferrer">Open Gmail</a>
-      <a class="button registration-secondary" data-registration-mail-app href="mailto:">Open Email App</a></div>
+    content: `<p class="registration-email-waiting" role="status"><span class="registration-waiting-dots" aria-hidden="true"><i></i><i></i><i></i></span>Waiting for email verification</p>
+      <div class="registration-app-links"><a class="button registration-primary" data-registration-mail-app href="mailto:">Open Email App</a></div>
       <p class="registration-note">If you don’t see the email, check your spam folder.</p>
-      <form data-registration-form="resend-email">${captchaMarkup()}<button type="submit" class="registration-text-button" data-registration-cooldown data-label="Resend Email">Resend Email</button></form>
-      <button type="button" class="registration-text-button" data-registration-action="change-email">Change Email Address</button>`,
+      <div class="registration-email-actions"><form data-registration-form="resend-email">${captchaMarkup()}<button type="submit" class="registration-text-button" data-registration-cooldown data-label="Resend Email">Resend Email</button></form>
+      <button type="button" class="registration-text-button" data-registration-action="change-email">Change Email Address</button></div>`,
   });
   if (screen === 'details') {
     const phone = String(state.phone || '').replace(/^\+60/, '');
     const policiesReady = registrationPoliciesReady(settings);
     return shell({
-      title: 'Complete Your Account', step: 2,
+      title: 'Complete Your Profile', step: 2,
       content: `${privacyNotice()}<form data-registration-form="details">
         <div class="form-field"><label for="registration-verified-email">Email address</label><input id="registration-verified-email" type="email" value="${email}" readonly />${verified('Verified email')}</div>
         <div class="form-field"><label for="registration-name">Full name</label><input id="registration-name" name="name" type="text" autocomplete="name" maxlength="100" value="${escapeHTML(state.name || '')}" required aria-describedby="registration-name-error" /><small id="registration-name-error" data-auth-field-error="name"></small></div>
@@ -88,7 +88,7 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
   if (screen === 'phone') {
     const hasCode = Boolean(state.expiresAt);
     return shell({
-      title: 'Verify Your Phone', step: 3, mark: 'whatsapp',
+      title: 'Verify Your Phone', step: 3,
       intro: `<p>${hasCode ? 'Enter the six-digit code Furgo sent to' : 'Request a WhatsApp code for'} <strong>${escapeHTML(state.phone)}</strong>.</p>`,
       content: `<form data-registration-form="verify-phone">
         <div class="form-field"><label for="registration-code">WhatsApp code</label><input class="registration-otp" id="registration-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="none" maxlength="6" pattern="[0-9]{6}" required placeholder="000000" aria-describedby="registration-code-error" /><small id="registration-code-error" data-registration-otp-error aria-live="polite"></small></div>
@@ -103,7 +103,7 @@ export function registrationView(screen, { settings = {}, state = {}, memo = {},
     });
   }
   if (screen === 'success') return shell({
-    title: 'Welcome to Furgo!', mark: 'check',
+    title: 'Welcome to Furgo!', tone: 'registration-success',
     content: `<div class="registration-verification-summary">${verified('Email Verified')}${verified('Phone Verified')}</div>
       <a class="button registration-primary" href="#home">Get Started</a>`,
   });

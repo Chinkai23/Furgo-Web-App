@@ -477,13 +477,14 @@ function replaceFurgoRoute(hash) {
 }
 
 // Keep unfinished Auth sessions out of the portal and restore their last server-side step.
-async function initializeSupabaseSession({ forceRoute = false, completedHere = false } = {}) {
+async function initializeSupabaseSession({ forceRoute = false, completedHere = false, expectedUserId = '' } = {}) {
   const attempt = ++sessionRestoreAttempt;
   try {
     const { data, error } = await supabase.auth.getSession();
     if (attempt !== sessionRestoreAttempt) return;
     if (error) throw error;
     const user = data.session?.user;
+    if (expectedUserId && user?.id !== expectedUserId) return;
     const page = window.location.hash.slice(1).split('?')[0];
     if (!user) {
       registrationUserId = '';

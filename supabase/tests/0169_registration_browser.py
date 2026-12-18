@@ -20,8 +20,11 @@ const subscribers = [];
 const returning = ['google','google-existing','google-resume','google-paused','resume','hold','admin-auth'].includes(phase);
 const resuming = ['resume','google-resume'].includes(phase);
 export const mock = { session: returning ? { user } : null, calls: [], passwordSet: resuming,
+  testUser: user, otherUser,
   stage: ['google-existing','admin-auth'].includes(phase) ? 'complete' : resuming ? 'phone' : 'details',
-  phone: resuming ? '+60123456789' : '', sent: resuming, portal };
+  phone: resuming ? '+60123456789' : '', sent: resuming, portal,
+  get listenerCount() { return subscribers.length; },
+  emitAuth(event = 'SIGNED_IN') { for (const callback of [...subscribers]) callback(event, this.session); } };
 const settings = { enabled: !['paused','google-paused','google-email-fallback','portal'].includes(phase), policyPublished: true, termsEffectiveDate: '2020-01-01', termsUpdatedDate: '2020-01-01', privacyEffectiveDate: '2020-01-01', privacyUpdatedDate: '2020-01-01', termsVersion: '1.0', privacyPolicyVersion: '1.0', captchaSiteKey: '1x00000000000000000000AA' };
 function query(table) {
   let result = { data: [] };
@@ -36,12 +39,15 @@ function query(table) {
 }
 export const supabase = {
   auth: {
-    onAuthStateChange(callback) { subscribers.push(callback); return { data: { subscription: { unsubscribe() {} } } }; },
+    onAuthStateChange(callback) { subscribers.push(callback); return { data: { subscription: {
+      unsubscribe() { const index = subscribers.indexOf(callback); if (index >= 0) subscribers.splice(index, 1); },
+    } } }; },
     getSession: async () => ({ data: { session: mock.session } }),
     getUser: async () => ({ data: { user: mock.session?.user } }),
     signInWithOtp: async ({ email, options }) => { mock.calls.push(['email',email,options]); return {}; },
     verifyOtp: async (input) => {
       mock.calls.push(['link',input]); mock.session = { user };
+      if (['link-expired','link-reused'].includes(phase)) return { error: { code: 'otp_expired' } };
       if (input.type === 'recovery') mock.stage = 'complete';
       return { data: { user } };
     },
@@ -135,11 +141,31 @@ window.turnstile = {
   reset: (id) => queueMicrotask(() => challenges.get(id)?.callback('captcha-fixture')),
   remove: (id) => challenges.delete(id),
 };
-history.replaceState(null, '', ['google','google-existing','google-resume','google-paused','google-email-fallback'].includes(phase) ? '#auth-callback'
+history.replaceState(null, '', ['link-isolated','link-expired','link-reused'].includes(phase) ? '#auth-link?type=email&token_hash=' + hash
+  : phase === 'link-invalid' ? '#auth-link?type=email&token_hash=bad'
+  : ['google','google-existing','google-resume','google-paused','google-email-fallback'].includes(phase) ? '#auth-callback'
   : phase === 'admin-auth' ? '#admin-home-mvp' : ['portal','recovery','google-login'].includes(phase) ? '#login' : phase === 'resume' ? '#home' : '#register');
 try {
-  if (phase !== 'legal') await import('./js/app.js');
-  if (phase === 'legal') {
+  if (phase !== 'legal' && !phase.startsWith('visual-')) await import('./js/app.js');
+  if (phase.startsWith('visual-')) {
+    const { registrationView } = await import('./js/pages/register.js');
+    const visualScreen = phase.slice('visual-'.length);
+    const screen = visualScreen === 'verified' ? 'details' : visualScreen;
+    const visualState = { email:'ready@example.test', name:'Furgo Customer', phone:'+60123456789',
+      expiresAt:new Date(Date.now()+300000).toISOString(), resendAt:new Date(Date.now()+60000).toISOString(), attemptsLeft:5 };
+    const visualSettings = { enabled:true, policyPublished:true, termsVersion:'1.0', privacyPolicyVersion:'1.0',
+      termsEffectiveDate:'2020-01-01', termsUpdatedDate:'2020-01-01',
+      privacyEffectiveDate:'2020-01-01', privacyUpdatedDate:'2020-01-01' };
+    root.innerHTML = registrationView(screen, { settings:visualSettings, state:visualState,
+      memo:{ email:'ready@example.test', sentAt:Date.now() }, linkType:'email' });
+    if (visualScreen === 'verified') {
+      const message = root.querySelector('[data-registration-feedback]');
+      message.textContent = 'Email verified. Complete your profile here, or return to your original registration tab if it is open.';
+      message.hidden = false;
+      message.classList.add('registration-feedback-success');
+    }
+    assert(root.querySelector('h1'), 'visual scene has a heading');
+  } else if (phase === 'legal') {
     const frame = document.createElement('iframe');
     frame.style.cssText = 'border:0;display:block;width:100%;height:760px';
     const loaded = () => new Promise(resolve => frame.addEventListener('load', resolve, { once: true }));
@@ -349,6 +375,49 @@ try {
     location.hash = '#privacy';
     await step('.legal-page[data-policy=privacy]');
     assert(location.hash === '#privacy', 'incomplete signup can open a public policy');
+  } else if (['wait-same','wait-mismatch','wait-invalid'].includes(phase)) {
+    const entry = await step('[data-registration-form=email]');
+    entry.elements.email.value = 'ready@example.test';
+    submit(entry);
+    await step('[data-registration-form=resend-email]');
+    assert(root.querySelector('.registration-email-waiting') && root.textContent.includes('ready@example.test'), 'waiting screen shows submitted email');
+    assert(root.querySelector('[data-registration-cooldown]').disabled, 'resend cooldown remains active');
+    mock.session = { user: phase === 'wait-mismatch' ? mock.otherUser : mock.testUser };
+    if (phase === 'wait-invalid') mock.stage = 'unverified';
+    mock.emitAuth();
+    await new Promise(resolve => setTimeout(resolve, 100));
+    if (phase === 'wait-mismatch') {
+      assert(location.hash === '#register-email' && root.textContent.includes('different account'), 'mismatched Auth account cannot advance');
+      mock.session = { user: mock.testUser }; mock.emitAuth();
+    } else if (phase === 'wait-invalid') {
+      assert(location.hash === '#register-email', 'Auth session without verified registration state cannot advance');
+      mock.stage = 'details'; window.dispatchEvent(new Event('focus'));
+    }
+    await step('[data-registration-form=details]');
+    assert(location.hash === '#register-details', 'verified matching Auth session advances original tab');
+    assert(root.querySelector('.registration-feedback-success')?.textContent.startsWith('Email verified.'),
+      'verified waiting tab shows a green success notice');
+    mock.emitAuth();
+    await new Promise(resolve => setTimeout(resolve, 30));
+    assert(location.hash === '#register-details' && mock.listenerCount === 1 &&
+      mock.calls.filter(call => call[0] === 'email').length === 1,
+      'repeated events do not leave duplicate waiting listeners or send another email');
+  } else if (['link-isolated','link-expired','link-reused','link-invalid'].includes(phase)) {
+    if (phase === 'link-invalid') {
+      await step('.registration-feedback:not([hidden])');
+      assert(!root.querySelector('[data-registration-form=link]') && !root.querySelector('.registration-feedback-success'),
+        'invalid link cannot be submitted or shown as success');
+    } else {
+      const link = await step('[data-registration-form=link]');
+      submit(link);
+      if (phase === 'link-isolated') {
+        await step('[data-registration-form=details]');
+        assert(location.hash === '#register-details' && root.textContent.includes('Email verified'), 'isolated browser continues from authenticated link');
+      } else {
+        await step('.registration-feedback:not([hidden])');
+        assert(root.textContent.includes('expired or is invalid'), 'expired or reused link gives a safe message');
+      }
+    }
   } else if (phase === 'google-existing') {
     await new Promise(resolve => setTimeout(resolve, 80));
     assert(location.hash === '#home', 'existing Google customer reaches normal home');
@@ -356,6 +425,43 @@ try {
     if (phase === 'email') {
       const entry = await step('[data-registration-form=email]');
       assert(root.querySelector('h1').textContent === 'Create Your Account' && root.querySelectorAll('footer .legal-links a').length === 2, 'sign-up footer links');
+      const shell = root.querySelector('.registration-shell');
+      const card = root.querySelector('.registration-card');
+      const heading = card.querySelector('h1');
+      const google = card.querySelector('.furgo-google-button');
+      const primary = entry.querySelector('.registration-primary');
+      assert(card.querySelector('.registration-logo').getBoundingClientRect().width === 60 &&
+        card.querySelector('.registration-logo').getAttribute('src') === 'Image/Icon/Logo.png', 'original logo is 60px wide');
+      const beta = card.querySelector('.furgo-beta-badge');
+      assert(getComputedStyle(beta).backgroundColor === 'rgb(254, 120, 1)' &&
+        getComputedStyle(beta).color === 'rgb(255, 255, 255)' &&
+        getComputedStyle(beta).borderTopLeftRadius === '999px' &&
+        getComputedStyle(beta).fontSize === '9px' &&
+        getComputedStyle(beta).paddingLeft === '8px' &&
+        getComputedStyle(beta.parentElement).paddingTop === '12px' &&
+        Number.parseInt(getComputedStyle(beta).fontWeight, 10) >= 700, 'registration BETA badge is an orange white-text pill');
+      const loginProbe = document.createElement('main');
+      loginProbe.className = 'auth-shell'; document.body.append(loginProbe);
+      const loginBackground = getComputedStyle(loginProbe).backgroundColor;
+      loginProbe.remove();
+      assert(getComputedStyle(shell).backgroundColor === loginBackground &&
+        getComputedStyle(card).borderTopStyle === 'none' && getComputedStyle(card).boxShadow === 'none' &&
+        getComputedStyle(heading).textAlign === 'left' && getComputedStyle(heading, '::after').backgroundColor === 'rgb(254, 120, 1)',
+        'registration matches Login background and uses a borderless, left-aligned layout: ' + JSON.stringify({
+          shell:getComputedStyle(shell).backgroundColor, login:loginBackground,
+          border:getComputedStyle(card).borderTopStyle, shadow:getComputedStyle(card).boxShadow,
+          align:getComputedStyle(heading).textAlign, accent:getComputedStyle(heading, '::after').backgroundColor }));
+      assert(getComputedStyle(entry.elements.email).borderTopStyle === 'none' &&
+        getComputedStyle(entry.elements.email).borderBottomStyle === 'solid' &&
+        getComputedStyle(google).backgroundColor === 'rgb(238, 234, 230)' &&
+        getComputedStyle(google).borderTopWidth === '0px' &&
+        getComputedStyle(google).borderTopLeftRadius === getComputedStyle(primary).borderTopLeftRadius &&
+        google.getBoundingClientRect().height === primary.getBoundingClientRect().height,
+        'underline field and gray Google button match the primary control dimensions');
+      entry.elements.email.style.transition = 'none';
+      entry.elements.email.focus();
+      assert(getComputedStyle(entry.elements.email).borderBottomColor === 'rgb(254, 120, 1)',
+        'field focus is visible: ' + getComputedStyle(entry.elements.email).borderBottomColor);
       assert(root.querySelector('.legal-notice a').compareDocumentPosition(entry) & Node.DOCUMENT_POSITION_FOLLOWING,
         'privacy notice precedes account data collection');
       assertFits();
@@ -367,6 +473,12 @@ try {
       await step('[data-registration-form=resend-email]');
       assert(root.querySelector('h1').textContent === 'Check Your Email', 'dedicated email screen');
       assert(root.textContent.includes('ready@example.test') && root.querySelector('[data-registration-cooldown]').disabled, 'destination and cooldown');
+      const actions = root.querySelector('.registration-email-actions');
+      const resend = actions.querySelector('[data-registration-cooldown]');
+      const changeEmail = actions.querySelector('[data-registration-action="change-email"]');
+      assert(actions && Math.abs(resend.getBoundingClientRect().x + resend.getBoundingClientRect().width / 2 -
+        changeEmail.getBoundingClientRect().x - changeEmail.getBoundingClientRect().width / 2) < 1,
+        'email actions stay centered during the resend countdown');
       assertFits();
       assert(JSON.parse(localStorage.getItem('furgo-registration-email')).email === 'ready@example.test', 'resume after browser closure');
       assert(root.querySelector('[data-registration-mail-app]').href, 'mail app fallback');
@@ -374,6 +486,8 @@ try {
       submit(await step('[data-registration-form=link]'));
     }
     const details = await step('[data-registration-form=details]');
+    if (phase === 'email') assert(root.querySelector('.registration-feedback-success')?.textContent.includes('Email verified.'),
+      'verified email uses the success notice');
     assertAuthHeading();
     assert(root.querySelector('#registration-verified-email').readOnly && root.querySelector('#registration-verified-email').value === 'ready@example.test', 'verified email');
     assert(root.querySelector('[aria-current=step]').textContent.includes('Details'), 'step indicator');
@@ -409,6 +523,7 @@ try {
     assert(!create.disabled, 'valid checked form enables Create Account');
     create.click();
     const verify = await step('[data-registration-form=verify-phone]');
+    assert(!root.querySelector('.registration-mark-whatsapp'), 'phone screen has no standalone WhatsApp icon');
     assert(mock.calls.some(call => call[0] === 'password' && call[1].password === 'Good password 92#'),
       'password setup precedes registration details for Email and Google');
     assert(mock.calls.some(call => call[0] === 'details' && call[1].accepted === true &&
@@ -430,13 +545,25 @@ try {
     submit(codeForm);
     await step('.registration-verification-summary');
     assert(root.querySelector('h1').textContent === 'Welcome to Furgo!' && root.querySelector('a[href="#home"]'), 'welcome and customer home');
+    assert(!root.querySelector('.registration-mark-check') && root.querySelectorAll('.registration-verified').length === 2,
+      'welcome removes only the standalone checkmark and keeps both verification badges');
+    const success = root.querySelector('.registration-success');
+    const centered = (element) => Math.abs(element.getBoundingClientRect().x + element.getBoundingClientRect().width / 2 -
+      success.querySelector('.registration-card').getBoundingClientRect().x -
+      success.querySelector('.registration-card').getBoundingClientRect().width / 2) < 1;
+    assert(success && centered(success.querySelector('.registration-logo')) && centered(success.querySelector('h1')) &&
+      centered(success.querySelector('.furgo-beta-badge')) && centered(success.querySelector('.registration-primary')) &&
+      getComputedStyle(success.querySelector('.registration-verification-summary')).justifyContent === 'center' &&
+      success.querySelector('.registration-primary').getBoundingClientRect().width ===
+        success.querySelector('.registration-card').getBoundingClientRect().width,
+      'welcome logo, heading, badges, full-width button, and BETA badge are centered');
     assertFits();
     if (phase === 'email') assert(mock.calls.find(call => call[0] === 'link')[1].type === 'email', 'cross-device link accepts token hash');
   }
   const result = document.createElement('pre');
   assert(challenges.size === 0, 'Turnstile script and widget stay unused while CAPTCHA is disabled');
   result.id = 'result'; result.textContent = 'PASS ' + (mock.portal || phase) + ' at ' + innerWidth;
-  document.body.append(result);
+  if (!phase.startsWith('visual-')) document.body.append(result);
 } catch (error) {
   const result = document.createElement('pre');
   result.id = 'result'; result.textContent = 'FAIL ' + error.stack;
@@ -459,6 +586,7 @@ def main():
     parser.add_argument('--chrome', default=CHROME)
     parser.add_argument('--webkit', help='Optional WKWebView runner taking URL, width, height')
     parser.add_argument('--case', help='Run only the selected phase')
+    parser.add_argument('--screenshots-only', help='Capture the six registration screens without rerunning tests')
     options = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix='furgo-registration-browser-') as temporary:
         folder = Path(temporary) / 'furgo'
@@ -502,12 +630,15 @@ frame.src = 'test.html' + location.search;
         with FixtureServer(('127.0.0.1', 0), partial(QuietHandler, directory=temporary)) as server:
             threading.Thread(target=server.serve_forever, daemon=True).start()
             base = f'http://127.0.0.1:{server.server_port}/furgo/test.html'
-            cases = [(1280,'email'), (390,'email'), (320,'google'), (390,'resume'), (390,'recovery'), (1280,'google-existing'),
+            cases = [(1280,'email'), (768,'email'), (390,'email'), (320,'google'), (390,'resume'), (390,'recovery'), (1280,'google-existing'),
                      (390,'paused'), (390,'google-login'), (390,'google-resume'), (390,'google-paused'), (390,'google-email-fallback')]
+            cases.extend((390, phase) for phase in ('wait-same','wait-mismatch','wait-invalid','link-isolated','link-expired','link-reused','link-invalid'))
             cases.extend((1280, f'admin-auth&portal={role}') for role in ('director','manager'))
             cases.extend((1280, f'portal&portal={role}') for role in ('customer','director','manager','executive','supplier','seller','driver'))
             cases.extend((width, 'legal') for width in (320,390,768,1280))
             cases.append((390, 'hold'))
+            if options.screenshots_only:
+                cases = []
             if options.case:
                 cases = [(width, phase) for width, phase in cases if phase.split('&')[0] == options.case]
                 if not cases:
@@ -529,6 +660,26 @@ frame.src = 'test.html' + location.search;
                 print(f'Chrome {phase} at {width}:', outcome or result.stderr[-1000:])
                 if result.returncode or not outcome.startswith('PASS'):
                     failures.append((phase, width))
+            if options.screenshots_only:
+                output = Path(options.screenshots_only)
+                output.mkdir(parents=True, exist_ok=True)
+                for screen in ('entry','email','details','phone','success','link','verified'):
+                    path = output / f'{screen}-desktop.png'
+                    command = [options.chrome,'--headless','--no-sandbox','--disable-gpu','--disable-background-networking',
+                               '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+                               '--virtual-time-budget=1600','--window-size=1280,900',
+                               f'--user-data-dir={folder / ("visual-" + screen)}',f'--screenshot={path}',
+                               f'{base}?phase=visual-{screen}']
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=20)
+                    if result.returncode or not path.exists(): failures.append((screen,1280))
+                    else: print(path)
+                    mobile = output / f'{screen}-mobile.png'
+                    command[-2] = f'--screenshot={mobile}'
+                    command[-1] = f'{base.replace("test.html","viewport.html")}?phase=visual-{screen}&width=390'
+                    command[command.index('--window-size=1280,900')] = '--window-size=500,900'
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=20)
+                    if result.returncode or not mobile.exists(): failures.append((screen,390))
+                    else: print(mobile)
             if options.webkit:
                 for width, phase in [(390,'email'), (320,'google'), (320,'legal'), (390,'legal')]:
                     if options.case and phase != options.case:

@@ -322,6 +322,7 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
     if (!panel.isConnected) return;
     feedback.hidden = !message;
     feedback.textContent = message;
+    feedback.classList.toggle('registration-feedback-success', Boolean(message?.startsWith('Email verified.')));
   };
   show(pageMessage);
   pageMessage = '';
@@ -394,10 +395,59 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
   };
   updateClocks();
   const clock = (cooldown || verify) ? window.setInterval(updateClocks, 1000) : undefined;
+  let stopEmailWait = () => {};
   screenDisposer = () => {
     captcha.dispose();
     if (clock !== undefined) window.clearInterval(clock);
+    stopEmailWait();
   };
+  if (screen === 'email' && recentEmail.email) {
+    let checking = false;
+    let advanced = false;
+    const checkVerifiedSession = async () => {
+      if (checking || advanced || !panel.isConnected || window.location.hash !== '#register-email') return;
+      checking = true;
+      try {
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError || !sessionData.session?.user) return;
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        const user = userData?.user;
+        if (userError || !user || user.id !== sessionData.session.user.id || !panel.isConnected) return;
+        const expectedEmail = recentEmail.email.toLowerCase();
+        if (user.email?.toLowerCase() !== expectedEmail) {
+          show('This browser is signed in to a different account. Sign out before continuing this registration.');
+          return;
+        }
+        const verifiedState = await registrationState();
+        if (!panel.isConnected || window.location.hash !== '#register-email' ||
+            verifiedState.email?.toLowerCase() !== expectedEmail ||
+            !['details', 'phone', 'complete'].includes(verifiedState.stage) || verifiedState.emailVerified === false) return;
+        advanced = true;
+        pageMessage = 'Email verified. Continue here, or return to your original registration tab if it is open.';
+        await onSession({ forceRoute: true, expectedUserId: user.id });
+        if (window.location.hash === '#register-email') {
+          advanced = false;
+          pageMessage = '';
+          return;
+        }
+        writeMemo(null);
+      } catch { /* A later Auth event or tab focus retries without changing the session. */ }
+      finally { checking = false; }
+    };
+    const scheduleCheck = () => window.setTimeout(() => { void checkVerifiedSession(); }, 0);
+    const onVisibility = () => { if (!document.hidden) scheduleCheck(); };
+    const { data: authListener } = supabase.auth.onAuthStateChange((event) => {
+      if (['INITIAL_SESSION', 'SIGNED_IN', 'TOKEN_REFRESHED'].includes(event)) scheduleCheck();
+    });
+    window.addEventListener('focus', scheduleCheck);
+    document.addEventListener('visibilitychange', onVisibility);
+    stopEmailWait = () => {
+      authListener.subscription.unsubscribe();
+      window.removeEventListener('focus', scheduleCheck);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+    scheduleCheck();
+  }
   const mailLink = panel.querySelector('[data-registration-mail-app]');
   if (mailLink) mailLink.href = mailAppLink();
 
@@ -489,7 +539,8 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
         if (!data.user) throw new Error('This link could not be confirmed. Request a fresh link.');
         if (type === 'recovery' || type === 'invite') rememberRecovery(data.user.id);
         writeMemo(null);
-        await onSession({ forceRoute: true });
+        if (type === 'email') pageMessage = 'Email verified. Complete your profile here, or return to your original registration tab if it is open.';
+        await onSession({ forceRoute: true, expectedUserId: data.user.id });
         return;
       }
       if (action === 'reset') {
