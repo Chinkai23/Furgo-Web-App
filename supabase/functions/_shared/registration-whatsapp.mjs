@@ -16,6 +16,7 @@ export function whatsappTemplate(phone, code, name, language, trackingId) {
 }
 
 export async function sendWhatsApp(request, env, fetcher = fetch) {
+  const deadline = performance.now() + 4600;
   if (request.method !== 'POST') return hookError(405, 'Method not allowed.');
   const hook = await readAuthHook(request, env('FURGO_SMS_HOOK_SECRET'));
   if (!hook) return hookError(401, 'Invalid webhook signature.');
@@ -39,31 +40,45 @@ export async function sendWhatsApp(request, env, fetcher = fetch) {
     return hookError(503, 'WhatsApp verification is temporarily unavailable.');
   }
 
+  let phase = 'reserve';
   try {
+    // Leave time for reservation and the delivery ledger within Auth's 5-second hook deadline.
+    const budget = (maximum, remaining) => {
+      const available = Math.floor(deadline - performance.now() - remaining);
+      if (available < 1) throw new DOMException('Hook deadline reached', 'TimeoutError');
+      return Math.min(maximum, available);
+    };
     const dispatch = crypto.randomUUID();
     const { envelope, code } = await sealOtp(env('FURGO_OTP_ENCRYPTION_KEY'), otpBinding(user.id, phone, dispatch), sms.otp);
     const { rpc } = registrationApi(env, fetcher);
-    if (!await rpc('reserve_registration_whatsapp', { actor: user.id, phone, hook_id: hook.id, dispatch, sealed_otp: envelope })) {
+    if (!await rpc('reserve_registration_whatsapp', { actor: user.id, phone, hook_id: hook.id, dispatch, sealed_otp: envelope }, budget(1200, 3500))) {
       return hookError(429, 'Too many code requests. Wait before requesting another code.');
     }
     if (mode === 'mock') return reply(200, {});
 
+    phase = 'provider';
     const response = await fetcher(`https://graph.facebook.com/${version}/${numberId}/messages`, {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify(whatsappTemplate(phone, code, template, language, hook.id)),
-      signal: AbortSignal.timeout(1800),
+      signal: AbortSignal.timeout(budget(3000, 500)),
     });
     const messageId = (await response.json().catch(() => null))?.messages?.[0]?.id;
     if (response.ok && typeof messageId === 'string') {
-      await rpc('record_registration_whatsapp_delivery', { hook_id: hook.id, message_id: messageId, status: 'accepted' }).catch(() => {});
+      phase = 'record';
+      await rpc('record_registration_whatsapp_delivery', { hook_id: hook.id, message_id: messageId, status: 'accepted' }, budget(400, 100))
+        .catch(() => console.warn('furgo-send-whatsapp: delivery_record_failed'));
     } else {
       if (response.status >= 400 && response.status < 500 && response.status !== 408) {
-        await rpc('record_registration_whatsapp_delivery', { hook_id: hook.id, message_id: null, status: 'failed' }).catch(() => {});
+        await rpc('record_registration_whatsapp_delivery', { hook_id: hook.id, message_id: null, status: 'failed' }, budget(400, 100))
+          .catch(() => console.warn('furgo-send-whatsapp: delivery_record_failed'));
       }
+      console.warn('furgo-send-whatsapp: provider_response_rejected', { status: response.status, hasMessageId: typeof messageId === 'string' });
       return hookError(502, 'Verification is temporarily unavailable. Please try again later.');
     }
     return reply(200, {});
-  } catch {
+  } catch (error) {
+    console.warn('furgo-send-whatsapp: request_failed', { phase,
+      reason: ['TimeoutError', 'AbortError'].includes(error?.name) ? 'timeout' : 'unavailable' });
     return hookError(503, 'WhatsApp verification is temporarily unavailable.');
   }
 }

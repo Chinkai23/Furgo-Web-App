@@ -11,14 +11,14 @@ export function registrationApi(env, fetcher) {
   const publicKey = env('SUPABASE_ANON_KEY') || Object.values(JSON.parse(env('SUPABASE_PUBLISHABLE_KEYS') || '{}'))[0];
   if (!project || !serviceKey || !publicKey) throw new Error('Missing Supabase environment');
 
-  async function rpc(name, body) {
+  async function rpc(name, body, timeoutMs = 2500) {
     const response = await fetcher(new URL(`/rest/v1/rpc/${name}`, project), {
       method: 'POST',
       headers: {
         apikey: serviceKey, ...(serviceKey.startsWith('sb_secret_') ? {} : { Authorization: `Bearer ${serviceKey}` }),
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(body), signal: AbortSignal.timeout(2500),
+      body: JSON.stringify(body), signal: AbortSignal.timeout(timeoutMs),
     });
     if (!response.ok) throw new Error('Registration database request failed');
     return response.status === 204 ? null : response.json();

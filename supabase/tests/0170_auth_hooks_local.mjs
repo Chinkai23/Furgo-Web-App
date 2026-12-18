@@ -2,6 +2,7 @@ import { createHmac } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { setTimeout as delay } from 'node:timers/promises';
 import { authEmails, dispatchUsageAlerts, resendDeliveryWebhook, sendAuthEmail } from '../functions/_shared/registration-email.mjs';
 import { metaWebhook, sendWhatsApp } from '../functions/_shared/registration-whatsapp.mjs';
 import { forwardRegistration } from '../../tools/furgo-auth-ingress.mjs';
@@ -149,6 +150,7 @@ test('WhatsApp sends the staged Malaysian number and verified code relays only t
       assert.notEqual(deliveredCode, nativeOtp);
       return Response.json({ messages: [{ id: 'mock-message-id' }] });
     }
+    if (url.endsWith('record_registration_whatsapp_delivery')) return Response.json(null);
     if (url.endsWith('auth/v1/user')) return Response.json({ id: actor });
     if (url.endsWith('registration_state')) return Response.json({ stage: 'phone' });
     if (url.endsWith('begin_registration_phone_attempt')) return Response.json(challenge);
@@ -174,6 +176,53 @@ test('WhatsApp sends the staged Malaysian number and verified code relays only t
   admitted = false;
   assert.equal((await sendWhatsApp(signedHook(payload), env, fetcher)).status, 429);
   assert.equal((await sendWhatsApp(signedHook({ ...payload, sms: { phone: '+44123456789', otp: nativeOtp } }), env, fetcher)).status, 403);
+});
+
+test('WhatsApp accepts a delayed Meta response within the 3-second provider budget', async () => {
+  let recorded = 0;
+  const fetcher = async (target, options) => {
+    const url = String(target);
+    if (url.endsWith('reserve_registration_whatsapp')) return Response.json(true);
+    if (url.endsWith('record_registration_whatsapp_delivery')) {
+      assert.equal(JSON.parse(options.body).status, 'accepted');
+      recorded += 1;
+      return Response.json(null);
+    }
+    assert.match(url, /^https:\/\/graph\.facebook\.com\//);
+    assert.ok(options.signal, 'provider request has a deadline');
+    await delay(2200, undefined, { signal: options.signal });
+    return Response.json({ messages: [{ id: 'delayed-provider-id' }] });
+  };
+  const payload = { user: { id: actor, phone_change: phone }, sms: { phone, otp: nativeOtp } };
+  assert.equal((await sendWhatsApp(signedHook(payload), env, fetcher)).status, 200);
+  assert.equal(recorded, 1);
+});
+
+test('Meta timeout fails closed without recording success or retrying the provider', async () => {
+  let providerCalls = 0;
+  let recorded = 0;
+  const warnings = [];
+  const originalWarn = console.warn;
+  console.warn = (...args) => warnings.push(args);
+  try {
+    const fetcher = async (target, options) => {
+      const url = String(target);
+      if (url.endsWith('reserve_registration_whatsapp')) return Response.json(true);
+      if (url.endsWith('record_registration_whatsapp_delivery')) { recorded += 1; return Response.json(null); }
+      assert.match(url, /^https:\/\/graph\.facebook\.com\//);
+      providerCalls += 1;
+      await delay(5000, undefined, { signal: options.signal });
+      return Response.json({ messages: [{ id: 'too-late' }] });
+    };
+    const payload = { user: { id: actor, phone_change: phone }, sms: { phone, otp: nativeOtp } };
+    assert.equal((await sendWhatsApp(signedHook(payload), env, fetcher)).status, 503);
+    assert.equal(providerCalls, 1);
+    assert.equal(recorded, 0);
+    assert.deepEqual(warnings.at(-1), ['furgo-send-whatsapp: request_failed', { phase: 'provider', reason: 'timeout' }]);
+    for (const secret of [phone, nativeOtp, 'synthetic-meta-token']) {
+      assert.equal(JSON.stringify(warnings).includes(secret), false);
+    }
+  } finally { console.warn = originalWarn; }
 });
 
 test('phone send checks Turnstile action and hostname before arming', async () => {
