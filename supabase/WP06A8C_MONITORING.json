@@ -1,0 +1,103 @@
+{
+  "pages": [
+    {
+      "status": "advisory",
+      "counts": {
+        "valid_active": 1,
+        "known_cleanup": 0,
+        "missing_settled": 0,
+        "unresolved_writer": 2,
+        "unknown_provenance": 0,
+        "size_mismatch": 0,
+        "incomplete": 0
+      },
+      "findings": [
+        {
+          "id": "9203b35bea613330c33525f95b98f1537df862ff0558b1fdd2ca436e3686fa89",
+          "category": "unresolved_writer"
+        },
+        {
+          "id": "bae86b1dcac1dfc44737ff5dc6907ceb7e1c304aa8f811de7ef3dde8777cbd62",
+          "category": "unresolved_writer"
+        },
+        {
+          "id": "7306475f304b1cab720acaecd860c2b2a5d27c4d65e9e1014bb8824acf47277c",
+          "category": "valid_active"
+        }
+      ],
+      "traversalComplete": false,
+      "consistentSnapshot": false,
+      "verifiedAvailableCapacity": null,
+      "revalidationRequired": true
+    },
+    {
+      "status": "advisory",
+      "counts": {
+        "valid_active": 0,
+        "known_cleanup": 0,
+        "missing_settled": 0,
+        "unresolved_writer": 0,
+        "unknown_provenance": 0,
+        "size_mismatch": 0,
+        "incomplete": 0
+      },
+      "findings": [],
+      "traversalComplete": false,
+      "consistentSnapshot": false,
+      "verifiedAvailableCapacity": null,
+      "revalidationRequired": true
+    },
+    {
+      "status": "advisory",
+      "counts": {
+        "valid_active": 0,
+        "known_cleanup": 0,
+        "missing_settled": 0,
+        "unresolved_writer": 0,
+        "unknown_provenance": 0,
+        "size_mismatch": 0,
+        "incomplete": 0
+      },
+      "findings": [],
+      "traversalComplete": false,
+      "consistentSnapshot": false,
+      "verifiedAvailableCapacity": null,
+      "revalidationRequired": true
+    },
+    {
+      "status": "advisory",
+      "counts": {
+        "valid_active": 0,
+        "known_cleanup": 0,
+        "missing_settled": 0,
+        "unresolved_writer": 0,
+        "unknown_provenance": 0,
+        "size_mismatch": 0,
+        "incomplete": 0
+      },
+      "findings": [],
+      "traversalComplete": true,
+      "consistentSnapshot": false,
+      "verifiedAvailableCapacity": null,
+      "revalidationRequired": true
+    }
+  ],
+  "aggregate": {
+    "status": "advisory",
+    "counts": {
+      "valid_active": 1,
+      "known_cleanup": 0,
+      "missing_settled": 0,
+      "unresolved_writer": 2,
+      "unknown_provenance": 0,
+      "size_mismatch": 0,
+      "incomplete": 0
+    },
+    "duplicates": 0,
+    "conflicts": 0,
+    "traversalComplete": true,
+    "consistentSnapshot": false,
+    "verifiedAvailableCapacity": null,
+    "revalidationRequired": true
+  }
+}

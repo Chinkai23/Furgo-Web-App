@@ -1,0 +1,3169 @@
+{
+  "baseBranch": "codex/furgo-ai-integration",
+  "baseHEAD": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "proposedOnly": true,
+  "indexTouched": false,
+  "fileCount": 439,
+  "categoryCounts": {
+    "configuration": 1,
+    "documentation and synthetic acceptance evidence": 253,
+    "implementation": 18,
+    "migration": 10,
+    "offline verification tool": 1,
+    "test and QA harness source": 149,
+    "vendored WASM, license and integrity": 7
+  },
+  "files": [
+    {
+      "path": "supabase/WP05.1_LOCAL_QA.md",
+      "status": "modified",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6496a5e83e6bf849885493735a44f92b4121c01dfcd3e7c44ee1df15c9fc0982",
+      "bytes": 7165
+    },
+    {
+      "path": "supabase/WP06A4R_PET_DEPENDENCIES.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8ea3c4670ed126799371b557a4b7d03d5797f21732ed6cdfa333e8ab490075f3",
+      "bytes": 4824
+    },
+    {
+      "path": "supabase/WP06A4R_PET_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0c366c81b2ff4410e14b270d4a9f61c93aa773d4750275fe18307af5e8849942",
+      "bytes": 27804
+    },
+    {
+      "path": "supabase/WP06A4S_PET_ISOLATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "aa56119e41e51590d4516c446057be495dc6176ea846659ea26b9af5c1eb9d63",
+      "bytes": 3893
+    },
+    {
+      "path": "supabase/WP06A4S_PET_ISOLATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "03bd5d246889fe53bc9c13a7c6580151c149918444c6c395d25d1df13026bd5d",
+      "bytes": 122230
+    },
+    {
+      "path": "supabase/WP06A4_LIFECYCLE_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ed1153e412c5180cf3cca65111549fba9b1bd0b997b201d59f8d8f86ebab50a0",
+      "bytes": 26453
+    },
+    {
+      "path": "supabase/WP06A4_STORAGE_RACE_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fb1804ffdd3b6a8bbe420d10cdcdb56e2a53df03e3400fcd90f24ec64659af3b",
+      "bytes": 29212
+    },
+    {
+      "path": "supabase/WP06A5A_EXPIRY_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e9d78fafdb4d93bf4d65ef2753b7b73599291926c78de0838aadcd40c17e2d19",
+      "bytes": 33571
+    },
+    {
+      "path": "supabase/WP06A5B_PENDING_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e75910351e62f60da8bc9a9319a3588ec1630af50f600ce48f0d6a7637d12165",
+      "bytes": 18820
+    },
+    {
+      "path": "supabase/WP06A6R1_CURSOR_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fb39e4841d6df1df128113662ce0d41c32991da789b8c30bac788f6289179331",
+      "bytes": 8674
+    },
+    {
+      "path": "supabase/WP06A6R1_STORAGE_COMPAT.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e2d99c621bd0f37d80dbcf8a46a821dbe7d718c3d150be3344451022772febfe",
+      "bytes": 3418
+    },
+    {
+      "path": "supabase/WP06A6R2A_SCANNER.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fe8b8574ef4a0a4027aff63aa344f1a64438fb5f89ba1a934d2e037cd30fab47",
+      "bytes": 4122
+    },
+    {
+      "path": "supabase/WP06A6R2A_SCANNER_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7a28c34e13f59532eea225c999fce62518428c71d5235a7d28624f955bce07bb",
+      "bytes": 28787
+    },
+    {
+      "path": "supabase/WP06A6R2B_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a8f27c47c8c72acd86c495788108834697f31e14206c666715698efb1e481598",
+      "bytes": 78432
+    },
+    {
+      "path": "supabase/WP06A6R2B_MUTATION_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e9fda9f4cf8dccda7a25b83b36c8b07dda08a39952a8c28a816f379a86577ba8",
+      "bytes": 3700
+    },
+    {
+      "path": "supabase/WP06A6R_LISTING_PROBE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "dbb03abc2748592fb7844eca8b6f17f34cff8412354b942344eefcd3248ea62e",
+      "bytes": 1407
+    },
+    {
+      "path": "supabase/WP06A6_CLEANUP_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ab077ff7cc7be2c652356801dfeaed63f0c2c60611b06163674cf2003e68c959",
+      "bytes": 15725
+    },
+    {
+      "path": "supabase/WP06A7_ACCOUNT_CASCADE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0bf4249f586014a2b522406e7f8a6d31831294feceb0e9e45605597ec5957b5c",
+      "bytes": 7353
+    },
+    {
+      "path": "supabase/WP06A7_ACCOUNT_CASCADE_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "17827bc8e986661e4c55a6b201f1589a60237fcd104fd1e2825c1ef39a7899e9",
+      "bytes": 39713
+    },
+    {
+      "path": "supabase/WP06A8A_UNCERTAIN_WRITER_ARCHITECTURE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d7cb99296dbac4c4926585846e4708751539d019bbe89dde9cb7a2634aa3c98c",
+      "bytes": 22581
+    },
+    {
+      "path": "supabase/WP06A8A_VERIFIED_SOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a34687f8711ff229e6b324ec59cb24ddeab8e240842e19c5c4f114b58b2200ba",
+      "bytes": 4798
+    },
+    {
+      "path": "supabase/WP06A8A_WRITER_EXPERIMENT_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ee4926c878c6db6a8b17ec7572046b96807bcbf692b1771c2df7af6bdf0b2d63",
+      "bytes": 29909
+    },
+    {
+      "path": "supabase/WP06A8B1_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ffe70a9b73c0a28a6dec1b87a7a029a7900ebd00870ceffcc86f9847e6cc3925",
+      "bytes": 94596
+    },
+    {
+      "path": "supabase/WP06A8B1_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "60cfd498c137f71fe6022252dc47e0b07532de6470f308493de18036e02671fe",
+      "bytes": 34499
+    },
+    {
+      "path": "supabase/WP06A8B1_WRITER_FOUNDATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0e06d38854cb917a664f174f20a0686f732cd842143859aa6403990056276bc5",
+      "bytes": 17056
+    },
+    {
+      "path": "supabase/WP06A8B2_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d77891dde178df7a3197bd0ce36543906b3b0260e8103d370550f5d719c85f2e",
+      "bytes": 63570
+    },
+    {
+      "path": "supabase/WP06A8B2_STORAGE_ACCESS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4617bc62bc7e2e10bbd1ec1135ad20474c13ca0eafc9ac22ae363728b38af880",
+      "bytes": 14347
+    },
+    {
+      "path": "supabase/WP06A8B2_STORAGE_CLOSURE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "55d143b2346d53569ed961897a800edad37ea4381ffe0e2583e6cc3c06fa9630",
+      "bytes": 18569
+    },
+    {
+      "path": "supabase/WP06A8B2_TRANSPORT_JOURNAL.jsonl",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "787f137fe6262abc1a6ac84edab901fed2c06c74771ca043b7ca66982f7c23e0",
+      "bytes": 4252
+    },
+    {
+      "path": "supabase/WP06A8B2_TUS_JOURNAL.jsonl",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "1025b2c15c1a2246e5b192a2759dec9de0e5858def2112ac47f13de7eaf01d46",
+      "bytes": 31733
+    },
+    {
+      "path": "supabase/WP06A8B2_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "cecd186e0c53bee4027eb36b5f589f7d7c8c3bb1bb537c6c26d6efa6239a8a51",
+      "bytes": 15385
+    },
+    {
+      "path": "supabase/WP06A8C_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3bb2e5b8d6a7d288d939504688f0943e6c7da5f224b49e16509a12a3aa355692",
+      "bytes": 155187
+    },
+    {
+      "path": "supabase/WP06A8C_MONITORING.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5df97941e2aeaafd3bf8fa12452aac1043bcab127f2198b30744f17343a55bfd",
+      "bytes": 2645
+    },
+    {
+      "path": "supabase/WP06A8C_RECOVERY_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b9581489f028536c384cb07bc488aed0c7a7457a7e6551c65c2eddf23efed5e2",
+      "bytes": 13967
+    },
+    {
+      "path": "supabase/WP06A8C_STORAGE_ACCESS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "278dcaf44850d2daa99caee27cbe8379581959459b6e12fa1329328fdfc16ddc",
+      "bytes": 12691
+    },
+    {
+      "path": "supabase/WP06A8C_TRANSPORT_JOURNAL.jsonl",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "152343755a3ecd087ea6c678ff7e58749af0e3aac812e20bcc5ae62ee2765a8b",
+      "bytes": 1304
+    },
+    {
+      "path": "supabase/WP06A8C_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7dabdc22e47ff22af8b54ea4d90dbe346a02a4eedabba46efc724161aaf3f0ea",
+      "bytes": 30382
+    },
+    {
+      "path": "supabase/WP06A8C_WORKER_JOURNAL.jsonl",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "edeec4f82d50dbb99b466963e03a86af1dbe9eff2dce064d5bdb1168981aa536",
+      "bytes": 47947
+    },
+    {
+      "path": "supabase/WP06A9_APPLICATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "eeb182334d3ca4a1b256145b7b441e7cb7c5d04e10f43b1a30777dd89a013969",
+      "bytes": 2851
+    },
+    {
+      "path": "supabase/WP06A9_CONNECTED_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a7b4744267fb316fad91ca1eacbf3c1f80ed1237fe1fdd6b102d984e96c684ba",
+      "bytes": 65073
+    },
+    {
+      "path": "supabase/WP06A9_FINAL_CHECKS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2bad29e2331c6be2f81daf365c8f6281c9a7df8b9552455b654864a59693e71f",
+      "bytes": 587
+    },
+    {
+      "path": "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "458e15345552993afad215b1d3e7d83ec72ac5b19f4e684683a4a4a5465418b3",
+      "bytes": 18212
+    },
+    {
+      "path": "supabase/WP06A9_MIGRATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "1350ccf10be700a2ee1e8a2b8c1f4b2f362b42fd53a672169f51ad59fa1010ff",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06A9_REMAINING_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5c1660cd79d94eef3e8f37d595b0f24069bc93b3690b989cc304be4b48a3dcc5",
+      "bytes": 19518
+    },
+    {
+      "path": "supabase/WP06A9_TEST_HARNESS_INITIAL.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3a8991452c324db5a8cedfbadb61eb790ab6ea83c0f13aadbb394c8935ff2fa1",
+      "bytes": 3147
+    },
+    {
+      "path": "supabase/WP06A9_TEST_SCANNER_EXPECTATION.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "04771f5e4bedb721553b8badfac4ebc3bbe4c598ea28b2bd9ee0d57ac36e69e2",
+      "bytes": 50494
+    },
+    {
+      "path": "supabase/WP06A9_TEST_TRANSPORT_FAILURE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f8ada488d12c76aed702fd15ac56a8e9716cb82ea4e4d3e6bcdb4bf4df9fc9da",
+      "bytes": 4625
+    },
+    {
+      "path": "supabase/WP06A9_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b91e3f381fbeeeaed07c1bd4cb5608cfe45a71db77b9ae2347d7df410c215a05",
+      "bytes": 36661
+    },
+    {
+      "path": "supabase/WP06A_FINAL_APPLICATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "73508aa1ceae8fe76fe774f860467fbd92ef2306797c2ee0d424a8379f523eff",
+      "bytes": 3082
+    },
+    {
+      "path": "supabase/WP06A_FINAL_CHECKS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0c4e9ad504a41a98aae881ea5c4624f9a1bb857d72400a01fe241f7011670878",
+      "bytes": 994
+    },
+    {
+      "path": "supabase/WP06A_FINAL_CONNECTED_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5b5d27624101d535e71f94362c1d62a5cf6ea8dfcc01bc54a989f8f129337693",
+      "bytes": 37225
+    },
+    {
+      "path": "supabase/WP06A_FINAL_EFFECTIVE_CATALOG.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0dac00cd4a0d4948f4b66d7bae2181ca364c95c903b15c2a534b1b8c0e79ca54",
+      "bytes": 172583
+    },
+    {
+      "path": "supabase/WP06A_FINAL_GATE_REGISTER.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "18bf99bfbc92b523945f32753611f6e6dc79a1897f957777b6dcd2fd7abd6ae0",
+      "bytes": 12572
+    },
+    {
+      "path": "supabase/WP06A_FINAL_HARNESS_CHECKPOINT.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0357f0802a8a79c831c1de615de842288467d4e2ad5362aa47be5fdd006341ef",
+      "bytes": 633
+    },
+    {
+      "path": "supabase/WP06A_FINAL_MIGRATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a4cd7738f5457e390efaac5d71992e0110cf9df2c45820ad82d31165a25052b6",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06A_FINAL_PROBE_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a3c967d40ff063f975f910df6d04c44c648936d1c857aed6ed0a88dfe0866153",
+      "bytes": 8208
+    },
+    {
+      "path": "supabase/WP06A_FINAL_SECURITY_REVIEW.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c3ee4d14137e47e08398e9daea99656712704c11917246866e4c2a53f65facad",
+      "bytes": 13851
+    },
+    {
+      "path": "supabase/WP06A_FINAL_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7a83d1d5375e8c8be9f0f3a9d741dc3ec96210c4657a3235bb7a20df28f6de7a",
+      "bytes": 47412
+    },
+    {
+      "path": "supabase/WP06B1R_ALL_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3c16e9cf7d4da7752df63173d77f9d6a31b0743e550691480950c612bb8a8f2d",
+      "bytes": 6181
+    },
+    {
+      "path": "supabase/WP06B1R_BASELINE_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d441c4597f17a10520f3e413f54425b2ac1f0ae238d3d91385fa845b12702c4e",
+      "bytes": 1105
+    },
+    {
+      "path": "supabase/WP06B1R_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c874c25fce5d47779462a7977794a9cb268ebc5abeb31223b6eba9509afafd8b",
+      "bytes": 649
+    },
+    {
+      "path": "supabase/WP06B1R_VERIFICATION_REVIEW.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "bfc24f2572b649e9d3f987e2662c825d29adca20d6f59e63450a6020e2295546",
+      "bytes": 11672
+    },
+    {
+      "path": "supabase/WP06B1_ACCOUNTING_FOUNDATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "169352b5c717148b8abc95fa8fd56f574b12c0e90c37c23bc09301ff2ddf48a3",
+      "bytes": 5215
+    },
+    {
+      "path": "supabase/WP06B1_ALL_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "93e3c0885ffca1ef5aa2cdad6c20012329ca8e12b5a43e74f6e3272a274f2652",
+      "bytes": 6802
+    },
+    {
+      "path": "supabase/WP06B1_FOCUSED_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "adfee17fd49ec3d73d46e5af094d9d21da92a838a302cf521f52d96e2f8380a8",
+      "bytes": 1296
+    },
+    {
+      "path": "supabase/WP06B1_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6720b344b9aee315a26a9a3ff7219c4fe716de52514978dfcb8ce6e98d7d5e16",
+      "bytes": 645
+    },
+    {
+      "path": "supabase/WP06B2R_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6216ad73f95b51422624a3c14db3e42cb6782b2baf0b56503ea7742625acf18e",
+      "bytes": 8069
+    },
+    {
+      "path": "supabase/WP06B2R_EXECUTION.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "20ae20ba50ed945f45911ecb4191804276ddd755fb4ca562e52803296428a728",
+      "bytes": 333
+    },
+    {
+      "path": "supabase/WP06B2R_FINANCIAL_AFTER.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "cc8b8ae3033a3e9e0424738cb6e67458b045224baa88fe3fdaa1ba470d7950ea",
+      "bytes": 1033
+    },
+    {
+      "path": "supabase/WP06B2R_FINANCIAL_BEFORE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b9255a406cd8ea3f4f89942106bbf005d4e58ad0617ebefc6a4c5169cc7f9c03",
+      "bytes": 907
+    },
+    {
+      "path": "supabase/WP06B2R_FINANCIAL_BEFORE_SOURCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4594cfd5658b7fdbae6bb93143bdb6b9d0ddd7e1935812dde77ed65cb293fdb1",
+      "bytes": 16914
+    },
+    {
+      "path": "supabase/WP06B2R_HISTORICAL_SQL_RESOLUTION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "97889ca912c8fc448e561c61cf680f4f0d52c972a37873b52587e5e1c125f095",
+      "bytes": 11505
+    },
+    {
+      "path": "supabase/WP06B2R_PET_AFTER.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0ee79e477895b3c5e4b9f14b85c81ce80627103ffe2d7d73a0fee7b520b738cc",
+      "bytes": 1630
+    },
+    {
+      "path": "supabase/WP06B2R_PET_BEFORE_SOURCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "60ce173656dd10c06ea6f899d9dd2a1debe70e2304b60e41ef4cb3f7219d8b59",
+      "bytes": 17228
+    },
+    {
+      "path": "supabase/WP06B2R_PET_COLUMN_BEFORE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "721ef70bfa5624a13ef32b85a4c5fb132a772e81d1706585c8a1ac5c6be099bc",
+      "bytes": 198
+    },
+    {
+      "path": "supabase/WP06B2R_PET_RAW_BEFORE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b388ddbf15d02b880bf6a6da0ee9f98a283f06e387343a7017a1ae29bd53921f",
+      "bytes": 2882
+    },
+    {
+      "path": "supabase/WP06B2R_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "65b76dc851a762c945460a89e082b980fd5981e249672ed080835be9abcf8ff7",
+      "bytes": 773
+    },
+    {
+      "path": "supabase/WP06B2R_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "084c0bde6638ffee75ff900865806f9698f7414b7b77a5ce16b7c80eb8df3d7f",
+      "bytes": 1171
+    },
+    {
+      "path": "supabase/WP06B2R_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5876c54e14019730e3ff9e61c6923ab22eb507ab9836fa82f0fd2994cfa2a57d",
+      "bytes": 3921
+    },
+    {
+      "path": "supabase/WP06B2_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0673f3b6ad2cdfe82f651ef2b132ebb582de8efb1dbab473754ce962bf55dcd7",
+      "bytes": 8083
+    },
+    {
+      "path": "supabase/WP06B2_CONNECTED_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5b198365b5bc96dafc76e5af0196e332fc2589b35d9fdcc8dc2bcd0524726e30",
+      "bytes": 2916
+    },
+    {
+      "path": "supabase/WP06B2_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "9ee57cdbfe556195bb439112b910380c092955fc3f10a399ac92a294b1780db1",
+      "bytes": 389
+    },
+    {
+      "path": "supabase/WP06B2_REQUEST_BOUND_INTEGRATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7ee433ee3daa54204bc70b7ac0c3438a01d79885317184ccd3e16e4bea85f3b0",
+      "bytes": 10834
+    },
+    {
+      "path": "supabase/WP06B2_SQL_REGRESSIONS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e3207606ffb5561f28262b1739fed7388bead6a4875732195d06402b3795354c",
+      "bytes": 12814
+    },
+    {
+      "path": "supabase/WP06B2_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "285c4f5e0c137abb403a77e6932dc64cc24855bd0dd95050d38b44cfa1f223db",
+      "bytes": 3942
+    },
+    {
+      "path": "supabase/WP06B3_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f1318bfd6c97fb656b081896b08719011325f663f9aa8176fb26bff840ad69b1",
+      "bytes": 8877
+    },
+    {
+      "path": "supabase/WP06B3_CLEAN_CATALOG.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a7926e4b4860523f77aa45002d6500ad2f0ce84fc3c5fe37e82263f400a7fd15",
+      "bytes": 2913
+    },
+    {
+      "path": "supabase/WP06B3_CONTINUATION_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4d8a889ff3e270e15336f926488826d31b44de417025d4e2437819a40ff325a4",
+      "bytes": 1859
+    },
+    {
+      "path": "supabase/WP06B3_EDGE_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ec18a60d61be0bb78c0703790599ee64933e27ed2bf38f8b98bd36d9c7571366",
+      "bytes": 1794
+    },
+    {
+      "path": "supabase/WP06B3_FINANCIAL_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "55a286b17e45ac8684593e002225cf7f9bac89f70097ebf442747e243a1cf3a2",
+      "bytes": 15220
+    },
+    {
+      "path": "supabase/WP06B3_IMAGE_ENERGY_INTEGRATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "00e4f35ef4c3437fe9cde43961ddc9e5c0b42d3e26484c6c3df5aff6000bc5c6",
+      "bytes": 15322
+    },
+    {
+      "path": "supabase/WP06B3_MIGRATION_EVIDENCE.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ed86a3701d472df1255e8d4cbb2c3b37560c2f3fe5e9c2e58e41422ef56bd386",
+      "bytes": 1288
+    },
+    {
+      "path": "supabase/WP06B3_PET_REGRESSION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b9fdec2305f7d42d6b31d7605881b511cb2d58e93e0173e209f50bb250143821",
+      "bytes": 1708
+    },
+    {
+      "path": "supabase/WP06B3_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6b4d9d8162839d49324f1d5dffb80c63973d51b16652a5dc2d3e492ded81b517",
+      "bytes": 2401
+    },
+    {
+      "path": "supabase/WP06B3_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "de30786958a9b4577a2045332c389ef2e843dfc8b3982e2f311b02fffd941216",
+      "bytes": 1815
+    },
+    {
+      "path": "supabase/WP06B3_SECURITY_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e661c1bcb04cf2daeaba3a1bd11c93c57e96d42aae8ec1cd3807eae42e387a82",
+      "bytes": 1762
+    },
+    {
+      "path": "supabase/WP06B3_SQL_REGRESSIONS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7b86d52258999589d99674f23c1770484edbcf6813e3127e9e79588e44dd1638",
+      "bytes": 1422
+    },
+    {
+      "path": "supabase/WP06B3_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "245c03151fedb9a3e472603e8a757524d12d7d81f9de56e3f04ed549b8779dec",
+      "bytes": 35064
+    },
+    {
+      "path": "supabase/WP06B4_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "13b9c958ec0013e35e9b0a9f8459232efaddd67b06a9e2b30de70d8ff0bc8781",
+      "bytes": 9732
+    },
+    {
+      "path": "supabase/WP06B4_CONCURRENT_RACES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "78b6a21d496dd52055b420e6ccab2b1c3cd895f679d9f3e3e235cd9d28e33104",
+      "bytes": 1150
+    },
+    {
+      "path": "supabase/WP06B4_CONNECTED_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4ab08da9c31b6a2c3fdb45b498b9bfc08a64f1b546e83447a3b06894fa2ccd75",
+      "bytes": 3712
+    },
+    {
+      "path": "supabase/WP06B4_EDGE_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d278f77ca74f3d388faf90e5cb401d0bdc5e34ca63111f33ffb341bb7ff20357",
+      "bytes": 1778
+    },
+    {
+      "path": "supabase/WP06B4_EXECUTION_JOURNAL.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "bd953ef79053f0a93df356a0d177ad9f4c1ca15b18465e3b0eb321a177e111d4",
+      "bytes": 53787
+    },
+    {
+      "path": "supabase/WP06B4_FINANCIAL_REGRESSION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2273ae4c7864910cdfb63c3ac1506353f2fca75b35983259e6ff44ba0c7f8f86",
+      "bytes": 15220
+    },
+    {
+      "path": "supabase/WP06B4_MULTIMODAL_SAFETY_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c115780ce844b6bb49c05e30210360db07bf94cfb8d9b343baff308769f7826d",
+      "bytes": 9850
+    },
+    {
+      "path": "supabase/WP06B4_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "82ff759f3aaa82d04e67d9077fcbbc19e0eaa7723b12ffe64cf8d44482ca1432",
+      "bytes": 395
+    },
+    {
+      "path": "supabase/WP06B4_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "50135ee210779401e0a507db5718fd5248731742cc54f6517cdf2a0708af1b01",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06B4_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e902272b069c5cd4def6e1a3ec3b6bd428d6e3092797308f50e57ade2121b7a9",
+      "bytes": 1075
+    },
+    {
+      "path": "supabase/WP06B4_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "58849e31cf89d28fce48b299119bad81ea2e4ac02eda7d66f8d39ee182aee874",
+      "bytes": 27337
+    },
+    {
+      "path": "supabase/WP06B_FINAL_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e32ee6746fd212ef3596c006c4ae6a84d03784f93e522bfb85c6e3f842d6b102",
+      "bytes": 6799
+    },
+    {
+      "path": "supabase/WP06B_FINAL_CONNECTED_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0a43ec5cd575dd0a05414631dedab285ca29fc50592bbf41fca4e36c2d3f1094",
+      "bytes": 3712
+    },
+    {
+      "path": "supabase/WP06B_FINAL_CONTINUATION_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "97d04b30fe89f276047f69274b9df3d42273f3b03a87111d7739ccf3501c6d9e",
+      "bytes": 1859
+    },
+    {
+      "path": "supabase/WP06B_FINAL_EFFECTIVE_CATALOG.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "dfad27f1cfd3bcd95274239651e4ab15deebf133488ce751fa740fc4721824f0",
+      "bytes": 4439
+    },
+    {
+      "path": "supabase/WP06B_FINAL_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "1d5408b46af0a66b7bea31aeaa2deae7abfd1c36f0a175a8d813f1a7fe79c8e5",
+      "bytes": 955
+    },
+    {
+      "path": "supabase/WP06B_FINAL_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e902272b069c5cd4def6e1a3ec3b6bd428d6e3092797308f50e57ade2121b7a9",
+      "bytes": 1075
+    },
+    {
+      "path": "supabase/WP06B_FINAL_SECURITY_REVIEW.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "1d6fa4e6b392e08f60970cebc1696f86dd879fcaca7e49b8d84599d2c3085022",
+      "bytes": 14933
+    },
+    {
+      "path": "supabase/WP06B_FINAL_SQL_REGRESSIONS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "66d128156c65db41e1ae37449504485940cf1ec456d9889c7aca52942368be19",
+      "bytes": 3372
+    },
+    {
+      "path": "supabase/WP06B_FINAL_SQL_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "50135ee210779401e0a507db5718fd5248731742cc54f6517cdf2a0708af1b01",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06B_FINAL_TYPESCRIPT.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "27e08f57f406b85e80176112adcc475eea3eb8b85d9c9a579f8183e429791cb5",
+      "bytes": 204
+    },
+    {
+      "path": "supabase/WP06B_FINAL_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8d4be97ff37036bfb15c652662eb9d908b90bf4b7f728b3ae540c723e7517119",
+      "bytes": 95680
+    },
+    {
+      "path": "supabase/WP06C1_ACTUAL_WASM_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "42fffc6952a1fca8c95e3f61296facac986514a387402ba6c54cb3324f8b5d60",
+      "bytes": 16440
+    },
+    {
+      "path": "supabase/WP06C1_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "9f041a8da8fc3348f167b6a4c36d488c6c37db0840afc63f9dfe97bcfba6ac46",
+      "bytes": 3865
+    },
+    {
+      "path": "supabase/WP06C1_CONNECTED_ACCEPTANCE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6b29d33a346ed514f05e68504c5085606b2862e232c59bcf2e30b3f082b2a9f8",
+      "bytes": 5145
+    },
+    {
+      "path": "supabase/WP06C1_DEPENDENCY_INTEGRITY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "74aa79a678fd038abdefe67040d8701ea19a24a204e77063ca59f05a863e09b5",
+      "bytes": 1310
+    },
+    {
+      "path": "supabase/WP06C1_EDGE_PROCESSING.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5442158c57911f4fd7ae0d3e41137c20965b1ab8f315cf64b29a74a0e990b2c3",
+      "bytes": 7016
+    },
+    {
+      "path": "supabase/WP06C1_INDEPENDENT_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "83ccaa166f619e460e398b17f32a7c1cf150396acf33251ea7d8b6b87c75e29f",
+      "bytes": 43378
+    },
+    {
+      "path": "supabase/WP06C1_NODE_PROCESSING.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2870d3d7ebb309d16a62c9bcf3d4899c3cdf5132e3aab8fd6eebddea37247cb3",
+      "bytes": 11939
+    },
+    {
+      "path": "supabase/WP06C1_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "712125d69a827bde80b0b01b47b420bfc1d6f2c2e263009ce619ed61975f5e51",
+      "bytes": 707
+    },
+    {
+      "path": "supabase/WP06C1_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "50135ee210779401e0a507db5718fd5248731742cc54f6517cdf2a0708af1b01",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06C1_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e902272b069c5cd4def6e1a3ec3b6bd428d6e3092797308f50e57ade2121b7a9",
+      "bytes": 1075
+    },
+    {
+      "path": "supabase/WP06C1_TYPESCRIPT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "bed3d5bd85a7645aaa0ee28e869d6d7195cdfb1ea43ff57dfe180f1767cc2daa",
+      "bytes": 261
+    },
+    {
+      "path": "supabase/WP06C1_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3a324261e8bd01fc9dbba5a0f8ceee8343a862ce603b9ae9581d089c638f8514",
+      "bytes": 99003
+    },
+    {
+      "path": "supabase/WP06C2_ALPHA16_DIAGNOSTIC.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ae000c2318fb8b8ebafcfe0755659c8e7271e59d1b45b176cebfc638a04e2035",
+      "bytes": 2009
+    },
+    {
+      "path": "supabase/WP06C2_ALPHA16_PLAIN_COMPARISON.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3ba483915faba78c0a855dbf4965fb9d14203bb7dbbbe91a3157357c51ec434c",
+      "bytes": 1083
+    },
+    {
+      "path": "supabase/WP06C2_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fcde1b73e840791839478b5059a7792dc42a965d4bcca0f87b3549c10695de2b",
+      "bytes": 4305
+    },
+    {
+      "path": "supabase/WP06C2_CHECKPOINT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "abd03266e247b18f38939c2950d3b1629b9ff6bdd5565730932b4e6ed076de50",
+      "bytes": 72331
+    },
+    {
+      "path": "supabase/WP06C2_CONNECTED_RESULTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d9ba4e4b7b9fb85c75b488e107bae57af7c9da97fac9ba52d115aadba06d1c24",
+      "bytes": 5396
+    },
+    {
+      "path": "supabase/WP06C2_DEPENDENCY_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e60e22d7d94562f1987c623d42efa607e905355434d852e105db036ab1f6da39",
+      "bytes": 1110
+    },
+    {
+      "path": "supabase/WP06C2_DOCKER_DIAGNOSTICS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0afa8d0131fb15e6e0a30d911f42d2d215495337da16474dadc973f8922a9808",
+      "bytes": 1061
+    },
+    {
+      "path": "supabase/WP06C2_EDGE_BODY_EXTRA.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "67a8b719e9e27ee49d45c2433f302c41c1b5c828afc04f17036e77c3b210cf85",
+      "bytes": 4200
+    },
+    {
+      "path": "supabase/WP06C2_EDGE_FINISH.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a078e54e220ba71df1c747923bcb7aa2edba5e60f225efb3b3cfcedb485ad3a2",
+      "bytes": 5394
+    },
+    {
+      "path": "supabase/WP06C2_EDGE_RESULTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c7fe82766f9ecfc791ced667581512a421395a7809f093e473a2bb497acd2d97",
+      "bytes": 81046
+    },
+    {
+      "path": "supabase/WP06C2_EXTRA_EDGE_RESOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0c3c6995f27f98d7d0fb92badd3fa492767bc8f1100eea112fd4ba7ee1016f19",
+      "bytes": 2260
+    },
+    {
+      "path": "supabase/WP06C2_EXTRA_NATIVE_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8bbdee2c11f81e95360367439dba6568466f105c01a79eac39d7bd15621b99bf",
+      "bytes": 2832
+    },
+    {
+      "path": "supabase/WP06C2_EXTRA_NODE_RESOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f7e6470f42455a7b59438977d3d54b535701bb40c99a24041dd35508837afa81",
+      "bytes": 2974
+    },
+    {
+      "path": "supabase/WP06C2_FIXTURE_MANIFEST.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f8bb014f48f5d6828a01b6416da56375b70cc4d063c0908030efc087ca1c2006",
+      "bytes": 9095
+    },
+    {
+      "path": "supabase/WP06C2_NATIVE_AREA_BOUNDARY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2b82c15818c9a7952cb211016922e6173524a8ffaade861dab278a44fcd83174",
+      "bytes": 105
+    },
+    {
+      "path": "supabase/WP06C2_NATIVE_CACHE_DIAGNOSTIC.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c75cea9f5bc12bcaf3b699211f590a7c32240c837678b34feb2289474b913698",
+      "bytes": 436
+    },
+    {
+      "path": "supabase/WP06C2_NATIVE_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "967f5455a470e9b512e51b649963eaf66f7873cdcb25aaf2928f61d59f27f9af",
+      "bytes": 5625
+    },
+    {
+      "path": "supabase/WP06C2_NODE_RESULTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ee2a539facc2965f06edcbc033b0079568c2d8e58f4b2661b6806e14e954dbd3",
+      "bytes": 49708
+    },
+    {
+      "path": "supabase/WP06C2_PROGRESSIVE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ba74e2183ffa1a089380fc8fce869902b5b82a95784f605905ec5f8dab71a08b",
+      "bytes": 128
+    },
+    {
+      "path": "supabase/WP06C2_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2fe8189a95c41034c6d63569cee4c74ebe376deab2fd8e9acdb54a6c26a8e7ba",
+      "bytes": 779
+    },
+    {
+      "path": "supabase/WP06C2_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "50135ee210779401e0a507db5718fd5248731742cc54f6517cdf2a0708af1b01",
+      "bytes": 181
+    },
+    {
+      "path": "supabase/WP06C2_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b8973a8d531bd33159e8a903dc1bc6c68f3faf64ffeb188d223570c333d93860",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06C2_RESOURCE_SOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6a237f993c26c0139d039df28bffbeabf8d9dc670bb1b6a344c3d345c8795e55",
+      "bytes": 1530
+    },
+    {
+      "path": "supabase/WP06C2_RUNTIME_LOGS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a21ae0d9049808114fca7b1f9027dcd0ccdae3bbad5b90154e1e1ff3042e0b99",
+      "bytes": 3259
+    },
+    {
+      "path": "supabase/WP06C2_TYPESCRIPT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "bed3d5bd85a7645aaa0ee28e869d6d7195cdfb1ea43ff57dfe180f1767cc2daa",
+      "bytes": 261
+    },
+    {
+      "path": "supabase/WP06C2_VALIDATION_RESOURCE_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c4877275e70b6e1f6c46435c68bd824de1fe18039bb2ceb903efff8dd75409e0",
+      "bytes": 19557
+    },
+    {
+      "path": "supabase/WP06C2_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c1e5e4871c927034e609fbe46ee8e5a90cbf5ebc6fa6afe23ffd26f78f7ecef0",
+      "bytes": 55804
+    },
+    {
+      "path": "supabase/WP06C3_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "06b80e62eb90f9504663ed1aac7e856fba2925377582c70f7f0d46ab549fd645",
+      "bytes": 1755
+    },
+    {
+      "path": "supabase/WP06C3_BASELINE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "50a2e1105a00c765cbd843077e99d857160c0cfc7304690ba6e28e1bec1cab6b",
+      "bytes": 91225
+    },
+    {
+      "path": "supabase/WP06C3_BUILD_PREFLIGHT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "73fd250a22b41e73064487a0896ae46d66932b526c9d06e5fe514d2c270f0052",
+      "bytes": 467
+    },
+    {
+      "path": "supabase/WP06C3_BUNDLE_RESULTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8fa681f096aa3f798faf0691eaf8c29e6b63da5862eca300d28397f0bec2637f",
+      "bytes": 8358
+    },
+    {
+      "path": "supabase/WP06C3_CLI_COLD_LOG.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "bf15deda8772f073b33d7c4c1bca6f1877f39fd0640829044029d2ff6d5287da",
+      "bytes": 1741
+    },
+    {
+      "path": "supabase/WP06C3_CLI_INITIALIZATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0962aee8450955d9e4ab9e4962e6d9b59049aa46d6937fc442b07f65e8cd0a2a",
+      "bytes": 3449
+    },
+    {
+      "path": "supabase/WP06C3_CLI_PROCESSING.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c5f917c0fd592d65ef70810f3e4eb067dee7f798e7e4b86e29d62ccc33e9db21",
+      "bytes": 8210
+    },
+    {
+      "path": "supabase/WP06C3_CLI_WARM_LOG.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6b62136282dc273114a326dcc1f7449cfe27758da9ae489eeb0215dfb23a2495",
+      "bytes": 4300
+    },
+    {
+      "path": "supabase/WP06C3_ELIGIBILITY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "649ac6453bbc5a63af7183ed404d257ed87ffaea8954cd4d8abd50cdd9074a64",
+      "bytes": 129
+    },
+    {
+      "path": "supabase/WP06C3_INDEPENDENT_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e16ded306204fa245207f71dfdbd267360441c6889e16202b83bc0a7bfa76d50",
+      "bytes": 5045
+    },
+    {
+      "path": "supabase/WP06C3_INITIAL_ARTIFACT_CONTEXT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b927afd7160b461b1e53450a2c71ccc492f59c660ab6eb3150b6f404b1ce96f9",
+      "bytes": 461
+    },
+    {
+      "path": "supabase/WP06C3_INPUT_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2f751f89a9811cd70f6469021a67e804506cfe26025acaad88066490c3e482e2",
+      "bytes": 7753
+    },
+    {
+      "path": "supabase/WP06C3_OUTPUT_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8a53d8604b02820f0940d49bc8c9e0cbe2901c16581fff304d34b71b9eadedb7",
+      "bytes": 6965
+    },
+    {
+      "path": "supabase/WP06C3_PACKAGING_SOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "cfcfad7781fd9ae2e97199d09b4882efd22bec90a3ad562d45499f9198d3fbec",
+      "bytes": 779
+    },
+    {
+      "path": "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e50a0192543e8c4ec24cc29df26934c3e19c3d2dfbc8a6a1c8843f70d2a62daa",
+      "bytes": 14570
+    },
+    {
+      "path": "supabase/WP06C3_QA_BEFORE_STOP.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "09de2670c92e1a194284f24e1a2a6065a7643721f389a6ce403f5222e6333b5d",
+      "bytes": 9742
+    },
+    {
+      "path": "supabase/WP06C3_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fadbb5fa8cc841f533673af560fbcca1a19a6729c00ba2c90549ad64500ce581",
+      "bytes": 1241
+    },
+    {
+      "path": "supabase/WP06C3_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b8973a8d531bd33159e8a903dc1bc6c68f3faf64ffeb188d223570c333d93860",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06C3_SOURCE_FREE_EXECUTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "9b6de565976189b244d22e7a2b78497f82d05f68356783ae661e331e4836c9b4",
+      "bytes": 2640
+    },
+    {
+      "path": "supabase/WP06C3_TYPESCRIPT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ef61e6c5bd477851aec9a6f810e4a384aabe888aef176b4e4931c42255fbfb4b",
+      "bytes": 261
+    },
+    {
+      "path": "supabase/WP06C3_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "dfd42258ed2754f7561edef6518f3464097c25c8efb6d080f9e1006b7ed616a3",
+      "bytes": 38748
+    },
+    {
+      "path": "supabase/WP06C4_ACTORS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "cbd76a157f3cb9ec3acd04aa12db502a865973b942824314b36eef2f5a177b97",
+      "bytes": 1058
+    },
+    {
+      "path": "supabase/WP06C4_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2ed5934f9bc9680c13360ad69de4262dc0a85c9e95a40c17ff81e2c3000abaff",
+      "bytes": 1085
+    },
+    {
+      "path": "supabase/WP06C4_AUTHORIZATION_MATRIX.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a97335f845dee864c3b212076ba92593c099934adc027b3318db54f16b940e4b",
+      "bytes": 60498
+    },
+    {
+      "path": "supabase/WP06C4_AUTH_SOURCES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ec799fcd47b296036fc3368e843b1125a3605b3374612fe0997e50cc6b067fad",
+      "bytes": 412
+    },
+    {
+      "path": "supabase/WP06C4_BACKEND_MANIFEST.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "supabase/WP06C4_BASELINE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d54da50a41a4204c469026db7f5ece6da16b5027b07fb0240097edf550eb04a8",
+      "bytes": 96844
+    },
+    {
+      "path": "supabase/WP06C4_FIXTURE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2675eaacff98ba8fc474bc7b28aba04d71772f207f7f798583d9f400a7f2b226",
+      "bytes": 359
+    },
+    {
+      "path": "supabase/WP06C4_GATE_REGISTER_BEFORE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4c5bd8932d69b111136e772bfedcefa48ab13c797c4af9b5c35a767a40685009",
+      "bytes": 19275
+    },
+    {
+      "path": "supabase/WP06C4_HARNESS_LOGS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b50c0e31b54bb79f30739f4c218a9db9daa6f1ceaa0f6ad007295b97b16b9a52",
+      "bytes": 8634
+    },
+    {
+      "path": "supabase/WP06C4_HTTP_MATRIX.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "77b80c748cf38d76f366437ca25556e7b4467a667eb91d7daa21a7cb8ba11120",
+      "bytes": 290519
+    },
+    {
+      "path": "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "1e243a90ee002bde5ed3f882ecb83bb85c114589d21ea049bbc09d0447ea4c88",
+      "bytes": 17466
+    },
+    {
+      "path": "supabase/WP06C4_INITIAL_RUNTIME_LOG.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "767357dc318135457468c088d06d5a685ca878b13218d9c0d7b50f0cb70afb38",
+      "bytes": 336
+    },
+    {
+      "path": "supabase/WP06C4_MATRIX_SUMMARY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "16245ff3decd83877055ca35cde98f1414ea5417e50e142eae9266832a7d327b",
+      "bytes": 2740
+    },
+    {
+      "path": "supabase/WP06C4_PROCESSED_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "84d2b8be5ca731e3091ed6ebeda8e59d610dac2f89ead3a00af9261da16a3381",
+      "bytes": 696
+    },
+    {
+      "path": "supabase/WP06C4_QA_COMPONENTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "da3af2edc0a8cf3a1c1a9da4d41578d03b4349ff974227bcea005137706d5a85",
+      "bytes": 2561
+    },
+    {
+      "path": "supabase/WP06C4_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2ff9b3cf08b35ac8754a5f499618119708ed3c3907887dcc41bbfd526349c714",
+      "bytes": 1401
+    },
+    {
+      "path": "supabase/WP06C4_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a053ee1bd3646fa2aa25ce1b2c7cc6c60cb28451242d817261fda29f6d100d07",
+      "bytes": 209
+    },
+    {
+      "path": "supabase/WP06C4_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b8973a8d531bd33159e8a903dc1bc6c68f3faf64ffeb188d223570c333d93860",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06C4_RECONCILIATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "5567b5ac8b93d87f5e7a30977cb7150627b84b672fd38c37033d0abd561c2b78",
+      "bytes": 1459
+    },
+    {
+      "path": "supabase/WP06C4_RECONCILIATION_FIRST_PASS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "81c8dc53a626d5debb5023d610e13de8656939bbc286fbc8ceae4b15a04661e7",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06C4_RESOURCE_INTERRUPTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e681c1006ed3004c4cce7c0233583c7cb1eaf9138db0a5a510832e107625f2d0",
+      "bytes": 596
+    },
+    {
+      "path": "supabase/WP06C4_RPC_CATALOG.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f4e647276dd7d5e3724a48f7eab4109f3369b036963af10d038efc2ee824f492",
+      "bytes": 16953
+    },
+    {
+      "path": "supabase/WP06C4_SHARED_RUNTIME_MEMORY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "cfd87204c056c6b9cba8c5d8d31bf295a4ba2e4f0f748a1e34f041ad3d58c0cd",
+      "bytes": 536
+    },
+    {
+      "path": "supabase/WP06C4_SIGNED_URL_TTL.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d435398e91047c33baf550a38a198798726f2221beb0e178e077bc9ca74a9831",
+      "bytes": 310
+    },
+    {
+      "path": "supabase/WP06C4_TABLE_ACL.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7fb9876b2957b017bbd974277e26312251a02e7f71a3b251dd224ea49d48f788",
+      "bytes": 1343
+    },
+    {
+      "path": "supabase/WP06C4_UNRESOLVED_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "16aa1e32bfa61efb9d4af56af354f39dfda28f888f1a1defd375dac32c07effa",
+      "bytes": 506
+    },
+    {
+      "path": "supabase/WP06C4_UNRESOLVED_SNAPSHOT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "d2ea71900b5df416a8583badc7a5369c8264098053297a6b263139a0b5b67f4c",
+      "bytes": 1301
+    },
+    {
+      "path": "supabase/WP06C4_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2a1adb5824412abe19ea818825bb0123cba690485ccfdb5fa84f730a542c7f36",
+      "bytes": 37630
+    },
+    {
+      "path": "supabase/WP06C5_APPLICATION_TESTS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2fba506a784c826a82ce863f1026ba6b57779585fcab01c53830a00a87ec380f",
+      "bytes": 3347
+    },
+    {
+      "path": "supabase/WP06C5_BACKEND_MANIFEST.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "supabase/WP06C5_BASELINE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8be2a3aa421dc648e9f3548ebcc85fe97289735d8a1c5239af67a9153488f879",
+      "bytes": 103261
+    },
+    {
+      "path": "supabase/WP06C5_C4_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "34cd30e4248a7071f69bee2b68451d43e19beb3de07cb0ed00d92552f17c065c",
+      "bytes": 307
+    },
+    {
+      "path": "supabase/WP06C5_CHANGED_FILES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0eb1a92ba668c1ed748ad57b8a5be659195d936237a5594e7dfcf4f02678446c",
+      "bytes": 2593
+    },
+    {
+      "path": "supabase/WP06C5_CLEAN_INSTALL.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "84eccc5b29becf71b7ce6c0db97d947318975cb6a35d14d478472a2cece72073",
+      "bytes": 208
+    },
+    {
+      "path": "supabase/WP06C5_CLEAN_INSTALL_LOG.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "f9778fa36f034b7df97b46ec1ebb2553f276e981fd61791b27b43229a08930e9",
+      "bytes": 133
+    },
+    {
+      "path": "supabase/WP06C5_CLEAN_NETWORK_PROBE_ERROR.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7abaa4baab658a96710ee0df3b7ecf11151bdc53e6fa69068bccc209b6ce8001",
+      "bytes": 592
+    },
+    {
+      "path": "supabase/WP06C5_CLEAN_SETUP_CORRECTIONS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0122bc7fb6bbd577534c4f09036efcb32b4cd89084a6131dc4aeb97d79ea3781",
+      "bytes": 353
+    },
+    {
+      "path": "supabase/WP06C5_CONNECTED_RESULTS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b531883ba87137fc642eec331da23ba5b8d0dec3ca5469a2b48aebb4aeb261b4",
+      "bytes": 28786
+    },
+    {
+      "path": "supabase/WP06C5_END_TO_END_ACCEPTANCE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "8d34333cb1afe05634a0e61ea5f35c7a3b168a684b1f13ae287cb0d35f3128cd",
+      "bytes": 22190
+    },
+    {
+      "path": "supabase/WP06C5_EXEC_INITIAL_LOG.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6b8a19cac482647d889e59dc41242e0c905ef6d38ea40bfeac7cceb7ecab5915",
+      "bytes": 6290
+    },
+    {
+      "path": "supabase/WP06C5_EXEC_MODULES.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "254c2a591fc107f309f82b14f481654391596f311fa1e59cc033358f81107a14",
+      "bytes": 2305
+    },
+    {
+      "path": "supabase/WP06C5_GATE_REGISTER_BEFORE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "008aeefd67bd6d6a127afa5979727daec7edac58d68200075f502c3a9e42f083",
+      "bytes": 20834
+    },
+    {
+      "path": "supabase/WP06C5_HISTORY_DISCOVERY_AFTER.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "abdc323d57ef79deefd9c1424c2d9e727695e2f6245ae490226cbf8fcc399647",
+      "bytes": 597
+    },
+    {
+      "path": "supabase/WP06C5_HISTORY_DISCOVERY_BEFORE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3ff013d10611cca9fb986300882a39ca611f8816e5bc6ca45a53445110b2052c",
+      "bytes": 342
+    },
+    {
+      "path": "supabase/WP06C5_HTTP_MATRIX.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "167d5001c7a4d45e0b97f734000f84db4793613408e5422e68ced9457a7673c4",
+      "bytes": 10122
+    },
+    {
+      "path": "supabase/WP06C5_INDEPENDENT_PROCESSING.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "85e2c57463091f9518da7dc21e47a38fbee4c0dfa9b48c5df7e273bd91bceb12",
+      "bytes": 2313
+    },
+    {
+      "path": "supabase/WP06C5_INPUT_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ef272a7772fb53b63b95f44466fd177872e834675aaecd2f6450efc5903305e0",
+      "bytes": 2178
+    },
+    {
+      "path": "supabase/WP06C5_OUTPUT_INSPECTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b5490b3c60fbebf133706f48747138142b6a3f7b45ade6f8014875b76060c7b4",
+      "bytes": 2047
+    },
+    {
+      "path": "supabase/WP06C5_PROCESSING_INTERRUPTION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "0ecc0f7e693900b3f5fd2a4dd41fee032e1b460dd095d87f237f8d88035ffc8c",
+      "bytes": 11371
+    },
+    {
+      "path": "supabase/WP06C5_PRODUCTION_ISOLATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b39fcdf62a47af011f6ca80fee70c74e041e4b62c784a5de3c21a46ec158a312",
+      "bytes": 668
+    },
+    {
+      "path": "supabase/WP06C5_QA_BEFORE_STOP.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "997b67aceeffbb19f81e1e1baf272bcae994d65fff58eec195775143307215dd",
+      "bytes": 3565
+    },
+    {
+      "path": "supabase/WP06C5_QA_RESTORATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "96ea775c90718a2e6d6a6c6c586a0c609775f0e9a7867a49dc7c9f72d841f258",
+      "bytes": 2071
+    },
+    {
+      "path": "supabase/WP06C5_QA_SETUP.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a053ee1bd3646fa2aa25ce1b2c7cc6c60cb28451242d817261fda29f6d100d07",
+      "bytes": 209
+    },
+    {
+      "path": "supabase/WP06C5_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b8973a8d531bd33159e8a903dc1bc6c68f3faf64ffeb188d223570c333d93860",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06C5_RECONCILIATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7819de05e8fc646565fdc06629f4145462a4d051b8f68b4a7a0dfb40da90f942",
+      "bytes": 1964
+    },
+    {
+      "path": "supabase/WP06C5_RUNTIME_LOGS.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "3e41718fe39be353f26246096208cee1b93a7f4c5ae8ca0f9b2ea73100f7630e",
+      "bytes": 1415
+    },
+    {
+      "path": "supabase/WP06C5_TYPESCRIPT.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "supabase/WP06C5_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "661714d4e37274dc54a79e4626b766cf7b463384b28a5d9969a94c10ef23126f",
+      "bytes": 2204
+    },
+    {
+      "path": "supabase/WP06_COMMIT_READINESS.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "c15341f0ecf308978dcd528743bd7a725a698bef6b2ef78358a1eca67c98a8ad",
+      "bytes": 5795
+    },
+    {
+      "path": "supabase/WP06_FINAL_ACCEPTANCE_INDEX.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "2ce46f25123506fed59b2136d46839d5d4ecbf19374f9334a3d57a1b9f713b3f",
+      "bytes": 6715
+    },
+    {
+      "path": "supabase/WP06_FINAL_C4_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "34cd30e4248a7071f69bee2b68451d43e19beb3de07cb0ed00d92552f17c065c",
+      "bytes": 307
+    },
+    {
+      "path": "supabase/WP06_FINAL_CLEAN_CHECKOUT.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "e57d3fba5010a17d9e9e1139b0fee3ca18a30710e991993862d9d828e654ebf5",
+      "bytes": 3468
+    },
+    {
+      "path": "supabase/WP06_FINAL_COMMIT_INVENTORY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": null,
+      "bytes": null,
+      "note": "manifest lists itself; self hash/size omitted to avoid circularity"
+    },
+    {
+      "path": "supabase/WP06_FINAL_COMMIT_PATHS.txt",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "94f7234e22a0f72f7171bf452dd63dd3d34c38713ac0a676a3e84827af579826",
+      "bytes": 18422
+    },
+    {
+      "path": "supabase/WP06_FINAL_CONSOLIDATED_REVIEW.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "6d6afb2bf17515e47bd4740affef20e8077c85dc35deca462606ea99494f4655",
+      "bytes": 16710
+    },
+    {
+      "path": "supabase/WP06_FINAL_GATE_REGISTER.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "77075a27b54a35ee4992e71035a592ba76c5015eac46118f699451f25fbdb581",
+      "bytes": 25692
+    },
+    {
+      "path": "supabase/WP06_FINAL_GATE_REGISTER_BEFORE_CONSOLIDATION.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "fea26b5cfd69047b88cd09f22ddd32cb80950e835afeb8807de47b3d123d73b6",
+      "bytes": 21767
+    },
+    {
+      "path": "supabase/WP06_FINAL_LICENSE_REVIEW.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "7be5f402582e1a5c0a4b3654c11651e3855546dbc6ba9bb82deff3595f3a0f29",
+      "bytes": 3808
+    },
+    {
+      "path": "supabase/WP06_FINAL_MIGRATION_INTEGRITY.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "ff8c362122ea416e692247b75430730e5d16be2c5d1ecf31f275fce0c439420e",
+      "bytes": 37922
+    },
+    {
+      "path": "supabase/WP06_FINAL_QUARANTINE_PRESERVATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "b8973a8d531bd33159e8a903dc1bc6c68f3faf64ffeb188d223570c333d93860",
+      "bytes": 1455
+    },
+    {
+      "path": "supabase/WP06_FINAL_REVIEW_BASELINE.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "4c9659538d3b3baedbd90050d1c8251e2076a01ed9c94550cd744dcf14355bab",
+      "bytes": 138399
+    },
+    {
+      "path": "supabase/WP06_FINAL_VERIFICATION.json",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "a28fe53c96bb1179725ba477e3248cf7399820d4ac7de24045e9f522fc568df9",
+      "bytes": 2324
+    },
+    {
+      "path": "supabase/WP06_IMAGE_CLEANUP_GATE.md",
+      "status": "added",
+      "category": "documentation and synthetic acceptance evidence",
+      "sha256": "09dcf78a84b60247d03482a111facbfe5afa19bfe6d170215555088f174957cf",
+      "bytes": 4327
+    },
+    {
+      "path": "supabase/config.toml",
+      "status": "modified",
+      "category": "configuration",
+      "sha256": "1375c97ccd31dede23c20ff5240bb226835688819bde7ef05996d582732eb0ef",
+      "bytes": 620
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-engine.ts",
+      "status": "modified",
+      "category": "implementation",
+      "sha256": "a9270ff29300ed302a409726e207622f1f8bf8d2b4940295b54936b16101727a",
+      "bytes": 6946
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-execution-store.ts",
+      "status": "modified",
+      "category": "implementation",
+      "sha256": "5532b27988370aba2a6aeb55223689b78b55ae0d1434178268d664ec1aa6870c",
+      "bytes": 3991
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-handler.ts",
+      "status": "modified",
+      "category": "implementation",
+      "sha256": "18efd719e1b86155de71a2dd92acfa56fda99e8c848449c18223f03860b4d7ed",
+      "bytes": 14551
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-accounting.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "48f29fbf49876520c699431b52364c9c58271ecab475d95b6cd8bd61e3198cda",
+      "bytes": 3220
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-authority.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "f151429c1deed3f16eacb6afa87aaa8dc7d28428391c24ce3ae8bf3d3b6d24c6",
+      "bytes": 3048
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-body.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "7690228f7e26fcdfea3027329682611781cbea2fd56ae335c955395306523fc4",
+      "bytes": 1651
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-cleanup.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "86a6b90986f80e79bba69686a6606eba1e10dd845109f9b0289b34ad576f79cb",
+      "bytes": 726
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-input.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "958744e00d8ffc87c200128ceb873120ee774a4c31b9e6d11601e128178be2ba",
+      "bytes": 8353
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-processing.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "b2180420c4980f1233e3f74e975268ce43e4353f74fee50b9e0cc53a449014df",
+      "bytes": 6459
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-reconciliation.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "e72d5a75b6ad17471464b61809005b1769fce753a2582fcdea1754e3cbf673a9",
+      "bytes": 10302
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-storage.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "a9ec69b56481c858cb7c366a42839e5e818a2178177726f4882c71a00f90d2df",
+      "bytes": 2606
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-tokens.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "bf65a2b34e6e37b5d9e5498a0075a94ea1136d1a52c99c2634a79a61c7927048",
+      "bytes": 3454
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-writer.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "256ccd7f8d0ed683e22a54445d27bd35a368a25d557a761b77aae6c391a56bd3",
+      "bytes": 3824
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-provider.ts",
+      "status": "modified",
+      "category": "implementation",
+      "sha256": "2c73afa16b8964e8139f7d4aff3dea4af30a436554e2cd551ab92e725dfb9fbf",
+      "bytes": 5001
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-safety.ts",
+      "status": "modified",
+      "category": "implementation",
+      "sha256": "82b9b625918b2d4bd94b9bb22fe9b3b6450bb675e887382936f8dba5eb7bb7a9",
+      "bytes": 7502
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-supabase-storage.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "9ca4c6898d0b5c8b9a114b6316ec4baa8cbce024c98d4edaa28ecd4e0aaaa75b",
+      "bytes": 2062
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/LICENSE",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/NOTICE",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "4f7c50cb112f291af221ec162181e10965aa958f72cac589100de880a7ab44da",
+      "bytes": 221910
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.d.ts",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "ee0e8ea7ac50c998ce1488565f63c144184538b491943d7b9a05228c5f82d986",
+      "bytes": 129392
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.js",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "fb1e8bf6e29d0abc5ef2a8c2f48375c7ccbba28aab5b023fdea10e972be04688",
+      "bytes": 421344
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/integrity.json",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "a2f28447a9b141c32aee88e7c0a5d013aba8e82cc16bcf4f33ae40eed251d0c7",
+      "bytes": 1011
+    },
+    {
+      "path": "supabase/functions/_shared/vendor/magick-wasm-0.0.47/package.json",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "b53233f1968313ce749ed8a6b9fe6b4cfd6deb345fe6195e25d2ca865135dfd3",
+      "bytes": 2056
+    },
+    {
+      "path": "supabase/functions/furgo-ai-image/index.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "5f4ee9b5e8ce1ba9b16b6d6e8f697253b1e160d4f86759e12c7aee24e2fd923e",
+      "bytes": 3216
+    },
+    {
+      "path": "supabase/functions/furgo-ai-image/magick.wasm",
+      "status": "added",
+      "category": "vendored WASM, license and integrity",
+      "sha256": "c4a8388424d5cd4989918ac953bb977d6c7ddccc1a76ad2a95fe3eeda86c0157",
+      "bytes": 15647232
+    },
+    {
+      "path": "supabase/functions/furgo-ai-image/wasm.ts",
+      "status": "added",
+      "category": "implementation",
+      "sha256": "d588f5fcde754298035304db105afaa7eae42fe65fb2e15d0d077499cd387d1c",
+      "bytes": 1180
+    },
+    {
+      "path": "supabase/migrations/20261216100000_furgo_ai_private_images.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "61f5ce56bf320542bc967647a2d415bf1564a16e91fe45524c145d90ff71042d",
+      "bytes": 20253
+    },
+    {
+      "path": "supabase/migrations/20261216112348_furgo_ai_pet_image_isolation.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "fab288fff048965cfdea0da61804b9140fe9c52021e455d7586e788f59274796",
+      "bytes": 7131
+    },
+    {
+      "path": "supabase/migrations/20261216112751_furgo_ai_retirement_message_fencing.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "95e0d6fc0b261515ac3f7a5ced7685d903c6b6527ffe5b91f2daa0e1d00d8913",
+      "bytes": 2219
+    },
+    {
+      "path": "supabase/migrations/20261217005529_furgo_ai_image_reconciliation_read.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "5f1202513e450dc6a6404479cd1f955621dd4bed7ecd99b27443ad0619b794d2",
+      "bytes": 2971
+    },
+    {
+      "path": "supabase/migrations/20261217080000_furgo_ai_image_writer_provenance.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "789746fd742a469d56f66bfc6ef60b6efd333e4ee879498113173b77c8afe709",
+      "bytes": 11266
+    },
+    {
+      "path": "supabase/migrations/20261217080100_furgo_ai_account_cascade_retirement_guard.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "9b1876cacdbffadf05b3ac95a9016e31b43c01a2adf79216fbdaf4eb9d01efb9",
+      "bytes": 2421
+    },
+    {
+      "path": "supabase/migrations/20261217160000_furgo_ai_image_accounting.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "00ffbd3060b15aa249fac0c660f1a74daa8d76ad52ad86436a33ffd2d965303d",
+      "bytes": 6686
+    },
+    {
+      "path": "supabase/migrations/20261217180000_furgo_ai_image_lock_order_and_sweep_bound.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "efec11e9141449d5da8cde51f1a189128a4e8df36f354c9845e51aa8622ff728",
+      "bytes": 6137
+    },
+    {
+      "path": "supabase/migrations/20261218080000_furgo_ai_image_execution.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "dc37b33de396e80e2373a2d91bfc352251575885f5754bbf363d363772ee20ff",
+      "bytes": 20360
+    },
+    {
+      "path": "supabase/migrations/20261219090000_furgo_ai_history_image_references.sql",
+      "status": "added",
+      "category": "migration",
+      "sha256": "0df3c1f32865aa4de244071890b2d3fefe2e8bb32dffa24608304a4c73c0107d",
+      "bytes": 2019
+    },
+    {
+      "path": "supabase/scripts/verify-image-wasm.mjs",
+      "status": "added",
+      "category": "offline verification tool",
+      "sha256": "b964ae3291e4a5fca4970259a911336bb045a383c6608108e325a044b1d5e01a",
+      "bytes": 1028
+    },
+    {
+      "path": "supabase/tests/furgo-ai-engine.test.mjs",
+      "status": "modified",
+      "category": "test and QA harness source",
+      "sha256": "94987a8e99379985483f95f973f39c86513cd8f40e77a12124c2e3d111f30917",
+      "bytes": 5486
+    },
+    {
+      "path": "supabase/tests/furgo-ai-foundation.test.mjs",
+      "status": "modified",
+      "category": "test and QA harness source",
+      "sha256": "855363f95863bded16e90b8f1f9bf9b6dda6edbffca7936366dc69167669bb71",
+      "bytes": 2555
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-accounting.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "c66128f9502ea6127b00d6d8f6f9574bbc95074be295a75a708b95720be25de2",
+      "bytes": 4755
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-authority.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3bd50cf8bbbe73bfd5a89c666a7998ddf469849e2ed0ad9220845eab8eb78385",
+      "bytes": 1928
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-body.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "338636f2918e59d63fff6b40c5f117a4ca8689a0acc08e9cdf36a43c0affe1e0",
+      "bytes": 2996
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-cleanup.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "2bc720a8ee3829c99873ba4afcb90ec41ed1351cf40dc97a8c20ea953e7f7319",
+      "bytes": 697
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-energy.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "c9d8b0c4bd03c8cd9d8fc0ff10fa0019eb7d1da102e365d873583817ade767f3",
+      "bytes": 3940
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-input.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3635c4cb36b9edc9ea6e770dff5aedabd0f19c0e82042455da9e59751492da57",
+      "bytes": 7237
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-processing.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "af5c765fb0d79d304207ad2e3a47256ad2e2cc6ff096af11f6068cd1e04fb540",
+      "bytes": 3472
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-reconciliation.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "129950d8b139640f81534d2b1f567979ce6a494388bbb52bd954c631647e7752",
+      "bytes": 4354
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-storage.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "bd97e4db0c558cdec2e5e3a70c08bfe8011596f14ecef7d444a4fed211046c4a",
+      "bytes": 989
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-tokens.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "1a1eec91b731416092263c5ec99964db44e521c78f93a95e27f5466a1d3d349a",
+      "bytes": 3740
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-wasm.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "ae6605f7385712cab1de3d2703ff9304374278a3e27c52d45f8ce7aa6ca584b0",
+      "bytes": 1310
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-writer-orchestration.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "192da3010ba61720d6b72bcdb33d41c95812417ea93e0ef2235f9e77b74d9cbc",
+      "bytes": 1458
+    },
+    {
+      "path": "supabase/tests/furgo-ai-image-writer.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "74b11cebc833fd852a39ad661f35678b6a0403feb945935a210481929de85ba3",
+      "bytes": 4868
+    },
+    {
+      "path": "supabase/tests/furgo-ai-multimodal-safety.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5867bde8ea1d0e664ab2bc00f717ef53bb17866784d5d0528a84b1e1278de136",
+      "bytes": 3543
+    },
+    {
+      "path": "supabase/tests/furgo-ai-supabase-storage.test.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "eca7d837f2b06181c003005c21fed16031c9a0a78ba271f100650c8a52bc4af3",
+      "bytes": 2396
+    },
+    {
+      "path": "supabase/tests/furgo_ai_financial_local.sql",
+      "status": "modified",
+      "category": "test and QA harness source",
+      "sha256": "3ca1915390f5984838539bbab9643d6e80f598335ef0b8bf8b8e9ace393292cf",
+      "bytes": 17739
+    },
+    {
+      "path": "supabase/tests/furgo_ai_group_c_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9b36e495ef6ab27dc6dbbe0cdc80ca029426b633f504b4925579751779cc89a4",
+      "bytes": 11507
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_acceptance_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b9b113bf7600095ab957f4d3960d709ff19e99a3adbd6f010c5148c018356946",
+      "bytes": 16390
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_binding_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6d3b2bcd33e68a5629450c1aba034c9c523839eb7f87a278be585ebb2294e499",
+      "bytes": 11538
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_capacity_concurrency.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3daff5726fd624db0233b7d4edd240270c2ba8880eb1ce41d9288200866fb61c",
+      "bytes": 18413
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_claim_fencing_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "dcbe5655c078c18ca6bf013d664bd3cc4e85fe3a6d02cd9c0f2a631d7d926d5b",
+      "bytes": 15108
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_group_a_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "7b6580504a43e0fc38bd117e294af65e48391cef75dccc71fc25f0d354cdcdfc",
+      "bytes": 8213
+    },
+    {
+      "path": "supabase/tests/furgo_ai_image_upload_fencing_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "8d4867fff740ab4603adc73e939841c489d76b416c1b580c143706be0b14713b",
+      "bytes": 17535
+    },
+    {
+      "path": "supabase/tests/furgo_ai_private_images_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5147bf9a4dc50ab51cbae9e858a121355c663460431b8fb7c50f3e5232c1df38",
+      "bytes": 9343
+    },
+    {
+      "path": "supabase/tests/furgo_ai_staff_access_local.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5e227f7803b3cf67dcf18d5f6a670db6f400a37a2acc2c2aff8d907b0c733c2d",
+      "bytes": 12883
+    },
+    {
+      "path": "supabase/tests/furgo_local_qa.py",
+      "status": "modified",
+      "category": "test and QA harness source",
+      "sha256": "9f272a6cdd8597de6ba339ad9e8d0396841d4200268a629ed9719c324f7dc185",
+      "bytes": 11317
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a4_lifecycle_contracts.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e9169d442265041fda1e183eb19a845bffaaf95658b8e80b1cef166cb5f0904f",
+      "bytes": 14372
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a4_storage_race.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "8476a509f578812697323cb66e26dc1ac9c4a27574734ef9e6703e3c3ed0cf5b",
+      "bytes": 9123
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a4r_nutrition_pet_isolation.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "734acd79946bc7dd8749513d0b6f23f69e37cb7fb9149c6ab0a15c668348c9c2",
+      "bytes": 19263
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a4s_nutrition_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3dbbd334c025fbeb4683229e83e4e8b3a6f9664264b059fcfbaf7a36f6c9125d",
+      "bytes": 15031
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a5a_expiry_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "44a73798e0486f2973e52ec0d4a93aa24b253efa4fea436902c3bbb21f5b8edd",
+      "bytes": 12902
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a5b_pending_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "cde014e974f032afc70cc18029730406f9a4a4cd57b8fc871544635271ba3e66",
+      "bytes": 12299
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a6_cleanup_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "0c9b22aa0b72fd5a1a7d00539077e49681377cf8a457ea300dc528b2c7bb3b9e",
+      "bytes": 12156
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a6r1_storage_cursor.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "a92c991398277b45af47997acca6a36ce90e900c2846746be802da4e3bf9045a",
+      "bytes": 4278
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a6r2a_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "7ac32211bccc306a28285eead6116f541c91d16037374f3429d1de1bbe16cd88",
+      "bytes": 14596
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a6r2b_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "58694b346d795ae8badd560e9b240df5b030922a3fe89609bf32a8d9bcbe3c2d",
+      "bytes": 17022
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a7_account_cascade_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "676648e11f071baaaa310cc81f7d1707b56b5185d6d4e49a015ae169699a8091",
+      "bytes": 15383
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a7_financial_retention.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e0a3d2036c310a4d67e43a9a9af0751d3d32fe2899e75dc41f92acd2ac88cf14",
+      "bytes": 1336
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8a_storage_worker_probe.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9af95f2f4f56223c49955f2ae4d8aaa530729c24d0d562259ad0b043b35986ff",
+      "bytes": 4274
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8a_tus_capability_probe.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "24d160c642844d475ac0186674eb65d2dce14b35777814c22005c0eff59eb391",
+      "bytes": 2152
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8a_writer_experiments.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "38def6a174ea7ac5dc2dc6852576ea359162168efbe7d372c921fc90800e6d6e",
+      "bytes": 9083
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_authorization_regression.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "80c7b40a36dc6c20eb1487d395352d870622bc221b040d18242211e71119968a",
+      "bytes": 707
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "8c84ff81c1765a5447d480e9dc649ad1ded6ce8b1e2ad9815b18923d8a2311c1",
+      "bytes": 18523
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_contract_fixture.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4e76863ed5f902eda8379b56d25bbf15deec530c7f9d3d6a0c460f18bbd51a2f",
+      "bytes": 2106
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_legacy_protection.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9d47aad2c60d0a2df8a2ba5c08b2d776ff4680eebe9a0b741fcf4df798e4fdbf",
+      "bytes": 2085
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "1eb64c4e245e7e4868794be654d069d1214cfc128a41c66219c4731e50fb3961",
+      "bytes": 3073
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_runtime.d.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "730a60692f4144921412e0367b2ee5fa187c03df8ad538def6190021084c73b3",
+      "bytes": 299
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "34d3ef7059cd1b22a90cfaadfab225d0d6324a54298a16e07e775dca215d9c52",
+      "bytes": 787
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b1_writer.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e15d7a60a3cbc367e6b45b35d676c9407ff86f16fca971b9320af3452542f077",
+      "bytes": 13524
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6b05410eb85b72ba4b06b81eaf1da75b3920955d85f2a8d87e2505625d1d752c",
+      "bytes": 810
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_transport.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "ef7f44358a0ce0fc254182b0e40e6f854bc0a425fca91fa848195117a91a82df",
+      "bytes": 7916
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_transport_proxy.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "909dffb24bf468cbaa40ff133fa7ebbc89afd2bec16e5e11ee75ae8dd2834d4e",
+      "bytes": 3282
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_tus.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "ac9ee65b254e764603881e777de0e92ed264a6838956ad59f7edf2483a73ae24",
+      "bytes": 8906
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_tus_runner.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6d15004519bb768ab6d5f970992e3f3676d947df9cb5d3377302b2d03ebbfd91",
+      "bytes": 4387
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8c_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "c83a4ecb8415082ce779cd7b20c150173f9f7416c719d5ca276d2bb4c68d7046",
+      "bytes": 19074
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8c_proxy.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4be03d6f8601205aadaa6f14eb84180494a46ae998c6b34cbac64488d6b57f3a",
+      "bytes": 3281
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8c_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "f50640ea6f5a8a9af485d4df42f5b46ea698bddcc4e1ed9bb40023c6743ad0a7",
+      "bytes": 3866
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8c_supervisor.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6967ae6f17d72fef077026202b18af300be43d2be88256f5f67d748289af88a8",
+      "bytes": 3586
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8c_worker.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "660ba37e89ce074b22a2756582167cb8b06a760174c58166fce1c05174089a02",
+      "bytes": 3318
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a9_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5d62401cf6c9d3ea9123a3ed3537f5f8906297a87e6e9ee4b66ade51e357f85d",
+      "bytes": 23731
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a9_finish.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "33ca65d88966c69d3ed709cf20996f6e67b89891016a3af5f68e71135a8148a6",
+      "bytes": 15862
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a9_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b7c090840c5c27abb55b76a0bd8c716077b147dc98fa1798f4f3ab2f446dd219",
+      "bytes": 4146
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a9_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "d3b21d76f0cc0b97ff833fb9a0012e996cb55b0057a58015051c0e12b64bf75b",
+      "bytes": 928
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a_final_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e8f8e8b793dafb4b3b5b56f2fd158f4d6f0b749ba3b52db35dd0d4ffb2c87dba",
+      "bytes": 21113
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a_final_lock_probe.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b48b9064f379250fa09d99fd4e30d0601a4c7b9a31e36c651c5cd4606dab3c77",
+      "bytes": 2239
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a_final_probe.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "39a71efac481e8beeb3519ad11e8299975f5d865b5d22f0837827d2749ce7d49",
+      "bytes": 12149
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b2_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "1597a23f6967bf5042e83b0ea9ce186f8ac772815881b837cdc9768be87676c8",
+      "bytes": 9239
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b2r_pet_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "c577b66f8e0267c962dd40ce6a28eb3e8df5f10a6312fdde74ee16f922e839f0",
+      "bytes": 8547
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b2r_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5696224f3570d20e76957a106e81c980cf650e3f35c644ebc46a3683750f05ec",
+      "bytes": 1625
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_continuation_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "dbd61dd3796910a79775796e39bb2c221081a91a5c60b0130186d5231758707a",
+      "bytes": 15974
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_edge.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6ee4a8091e5bd7094cb1774220eb0a0cccd7bbf8f66a72c8ffca07a9d9ee47a9",
+      "bytes": 3284
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_edge_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "51c958d7fcedf03debcbb976764f9f092810aeaebc50a0ef7a366edaf8a9be13",
+      "bytes": 13990
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_edge_setup.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "51bde534c0ab045ea96efd3391694bc776c38b664f492a174abe846a796e7156",
+      "bytes": 2277
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_financial_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "0abf7722e1bc749528c04c779170e41d0001de17249030260af59e979245c734",
+      "bytes": 17309
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_pet_regression.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "2ef2f421ce812e5d2a68299a2f9ba5c73aad34a139e7fcd418cc2544c8f7b80c",
+      "bytes": 2008
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_runtime.d.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4b047e3f69f107fd88bccb8e522ee6064aa9b7b312ebada10e62ba137062c2c0",
+      "bytes": 220
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_security_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "73fd1ca0113916201655ee053a6f0d39d368480f44059d49103d04bcf4b8d79c",
+      "bytes": 21081
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b3_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "34afe7acc82d0a9d99b74e617853aaf58ead61af4ace91b1e6a39c62f2caf66d",
+      "bytes": 310
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "30b51725f20aae349e1566c088759579958d9aa29d2133fcad4358cb71bff2f8",
+      "bytes": 26852
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_edge.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "95589f2699bb5169d339566a16d0c43ffc0ef403969d0825c8469d305ed09b93",
+      "bytes": 3311
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_edge_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "414a5e9c98d8534dd5c4cda7dab16581533414ffda3dad3dd3d531fb987db7a9",
+      "bytes": 14202
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_edge_setup.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9cda45052429d2e69a849fb1e77fdecfb011b707909ef09f5d56bec2742965eb",
+      "bytes": 2271
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_races.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "a44b56fb4fc374826f422b644dbf57877de1a3cc9a61a74f25c93fa5c9e175c7",
+      "bytes": 15994
+    },
+    {
+      "path": "supabase/tests/furgo_wp06b4_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "06f685ff49aa4fd304d8363c00881571df88e0d2ffda1fffc37aeb4ec8044570",
+      "bytes": 310
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_actual.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9b67250829385e2dab4835c3bff8193140f392130d202d799e3ce976bb12dde1",
+      "bytes": 1286
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "2a8a753e5633ce329c107ed2b20210a5a2e2d4734da3d7641612072d951f4fff",
+      "bytes": 10794
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_edge.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "43bf55e2b99eab583ac16a6032ad5b398e90182586913d23b4c8d98f7f702ec8",
+      "bytes": 1510
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_edge_qa.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4c04882ca1a21009b2322b577be358841ed0a3ada761caa1e6559e1a8311801e",
+      "bytes": 3536
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_fixtures.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "799c7477b4f695803bcc5805b72f3f273533ef5b79b6e9edd682ffe13c5b0fa4",
+      "bytes": 3257
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_inspect.m",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e7c1fa899b5570256a6e0fa11a56dcbd88753b8509cac1594e3265fdb7c72bbf",
+      "bytes": 1664
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_integrity.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "0d58846bb70258ba385d094eb49d46e6bc46152788c043404705a7e4160195d6",
+      "bytes": 1622
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_preservation.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3d1d3c9d25f91f7531cc7392cfbbaf4d6136ac063f18d9be9d79aa3fa7a30915",
+      "bytes": 1891
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b89521c8e66ed0419020a905d712b7c6bd52884012ba27af1688f2d2344fc5de",
+      "bytes": 225
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c1_verify.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b398d972f6e318c3f96d793858be1f2d6882c4f81b4dd6800c08557d18b39054",
+      "bytes": 3451
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_actual.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "af6f651b194e1d1fdbc0715a66d63cbc0e562f67cc98ba4ab1ca76a7d3e9654e",
+      "bytes": 5546
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e9f2077bf6252ee446feb357ce4f9b7177c03477652875fba085c120d3caa423",
+      "bytes": 12300
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_edge.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3e4bdfd9ca11c8acae2092d93a0926f448f82ec89d0648f81554628debfc62cc",
+      "bytes": 4467
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_edge_finish.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "943f5317003af0d6226711a36da90e691290c1e517a612f8ab7debfc4aefd693",
+      "bytes": 1287
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_extra_resources.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6514d6106cc0d0033cddb8e3b6e89c3187949dcb69cdede25ec21396081609f8",
+      "bytes": 3144
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_fixtures.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "d22f3cb090cc24a2cffb224a323c6500b196e1e6e92cc383321b0867e351abe5",
+      "bytes": 4649
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "20bb7a9bb71d9326db89519b09c6a2b4b37ea824d97ae2debf760eb54d99fa10",
+      "bytes": 2106
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_observe.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "60e3107e49f5388195f3da98226be6355acbe025f2e03534553107fcadab7e51",
+      "bytes": 1670
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_plain_worker.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "7bdf9d6fd89ba0d07c9a728676a30af80e3b2ff2e88d763f0e44c3d6385a559e",
+      "bytes": 1173
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_preservation.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "145d9c2fd0c8b6ac0fd80e9f23d9cdf3886f367705b1867c0118c79335643fdf",
+      "bytes": 2892
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_progressive.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "ef8426dc7d11da1ef36256892df3d7c1858436daf31d08ef810f64f080263f57",
+      "bytes": 1208
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_runtime.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "e6ba4f68e5ff9762ce996460321f63e65dbabf21bd8f684f8ce6af9d0858d71f",
+      "bytes": 2160
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c2_worker.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4670277baa21d50c72bbbc9ec26760d1de246eb3cc20f284bddd73da6690e21c",
+      "bytes": 3567
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_acceptance.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3452e4dc6a7675ada47d5c1b0d3c797e8ae2f512a24dacdb06e68255d4096927",
+      "bytes": 1509
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_artifact.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "a1be1d9d836a0c90db0298f437e57531549bfb378668ea0bb52f83b25a3d975c",
+      "bytes": 2173
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_bundle_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "58a830344297c623cbbdd3abab67a7f03a78daf47245c96c5843891f48dfdf71",
+      "bytes": 906
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_packaging.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "367dcd9abde36cf0293c40ec5e60ff77508becb922b82c7c9d95be77eda7a357",
+      "bytes": 2777
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3c9675076fee00356d673a7bf767b59647181a8b78d379fc2f6322f4734a26d3",
+      "bytes": 151
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c3_verify.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "aec07a9705d816725e27a252e561e92aa1d379b75824f891c0bfbd97ab6e0a44",
+      "bytes": 2576
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_bound_lifecycle.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "f8dbe5d5db404dcfb32dbccb5f40185bb5c2c5fa82c35ef1b3d8cdec8e7e43db",
+      "bytes": 2951
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_cleanup.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "59998eb47df9f7acba2e9696d5d592bc78e5e5e9569d4dd9b01b5e13dbece1e1",
+      "bytes": 6276
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_final_http.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "3c13b39ac858564bd24008cb5c616e79c3524007b63aa94b5c64964c18c7faaa",
+      "bytes": 4910
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_gateway.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "d1369a1b35149d27815d01c25131467eb12839854fc0bc327be12b40061490e3",
+      "bytes": 756
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_http.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "fc5f070d6f76ca21c8ee2025065af3a6b5d8c913e014abe1c490ccff5a023d7a",
+      "bytes": 7533
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_lifecycle.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "334c5a81dce5a310c97e92ae1cb944f43a77b5413440b674f4c46840d1de5891",
+      "bytes": 8211
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "04f7ad090a088dc57779ddcca1291647d5aaafeba08ad4aeae139f58967b8ec7",
+      "bytes": 588
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_main_pooled.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "db9f72df1acf67dbb2c1bdbe47681bcf7d9d8699677870faa643ee430b1e91ed",
+      "bytes": 571
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_matrix.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "009f63a70f0f9f74c6e844f6ea59ce702861d354ef08070256bb3aa55736ac7c",
+      "bytes": 7942
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_other_customer.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "27ef277d35f91b2ecbc666fedf646d9dff143834fdcce3e98ede8a72ae5bbb4f",
+      "bytes": 2519
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_reconcile.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "f6aea8358b7f0cdf69d5e68dab71e3d9c2b30031750bfbb30b4b3ceaa0f05a64",
+      "bytes": 3107
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_runtime.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4275e9510e86a4707fc73fcb8269ec1a75acb79e6890220aa985e86d482ed0ca",
+      "bytes": 3130
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c4_seed.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "836085d8c0138b56b11aba836798fe49adbef3e52d5f01c00b297dfee989b236",
+      "bytes": 5766
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_clean_install.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "489a0d66b2e5b27e9e0e8aceab69a219c25e8d6a2e380050b55c441c4da5b3c6",
+      "bytes": 2742
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_cleanup.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "19d0376f5279546d217f43d6b339203f4d4ba5629d1a0335b1d84146a4759c20",
+      "bytes": 6579
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_connected.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "86ec180d21ffea1d69f743a06a50052c2ed8a6edf2da8ee67a9848ff4d2a727b",
+      "bytes": 11645
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_exec_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "8a40bc17031c3613809e35f43e4f043768d21e4c1cc2eeffd7f01f0231c5e4bf",
+      "bytes": 539
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_exec_setup.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "bc28256111ba0fe5ccdbd502e011fa566fb2055b75f024b9ed2c1502f51f0dcf",
+      "bytes": 2623
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_execute.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "f787c83c79152bb51a9fcb26f931e60a9594f5fc47002c82a2ea1d0aaa62160b",
+      "bytes": 7578
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_finish.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "56f219400c4a1d8a71db0cf8cce0cb246bbca98d2d2d540dd78c197e094c202c",
+      "bytes": 4899
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_gateway.cjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "bab108709d4c8e78b337a0873cf748ba5e20c427be85a2cf1106c467ed1ba166",
+      "bytes": 834
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_history_probe.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "7f7e2090a08def2a5bc40d8e386fdff03817c281238b6773becda7acf84fca25",
+      "bytes": 3230
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_http.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "4d42e5ea4b17249d5b8dfeae2c6931e64fd8e1b3473aa225f8c7bae4e76e2da4",
+      "bytes": 7577
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_interrupt_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "5ecc7dee2f60b6b361bbee6f2e00e91db35c3d8444d9ce569e4114bc6504473c",
+      "bytes": 715
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_interrupt_setup.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "383cce1c64a7fbae368c00b8b4262467337905da1399b27f39b82c1885f2f6b2",
+      "bytes": 1686
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_main.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "db9f72df1acf67dbb2c1bdbe47681bcf7d9d8699677870faa643ee430b1e91ed",
+      "bytes": 571
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_preserve_c4.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "6f6455fdf8cdd9538ee57df16b6cb18e010626fba9a5e1c1cb47790100960843",
+      "bytes": 2172
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_processing_fault.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "c2be139a098208c3049f4b36fb23e8b77f20d2035820ef027ca476a806ec43e1",
+      "bytes": 3899
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_runtime.py",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "94a49d6c70d2c067985ba9cead234d33ac9d12b2f5ab420f591af9ad71f67546",
+      "bytes": 2846
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_schema.sql",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "b10c567f3640a1669d019ed6f970b80e6b70355468c6a15f2fdf6e81c88416b6",
+      "bytes": 2354
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_security.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "9cfc9bc3818fbb749507fc69bf0d40330e5887a1a50c432a37195c6fe181836e",
+      "bytes": 2525
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_seed.mjs",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "001a43864eb433168c7e37f7344c5f68d54593db7d61db3c6ba0ad9628797210",
+      "bytes": 3140
+    },
+    {
+      "path": "supabase/tests/furgo_wp06c5_tsconfig.json",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "56e839dab1d0e507343615472ed8d9856705ace8758208a69c31596d254abbc5",
+      "bytes": 109
+    },
+    {
+      "path": "supabase/tests/wp06a8b2-edge/index.ts",
+      "status": "added",
+      "category": "test and QA harness source",
+      "sha256": "d0ba5abb5c7e452bc5b1fb84d34af5f5367f0225562b1a501571b2713b85cace",
+      "bytes": 2093
+    }
+  ],
+  "excludedCurrentUntrackedFiles": [
+    {
+      "path": "supabase/.temp/cli-latest",
+      "reason": "temporary CLI cache marker",
+      "bytes": 6,
+      "sha256": "803da532c4c090bf937722bdcec81e6a57e316e1e1498fe60eb741d63c3eeaf0"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/LICENSE",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/NOTICE",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 221910,
+      "sha256": "4f7c50cb112f291af221ec162181e10965aa958f72cac589100de880a7ab44da"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/README.md",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 2090,
+      "sha256": "6db7a9da2ff3916a7a33834ff964ff22a07ffbbbc05de6dbd4f2dffafc82af83"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.d.ts",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 129392,
+      "sha256": "ee0e8ea7ac50c998ce1488565f63c144184538b491943d7b9a05228c5f82d986"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.js",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 421344,
+      "sha256": "fb1e8bf6e29d0abc5ef2a8c2f48375c7ccbba28aab5b023fdea10e972be04688"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.umd.cjs",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 333072,
+      "sha256": "97a316681d714b77797a6aece63216520b754d2734859d5d1bbb75b6ecb48c7a"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/x64/magick.wasm",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 16029589,
+      "sha256": "b2e5ee245c75f024a3977e369cebebf6a7fb0d2d63bec8e65a188284cdd69aee"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/x86/magick.wasm",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 15647232,
+      "sha256": "c4a8388424d5cd4989918ac953bb977d6c7ddccc1a76ad2a95fe3eeda86c0157"
+    },
+    {
+      "path": "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/package.json",
+      "reason": "duplicate verified package/dependency cache; required runtime bytes are separately vendored",
+      "bytes": 2056,
+      "sha256": "b53233f1968313ce749ed8a6b9fe6b4cfd6deb345fe6195e25d2ca865135dfd3"
+    }
+  ],
+  "additionalExcludedPatterns": [
+    "**/node_modules/**",
+    "**/__pycache__/**",
+    ".env",
+    ".env.* except explicit nonsecret examples",
+    "private Auth/JWT/service/verifier/HMAC configuration",
+    "/tmp generated fixture/private state/build trees",
+    "Docker database/backends/data volumes",
+    "database dumps/backups",
+    "temporary ESZIP/build outputs",
+    "unprocessed/processed private test image payloads"
+  ],
+  "scan": "known retained QA credential values and JWT/private-key/provider-key patterns absent from all proposed text files; no customer payload binary; only synthetic acceptance metadata",
+  "licenseBoundary": "complete pinned LICENSE and NOTICE retained; WP09-15 redistribution approval still required",
+  "exactFileContents": "SHA-256 for every proposed file except the self-referential manifest itself"
+}

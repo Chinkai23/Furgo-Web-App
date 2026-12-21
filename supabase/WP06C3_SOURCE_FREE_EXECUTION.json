@@ -1,0 +1,97 @@
+{
+  "rows": [
+    {
+      "kind": "clean-a",
+      "status": 200,
+      "headers": {
+        "content-length": "1390",
+        "content-type": "image/jpeg",
+        "date": "Fri, 18 Dec 2026 11:01:41 GMT",
+        "vary": "Accept-Encoding",
+        "x-call": "1",
+        "x-duration-ms": "169.38125",
+        "x-height": "200",
+        "x-initialization-ms": "142.172",
+        "x-same-promise": "true",
+        "x-sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "x-width": "320"
+      },
+      "bytes": 1390
+    },
+    {
+      "kind": "clean-a",
+      "status": 200,
+      "headers": {
+        "content-length": "1390",
+        "content-type": "image/jpeg",
+        "date": "Fri, 18 Dec 2026 11:01:41 GMT",
+        "vary": "Accept-Encoding",
+        "x-call": "2",
+        "x-duration-ms": "4.2149160000000165",
+        "x-height": "200",
+        "x-initialization-ms": "0.003708000000017364",
+        "x-same-promise": "true",
+        "x-sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "x-width": "320"
+      },
+      "bytes": 1390
+    },
+    {
+      "kind": "missing",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 11:01:42 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "kind": "missing",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 11:01:42 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "kind": "invalid",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 11:01:41 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "kind": "invalid",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 11:01:41 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "kind": "production",
+      "status": 401,
+      "response": "{\"error\":\"unauthorized\"}"
+    }
+  ]
+}

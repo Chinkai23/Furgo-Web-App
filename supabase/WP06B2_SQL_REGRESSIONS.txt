@@ -1,0 +1,187 @@
+furgo_ai_financial_local.sql
+
+
+
+
+
+
+
+{"accounts": 1, "reservations": 1, "already_active": false}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"claim": "4a505717-a59c-42bf-8ec5-e0c4e237ebb9", "energy": "300.00000000", "replayed": false, "transaction": "bf4425df-e4df-4112-9ef3-b81fc42ceb00"}
+
+
+{"claim": "342c6cb6-ec5d-4207-9bb6-69b6aabbfe51", "energy": "100.00000000", "replayed": false, "transaction": "534de6d6-86f0-4454-9fee-31a39ecf7f73"}
+
+{"today": "2026-12-18", "streak": 1, "checkin_day": 1, "coin_balance": 6, "reward_coins": 1, "checked_in_now": true, "checked_in_today": true, "last_checkin_date": "2026-12-18"}
+
+{"ok": true, "item_id": "45000000-0000-4000-8000-000000000001", "coin_cost": 1, "coin_balance": 5, "voucher_code": null, "redemption_id": "68ff6676-74bf-4202-8469-2ad5876f0f2d", "voucher_category": "marketplace"}
+
+
+
+
+
+
+ERROR:  permission denied for function furgo_ai_begin_request
+
+
+furgo_ai_execution_local.sql
+
+
+
+2
+2
+2
+3
+3
+
+{"valid": true}
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+73a29ea9-00cf-4643-bad7-76f7cfab3493
+
+
+
+{"state": "settled", "charged": "5.90625000"}
+{"state": "settled", "charged": "5.90625000"}
+
+
+
+
+
+9d44f11f-29b5-4231-bec0-efef7ccaee41
+
+
+{"state": "settled", "charged": "354.37500000"}
+
+
+
+furgo_ai_image_binding_local.sql
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+{"id": "9546971c-073b-4ada-9e20-0aa98f2d2ec7", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "c8f4e99a-0e3b-4bf8-abe8-55db50455c3b", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/c8f4e99a-0e3b-4bf8-abe8-55db50455c3b/99000000-0000-4000-8000-000000000051.jpg"}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/c8f4e99a-0e3b-4bf8-abe8-55db50455c3b/99000000-0000-4000-8000-000000000052.jpg"}
+{"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/c8f4e99a-0e3b-4bf8-abe8-55db50455c3b/99000000-0000-4000-8000-000000000053.jpg"}
+
+
+
+
+
+
+
+
+99000000-0000-4000-8000-000000000001/nutritionist/c8f4e99a-0e3b-4bf8-abe8-55db50455c3b/99000000-0000-4000-8000-000000000051.jpg
+settled
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/c8f4e99a-0e3b-4bf8-abe8-55db50455c3b/99000000-0000-4000-8000-000000000051.jpg", "expires_in": 300}
+
+
+
+
+
+{"id": "1d184f45-f8e4-4628-9684-b278ee899b74", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "406b210f-035d-4a71-afaf-efdca46e0529", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+
+
+
+
+{"id": "fa151af2-40ae-4771-8c38-ce3dc99d9347", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "44f22c99-661a-43e8-bd16-e65a744cf58c", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/406b210f-035d-4a71-afaf-efdca46e0529/99000000-0000-4000-8000-000000000055.jpg"}
+settled
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/406b210f-035d-4a71-afaf-efdca46e0529/99000000-0000-4000-8000-000000000055.jpg", "expires_in": 300}
+
+
+
+
+
+
+
+
+
+furgo_wp06a4r_nutrition_pet_isolation.sql
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+{"id": "14f0be0a-42b6-44c1-ba5e-7fd0f6885c33", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "449b0e8c-9700-49de-a4b7-fd4d45731bf0", "pricing_version": null, "selected_pet_id": null}
+{"id": "755ca3c8-f865-48ce-83c9-c32aae7c1c51", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "449b0e8c-9700-49de-a4b7-fd4d45731bf0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+{"id": "31678632-8654-48e9-9dee-f61237422386", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "449b0e8c-9700-49de-a4b7-fd4d45731bf0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000051.jpg"}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000052.jpg"}
+settled
+settled
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000051.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000052.jpg", "expires_in": 300}
+{"id": "7b956e8a-c816-4309-bd71-45c1bb4a08ac", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "86be48f5-6c82-463a-be42-941ba69aaa3a", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000013"}
+{"id": "9f887920-64e4-4b97-816a-c348af286313", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "ee875b54-c3f3-48fc-b027-fc10a4f85ec2", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000053.jpg"}
+{"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/86be48f5-6c82-463a-be42-941ba69aaa3a/99000000-0000-4000-8000-000000000054.jpg"}
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/ee875b54-c3f3-48fc-b027-fc10a4f85ec2/99000000-0000-4000-8000-000000000055.jpg"}
+{"id": "99000000-0000-4000-8000-000000000056", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000056.jpg"}
+{"id": "99000000-0000-4000-8000-000000000057", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000057.jpg"}
+settled
+settled
+settled
+{"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/449b0e8c-9700-49de-a4b7-fd4d45731bf0/99000000-0000-4000-8000-000000000053.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/86be48f5-6c82-463a-be42-941ba69aaa3a/99000000-0000-4000-8000-000000000054.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/ee875b54-c3f3-48fc-b027-fc10a4f85ec2/99000000-0000-4000-8000-000000000055.jpg", "expires_in": 300}
+t
+
+96b9c19f-988f-4038-8f6c-100a5158ea10
+24d4f958-d29b-48ec-8e92-b483ebc63a4e
+{"id": "9e5fcc55-6981-4976-b7ec-389c28a0d6b5", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "449b0e8c-9700-49de-a4b7-fd4d45731bf0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+
+[[{"balance": 100.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "nutritionist"}, {"balance": 55.00000000, "user_id": "99000000-0000-4000-8000-000000000002", "service_id": "nutritionist"}, {"balance": 70.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "pet_assistant"}], [], [], []]
+BEFORE|[{"id": "99000000-0000-4000-8000-000000000051", "state": "ready", "request": "755ca3c8-f865-48ce-83c9-c32aae7c1c51"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "31678632-8654-48e9-9dee-f61237422386"}]
+ERROR:  column "pet_data_version" does not exist
+LINE 1: select set_config('x.petversion',(select pet_data_version::t...
+                                                 ^

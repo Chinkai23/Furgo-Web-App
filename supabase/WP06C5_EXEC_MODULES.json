@@ -1,0 +1,26 @@
+{
+  "byteIdenticalProductionModules": {
+    "furgo-ai-engine.ts": "a9270ff29300ed302a409726e207622f1f8bf8d2b4940295b54936b16101727a",
+    "furgo-ai-nutrition.ts": "faddb44a4b9048b3541dcd525e45f28412e93862b0ca9c3b2236377be24dffad",
+    "furgo-ai-foundation.ts": "66833a7947f9da0b5c59997a2bf5f236468725afb8f8e1c951633a69dbb29c0d",
+    "furgo-ai-execution-store.ts": "5532b27988370aba2a6aeb55223689b78b55ae0d1434178268d664ec1aa6870c",
+    "furgo-ai-image-processing.ts": "b2180420c4980f1233e3f74e975268ce43e4353f74fee50b9e0cc53a449014df",
+    "furgo-ai-image-writer.ts": "256ccd7f8d0ed683e22a54445d27bd35a368a25d557a761b77aae6c391a56bd3",
+    "furgo-ai-safety.ts": "82b9b625918b2d4bd94b9bb22fe9b3b6450bb675e887382936f8dba5eb7bb7a9",
+    "furgo-ai-recovery.ts": "16126f1c30e06ec4601f438c4db472caf73abce2a05647cc8a3c03b08a27621f",
+    "furgo-ai-provider.ts": "2c73afa16b8964e8139f7d4aff3dea4af30a436554e2cd551ab92e725dfb9fbf",
+    "furgo-ai-history.ts": "c1541cc72c25bac7ba1f5f2d457ebad0ea48abadd1a8188ece3876cfcbc8f5c4",
+    "furgo-ai-image-cleanup.ts": "86a6b90986f80e79bba69686a6606eba1e10dd845109f9b0289b34ad576f79cb",
+    "furgo-ai-supabase-storage.ts": "9ca4c6898d0b5c8b9a114b6316ec4baa8cbce024c98d4edaa28ecd4e0aaaa75b",
+    "furgo-ai-handler.ts": "18efd719e1b86155de71a2dd92acfa56fda99e8c848449c18223f03860b4d7ed",
+    "furgo-ai-image-tokens.ts": "bf65a2b34e6e37b5d9e5498a0075a94ea1136d1a52c99c2634a79a61c7927048",
+    "furgo-ai-image-reconciliation.ts": "e72d5a75b6ad17471464b61809005b1769fce753a2582fcdea1754e3cbf673a9",
+    "furgo-ai-image-storage.ts": "a9ec69b56481c858cb7c366a42839e5e818a2178177726f4882c71a00f90d2df",
+    "furgo-ai-actions.ts": "af73c04ab29416410539900ed97c729ac897bf003da2ad927aec79fb1e353f97",
+    "furgo-ai-image-accounting.ts": "48f29fbf49876520c699431b52364c9c58271ecab475d95b6cd8bd61e3198cda",
+    "furgo-ai-image-authority.ts": "f151429c1deed3f16eacb6afa87aaa8dc7d28428391c24ce3ae8bf3d3b6d24c6",
+    "furgo-ai-image-input.ts": "958744e00d8ffc87c200128ceb873120ee774a4c31b9e6d11601e128178be2ba",
+    "furgo-ai-image-body.ts": "7690228f7e26fcdfea3027329682611781cbea2fd56ae335c955395306523fc4"
+  },
+  "reason": "Pinned user-worker bundler requires imports inside its module tree; this is a QA-only source staging copy, not mock processing or a production packaging change"
+}

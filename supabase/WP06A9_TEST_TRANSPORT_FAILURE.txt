@@ -1,0 +1,27 @@
+BASELINE {"fx":null,"users":0,"consent":{"nutritionist":"","pet_assistant":""},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":1}}
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 200 {"observedAt": "2026-12-17T14:14:53.656109+00:00", "contractVersion": 1, "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup", "accountingVerified": true, "imageAdmissionSafe": true, "pendingUploadBytes": 0, "cleanupPendingBytes": 0, "integrityErrorCount": 0, "configuredLimitBytes": 0, "uncertainWriterBytes": 0, "activeAttachmentBytes": 0, "releasedReservationBytes": 0, "releasedReservationCount": 0, "accountingDiscrepancyBytes": 0, "authoritativeReservedBytes": 0, "consistentDatabaseSnapshot": true, "outstandingReservationBytes": 0, "unclassifiedReservationBytes": 0, "databaseAdmissionHeadroomBytes": 0, "verifiedPhysicalAvailableBytes": null}
+PASS empty_baseline
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_accounting"}
+AUTH DENIED anon
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_accounting"}
+AUTH DENIED customer
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_accounting"}
+AUTH DENIED staff
+PASS http_authorization
+HTTP 3000 POST /rpc/furgo_ai_image_register 200 {"id": "58374ca6-d05d-441f-9d4e-20efb0ac0f22", "path": "99000000-0000-4000-8000-000000000001/nutritionist/a80e7826-7e8a-4866-a62e-43e09211ee0d/58374ca6-d05d-441f-9d4e-20efb0ac0f22.jpg"}
+HTTP 3000 POST /rpc/furgo_ai_image_writer_prepare 200 {"path": "99000000-0000-4000-8000-000000000001/nutritionist/a80e7826-7e8a-4866-a62e-43e09211ee0d/58374ca6-d05d-441f-9d4e-20efb0ac0f22.jpg", "bytes": 22, "nonce": "a402e2fb-2249-44f1-afa1-ed5678c2c472", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "fa113652-4283-46ab-95d3-2b37d934bb6c", "attempt": "58374ca6-d05d-441f-9d4e-20efb0ac0f22"}
+HTTP 3000 POST /rpc/furgo_ai_image_writer_dispatch 200 {"path": "99000000-0000-4000-8000-000000000001/nutritionist/a80e7826-7e8a-4866-a62e-43e09211ee0d/58374ca6-d05d-441f-9d4e-20efb0ac0f22.jpg", "bytes": 22, "nonce": "a402e2fb-2249-44f1-afa1-ed5678c2c472", "token": "cca19f78-72ea-4a68-8ebd-9afc8db97995", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "fa113652-4283-46ab-95d3-2b37d934bb6c", "attempt": "58374ca6-d05d-441f-9d4e-20efb0ac0f22"}
+HTTP 5000 POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/a80e7826-7e8a-4866-a62e-43e09211ee0d/58374ca6-d05d-441f-9d4e-20efb0ac0f22.jpg 400 {"statusCode":"415","error":"invalid_mime_type","message":"mime type application/json is not supported","code":"InvalidMimeType"}
+TEST ERROR Error: storage_write_uncertain
+    at Object.write (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-writer.ts:29:70)
+    at async write (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a9_connected.mjs:36:57)
+    at async file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a9_connected.mjs:46:64
+HTTP 3000 POST /rpc/furgo_ai_image_writer_prepare 500 {"code":"55000","details":null,"hint":null,"message":"Writer already issued"}
+TEARDOWN RETAINED EVIDENCE Error: image_unavailable
+    at call (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-authority.ts:8:164)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.prepare (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-authority.ts:15:59)
+    at async Object.write (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-writer.ts:21:15)
+    at async write (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a9_connected.mjs:36:57)
+    at async file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a9_connected.mjs:83:225
+FINAL CLOSED ENVIRONMENT {"objects": 0, "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 22}, "rollouts": {"nutritionist": "disabled", "pet_assistant": "disabled"}, "unresolved": 1}

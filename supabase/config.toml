@@ -15,3 +15,8 @@ verify_jwt = false
 
 [auth.rate_limit]
 email_sent = 30
+
+[functions.furgo-ai-image]
+# Verified pinned asset; check with node supabase/scripts/verify-image-wasm.mjs.
+# Static files require the Docker CLI build; do not use --use-api.
+static_files = ["./functions/furgo-ai-image/magick.wasm"]

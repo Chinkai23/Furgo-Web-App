@@ -8,6 +8,7 @@ export type Usage = { input: number; cached: number; output: number };
 export type ProviderEvent = { type: "text"; text: string } |
   { type: "terminal"; status: "completed" | "limit" | "failed" | "cancelled"; usage: Usage | null };
 export interface Provider {
+  executePrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput, maxOutput:number, signal?:AbortSignal): AsyncIterable<ProviderEvent>;
   execute(mode: ModelMode, input: string, maxOutput: number, signal?: AbortSignal): AsyncIterable<ProviderEvent>;
 }
 // UTF-8 bytes conservatively bound ordinary text tokens; reserve framing overhead.

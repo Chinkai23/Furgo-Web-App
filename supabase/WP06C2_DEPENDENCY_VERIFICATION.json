@@ -1,0 +1,18 @@
+{
+  "package": "@imagemagick/magick-wasm",
+  "version": "0.0.47",
+  "recorded_tarball_integrity": "sha512-RaFsyqRNx2o6RfLEVdYLoj9HbEG3vO0boZjQoVPBvk4O8rQPjXzeh54ttLDW8RfTj9WGYshtCccs0D+khPsYGQ==",
+  "current_extracted_files_match_C1_verified_tarball": true,
+  "files": {
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "NOTICE": "4f7c50cb112f291af221ec162181e10965aa958f72cac589100de880a7ab44da",
+    "dist/index.umd.cjs": "97a316681d714b77797a6aece63216520b754d2734859d5d1bbb75b6ecb48c7a",
+    "dist/index.js": "fb1e8bf6e29d0abc5ef2a8c2f48375c7ccbba28aab5b023fdea10e972be04688",
+    "package.json": "b53233f1968313ce749ed8a6b9fe6b4cfd6deb345fe6195e25d2ca865135dfd3",
+    "README.md": "6db7a9da2ff3916a7a33834ff964ff22a07ffbbbc05de6dbd4f2dffafc82af83",
+    "dist/index.d.ts": "ee0e8ea7ac50c998ce1488565f63c144184538b491943d7b9a05228c5f82d986",
+    "dist/x64/magick.wasm": "b2e5ee245c75f024a3977e369cebebf6a7fb0d2d63bec8e65a188284cdd69aee",
+    "dist/x86/magick.wasm": "c4a8388424d5cd4989918ac953bb977d6c7ddccc1a76ad2a95fe3eeda86c0157"
+  },
+  "new_package_downloads": 0
+}

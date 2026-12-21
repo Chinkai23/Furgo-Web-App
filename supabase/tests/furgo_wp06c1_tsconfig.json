@@ -1,0 +1,1 @@
+{"extends":"./furgo_wp06a9_tsconfig.json","files":["furgo_wp06a8b1_runtime.d.ts","furgo_wp06b3_runtime.d.ts","furgo_wp06c1_edge.ts","../functions/furgo-ai-image/index.ts","../functions/_shared/furgo-ai-image-processing.ts"]}

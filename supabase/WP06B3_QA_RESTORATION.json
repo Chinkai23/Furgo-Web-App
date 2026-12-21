@@ -1,0 +1,66 @@
+{
+  "all_wp06b3_transports_stopped": true,
+  "containers": {
+    "furgo-wp06b3-qa-edge": "stopped; data retained",
+    "furgo-wp06b3-qa-rest": "stopped; data retained",
+    "furgo-wp069-accept-b3-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3-db": "stopped; data retained",
+    "furgo-wp069-accept-b3clean-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3clean-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3clean-db": "stopped; data retained",
+    "furgo-wp069-accept-b3reg-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3reg-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3reg-db": "stopped; data retained",
+    "furgo-wp069-accept-b3final-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3final-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3final-db": "stopped; data retained",
+    "furgo-wp069-accept-b3install-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3install-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3install-db": "stopped; data retained",
+    "furgo-wp069-accept-b3verify-storage": "stopped; data retained",
+    "furgo-wp069-accept-b3verify-auth": "stopped; data retained",
+    "furgo-wp069-accept-b3verify-db": "stopped; data retained"
+  },
+  "completed_QA_checkpoints": {
+    "accept-b3": {
+      "objects": 0,
+      "reserved_bytes": 0,
+      "unresolved_uploads": 0,
+      "active_energy_executions": 0
+    },
+    "accept-b3clean": {
+      "objects": 0,
+      "reserved_bytes": 0,
+      "unresolved_uploads": 0,
+      "active_energy_executions": 0
+    },
+    "accept-b3reg": {
+      "objects": 0,
+      "reserved_bytes": 0,
+      "unresolved_uploads": 0,
+      "active_energy_executions": 0
+    },
+    "accept-b3final": {
+      "objects": 0,
+      "reserved_bytes": 0,
+      "unresolved_uploads": 0,
+      "active_energy_executions": 0
+    },
+    "accept-b3install": {
+      "objects": 0,
+      "reserved_bytes": 0,
+      "unresolved_uploads": 0,
+      "active_energy_executions": 0
+    }
+  },
+  "final_clean_verification": {
+    "objects": 0,
+    "reserved_bytes": 0,
+    "executions": 0,
+    "counts": 0
+  },
+  "paused_zero_reservation_and_immutable_audit_records": "retained",
+  "original_quarantine_containers": "not stopped, reset, settled or otherwise mutated",
+  "data_or_volume_deletions": 0
+}

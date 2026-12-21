@@ -1,0 +1,15 @@
+BASELINE {"fx":null,"users":0,"consent":{"nutritionist":"","pet_assistant":""},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":1}}
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 200 {"observedAt": "2026-12-17T14:13:59.146757+00:00", "contractVersion": 1, "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup", "accountingVerified": true, "imageAdmissionSafe": true, "pendingUploadBytes": 0, "cleanupPendingBytes": 0, "integrityErrorCount": 0, "configuredLimitBytes": 0, "uncertainWriterBytes": 0, "activeAttachmentBytes": 0, "releasedReservationBytes": 0, "releasedReservationCount": 0, "accountingDiscrepancyBytes": 0, "authoritativeReservedBytes": 0, "consistentDatabaseSnapshot": true, "outstandingReservationBytes": 0, "unclassifiedReservationBytes": 0, "databaseAdmissionHeadroomBytes": 0, "verifiedPhysicalAvailableBytes": null}
+PASS empty_baseline
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_accounting"}
+AUTH DENIED anon
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 403 {"code":"PT403","details":null,"hint":null,"message":"Complete your Furgo registration before accessing this resource."}
+TEST ERROR AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'PT403' !== '42501'
+
+    at file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a9_connected.mjs:43:233
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+HTTP 3000 POST /rpc/furgo_ai_image_accounting 200 {"observedAt": "2026-12-17T14:14:09.48586+00:00", "contractVersion": 1, "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup", "accountingVerified": true, "imageAdmissionSafe": true, "pendingUploadBytes": 0, "cleanupPendingBytes": 0, "integrityErrorCount": 0, "configuredLimitBytes": 0, "uncertainWriterBytes": 0, "activeAttachmentBytes": 0, "releasedReservationBytes": 0, "releasedReservationCount": 0, "accountingDiscrepancyBytes": 0, "authoritativeReservedBytes": 0, "consistentDatabaseSnapshot": true, "outstandingReservationBytes": 0, "unclassifiedReservationBytes": 0, "databaseAdmissionHeadroomBytes": 0, "verifiedPhysicalAvailableBytes": null}
+FINAL ACCOUNTING {"configuredLimitBytes":0,"authoritativeReservedBytes":0,"outstandingReservationBytes":0,"activeAttachmentBytes":0,"pendingUploadBytes":0,"uncertainWriterBytes":0,"cleanupPendingBytes":0,"unclassifiedReservationBytes":0,"releasedReservationBytes":0,"releasedReservationCount":0,"integrityErrorCount":0,"accountingDiscrepancyBytes":0,"contractVersion":1,"observedAt":"2026-12-17T14:14:09.48586+00:00","consistentDatabaseSnapshot":true,"accountingVerified":true,"imageAdmissionSafe":true,"databaseAdmissionHeadroomBytes":0,"verifiedPhysicalAvailableBytes":null}
+FINAL CLOSED ENVIRONMENT {"objects": 0, "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 0}, "rollouts": {"nutritionist": "disabled", "pet_assistant": "disabled"}, "unresolved": 0}

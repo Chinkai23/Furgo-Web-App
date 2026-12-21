@@ -1,0 +1,14 @@
+{
+  "reviewed_date": "2026-12-18",
+  "sources": [
+    "https://supabase.com/docs/guides/functions/wasm",
+    "https://supabase.com/docs/guides/local-development/cli/config#functions.function_name.static_files",
+    "https://supabase.com/docs/guides/functions/limits",
+    "https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/deploy.ts",
+    "https://github.com/supabase/cli/blob/v3.5.0/apps/cli/src/shared/functions/serve.main.ts",
+    "https://github.com/supabase/edge-runtime/blob/v1.80.0/ext/workers/user_workers.js"
+  ],
+  "cli_version": "3.5.0",
+  "cli_deploy_or_hosted_upload_executed": false,
+  "method": "Actual CLI serve staticPatterns inclusion, plus same Docker bundle command as versioned CLI deploy source executed offline without deploying"
+}

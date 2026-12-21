@@ -1,0 +1,40 @@
+✔ accounting projection allows only sanitized aggregate fields (23.858166ms)
+✔ transport failures and malformed, unsafe or inconsistent totals fail closed (1.750541ms)
+✔ unverified accounting has no certified database headroom (0.327083ms)
+✔ observed Storage bytes deduplicate identities and retain unknown bytes as advisory (0.177625ms)
+✔ changed size, provenance or presence is incomplete and excluded from byte sums (0.110292ms)
+✔ unknown size and failed traversal never certify physical or database headroom (0.107959ms)
+✔ actual scanner byte metadata is sanitized, bounded and not a snapshot (4.676459ms)
+✔ unsafe aggregate byte totals are unavailable instead of rounded accounting (0.098291ms)
+✔ preflight uses user RPC and actor is fixed (1.442917ms)
+✔ server operations use fixed RPC names and verified user (0.173209ms)
+✔ binding and provider RPCs use verified actor and exact target (0.206125ms)
+✔ binding errors are sanitized and legacy provider action denied (0.079042ms)
+✔ claim precedes deletion and acknowledgment (3.890458ms)
+✔ uncertain deletion failure never acknowledges (14.851792ms)
+✔ listing failure and deadline never report a complete or verified scan (102.582791ms)
+✔ generic missing-looking HTTP errors are ambiguous (14.342208ms)
+✔ unknown path gets a stable opaque identifier and no capacity claim (3.07625ms)
+✔ monitoring projection excludes private continuation (0.321667ms)
+✔ HTTP listing failure remains incomplete and never falls through to database reads (0.17225ms)
+✔ conflicting trusted records produce an incomplete scan (0.767542ms)
+✔ aggregation deduplicates repeated IDs and treats changed classification as incomplete (0.245416ms)
+✔ signing requires server authorized 300 second contract (0.730875ms)
+✔ delete obtains claim before storage and ack (0.148084ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=false (1.679417ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=true (0.11825ms)
+✔ permit precedes one request; complete exact response produces bound verifier signature (47.702792ms)
+✔ duplicate and concurrent consumption never causes a second fetch (0.560333ms)
+✔ network errors, generic failures and malformed or wrong-object successes issue no receipts or retries (1.486458ms)
+✔ wrong attempt, hash, path and nonce grants cannot dispatch HTTP (0.409083ms)
+✔ payload is snapshotted before asynchronous authorization (0.343708ms)
+✔ receipt persistence failure never redispatches and missing verifier configuration fails closed (0.524667ms)
+✔ Buffer payload is copied before hashing and asynchronous dispatch authorization (0.655333ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.28175

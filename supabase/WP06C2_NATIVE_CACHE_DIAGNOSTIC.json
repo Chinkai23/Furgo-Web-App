@@ -1,0 +1,23 @@
+[
+  {
+    "area": 12000000,
+    "memory": 96,
+    "ok": false,
+    "name": "Error",
+    "cause": "CacheResourcesExhausted `' @ error/cache.c/OpenPixelCache/4217"
+  },
+  {
+    "area": 24000000,
+    "memory": 96,
+    "ok": true,
+    "width": 4000,
+    "height": 3000
+  },
+  {
+    "area": 12000000,
+    "memory": 128,
+    "ok": false,
+    "name": "Error",
+    "cause": "CacheResourcesExhausted `' @ error/cache.c/OpenPixelCache/4217"
+  }
+]

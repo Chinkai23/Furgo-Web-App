@@ -1,0 +1,236 @@
+{
+  "passed": true,
+  "fixtureCount": 10,
+  "results": [
+    {
+      "fixture": "landscape",
+      "dimensions": [
+        1280,
+        640
+      ],
+      "outputBytes": 6960,
+      "sha256": "8dd2e7ba3f7809cc1f734fef4c3010bb582631e9183699f73974b548dbf25736",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "portrait",
+      "dimensions": [
+        640,
+        1280
+      ],
+      "outputBytes": 7464,
+      "sha256": "e91f16832f96495f0522910a03f290fa3d84c42f0c484691c582c904078ed8f3",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "square",
+      "dimensions": [
+        1280,
+        1280
+      ],
+      "outputBytes": 11245,
+      "sha256": "63e96710ddcc5edaba013a8e91327619ef21b7cd805cf74e098913ddd4f3a959",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "small",
+      "dimensions": [
+        320,
+        200
+      ],
+      "outputBytes": 1390,
+      "sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "large",
+      "dimensions": [
+        1280,
+        853
+      ],
+      "outputBytes": 10056,
+      "sha256": "40abace06a9419f1eee13e3358148ae5cde744e6f707af4fbf4a65f67eb44400",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "orientation6",
+      "dimensions": [
+        853,
+        1280
+      ],
+      "outputBytes": 10301,
+      "sha256": "33eadd833afdf7413ccd734fdb59b1175d80777b389bce7126e33ce5c0e5cf93",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "orientation8",
+      "dimensions": [
+        853,
+        1280
+      ],
+      "outputBytes": 10325,
+      "sha256": "83397a38e10b9c584545e0f6f75aea4359788d830a5ff0f32283964e5bf669c6",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "gps_exif_xmp",
+      "dimensions": [
+        800,
+        600
+      ],
+      "outputBytes": 4964,
+      "sha256": "f53ae1bcd42896c9a98c997131f1ce828c14178cf2c41c71be80a7c3c7675c88",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "transparent",
+      "dimensions": [
+        600,
+        400
+      ],
+      "outputBytes": 3009,
+      "sha256": "206e66c55769b0638d81758e774dceb690f79e505c96f121c56abfdb8f619b54",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "fixture": "png_metadata",
+      "dimensions": [
+        900,
+        600
+      ],
+      "outputBytes": 6478,
+      "sha256": "55324012253cb57a6db7c6ee6b8de9a00c371adb511bf64d48d7eafa2e6d4dd8",
+      "orientationAndPixelsVerified": true,
+      "nativeDecodingVerified": true,
+      "metadataRemoved": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    }
+  ]
+}

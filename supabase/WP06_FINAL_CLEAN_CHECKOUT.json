@@ -1,0 +1,74 @@
+{
+  "method": "Read-only git archive HEAD plus exact proposed WP06 file overlay in /tmp; no index, commit or staging operation",
+  "nodeVersion": "v26.14.0",
+  "compilerVersion": "6.0.3",
+  "cleanTreeHasDependencyCaches": false,
+  "proposedFilesCopied": 428,
+  "productionRelativeImportsResolved": 41,
+  "checks": [
+    {
+      "label": "offline six-file WASM/notice integrity and static config",
+      "command": [
+        "node",
+        "supabase/scripts/verify-image-wasm.mjs"
+      ],
+      "exit": 0,
+      "stdout": "{\"package\":\"@imagemagick/magick-wasm\",\"version\":\"0.0.47\",\"verifiedFiles\":6,\"bytes\":16433292,\"root\":\"/private/tmp/furgo-wp06-final/clean-tree/\"}\n",
+      "stderr": ""
+    },
+    {
+      "label": "clean-tree production loader: valid, missing, corrupt and cached initialization",
+      "command": [
+        "node",
+        "--test",
+        "supabase/tests/furgo-ai-image-wasm.test.mjs"
+      ],
+      "exit": 0,
+      "stdout": "\u2714 production WASM loader: missing, immutable worker initialization (46.265417ms)\n\u2714 production WASM loader: invalid, immutable worker initialization (9.193292ms)\n\u2714 production WASM loader: valid, immutable worker initialization (61.753ms)\n\u2139 tests 3\n\u2139 suites 0\n\u2139 pass 3\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 186.993416\n",
+      "stderr": ""
+    },
+    {
+      "label": "strict clean-tree production and C5 composition",
+      "command": [
+        "node",
+        "/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp043b/node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--allowImportingTsExtensions",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "bundler",
+        "--lib",
+        "ES2022,DOM",
+        "supabase/tests/furgo_wp06a8b1_runtime.d.ts",
+        "supabase/functions/_shared/furgo-ai-engine.ts",
+        "supabase/functions/_shared/furgo-ai-execution-store.ts",
+        "supabase/functions/_shared/furgo-ai-handler.ts",
+        "supabase/functions/_shared/furgo-ai-image-accounting.ts",
+        "supabase/functions/_shared/furgo-ai-image-authority.ts",
+        "supabase/functions/_shared/furgo-ai-image-body.ts",
+        "supabase/functions/_shared/furgo-ai-image-cleanup.ts",
+        "supabase/functions/_shared/furgo-ai-image-input.ts",
+        "supabase/functions/_shared/furgo-ai-image-processing.ts",
+        "supabase/functions/_shared/furgo-ai-image-reconciliation.ts",
+        "supabase/functions/_shared/furgo-ai-image-storage.ts",
+        "supabase/functions/_shared/furgo-ai-image-tokens.ts",
+        "supabase/functions/_shared/furgo-ai-image-writer.ts",
+        "supabase/functions/_shared/furgo-ai-provider.ts",
+        "supabase/functions/_shared/furgo-ai-safety.ts",
+        "supabase/functions/_shared/furgo-ai-supabase-storage.ts",
+        "supabase/functions/furgo-ai-image/index.ts",
+        "supabase/functions/furgo-ai-image/wasm.ts",
+        "supabase/tests/furgo_wp06c5_execute.ts"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "deploymentBundleEvidenceReused": "WP06C3_BUNDLE_RESULTS.json (two byte-identical offline builds); no redundant Edge or CLI runtime suite rerun",
+  "databaseEvidenceReused": "WP06C5_CLEAN_INSTALL.json (181 filename-ordered compatible local migrations); hosted/CLI migration graph remains gated"
+}

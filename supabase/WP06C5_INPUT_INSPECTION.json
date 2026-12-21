@@ -1,0 +1,138 @@
+[
+  {
+    "file": "orientation6.jpg",
+    "height": 1200,
+    "properties": {
+      "{Exif}": {
+        "DateTimeOriginal": "2026:01:02 03:04:05"
+      },
+      "{GPS}": {
+        "Latitude": 1.0341666666666667,
+        "LatitudeRef": "N"
+      },
+      "{JFIF}": {
+        "DensityUnit": 0,
+        "JFIFVersion": [
+          1,
+          0,
+          1
+        ],
+        "XDensity": 72,
+        "YDensity": 72
+      },
+      "{TIFF}": {
+        "ImageDescription": "SYNTHETIC_PRIVATE_EXIF",
+        "Orientation": 6
+      },
+      "ColorModel": "RGB",
+      "Depth": 8,
+      "Orientation": 6,
+      "PixelHeight": 1200,
+      "PixelWidth": 1800,
+      "ProfileName": "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB": [
+      [
+        229,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        229
+      ],
+      [
+        240,
+        200,
+        30
+      ]
+    ],
+    "type": "public.jpeg",
+    "width": 1800
+  },
+  {
+    "file": "transparent.png",
+    "height": 400,
+    "properties": {
+      "{PNG}": {
+        "InterlaceType": 0
+      },
+      "ColorModel": "RGB",
+      "Depth": 8,
+      "HasAlpha": true,
+      "PixelHeight": 400,
+      "PixelWidth": 600
+    },
+    "quadrantRGB": [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        142,
+        227,
+        147
+      ],
+      [
+        30,
+        60,
+        230
+      ],
+      [
+        240,
+        200,
+        30
+      ]
+    ],
+    "type": "public.png",
+    "width": 600
+  },
+  {
+    "file": "png_metadata.png",
+    "height": 600,
+    "properties": {
+      "{Exif}": {
+        "UserComment": "SYNTHETIC_PRIVATE_COMMENT"
+      },
+      "{PNG}": {
+        "Comment": "SYNTHETIC_PRIVATE_COMMENT",
+        "InterlaceType": 0
+      },
+      "ColorModel": "RGB",
+      "Depth": 8,
+      "PixelHeight": 600,
+      "PixelWidth": 900
+    },
+    "quadrantRGB": [
+      [
+        230,
+        30,
+        30
+      ],
+      [
+        30,
+        200,
+        40
+      ],
+      [
+        30,
+        60,
+        230
+      ],
+      [
+        240,
+        200,
+        30
+      ]
+    ],
+    "type": "public.png",
+    "width": 900
+  }
+]

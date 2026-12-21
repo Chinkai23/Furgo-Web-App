@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "checks": [
+    "input boundaries and overflow",
+    "production denial, private ACLs, legacy bypass blocked, expired/missing ticket",
+    "stale generation/model configuration cannot reserve",
+    "capture requires dispatch claim; count records immutable",
+    "real concurrent wallet lock, one debit, one dispatch claim and one settlement",
+    "delete before claim: no generation, exact existing recovery release",
+    "consent before claim: no generation, exact existing recovery release",
+    "rollout before claim: no generation, exact existing recovery release",
+    "stop before claim: no generation, exact existing recovery release",
+    "consent/expired/pending denial before counter",
+    "clear/stop during generation: transmitted once, no buffered disclosure or resurrection",
+    "retirement denied; selection preserves immutable original request pet without retargeting",
+    "concurrent Continue: exactly one child"
+  ],
+  "financial": [
+    {
+      "label": "input_boundary_4000",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "request": "fc3944d2-8ac3-4bb9-b1f6-bed6a42a2d91",
+      "identity": "94c3bc0662b31863412da01f7ca8076e106cd54fc606177fc7305fca71d90748",
+      "inputCount": 4000,
+      "maxOutput": 400,
+      "opening": "1000.00000000",
+      "usage": {
+        "input": 3900,
+        "cached": 0,
+        "output": 100
+      },
+      "closing": "975.25000000",
+      "charged": "24.75000000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "10.68750000",
+      "reserved": "35.43750000",
+      "actual_myr": "0.00198000000000000000000000000000"
+    },
+    {
+      "label": "unsafe split partial replaced before delivery/persistence",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "opening": "1000.00000000",
+      "closing": "992.57500000",
+      "charged": "7.42500000",
+      "entries": 1,
+      "outcome": "limit",
+      "released": "10.29375000",
+      "reserved": "17.71875000",
+      "actual_myr": "0.00059400000000000000000000000000"
+    },
+    {
+      "label": "unsafe split partial replaced before delivery/persistence",
+      "service": "pet_assistant",
+      "mode": "think",
+      "opening": "1000.00000000",
+      "closing": "926.31250000",
+      "charged": "73.68750000",
+      "entries": 1,
+      "outcome": "limit",
+      "released": "221.62500000",
+      "reserved": "295.31250000",
+      "actual_myr": "0.00589500000000000000000000000000"
+    },
+    {
+      "label": "unsafe split partial replaced before delivery/persistence",
+      "service": "nutritionist",
+      "mode": "instant",
+      "opening": "1000.00000000",
+      "closing": "991.09000000",
+      "charged": "8.91000000",
+      "entries": 1,
+      "outcome": "limit",
+      "released": "12.35250000",
+      "reserved": "21.26250000",
+      "actual_myr": "0.00059400000000000000000000000000"
+    },
+    {
+      "label": "unsafe split partial replaced before delivery/persistence",
+      "service": "nutritionist",
+      "mode": "think",
+      "opening": "1000.00000000",
+      "closing": "911.57500000",
+      "charged": "88.42500000",
+      "entries": 1,
+      "outcome": "limit",
+      "released": "265.95000000",
+      "reserved": "354.37500000",
+      "actual_myr": "0.00589500000000000000000000000000"
+    }
+  ],
+  "concurrency": {
+    "winner": "6c473e2d-b721-4b04-beab-7cdb5b57b8a7",
+    "loser": "89d55c64-9a14-424a-b690-d2e0f9f2179c",
+    "ledger": {
+      "charged": "7.42500000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "10.29375000",
+      "reserved": "17.71875000",
+      "actual_myr": "0.00059400000000000000000000000000"
+    }
+  },
+  "externalOpenAICalls": 0
+}

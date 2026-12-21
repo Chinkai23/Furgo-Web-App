@@ -98,14 +98,15 @@ select pg_temp.err('42501',$q$select public.furgo_ai_override_fx(4,null)$q$);
 select pg_temp.err('42501',$q$select public.furgo_ai_configure_reward('pet_assistant',1,true,10,0)$q$);
 select pg_temp.err('42501','select * from furgo_ai.financial_ledger');
 reset role;
--- Test-only consent fixture, never part of a migration.
-create table furgo_ai.synthetic_consent(user_id uuid,service_id text,primary key(user_id,service_id));
-insert into furgo_ai.synthetic_consent values
- ('41000000-0000-4000-8000-000000000001','pet_assistant'),
- ('41000000-0000-4000-8000-000000000001','nutritionist');
-create or replace function furgo_ai.consent_allowed(p_user uuid,p_service text) returns boolean
-language sql stable set search_path = '' as $$
- select exists(select from furgo_ai.synthetic_consent where user_id=p_user and service_id=p_service) $$;
+-- Use the real published consent lifecycle; never replace authorization helpers.
+set local role authenticated;
+select pg_temp.actor('41000000-0000-4000-8000-000000000003');
+select public.furgo_ai_publish_consent('pet_assistant','b2r-financial','Synthetic consent',null);
+select public.furgo_ai_publish_consent('nutritionist','b2r-financial','Synthetic consent',null);
+select pg_temp.actor('41000000-0000-4000-8000-000000000001');
+select public.furgo_ai_set_consent('pet_assistant','b2r-financial',true,true);
+select public.furgo_ai_set_consent('nutritionist','b2r-financial',true,true);
+reset role;
 set local role authenticated;
 select pg_temp.actor('41000000-0000-4000-8000-000000000001');
 select pg_temp.err('22023',$q$select public.furgo_ai_exchange('pet_assistant',0.5,gen_random_uuid())$q$);
@@ -137,8 +138,9 @@ select pg_temp.err('40001',$q$select public.furgo_ai_override_fx(5,null)$q$);
 select pg_temp.expect(public.furgo_ai_activate_pricing('pet_assistant',2,1)=3,'activate pricing');
 reset role;
 set local role service_role;
-select set_config('test.request',(public.furgo_ai_begin_request('41000000-0000-4000-8000-000000000001',
- 'pet_assistant','46000000-0000-4000-8000-000000000001','instant',repeat('a',64))->>'id'),true);
+select pg_temp.expect(not has_function_privilege('service_role','public.furgo_ai_begin_request(uuid,text,uuid,text,text,uuid)','execute'),'obsolete request path stays revoked');
+select set_config('test.request',(public.furgo_ai_begin_context_request('41000000-0000-4000-8000-000000000001',
+ 'pet_assistant','43000000-0000-4000-8000-000000000001','46000000-0000-4000-8000-000000000001','instant',repeat('a',64))->>'id'),true);
 select pg_temp.expect((public.furgo_ai_calculate_cost(current_setting('test.request')::uuid,1000,400,100)->>'energy')::numeric=5.7,
  'cached cost');
 select pg_temp.expect((public.furgo_ai_calculate_cost(current_setting('test.request')::uuid,1000,400,100)->>'buffered_energy')::numeric=5.985,
@@ -162,15 +164,17 @@ select pg_temp.err('42501','delete from furgo_ai.financial_ledger');
 select pg_temp.err('42501','update furgo_ai.fx_rates set usd_myr=5');
 
 -- Consent withdrawal is enforced without changing existing balances.
-delete from furgo_ai.synthetic_consent where user_id='41000000-0000-4000-8000-000000000001'
- and service_id='pet_assistant';
 set local role authenticated;
 select pg_temp.actor('41000000-0000-4000-8000-000000000001');
+select public.furgo_ai_set_consent('pet_assistant','b2r-financial',false,false);
 select pg_temp.err('42501',$q$select public.furgo_ai_exchange('pet_assistant',1,gen_random_uuid())$q$);
 select pg_temp.err('42501',$q$select public.furgo_ai_claim('pet_assistant',gen_random_uuid())$q$);
 select pg_temp.expect(public.furgo_ai_wallet('pet_assistant')->>'display_floor'='300','withdrawal preserves balance');
 reset role;
-insert into furgo_ai.synthetic_consent values ('41000000-0000-4000-8000-000000000002','pet_assistant');
+set local role authenticated;
+select pg_temp.actor('41000000-0000-4000-8000-000000000002');
+select public.furgo_ai_set_consent('pet_assistant','b2r-financial',true,true);
+reset role;
 -- Test-only effective-today version exercises a disabled reward without waiting overnight.
 insert into furgo_ai.reward_versions(kind,version,effective_day,enabled,amount,reset_minute)
  values ('pet_assistant',3,furgo_ai.local_day(now()),false,100,0);
@@ -180,8 +184,15 @@ select pg_temp.err('42501',$q$select public.furgo_ai_claim('pet_assistant',gen_r
 reset role;
 set local role service_role;
 select public.furgo_ai_record_fx(4.123456789012,now()-interval '3 days',null);
-select set_config('test.stale_request',(public.furgo_ai_begin_request('41000000-0000-4000-8000-000000000001',
- 'pet_assistant','46000000-0000-4000-8000-000000000002','instant',repeat('b',64))->>'id'),true);
+select pg_temp.err('42501',$q$select public.furgo_ai_begin_context_request('41000000-0000-4000-8000-000000000001','pet_assistant','43000000-0000-4000-8000-000000000001',gen_random_uuid(),'instant',repeat('b',64))$q$);
+reset role;
+set local role authenticated;
+select pg_temp.actor('41000000-0000-4000-8000-000000000001');
+select public.furgo_ai_set_consent('pet_assistant','b2r-financial',true,true);
+reset role;
+set local role service_role;
+select set_config('test.stale_request',(public.furgo_ai_begin_context_request('41000000-0000-4000-8000-000000000001',
+ 'pet_assistant','43000000-0000-4000-8000-000000000001','46000000-0000-4000-8000-000000000002','instant',repeat('b',64))->>'id'),true);
 select pg_temp.expect((public.furgo_ai_calculate_cost(current_setting('test.stale_request')::uuid,1000,400,100)->>'energy')::numeric
  =round(0.000114::numeric*4.123456789012*10000*1.25,8),'stale FX and eight decimal rounding');
 reset role;
@@ -201,8 +212,8 @@ reset role;
 set local role service_role;
 select pg_temp.expect((public.furgo_ai_calculate_cost(current_setting('test.request')::uuid,1000,400,100)->>'energy')::numeric=5.7,
  'old pricing and FX remain locked');
-select set_config('test.new_request',(public.furgo_ai_begin_request('41000000-0000-4000-8000-000000000001',
- 'pet_assistant','46000000-0000-4000-8000-000000000003','instant',repeat('c',64))->>'id'),true);
+select set_config('test.new_request',(public.furgo_ai_begin_context_request('41000000-0000-4000-8000-000000000001',
+ 'pet_assistant','43000000-0000-4000-8000-000000000001','46000000-0000-4000-8000-000000000003','instant',repeat('c',64))->>'id'),true);
 select pg_temp.expect((public.furgo_ai_calculate_cost(current_setting('test.new_request')::uuid,1000,400,100)->>'energy')::numeric
  =round(0.000228::numeric*4.123456789012*10000*1.25,8),'new pricing and FX snapshot');
 reset role;

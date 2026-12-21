@@ -1,0 +1,30 @@
+✔ Content-Length rejected before body admission: -1 (31.496625ms)
+✔ Content-Length rejected before body admission: 1.5 (0.098917ms)
+✔ Content-Length rejected before body admission: NaN (0.048625ms)
+✔ Content-Length rejected before body admission: Infinity (0.039333ms)
+✔ Content-Length rejected before body admission:  (0.052417ms)
+✔ Content-Length rejected before body admission: 10485761 (0.044084ms)
+✔ Content-Length rejected before body admission: 9007199254740992 (0.041916ms)
+✔ approved raw-body boundary remains accepted 10485759 (9.950375ms)
+✔ approved raw-body boundary remains accepted 10485760 (14.7825ms)
+✔ actual bytes bound absent or misleading declared length (7.616917ms)
+✔ consumed chunks are copied before producer reuse; rejected stream cancelled (4.418ms)
+✔ one upload owns body/WASM/transfer admission and releases on failure (0.14ms)
+✔ valid decimal lengths with leading zeros still require actual equality (0.265ms)
+✔ validates size, type, dimensions and attachment count (3.15625ms)
+✔ rejects truncated and animated PNG (0.221375ms)
+✔ orients, strips and encodes under resource limits (0.509625ms)
+✔ sanitizes decoder exceptions (0.098708ms)
+✔ transparent pixels are composited onto white before resize and JPEG encode (0.130875ms)
+✔ first JPEG EOI ends the complete upload; stuffing and restart markers remain valid (0.714875ms)
+✔ production WASM loader: missing, immutable worker initialization (59.374708ms)
+✔ production WASM loader: invalid, immutable worker initialization (8.669625ms)
+✔ production WASM loader: valid, immutable worker initialization (72.165584ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.257875

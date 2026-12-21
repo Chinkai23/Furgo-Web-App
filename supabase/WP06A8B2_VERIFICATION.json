@@ -1,0 +1,385 @@
+{
+  "scope": "WP06A.8B.2 research only; no production application or migration changes",
+  "branch": "codex/furgo-ai-integration",
+  "head": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "decision": "Closure is available only for specific incomplete-session states; no general hosted writer drain established",
+  "original_preservation": {
+    "byte_identical": true,
+    "matches_accepted_B1_hash": true,
+    "sha256": "54a33f4814670eeecadebb55e0e44b4651552060bd8e68064036669ebdacc3c1",
+    "uncertain_attempts": 3,
+    "objects": 2,
+    "reserved_bytes": 1048620
+  },
+  "B1_preservation": {
+    "all_recorded_file_hashes_match": true,
+    "all_177_migration_hashes_match": true,
+    "accepted_environment": {
+      "guards": 4,
+      "cleanup": [
+        {
+          "queued_at": "2026-12-17T10:13:26.827692+00:00",
+          "claim_token": "ad2eba05-e9d2-4467-aab3-218adbbbc3e6",
+          "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg",
+          "confirmed_at": "2026-12-17T10:13:56.625231+00:00",
+          "attachment_id": "1a1aab7f-7d40-476e-8046-6947b4fb283f",
+          "reserved_bytes": 22,
+          "claim_generation": 1
+        },
+        {
+          "queued_at": "2026-12-17T10:14:23.449593+00:00",
+          "claim_token": "60116c56-4fd3-424f-8c6c-90e16638a0a0",
+          "object_path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg",
+          "confirmed_at": "2026-12-17T10:14:30.140367+00:00",
+          "attachment_id": "2fcf0d45-30a0-4263-a178-93c4cab44377",
+          "reserved_bytes": 22,
+          "claim_generation": 1
+        },
+        {
+          "queued_at": "2026-12-17T10:13:26.827864+00:00",
+          "claim_token": "a31af244-6422-41fd-8bd8-af26cb255d88",
+          "object_path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg",
+          "confirmed_at": "2026-12-17T10:14:09.781224+00:00",
+          "attachment_id": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb",
+          "reserved_bytes": 22,
+          "claim_generation": 2
+        }
+      ],
+      "objects": 0,
+      "writers": 3,
+      "attempts": [
+        {
+          "state": "settled",
+          "created_at": "2026-12-17T08:05:34.120098+00:00",
+          "settled_at": "2026-12-17T10:11:07.02464+00:00",
+          "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg",
+          "attachment_id": "1a1aab7f-7d40-476e-8046-6947b4fb283f",
+          "outcome_generation": 1,
+          "provenance_version": 1
+        },
+        {
+          "state": "settled",
+          "created_at": "2026-12-17T10:13:09.615842+00:00",
+          "settled_at": "2026-12-17T10:13:13.55201+00:00",
+          "object_path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg",
+          "attachment_id": "2fcf0d45-30a0-4263-a178-93c4cab44377",
+          "outcome_generation": 1,
+          "provenance_version": 1
+        },
+        {
+          "state": "settled",
+          "created_at": "2026-12-17T10:13:16.988184+00:00",
+          "settled_at": "2026-12-17T10:13:40.335971+00:00",
+          "object_path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg",
+          "attachment_id": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb",
+          "outcome_generation": 2,
+          "provenance_version": 1
+        }
+      ],
+      "capacity": {
+        "singleton": true,
+        "limit_bytes": 0,
+        "reserved_bytes": 0
+      },
+      "receipts": 3,
+      "rollouts": {
+        "nutritionist": "disabled",
+        "pet_assistant": "disabled"
+      },
+      "dispatches": 3
+    }
+  },
+  "pinned_sources": {
+    "node": "v26.13.1",
+    "backend": "file",
+    "lockType": "postgres",
+    "tusServer": "2.4.7",
+    "sources": [
+      {
+        "path": "src/storage/uploader.ts",
+        "sha256": "c90890887b02ff9b0621e9bc17de364a9bcf13e918b2644dd664f6f3e83fe1b1",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/http/routes/object/createObject.ts",
+        "sha256": "f3176f6fde578b65a6ce3171e38ae95e7636a2d08f3220bb82c845b571c7c395",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/http/plugins/signals.ts",
+        "sha256": "5dc2b0263ff0dc98e7a6d75e820b0ecf4e35ffd56f6c8feffd9945fe2e994dd3",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/storage/backend/file.ts",
+        "sha256": "e6f8338ced4ff9469b901c5ac112c90935ae80310fcf207a23d4131b649d465f",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/storage/database/pg.ts",
+        "sha256": "f5956aa791844b2b67d6b98a76f879826f97682d307c26419041a30dd5fb1843",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/storage/protocols/tus/postgres-locker.ts",
+        "sha256": "53d8f70e33a18d9153688d53c745f70fa3b7b96410e00e349aaab3791c4f76d4",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/storage/protocols/tus/file-store.ts",
+        "sha256": "d9dee357d7594fa165fc549f05f3c2f95a4a69769f7dec602dcab4fa056236ad",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/http/routes/tus/index.ts",
+        "sha256": "44eccbae466481e7d7bfbb2fc0b3bb1358adc508385a62d04bce598e04e4615f",
+        "matchesVerifiedA8A": true
+      },
+      {
+        "path": "src/http/routes/tus/lifecycle.ts",
+        "sha256": "a98d8f674e8363beec5ffa9fb4f21bf2f88ec3224d3b73c183b4846f39fa9fc7",
+        "matchesVerifiedA8A": true
+      }
+    ],
+    "additional": [
+      {
+        "path": "/app/node_modules/@tus/server/dist/handlers/BaseHandler.js",
+        "sha256": "0eac81044c5d92d1d74ae3c22a26299c9ed20d7cf051f4fb7b875d427f19d3f6"
+      },
+      {
+        "path": "/app/dist/storage/backend/s3/adapter.js",
+        "sha256": "2624671ba78cb3a868ac070e5b96268d29be0514e7d126560616a93ace70ed36"
+      }
+    ]
+  },
+  "native_edge_runtime": {
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "digest": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "deno_compatible": "2.1.4",
+    "production_writer_bundle_hash_matches": true
+  },
+  "tus_experiments": {
+    "incomplete_termination": "204; repeat DELETE/HEAD/PATCH 404",
+    "active_partial_patch_delete": "actual backend 5 bytes; DELETE 204; PATCH 204; later requests 404",
+    "same_session_finalizing_delete": "DELETE 400 while finalizing; later 409; PATCH 204; object 200",
+    "two_sessions_same_key": "A DELETE 204 then B object created after completion lock release; not A resurrection",
+    "lost_final_patch_response": "client disconnected, DELETE 400, object appeared, reservation retained",
+    "deterministic_finalization_barriers": 3
+  },
+  "actual_storage_post_counts": {
+    "success": {
+      "storage_post_count": 1,
+      "requests": [
+        {
+          "reqId": "req-16",
+          "time": 1797505154520,
+          "method": "POST",
+          "path": "/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/dc0ebe04-31bb-47c5-86da-6aa2ecbeb888.jpg",
+          "status": 200,
+          "operation": "storage.object.upload",
+          "responseTime": 69.69904199999291
+        }
+      ]
+    },
+    "drop": {
+      "storage_post_count": 1,
+      "requests": [
+        {
+          "reqId": "req-19",
+          "time": 1797505171049,
+          "method": "POST",
+          "path": "/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/b55d54ec-4499-4853-aaea-edfe01b5e58c.jpg",
+          "status": 200,
+          "operation": "storage.object.upload",
+          "responseTime": 29.75820899999235
+        }
+      ]
+    },
+    "redirect": {
+      "storage_post_count": 0,
+      "requests": []
+    },
+    "failure": {
+      "storage_post_count": 0,
+      "requests": []
+    },
+    "reset": {
+      "storage_post_count": 0,
+      "requests": []
+    }
+  },
+  "quarantine": {
+    "guards": 4,
+    "cleanup": [
+      {
+        "queued_at": "2026-12-17T10:59:44.718909+00:00",
+        "claim_token": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/03ae38cd-4f5d-4b1a-b1a7-c1005ecabcd9.jpg",
+        "confirmed_at": null,
+        "attachment_id": "03ae38cd-4f5d-4b1a-b1a7-c1005ecabcd9",
+        "reserved_bytes": 22,
+        "claim_generation": null
+      },
+      {
+        "queued_at": "2026-12-17T11:00:05.126484+00:00",
+        "claim_token": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/10086625-e8cd-4bbf-b8be-a6937bb8e9e1.jpg",
+        "confirmed_at": null,
+        "attachment_id": "10086625-e8cd-4bbf-b8be-a6937bb8e9e1",
+        "reserved_bytes": 22,
+        "claim_generation": null
+      },
+      {
+        "queued_at": "2026-12-17T10:59:55.014536+00:00",
+        "claim_token": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/1aff1885-a6f7-4561-ba99-da63d349f739.jpg",
+        "confirmed_at": null,
+        "attachment_id": "1aff1885-a6f7-4561-ba99-da63d349f739",
+        "reserved_bytes": 22,
+        "claim_generation": null
+      },
+      {
+        "queued_at": "2026-12-17T10:56:16.853223+00:00",
+        "claim_token": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/62833e0d-683f-4f3d-830b-6b1fb8ca410c.jpg",
+        "confirmed_at": null,
+        "attachment_id": "62833e0d-683f-4f3d-830b-6b1fb8ca410c",
+        "reserved_bytes": 22,
+        "claim_generation": null
+      },
+      {
+        "queued_at": "2026-12-17T10:59:34.651526+00:00",
+        "claim_token": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/b55d54ec-4499-4853-aaea-edfe01b5e58c.jpg",
+        "confirmed_at": null,
+        "attachment_id": "b55d54ec-4499-4853-aaea-edfe01b5e58c",
+        "reserved_bytes": 22,
+        "claim_generation": null
+      },
+      {
+        "queued_at": "2026-12-17T10:59:17.882111+00:00",
+        "claim_token": "5fafb583-09ab-4798-9087-c41b29bacd92",
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/dc0ebe04-31bb-47c5-86da-6aa2ecbeb888.jpg",
+        "confirmed_at": "2026-12-17T10:59:24.482069+00:00",
+        "attachment_id": "dc0ebe04-31bb-47c5-86da-6aa2ecbeb888",
+        "reserved_bytes": 22,
+        "claim_generation": 1
+      }
+    ],
+    "objects": 2,
+    "writers": 6,
+    "attempts": [
+      {
+        "state": "uncertain",
+        "created_at": "2026-12-17T10:59:40.933831+00:00",
+        "settled_at": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/03ae38cd-4f5d-4b1a-b1a7-c1005ecabcd9.jpg",
+        "attachment_id": "03ae38cd-4f5d-4b1a-b1a7-c1005ecabcd9",
+        "outcome_generation": 2,
+        "provenance_version": 1
+      },
+      {
+        "state": "uncertain",
+        "created_at": "2026-12-17T11:00:01.292814+00:00",
+        "settled_at": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/10086625-e8cd-4bbf-b8be-a6937bb8e9e1.jpg",
+        "attachment_id": "10086625-e8cd-4bbf-b8be-a6937bb8e9e1",
+        "outcome_generation": 2,
+        "provenance_version": 1
+      },
+      {
+        "state": "uncertain",
+        "created_at": "2026-12-17T10:59:51.049153+00:00",
+        "settled_at": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/1aff1885-a6f7-4561-ba99-da63d349f739.jpg",
+        "attachment_id": "1aff1885-a6f7-4561-ba99-da63d349f739",
+        "outcome_generation": 2,
+        "provenance_version": 1
+      },
+      {
+        "state": "uncertain",
+        "created_at": "2026-12-17T10:56:02.044095+00:00",
+        "settled_at": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/62833e0d-683f-4f3d-830b-6b1fb8ca410c.jpg",
+        "attachment_id": "62833e0d-683f-4f3d-830b-6b1fb8ca410c",
+        "outcome_generation": 1,
+        "provenance_version": 1
+      },
+      {
+        "state": "uncertain",
+        "created_at": "2026-12-17T10:59:30.757005+00:00",
+        "settled_at": null,
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/b55d54ec-4499-4853-aaea-edfe01b5e58c.jpg",
+        "attachment_id": "b55d54ec-4499-4853-aaea-edfe01b5e58c",
+        "outcome_generation": 2,
+        "provenance_version": 1
+      },
+      {
+        "state": "settled",
+        "created_at": "2026-12-17T10:59:14.155569+00:00",
+        "settled_at": "2026-12-17T10:59:14.544608+00:00",
+        "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/dc0ebe04-31bb-47c5-86da-6aa2ecbeb888.jpg",
+        "attachment_id": "dc0ebe04-31bb-47c5-86da-6aa2ecbeb888",
+        "outcome_generation": 1,
+        "provenance_version": 1
+      }
+    ],
+    "capacity": {
+      "singleton": true,
+      "limit_bytes": 0,
+      "reserved_bytes": 110
+    },
+    "receipts": 1,
+    "rollouts": {
+      "nutritionist": "disabled",
+      "pet_assistant": "disabled"
+    },
+    "dispatches": 6
+  },
+  "new_files": [
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_qa.py",
+      "sha256": "6b05410eb85b72ba4b06b81eaf1da75b3920955d85f2a8d87e2505625d1d752c"
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_transport.mjs",
+      "sha256": "ef7f44358a0ce0fc254182b0e40e6f854bc0a425fca91fa848195117a91a82df"
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_transport_proxy.cjs",
+      "sha256": "909dffb24bf468cbaa40ff133fa7ebbc89afd2bec16e5e11ee75ae8dd2834d4e"
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_tus.cjs",
+      "sha256": "ac9ee65b254e764603881e777de0e92ed264a6838956ad59f7edf2483a73ae24"
+    },
+    {
+      "path": "supabase/tests/furgo_wp06a8b2_tus_runner.mjs",
+      "sha256": "6d15004519bb768ab6d5f970992e3f3676d947df9cb5d3377302b2d03ebbfd91"
+    },
+    {
+      "path": "supabase/tests/wp06a8b2-edge/index.ts",
+      "sha256": "d0ba5abb5c7e452bc5b1fb84d34af5f5367f0225562b1a501571b2713b85cace"
+    },
+    {
+      "path": "supabase/WP06A8B2_STORAGE_CLOSURE.md",
+      "sha256": "55d143b2346d53569ed961897a800edad37ea4381ffe0e2583e6cc3c06fa9630"
+    },
+    {
+      "path": "supabase/WP06A8B2_EVIDENCE.txt",
+      "sha256": "d77891dde178df7a3197bd0ce36543906b3b0260e8103d370550f5d719c85f2e"
+    },
+    {
+      "path": "supabase/WP06A8B2_TUS_JOURNAL.jsonl",
+      "sha256": "1025b2c15c1a2246e5b192a2759dec9de0e5858def2112ac47f13de7eaf01d46"
+    },
+    {
+      "path": "supabase/WP06A8B2_TRANSPORT_JOURNAL.jsonl",
+      "sha256": "787f137fe6262abc1a6ac84edab901fed2c06c74771ca043b7ca66982f7c23e0"
+    },
+    {
+      "path": "supabase/WP06A8B2_STORAGE_ACCESS.json",
+      "sha256": "4617bc62bc7e2e10bbd1ec1135ad20474c13ca0eafc9ac22ae363728b38af880"
+    }
+  ]
+}

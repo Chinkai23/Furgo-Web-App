@@ -1,0 +1,344 @@
+[
+  {
+    "id": "upload-pa_instant-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "3b05839dac53d1ba1508b5387f9b2e00f329a390d3a8f35403b9d6a109e85644",
+    "before": "a16235133110a47e6e0d48d26389484eb15a2a74a75ec21b7a0a1e1a142062c8",
+    "after": "307dec17589893f216b18a3363a1fb8c3653c0d83c61884962d6c3e9c94fb22c",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-pa_think-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "503c795fa4bccd5d131f9793ab1794e4cc6411c14fdb2295d31f071eafdc95da",
+    "before": "00550cb281cd6041985af18968ede951f6642a21d457fdf6e17c5cfea2ce777f",
+    "after": "e24ee6079f2864467f71661b85fc7d9577da9c49a98480aa2f76f195cb7d3564",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-pa_think-1",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "f1d3642a7d6b38c9a28719649f019f38b7b2298427a49ef9a03b4ba229a0ae39",
+    "before": "e24ee6079f2864467f71661b85fc7d9577da9c49a98480aa2f76f195cb7d3564",
+    "after": "56a5f37ef6b98ba144ed894e683c80a213b180609ca9757b2ba90619846c9c08",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-pa_think-2",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "d90ab8d34fc9ac03c917c2b9ac9924f63e761f0ce9281298963efd1ca26bf0b0",
+    "before": "56a5f37ef6b98ba144ed894e683c80a213b180609ca9757b2ba90619846c9c08",
+    "after": "4388682a70479a64bdd493d458e3b7c3a278d019a4fd0352a0ffe1c4425155cd",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-nutrition_instant-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "e8cea1fefbc8d8e52bfbd10517f9bac6ee3af64fe35bd2fc6f6b693654082120",
+    "before": "f3e76c3b905a4ae8b51914cec9f964af359350966b7c28b4cd1987440fb32ed1",
+    "after": "59a9b0777352027c5d5795d38bc6c9c388f7e00f2f7c99badccd2d3e2709ed51",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-nutrition_instant-1",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "e759cda636fcf06604871ebf70a9d7795be044489f85e48aefe5af974cce51db",
+    "before": "59a9b0777352027c5d5795d38bc6c9c388f7e00f2f7c99badccd2d3e2709ed51",
+    "after": "d9efe1da6c49e5037faad29be5c41e86a31cfe83a6481da91f1195bf53b2b806",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-nutrition_instant-2",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "1d7d9396024f7479543927cd12a3c6232179d421ff67e017b08d6bdac3e36725",
+    "before": "d9efe1da6c49e5037faad29be5c41e86a31cfe83a6481da91f1195bf53b2b806",
+    "after": "ba04e9828297960a93789876e07997e87454452c7e6a0c7376dcc3148c828041",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-nutrition_think-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "07272e79c2fb8fc867732824c13ab76dbb5f43000b09a509c2bdc86d0bb7f5a2",
+    "before": "08e755f1e1319452844bf4663ef6fb4ae463526722116650c862127d449b6c4d",
+    "after": "ad64f7b316cec9d953e31892dcb0a05259dc8ab4b81e671b2dc6173f0fd0b758",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-insufficient-0",
+    "actor": "poor",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "257b05d7142b43f7d5457deb0e6b6046209f3e77f3b76d4748ba7a822e48e0de",
+    "before": "969e4cc6c6632d08a8cd3dcd72d95271cce5fc8f8f4c5a5b0ee6b23d2e80dfde",
+    "after": "6e7095aaa56668c72bdb2f40911d36ffd98dae76d77aa706591ddb5e03784ed6",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-continuation-0",
+    "actor": "poor",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "54b2f289b41607d7b509a244ad6445b23e2663b5e6a2e22745e67e662e1cffef",
+    "before": "b1649e8d0665baded108502fba3c9f58dcf08ed3b195c8b59adcb5f1a0fc3e59",
+    "after": "ea9d7b39f34c77b52426d7b1f7897fc464ad0d09b1125ec46b8fd65e1e4caa62",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-concurrent_duplicate-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "7eb74a8bbec12fe8e5821a69f40902033ce6d53739f7c270123bdbdca8551c66",
+    "before": "2b6e3cfd7d3f1d6684e8d8f402b5af2eb8988ad9bbaf8bad8436d6578f5fb6db",
+    "after": "1ddc3a63ade1b4c93c9d4cf2cf208bc97064ce6d4d81b264717eca07f29c80fd",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-failed-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "aefa23501510c74f6cb48abf290ed4b42ba0bbe9f3a9bae1b692025caa10acee",
+    "before": "d3455081bb4d7fefbf6bafdf18bb3db7953978fb6e8423f3335be0f1ecddde67",
+    "after": "a6b3aecf3abe094da2cb6d538ab23aff04fbe8167a7356d89d4d869e3102f0b8",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-unknown_usage-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "af4f814562950a7c5b064c6d82d806397b063093d84a0d6bf7d5c1715407f2f0",
+    "before": "2a80db8c3058fa2190b9e6ca668603c2ab56efd2708ed235c6dc5898d806020c",
+    "after": "c5c1f4bdd442528dad366d691f381e7fcf37338cfe71347ec77bd48ede7d9209",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-interrupted-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "ff60d216fbcd56610a88e856e98d902bc94d8d7d858c9e2b2e845d8ffce1d4b6",
+    "before": "cc27b531b401db7b637e3e7c80905705abdf13b1679ce4e332ad3497335126f9",
+    "after": "9ff51a536e36e1e6644f4bd51173849ac93aec02f4a708a2e4dff7be7f2b9b8d",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-delete_before_claim-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "96ebd6fd5cfeeaec48274a094179e261cebe09ca199f35883f31859871de1c39",
+    "before": "27f123a422ca75cbb9045cb58bb199f095e59fc5e18d23512689738d9dac77ca",
+    "after": "64cf9911d19082d971df0d4cb350bc0e5d8346a45a5cab1e9bdfec5bdba01fdb",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-withdraw_before_claim-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "61d1b453ca908183c03d323b9399fe6364b6fd2cd79a87ed465bc4be1807f108",
+    "before": "af0b659458c7db11f096784ce7b2c6a155de816b6ba1c47295688b69d46a023d",
+    "after": "90266e2ddb670253af492504cef30ed020719712b075c9bc0554b0debafa806d",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-overage-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "f8c8649411d68e45e454c2055c4dc6d8d3634dcc27e85e1b6a4e753df0aa3f79",
+    "before": "d0b3ad21ae1e35d16158fed3687ad046de7836936d7d38c352f056b84072b568",
+    "after": "f2fd584c60b96a7766a10525b8ea70615beb4f3d82e18e3b8588b5f8e3f5cd5d",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-partial-0",
+    "actor": "other",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "686049ac6710751108bbd92c1b3336d95f511e1049127a76ca3d7e23f7a16901",
+    "before": "9e47a285663935015569a9b31b61e3d7ae9b061ba02f65f9fe577558f5ed8207",
+    "after": "10a8bf99cf2cdc651d5e8b5943d743a346f12ab4db577bbaee534e5f233c5bfc",
+    "unchanged": false,
+    "passed": true
+  },
+  {
+    "id": "upload-pet_isolation-0",
+    "actor": "owner",
+    "operation": "upload",
+    "scope": "own",
+    "expected": 200,
+    "status": 200,
+    "code": null,
+    "responseKeys": [
+      "id"
+    ],
+    "responseBytes": 45,
+    "responseSha256": "bac6b2bfb56745adb911233b332696416d6e10cbeb4e21467394aad67c941619",
+    "before": "02388451693485db64064bd42fe24be13dd1c25fc7229bed6f2aa4a98f58d37e",
+    "after": "97e7d898d986c90de8e7401d8d65b7f6b3f29b92815d822bec1a5030355774bb",
+    "unchanged": false,
+    "passed": true
+  }
+]

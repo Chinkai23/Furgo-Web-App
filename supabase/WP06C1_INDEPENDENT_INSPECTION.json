@@ -1,0 +1,2318 @@
+{
+  "inputs": [
+    {
+      "file": "gps_exif_xmp.jpg",
+      "height": 600,
+      "properties": {
+        "{Exif}": {
+          "DateTimeOriginal": "2026:01:02 03:04:05"
+        },
+        "{GPS}": {
+          "Latitude": 1.0341666666666667,
+          "LatitudeRef": "N"
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "{TIFF}": {
+          "ImageDescription": "SYNTHETIC_PRIVATE_EXIF",
+          "Orientation": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "Orientation": 1,
+        "PixelHeight": 600,
+        "PixelWidth": 800,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 800
+    },
+    {
+      "file": "landscape.jpg",
+      "height": 1024,
+      "properties": {
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 2048,
+          "PixelYDimension": 1024
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1024,
+        "PixelWidth": 2048,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 2048
+    },
+    {
+      "file": "orientation6.jpg",
+      "height": 1200,
+      "properties": {
+        "{Exif}": {
+          "DateTimeOriginal": "2026:01:02 03:04:05"
+        },
+        "{GPS}": {
+          "Latitude": 1.0341666666666667,
+          "LatitudeRef": "N"
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "{TIFF}": {
+          "ImageDescription": "SYNTHETIC_PRIVATE_EXIF",
+          "Orientation": 6
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "Orientation": 6,
+        "PixelHeight": 1200,
+        "PixelWidth": 1800,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1800
+    },
+    {
+      "file": "orientation8.jpg",
+      "height": 1200,
+      "properties": {
+        "{Exif}": {
+          "DateTimeOriginal": "2026:01:02 03:04:05"
+        },
+        "{GPS}": {
+          "Latitude": 1.0341666666666667,
+          "LatitudeRef": "N"
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "{TIFF}": {
+          "ImageDescription": "SYNTHETIC_PRIVATE_EXIF",
+          "Orientation": 8
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "Orientation": 8,
+        "PixelHeight": 1200,
+        "PixelWidth": 1800,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1800
+    },
+    {
+      "file": "portrait.jpg",
+      "height": 2048,
+      "properties": {
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 1024,
+          "PixelYDimension": 2048
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 2048,
+        "PixelWidth": 1024,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1024
+    },
+    {
+      "file": "small.jpg",
+      "height": 200,
+      "properties": {
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 320,
+          "PixelYDimension": 200
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 200,
+        "PixelWidth": 320,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 320
+    },
+    {
+      "file": "large.png",
+      "height": 2000,
+      "properties": {
+        "{PNG}": {
+          "InterlaceType": 0
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 2000,
+        "PixelWidth": 3000
+      },
+      "quadrantRGB": [
+        [
+          230,
+          30,
+          30
+        ],
+        [
+          30,
+          200,
+          40
+        ],
+        [
+          30,
+          60,
+          230
+        ],
+        [
+          240,
+          200,
+          30
+        ]
+      ],
+      "type": "public.png",
+      "width": 3000
+    },
+    {
+      "file": "png_metadata.png",
+      "height": 600,
+      "properties": {
+        "{Exif}": {
+          "UserComment": "SYNTHETIC_PRIVATE_COMMENT"
+        },
+        "{PNG}": {
+          "Comment": "SYNTHETIC_PRIVATE_COMMENT",
+          "InterlaceType": 0
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 600,
+        "PixelWidth": 900
+      },
+      "quadrantRGB": [
+        [
+          230,
+          30,
+          30
+        ],
+        [
+          30,
+          200,
+          40
+        ],
+        [
+          30,
+          60,
+          230
+        ],
+        [
+          240,
+          200,
+          30
+        ]
+      ],
+      "type": "public.png",
+      "width": 900
+    },
+    {
+      "file": "square.png",
+      "height": 1600,
+      "properties": {
+        "{PNG}": {
+          "InterlaceType": 0
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1600,
+        "PixelWidth": 1600
+      },
+      "quadrantRGB": [
+        [
+          230,
+          30,
+          30
+        ],
+        [
+          30,
+          200,
+          40
+        ],
+        [
+          30,
+          60,
+          230
+        ],
+        [
+          240,
+          200,
+          30
+        ]
+      ],
+      "type": "public.png",
+      "width": 1600
+    },
+    {
+      "file": "transparent.png",
+      "height": 400,
+      "properties": {
+        "{PNG}": {
+          "InterlaceType": 0
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 400,
+        "PixelWidth": 600
+      },
+      "quadrantRGB": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          142,
+          227,
+          147
+        ],
+        [
+          30,
+          60,
+          230
+        ],
+        [
+          240,
+          200,
+          30
+        ]
+      ],
+      "type": "public.png",
+      "width": 600
+    }
+  ],
+  "nodeOutputs": [
+    {
+      "file": "gps_exif_xmp.jpg",
+      "height": 600,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 600,
+        "PixelWidth": 800,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 800
+    },
+    {
+      "file": "landscape.jpg",
+      "height": 640,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 640,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "large.jpg",
+      "height": 853,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 853,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "orientation6.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 853,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          241,
+          200,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 853
+    },
+    {
+      "file": "orientation8.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 853,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          241,
+          200,
+          30
+        ],
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          29,
+          60,
+          230
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 853
+    },
+    {
+      "file": "png_metadata.jpg",
+      "height": 600,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 600,
+        "PixelWidth": 900,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 900
+    },
+    {
+      "file": "portrait.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 640,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 640
+    },
+    {
+      "file": "small.jpg",
+      "height": 200,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 200,
+        "PixelWidth": 320,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 320
+    },
+    {
+      "file": "square.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "transparent.jpg",
+      "height": 400,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 400,
+        "PixelWidth": 600,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          142,
+          227,
+          146
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 600
+    }
+  ],
+  "edgeOutputs": [
+    {
+      "file": "gps_exif_xmp.jpg",
+      "height": 600,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 600,
+        "PixelWidth": 800,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 800
+    },
+    {
+      "file": "landscape.jpg",
+      "height": 640,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 640,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "large.jpg",
+      "height": 853,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 853,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          30,
+          29
+        ],
+        [
+          30,
+          200,
+          40
+        ],
+        [
+          29,
+          59,
+          229
+        ],
+        [
+          240,
+          200,
+          29
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "orientation6.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 853,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          29,
+          59,
+          229
+        ],
+        [
+          230,
+          30,
+          29
+        ],
+        [
+          240,
+          200,
+          29
+        ],
+        [
+          30,
+          200,
+          40
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 853
+    },
+    {
+      "file": "orientation8.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 853,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          30,
+          200,
+          40
+        ],
+        [
+          240,
+          200,
+          29
+        ],
+        [
+          230,
+          30,
+          29
+        ],
+        [
+          29,
+          59,
+          229
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 853
+    },
+    {
+      "file": "png_metadata.jpg",
+      "height": 600,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 600,
+        "PixelWidth": 900,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 900
+    },
+    {
+      "file": "portrait.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 640,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 640
+    },
+    {
+      "file": "small.jpg",
+      "height": 200,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 200,
+        "PixelWidth": 320,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 320
+    },
+    {
+      "file": "square.jpg",
+      "height": 1280,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 1280,
+        "PixelWidth": 1280,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          229,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          229
+        ],
+        [
+          240,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 1280
+    },
+    {
+      "file": "transparent.jpg",
+      "height": 400,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 400,
+        "PixelWidth": 600,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          142,
+          227,
+          146
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 600
+    }
+  ],
+  "assertions": {
+    "passed": true,
+    "fixtureCount": 10,
+    "actualProcessingCases": 20,
+    "nodeEdgeEncodedBytesIdentical": true,
+    "independentInspector": "macOS ImageIO/CoreGraphics native decoder plus Python JPEG-marker parser; no Magick inspection used",
+    "results": [
+      {
+        "runtime": "node",
+        "fixture": "landscape",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 6960,
+        "sha256": "8dd2e7ba3f7809cc1f734fef4c3010bb582631e9183699f73974b548dbf25736",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "portrait",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 7464,
+        "sha256": "e91f16832f96495f0522910a03f290fa3d84c42f0c484691c582c904078ed8f3",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "square",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 11245,
+        "sha256": "63e96710ddcc5edaba013a8e91327619ef21b7cd805cf74e098913ddd4f3a959",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "small",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 1390,
+        "sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "large",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10056,
+        "sha256": "40abace06a9419f1eee13e3358148ae5cde744e6f707af4fbf4a65f67eb44400",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "orientation6",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10301,
+        "sha256": "33eadd833afdf7413ccd734fdb59b1175d80777b389bce7126e33ce5c0e5cf93",
+        "nativeQuadrantRGB": [
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            241,
+            200,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "orientation8",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10325,
+        "sha256": "83397a38e10b9c584545e0f6f75aea4359788d830a5ff0f32283964e5bf669c6",
+        "nativeQuadrantRGB": [
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            241,
+            200,
+            30
+          ],
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            29,
+            60,
+            230
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "gps_exif_xmp",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 4964,
+        "sha256": "f53ae1bcd42896c9a98c997131f1ce828c14178cf2c41c71be80a7c3c7675c88",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "transparent",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 3009,
+        "sha256": "206e66c55769b0638d81758e774dceb690f79e505c96f121c56abfdb8f619b54",
+        "nativeQuadrantRGB": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            142,
+            227,
+            146
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "node",
+        "fixture": "png_metadata",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 6478,
+        "sha256": "55324012253cb57a6db7c6ee6b8de9a00c371adb511bf64d48d7eafa2e6d4dd8",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "landscape",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 6960,
+        "sha256": "8dd2e7ba3f7809cc1f734fef4c3010bb582631e9183699f73974b548dbf25736",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "portrait",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 7464,
+        "sha256": "e91f16832f96495f0522910a03f290fa3d84c42f0c484691c582c904078ed8f3",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "square",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 11245,
+        "sha256": "63e96710ddcc5edaba013a8e91327619ef21b7cd805cf74e098913ddd4f3a959",
+        "nativeQuadrantRGB": [
+          [
+            229,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            229
+          ],
+          [
+            240,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "small",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 1390,
+        "sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "large",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10056,
+        "sha256": "40abace06a9419f1eee13e3358148ae5cde744e6f707af4fbf4a65f67eb44400",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            30,
+            29
+          ],
+          [
+            30,
+            200,
+            40
+          ],
+          [
+            29,
+            59,
+            229
+          ],
+          [
+            240,
+            200,
+            29
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "orientation6",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10301,
+        "sha256": "33eadd833afdf7413ccd734fdb59b1175d80777b389bce7126e33ce5c0e5cf93",
+        "nativeQuadrantRGB": [
+          [
+            29,
+            59,
+            229
+          ],
+          [
+            230,
+            30,
+            29
+          ],
+          [
+            240,
+            200,
+            29
+          ],
+          [
+            30,
+            200,
+            40
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "orientation8",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 10325,
+        "sha256": "83397a38e10b9c584545e0f6f75aea4359788d830a5ff0f32283964e5bf669c6",
+        "nativeQuadrantRGB": [
+          [
+            30,
+            200,
+            40
+          ],
+          [
+            240,
+            200,
+            29
+          ],
+          [
+            230,
+            30,
+            29
+          ],
+          [
+            29,
+            59,
+            229
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "gps_exif_xmp",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 4964,
+        "sha256": "f53ae1bcd42896c9a98c997131f1ce828c14178cf2c41c71be80a7c3c7675c88",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "transparent",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 3009,
+        "sha256": "206e66c55769b0638d81758e774dceb690f79e505c96f121c56abfdb8f619b54",
+        "nativeQuadrantRGB": [
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            142,
+            227,
+            146
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      },
+      {
+        "runtime": "edge",
+        "fixture": "png_metadata",
+        "independentDecode": true,
+        "orientationPixelsVerified": true,
+        "dimensionAndAspectVerified": true,
+        "noEnlargement": true,
+        "metadataMarkersRemoved": true,
+        "outputBytes": 6478,
+        "sha256": "55324012253cb57a6db7c6ee6b8de9a00c371adb511bf64d48d7eafa2e6d4dd8",
+        "nativeQuadrantRGB": [
+          [
+            230,
+            31,
+            30
+          ],
+          [
+            30,
+            200,
+            41
+          ],
+          [
+            29,
+            60,
+            230
+          ],
+          [
+            241,
+            200,
+            30
+          ]
+        ],
+        "jpegMarkers": [
+          "0xe0",
+          "0xdb",
+          "0xdb",
+          "0xc0",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xc4",
+          "0xda"
+        ]
+      }
+    ]
+  },
+  "baselineAlphaOutput": [
+    {
+      "file": "transparent.jpg",
+      "height": 400,
+      "properties": {
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [
+            1,
+            0,
+            1
+          ],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 400,
+        "PixelWidth": 600,
+        "ProfileName": "sRGB IEC61966-2.1"
+      },
+      "quadrantRGB": [
+        [
+          230,
+          31,
+          30
+        ],
+        [
+          30,
+          200,
+          41
+        ],
+        [
+          29,
+          60,
+          230
+        ],
+        [
+          241,
+          200,
+          30
+        ]
+      ],
+      "type": "public.jpeg",
+      "width": 600
+    }
+  ]
+}

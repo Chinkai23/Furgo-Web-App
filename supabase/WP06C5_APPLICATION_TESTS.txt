@@ -1,0 +1,45 @@
+✔ decimal costs and affordable output (1.196375ms)
+✔ budget and narrow quick replies (0.230125ms)
+✔ mock dispatch once and capture before settlement (3.571625ms)
+✔ ambiguous dispatch is never retried (5.993792ms)
+✔ settlement failure leaves captured result for recovery (0.532042ms)
+✔ Responses streaming uses explicit parameters and parses terminal usage (34.000041ms)
+✔ stop before validated terminal prevents all checkpoint and client delivery (0.199166ms)
+✔ limit response preserves reliable usage for settlement (0.140459ms)
+✔ shared execution orders count, atomic reserve, claim, generation and existing capture/settle (17.298375ms)
+✔ malformed or mismatched counter cannot reserve: null (2.610917ms)
+✔ malformed or mismatched counter cannot reserve: {} (0.858ms)
+✔ malformed or mismatched counter cannot reserve: {"identity":"wrong","inputTokens":100} (0.697666ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":-1} (3.457ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":0} (2.070042ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":4001} (1.422917ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":null} (2.313708ms)
+✔ claim rejection never calls generation; ambiguous dispatch uses existing recovery (1.891166ms)
+✔ pet_assistant/instant/1: ordered immutable multimodal payload and counting identity (11.289416ms)
+✔ pet_assistant/instant/2: ordered immutable multimodal payload and counting identity (0.860125ms)
+✔ pet_assistant/instant/3: ordered immutable multimodal payload and counting identity (0.931208ms)
+✔ pet_assistant/think/1: ordered immutable multimodal payload and counting identity (0.347833ms)
+✔ pet_assistant/think/2: ordered immutable multimodal payload and counting identity (0.377125ms)
+✔ pet_assistant/think/3: ordered immutable multimodal payload and counting identity (0.324334ms)
+✔ nutritionist/instant/1: ordered immutable multimodal payload and counting identity (0.25725ms)
+✔ nutritionist/instant/2: ordered immutable multimodal payload and counting identity (0.305083ms)
+✔ nutritionist/instant/3: ordered immutable multimodal payload and counting identity (0.27975ms)
+✔ nutritionist/think/1: ordered immutable multimodal payload and counting identity (0.227583ms)
+✔ nutritionist/think/2: ordered immutable multimodal payload and counting identity (0.222583ms)
+✔ nutritionist/think/3: ordered immutable multimodal payload and counting identity (0.4635ms)
+✔ selection invalidity rejects before authority/retrieval (0.324042ms)
+✔ authority denials fail entire request before any provider count (0.129334ms)
+✔ retrieval validates immutable digest, byte size, processed format and dimensions (0.403583ms)
+✔ revalidation before and after count denies revoked requests (0.179208ms)
+✔ count identity, bounds and forged prepared inputs are rejected (0.403416ms)
+✔ billable engine rejects image input before reservation or provider execution (0.401042ms)
+✔ customer image requests cannot downgrade into quick/local/text execution or enable overrides (12.21ms)
+✔ bounded private reader uses fixed bucket, server credentials and redirect denial (0.601833ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 218.469958

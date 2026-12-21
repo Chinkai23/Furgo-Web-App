@@ -1,0 +1,4 @@
+Auth started
+Migrations initialized from 178 worktree files
+PASS local Storage HTTP 200
+PASS verified local Storage 0002 last_accessed_at compatibility; migration history untouched

@@ -1,0 +1,74 @@
+[
+  {
+    "name": "furgo-wp06c4-edge",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "memoryBytes": 536870912,
+    "nanoCpus": 2000000000,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp06c4-edge-cpu-evidence",
+    "running": false,
+    "oomKilled": false,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "memoryBytes": 536870912,
+    "nanoCpus": 2000000000,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp06c4-edge-memory-evidence",
+    "running": false,
+    "oomKilled": true,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "memoryBytes": 536870912,
+    "nanoCpus": 2000000000,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp06c4-gateway",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "memoryBytes": 134217728,
+    "nanoCpus": 1000000000,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp069-accept-c4-rest",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:5ce030c153500fe90ba157da4da8ba99ab51d3bc7b95e071bd0b544b67a632f7",
+    "memoryBytes": 0,
+    "nanoCpus": 0,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp069-accept-c4-storage",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "memoryBytes": 0,
+    "nanoCpus": 0,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp069-accept-c4-auth",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f",
+    "memoryBytes": 0,
+    "nanoCpus": 0,
+    "network": "container:2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830"
+  },
+  {
+    "name": "furgo-wp069-accept-c4-db",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:1fe65f6411963e7aee04b9bbf4dbec784879cf179e447ca54b040454bb01e6a7",
+    "memoryBytes": 0,
+    "nanoCpus": 0,
+    "network": "furgo-wp069-accept-c4-internal"
+  }
+]

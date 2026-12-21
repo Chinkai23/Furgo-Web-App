@@ -28,6 +28,9 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
   let body: any;
   try { const raw=await readBoundedBody(req); if(raw===null)return json(413,{error:"invalid_request"}); body=JSON.parse(raw); }
   catch { return json(400,{error:"invalid_request"}); }
+  // Image-aware reservation is not accepted until WP06B.3. Never silently discard selections.
+  if (body && (Object.hasOwn(body,"imageIds") || Object.hasOwn(body,"images") || Object.hasOwn(body,"attachments")))
+    return json(503,{error:"image_execution_unavailable"});
   const emergency=typeof body?.message==="string"&&Array.from(body.message).length<=1200
     ? detectLocalEmergency(body.message) : null;
   if(emergency)return json(200,{local:true,reply:emergency.reply,metadata:{safety:{kind:"possible_emergency",local:true,guaranteed:false,disclaimer:emergency.disclaimer},actions:smartActions("vet clinic emergency",null)}});

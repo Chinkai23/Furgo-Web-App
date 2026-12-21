@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "paths": {
+      "npm:@imagemagick/magick-wasm@0.0.47": [
+        "./wp043b/image-deps/magick-wasm-0.0.47/dist/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "furgo_wp06a8b1_runtime.d.ts",
+    "../functions/furgo-ai-image/index.ts",
+    "../functions/_shared/furgo-ai-image-writer.ts",
+    "../functions/_shared/furgo-ai-image-storage.ts",
+    "../functions/_shared/furgo-ai-image-authority.ts",
+    "../functions/_shared/furgo-ai-supabase-storage.ts",
+    "../functions/_shared/furgo-ai-image-cleanup.ts",
+    "../functions/_shared/furgo-ai-image-processing.ts",
+    "../functions/_shared/furgo-ai-image-reconciliation.ts",
+    "../functions/_shared/furgo-ai-image-accounting.ts"
+  ]
+}

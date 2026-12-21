@@ -1,0 +1,55 @@
+{
+  "c3_resources": [
+    {
+      "name": "furgo-wp06c3-bundles-probe",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 137
+    },
+    {
+      "name": "furgo-wp06c3-bundles",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 15
+    },
+    {
+      "name": "furgo-wp06c3-artifact-clean-a-probe",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 137
+    },
+    {
+      "name": "furgo-wp06c3-artifact-clean-a",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 15
+    },
+    {
+      "name": "furgo-wp06c3-probe",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 137
+    },
+    {
+      "name": "supabase_edge_runtime_furgo-wp06c3-cli",
+      "removed_by_owning_cli": true
+    },
+    {
+      "name": "furgo-wp06c3-probe-cold",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 137
+    },
+    {
+      "name": "supabase_db_furgo-wp06c3-cli",
+      "running": false,
+      "oomKilled": false,
+      "exitCode": 0
+    }
+  ],
+  "original_quarantine_state_preserved": true,
+  "original_c2_database_running_state_restored": true,
+  "docker_daemon_left_running": true,
+  "new_writer_or_storage_obligations": 0,
+  "new_unresolved_records": 0
+}

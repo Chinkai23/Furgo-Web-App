@@ -1,0 +1,100 @@
+[
+  {
+    "name": "furgo-wp06c5-clean-auth",
+    "running": true,
+    "image": "public.ecr.aws/supabase/gotrue:v2.199.0",
+    "memoryLimitBytes": 0,
+    "networkMode": "container:d424197111c3b5ddef03729d65563c12dcaae360fae1143d6c6d67314c874b2f"
+  },
+  {
+    "name": "furgo-wp06c5-clean-db",
+    "running": true,
+    "image": "public.ecr.aws/supabase/postgres:17.12.0.006",
+    "memoryLimitBytes": 0,
+    "networkMode": "furgo-wp06c5-clean-internal"
+  },
+  {
+    "name": "furgo-wp06c5-interrupt-edge",
+    "running": true,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-exec-edge",
+    "running": true,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-edge",
+    "running": true,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-interrupt-edge-expired-key-evidence",
+    "running": false,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-exec-edge-expired-key-evidence",
+    "running": false,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-exec-rest",
+    "running": true,
+    "image": "public.ecr.aws/supabase/postgrest:v16.6",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-edge-expired-key-evidence",
+    "running": false,
+    "image": "public.ecr.aws/supabase/edge-runtime:v1.80.0",
+    "memoryLimitBytes": 536870912,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp06c5-gateway",
+    "running": true,
+    "image": "public.ecr.aws/supabase/storage-api:v1.103.0",
+    "memoryLimitBytes": 134217728,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp069-accept-c5-rest",
+    "running": true,
+    "image": "public.ecr.aws/supabase/postgrest:v16.6",
+    "memoryLimitBytes": 0,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp069-accept-c5-storage",
+    "running": true,
+    "image": "public.ecr.aws/supabase/storage-api:v1.103.0",
+    "memoryLimitBytes": 0,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp069-accept-c5-auth",
+    "running": true,
+    "image": "public.ecr.aws/supabase/gotrue:v2.199.0",
+    "memoryLimitBytes": 0,
+    "networkMode": "container:b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962"
+  },
+  {
+    "name": "furgo-wp069-accept-c5-db",
+    "running": true,
+    "image": "public.ecr.aws/supabase/postgres:17.12.0.006",
+    "memoryLimitBytes": 0,
+    "networkMode": "furgo-wp069-accept-c5-internal"
+  }
+]

@@ -1,0 +1,920 @@
+[
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_service"
+    ],
+    "name": "furgo_ai_access",
+    "types": "text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_expected",
+      "p_pricing"
+    ],
+    "name": "furgo_ai_activate_pricing",
+    "types": "text, bigint, bigint",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 7,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_service",
+      "p_pet",
+      "p_client_request_id",
+      "p_mode",
+      "p_fingerprint",
+      "p_parent"
+    ],
+    "name": "furgo_ai_begin_context_request",
+    "types": "uuid, text, uuid, uuid, text, text, uuid",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 7,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_service",
+      "p_pet",
+      "p_client_request_id",
+      "p_mode",
+      "p_fingerprint",
+      "p_parent"
+    ],
+    "name": "furgo_ai_begin_paused",
+    "types": "uuid, text, uuid, uuid, text, text, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 6,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_service",
+      "p_client_request_id",
+      "p_mode",
+      "p_fingerprint",
+      "p_parent"
+    ],
+    "name": "furgo_ai_begin_request",
+    "types": "uuid, text, uuid, text, text, uuid",
+    "service": false,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_images"
+    ],
+    "name": "furgo_ai_bind_images",
+    "types": "uuid, uuid, uuid[]",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_input",
+      "p_cached",
+      "p_output"
+    ],
+    "name": "furgo_ai_calculate_cost",
+    "types": "uuid, bigint, bigint, bigint",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_text",
+      "p_usage",
+      "p_outcome"
+    ],
+    "name": "furgo_ai_capture_response",
+    "types": "uuid, text, jsonb, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_usage",
+      "p_outcome"
+    ],
+    "name": "furgo_ai_capture_usage",
+    "types": "uuid, jsonb, text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_sequence",
+      "p_text"
+    ],
+    "name": "furgo_ai_checkpoint",
+    "types": "uuid, bigint, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 2,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_operation"
+    ],
+    "name": "furgo_ai_claim",
+    "types": "text, uuid",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_count",
+      "p_identity"
+    ],
+    "name": "furgo_ai_claim_image_dispatch",
+    "types": "uuid, uuid, uuid, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_conversation"
+    ],
+    "name": "furgo_ai_clear_chat",
+    "types": "uuid",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_expected_version",
+      "p_rollout",
+      "p_modes"
+    ],
+    "name": "furgo_ai_configure",
+    "types": "text, bigint, text, jsonb",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 6,
+    "anon": false,
+    "args": [
+      "p_kind",
+      "p_expected",
+      "p_enabled",
+      "p_amount",
+      "p_reset_minute",
+      "p_schedule"
+    ],
+    "name": "furgo_ai_configure_reward",
+    "types": "text, bigint, boolean, numeric, integer, bigint[]",
+    "service": false,
+    "defaults": 1,
+    "authenticated": true
+  },
+  {
+    "n": 2,
+    "anon": false,
+    "args": [
+      "p_conversation",
+      "p_pet"
+    ],
+    "name": "furgo_ai_confirm_nutrition_pet",
+    "types": "uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_service"
+    ],
+    "name": "furgo_ai_consent_status",
+    "types": "text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_service"
+    ],
+    "name": "furgo_ai_conversations",
+    "types": "text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_coins",
+      "p_operation"
+    ],
+    "name": "furgo_ai_exchange",
+    "types": "text, numeric, uuid",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_execution_authorized",
+    "types": "uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_financial_configuration",
+    "types": "",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_financial_summary",
+    "types": "",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 2,
+    "anon": false,
+    "args": [
+      "p_conversation",
+      "p_before"
+    ],
+    "name": "furgo_ai_history",
+    "types": "uuid, bigint",
+    "service": false,
+    "defaults": 1,
+    "authenticated": true
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_image_accounting",
+    "types": "",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_image",
+      "p_action"
+    ],
+    "name": "furgo_ai_image_authorize",
+    "types": "uuid, uuid, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_path",
+      "p_id",
+      "p_token",
+      "p_generation"
+    ],
+    "name": "furgo_ai_image_cleanup_ack",
+    "types": "text, uuid, uuid, bigint",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_limit"
+    ],
+    "name": "furgo_ai_image_cleanup_candidates",
+    "types": "integer",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 2,
+    "anon": false,
+    "args": [
+      "p_path",
+      "p_id"
+    ],
+    "name": "furgo_ai_image_cleanup_claim",
+    "types": "text, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_images"
+    ],
+    "name": "furgo_ai_image_count_context",
+    "types": "uuid, uuid, uuid[]",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_image_preflight",
+    "types": "uuid",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_image"
+    ],
+    "name": "furgo_ai_image_provider_authorize",
+    "types": "uuid, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_id",
+      "p_bytes"
+    ],
+    "name": "furgo_ai_image_register",
+    "types": "uuid, uuid, uuid, bigint",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 10,
+    "anon": false,
+    "args": [
+      "p_writer",
+      "p_attempt",
+      "p_nonce",
+      "p_token",
+      "p_verifier",
+      "p_receipt",
+      "p_object",
+      "p_version",
+      "p_status",
+      "p_signature"
+    ],
+    "name": "furgo_ai_image_terminal_receipt",
+    "types": "uuid, uuid, uuid, uuid, uuid, uuid, uuid, uuid, integer, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_id",
+      "p_path",
+      "p_outcome"
+    ],
+    "name": "furgo_ai_image_upload_outcome",
+    "types": "uuid, text, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_writer",
+      "p_nonce"
+    ],
+    "name": "furgo_ai_image_writer_dispatch",
+    "types": "uuid, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_id",
+      "p_path",
+      "p_sha256"
+    ],
+    "name": "furgo_ai_image_writer_prepare",
+    "types": "uuid, uuid, text, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_import_legacy",
+    "types": "",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_parent",
+      "p_child"
+    ],
+    "name": "furgo_ai_link_paused",
+    "types": "uuid, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_reply",
+      "p_metadata"
+    ],
+    "name": "furgo_ai_local_response",
+    "types": "uuid, uuid, text, jsonb",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_management",
+    "types": "",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_mark_unknown",
+    "types": "uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_my_pets",
+    "types": "",
+    "service": true,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_pet"
+    ],
+    "name": "furgo_ai_nutrition_context",
+    "types": "uuid, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 2,
+    "anon": false,
+    "args": [
+      "p_rate",
+      "p_expected"
+    ],
+    "name": "furgo_ai_override_fx",
+    "types": "numeric, bigint",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_conversation",
+      "p_pet"
+    ],
+    "name": "furgo_ai_pending_requests",
+    "types": "text, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 8,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_service",
+      "p_pet",
+      "p_topics",
+      "p_from",
+      "p_to",
+      "p_request",
+      "p_terms"
+    ],
+    "name": "furgo_ai_pet_context",
+    "types": "uuid, text, uuid, text[], date, date, uuid, text[]",
+    "service": true,
+    "defaults": 4,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_version",
+      "p_disclosure",
+      "p_expected"
+    ],
+    "name": "furgo_ai_publish_consent",
+    "types": "text, text, text, text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 5,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_models",
+      "p_multiplier",
+      "p_energy_per_myr",
+      "p_buffer"
+    ],
+    "name": "furgo_ai_publish_pricing",
+    "types": "text, jsonb, numeric, numeric, numeric",
+    "service": false,
+    "defaults": 2,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_reply"
+    ],
+    "name": "furgo_ai_quick_reply",
+    "types": "uuid, uuid, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_paths",
+      "p_after",
+      "p_limit"
+    ],
+    "name": "furgo_ai_reconciliation_read",
+    "types": "text[], text, integer",
+    "service": true,
+    "defaults": 3,
+    "authenticated": false
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_rate",
+      "p_observed",
+      "p_failure"
+    ],
+    "name": "furgo_ai_record_fx",
+    "types": "numeric, timestamp with time zone, text",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 6,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_images",
+      "p_identity",
+      "p_context",
+      "p_input"
+    ],
+    "name": "furgo_ai_record_image_count",
+    "types": "uuid, uuid, uuid[], text, jsonb, integer",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 0,
+    "anon": false,
+    "args": null,
+    "name": "furgo_ai_recovery_candidates",
+    "types": "",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_release_stale",
+    "types": "uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_service",
+      "p_conversation",
+      "p_pet"
+    ],
+    "name": "furgo_ai_request_status",
+    "types": "uuid, text, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 3,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_input"
+    ],
+    "name": "furgo_ai_reserve_execution",
+    "types": "uuid, uuid, integer",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_count",
+      "p_identity"
+    ],
+    "name": "furgo_ai_reserve_image_execution",
+    "types": "uuid, uuid, uuid, text",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_terms",
+      "p_date"
+    ],
+    "name": "furgo_ai_select_history",
+    "types": "uuid, uuid, text[], date",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_pet",
+      "p_terms"
+    ],
+    "name": "furgo_ai_select_pet_history",
+    "types": "uuid, uuid, uuid, text[]",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_service",
+      "p_version",
+      "p_grant",
+      "p_explicit"
+    ],
+    "name": "furgo_ai_set_consent",
+    "types": "text, text, boolean, boolean",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_settle_execution",
+    "types": "uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 4,
+    "anon": false,
+    "args": [
+      "p_request",
+      "p_service",
+      "p_conversation",
+      "p_pet"
+    ],
+    "name": "furgo_ai_stop_request",
+    "types": "uuid, text, uuid, uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 6,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_service",
+      "p_id",
+      "p_state",
+      "p_reservation",
+      "p_failure"
+    ],
+    "name": "furgo_ai_transition_request",
+    "types": "uuid, text, uuid, text, uuid, text",
+    "service": true,
+    "defaults": 2,
+    "authenticated": false
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_service"
+    ],
+    "name": "furgo_ai_wallet",
+    "types": "text",
+    "service": false,
+    "defaults": 0,
+    "authenticated": true
+  },
+  {
+    "n": 1,
+    "anon": false,
+    "args": [
+      "p_request"
+    ],
+    "name": "furgo_ai_worker_active",
+    "types": "uuid",
+    "service": true,
+    "defaults": 0,
+    "authenticated": false
+  },
+  {
+    "n": 5,
+    "anon": false,
+    "args": [
+      "p_user",
+      "p_request",
+      "p_role",
+      "p_content",
+      "p_pet"
+    ],
+    "name": "furgo_ai_write_message",
+    "types": "uuid, uuid, text, text, uuid",
+    "service": true,
+    "defaults": 1,
+    "authenticated": false
+  }
+]

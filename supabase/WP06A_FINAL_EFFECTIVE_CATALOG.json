@@ -1,0 +1,1902 @@
+{
+  "rpc": [
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_access(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_access(p_service text)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select auth.uid() is not null and furgo_registration.current_access_allowed() is true\n    and furgo_ai.allowed(auth.uid(),p_service);\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_activate_pricing(text,bigint,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_activate_pricing(p_service text, p_expected bigint, p_pricing bigint)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare old bigint; v bigint;\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n select active_version into old from furgo_ai.services where service_id=p_service for update;\n if not found or old is distinct from p_expected then raise exception 'Configuration changed' using errcode='40001'; end if;\n if not exists(select from furgo_ai.fx_state where singleton and active_version is not null)\n   or not exists(select from furgo_ai.pricing_parameters where service_id=p_service and version=p_pricing)\n   or exists(select from furgo_ai.mode_versions m where m.service_id=p_service and m.config_version=old\n     and not exists(select from furgo_ai.pricing_models p where p.service_id=p_service and p.version=p_pricing\n       and p.model_id=m.model_id and p.reasoning=m.reasoning)) then\n   raise exception 'Pricing or FX unavailable' using errcode='22023';\n end if;\n v := old+1;\n insert into furgo_ai.config_versions(service_id,version,rollout,pricing_version,created_by)\n select service_id,v,rollout,p_pricing,auth.uid() from furgo_ai.config_versions where service_id=p_service and version=old;\n insert into furgo_ai.mode_versions\n select service_id,v,mode,model_id,reasoning,display_name,enabled,max_input,max_characters,max_output,min_output\n from furgo_ai.mode_versions where service_id=p_service and config_version=old;\n update furgo_ai.services set active_version=v where service_id=p_service;\n insert into furgo_ai.config_audit(actor,service_id,action,previous_config,new_config,config_version)\n values(auth.uid(),p_service,'configure',furgo_ai.configuration(p_service,old),furgo_ai.configuration(p_service,v),v);\n return v;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_begin_context_request(uuid,text,uuid,uuid,text,text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_begin_context_request(p_user uuid, p_service text, p_pet uuid, p_client_request_id uuid, p_mode text, p_fingerprint text, p_parent uuid DEFAULT NULL::uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare c uuid; g bigint; v bigint; pricing bigint; r furgo_ai.requests%rowtype; inserted boolean; selected_pet uuid:=p_pet;\nbegin\n if p_user is null or p_service is null then raise exception 'Access denied' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,p_service,false);\n if furgo_ai.allowed(p_user,p_service) is not true or furgo_ai.consent_allowed(p_user,p_service) is not true\n then raise exception 'Consent and rollout required' using errcode='42501'; end if;\n if p_client_request_id is null or p_fingerprint is null or p_fingerprint !~ '^[0-9a-f]{64}$'\n   or p_mode is null or p_mode not in ('instant','think') then raise exception 'Invalid request' using errcode='22023'; end if;\n c:=furgo_ai.conversation_for(p_user,p_service,p_pet);\n select generation,confirmed_pet_id into g,selected_pet from furgo_ai.conversations where id=c for update;\n if p_pet is not null then selected_pet:=p_pet;\n elsif p_service='nutritionist' and selected_pet is not null and furgo_ai.pet_owned(p_user,selected_pet) is not true then\n   update furgo_ai.conversations set confirmed_pet_id=null where id=c; selected_pet:=null;\n end if;\n if p_service='nutritionist' and p_pet is not null then\n   update furgo_ai.conversations set confirmed_pet_id=p_pet where id=c;\n end if;\n select active_version into v from furgo_ai.services where service_id=p_service for share;\n if not exists(select from furgo_ai.mode_versions where service_id=p_service and config_version=v and mode=p_mode and enabled)\n then raise exception 'Mode unavailable' using errcode='42501'; end if;\n if p_parent is not null and not exists(select from furgo_ai.requests where id=p_parent and user_id=p_user\n   and service_id=p_service and conversation_id=c and conversation_generation=g and state='completed')\n then raise exception 'Invalid continuation' using errcode='42501'; end if;\n select pricing_version into pricing from furgo_ai.config_versions where service_id=p_service and version=v;\n insert into furgo_ai.requests(user_id,service_id,client_request_id,conversation_id,mode,config_version,\n   pricing_version,fingerprint,parent_id,conversation_generation,selected_pet_id)\n values(p_user,p_service,p_client_request_id,c,p_mode,v,pricing,p_fingerprint,p_parent,g,selected_pet)\n on conflict(user_id,service_id,client_request_id) do nothing returning * into r;\n inserted:=found;\n if not inserted then\n   select * into strict r from furgo_ai.requests where user_id=p_user and service_id=p_service and client_request_id=p_client_request_id;\n   if r.conversation_id<>c or r.conversation_generation is distinct from g or r.selected_pet_id is distinct from selected_pet\n     or r.mode<>p_mode or r.fingerprint<>p_fingerprint or r.parent_id is distinct from p_parent then\n     raise exception 'Request identity conflict' using errcode='23505'; end if;\n end if;\n return jsonb_build_object('id',r.id,'state',r.state,'created',inserted,'conversation_id',c,'generation',g,\n   'config_version',r.config_version,'pricing_version',r.pricing_version,'selected_pet_id',selected_pet,\n   'configuration',furgo_ai.configuration(p_service,r.config_version));\nend; $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_begin_paused(uuid,text,uuid,uuid,text,text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_begin_paused(p_user uuid, p_service text, p_pet uuid, p_client_request_id uuid, p_mode text, p_fingerprint text, p_parent uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; receipt jsonb;\nbegin\n perform 1 from furgo_ai.requests where id=p_parent and user_id=p_user for update;\n if not found then raise exception 'Parent unavailable' using errcode='42501'; end if;\n select * into r from furgo_ai.requests where user_id=p_user and service_id=p_service and client_request_id=p_client_request_id;\n if found then\n   if r.parent_id is distinct from p_parent or r.fingerprint<>p_fingerprint or r.mode<>p_mode\n     or r.selected_pet_id is distinct from p_pet or public.furgo_ai_execution_authorized(r.id) is not true\n   then raise exception 'Continuation conflict' using errcode='42501'; end if;\n   return jsonb_build_object('id',r.id,'conversation_id',r.conversation_id,'created',false,\n     'state',r.state,'config_version',r.config_version,'pricing_version',r.pricing_version,\n     'configuration',furgo_ai.configuration(r.service_id,r.config_version));\n end if;\n receipt:=public.furgo_ai_begin_context_request(p_user,p_service,p_pet,p_client_request_id,p_mode,p_fingerprint,null);\n perform public.furgo_ai_link_paused(p_user,p_parent,(receipt->>'id')::uuid);\n return receipt;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_begin_request(uuid,text,uuid,text,text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_begin_request(p_user uuid, p_service text, p_client_request_id uuid, p_mode text, p_fingerprint text, p_parent uuid DEFAULT NULL::uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  v bigint;\n  pricing bigint;\n  r furgo_ai.requests%rowtype;\n  inserted boolean;\n  conversation uuid := gen_random_uuid();\nbegin\n  if p_client_request_id is null or p_fingerprint is null or p_fingerprint !~ '^[0-9a-f]{64}$'\n    or p_mode is null or p_mode not in ('instant','think') then\n    raise exception 'Invalid request identity' using errcode = '22023';\n  end if;\n  select active_version into v from furgo_ai.services where service_id = p_service for share;\n  if not found or furgo_ai.allowed(p_user,p_service) is not true then\n    raise exception 'Service access denied' using errcode = '42501';\n  end if;\n  if not exists (select from furgo_ai.mode_versions where service_id = p_service\n    and config_version = v and mode = p_mode and enabled) then\n    raise exception 'Mode unavailable' using errcode = '42501';\n  end if;\n  if p_parent is not null and not exists (select from furgo_ai.requests\n    where id = p_parent and user_id = p_user and service_id = p_service and state = 'completed') then\n    raise exception 'Invalid continuation' using errcode = '42501';\n  end if;\n  if p_parent is not null then\n    select conversation_id into strict conversation from furgo_ai.requests\n      where id = p_parent and user_id = p_user and service_id = p_service;\n  end if;\n  select pricing_version into pricing from furgo_ai.config_versions where service_id = p_service and version = v;\n  insert into furgo_ai.requests(user_id,service_id,client_request_id,conversation_id,mode,config_version,pricing_version,fingerprint,parent_id)\n    values (p_user,p_service,p_client_request_id,conversation,p_mode,v,pricing,p_fingerprint,p_parent)\n    on conflict (user_id,service_id,client_request_id) do nothing returning * into r;\n  inserted := found;\n  if inserted and p_parent is null then\n    insert into furgo_ai.conversations(id,user_id,service_id) values (conversation,p_user,p_service);\n  end if;\n  if not inserted then\n    select * into strict r from furgo_ai.requests\n      where user_id = p_user and service_id = p_service and client_request_id = p_client_request_id;\n    if r.fingerprint <> p_fingerprint or r.mode <> p_mode or r.parent_id is distinct from p_parent then\n      raise exception 'Request identity reused with different input' using errcode = '23505';\n    end if;\n  end if;\n  return jsonb_build_object('id',r.id,'state',r.state,'created',inserted,'conversation_id',r.conversation_id,'config_version',r.config_version,\n    'pricing_version',r.pricing_version,'configuration',furgo_ai.configuration(r.service_id,r.config_version));\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_bind_images(uuid,uuid,uuid[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_bind_images(p_user uuid, p_request uuid, p_images uuid[])\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; c furgo_ai.conversations%rowtype; n integer;\nbegin\n if p_user is null or p_request is null or p_images is null or cardinality(p_images) not between 1 and 3 or array_position(p_images,null) is not null then raise exception 'Invalid images' using errcode='22023'; end if;\n if (select count(distinct x) from unnest(p_images) x)<>cardinality(p_images) then raise exception 'Duplicate images' using errcode='23505'; end if;\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n if not found then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select * into c from furgo_ai.conversations where id=r.conversation_id for update;\n if r.state<>'created' or c.generation is distinct from r.conversation_generation or furgo_ai.owned_conversation(p_user,c.id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true or furgo_ai.consent_allowed(p_user,r.service_id) is not true or (r.selected_pet_id is not null and furgo_ai.pet_owned(p_user,r.selected_pet_id) is not true) then raise exception 'Image unavailable' using errcode='42501'; end if;\n perform 1 from furgo_ai.image_attachments where id=any(p_images) order by id for update;\n select count(*) into n from furgo_ai.image_attachments where id=any(p_images) and user_id=p_user and request_id=r.id and service_id=r.service_id and conversation_id=r.conversation_id and generation=r.conversation_generation and state='ready' and expires_at>clock_timestamp();\n if n<>cardinality(p_images) then raise exception 'Image unavailable' using errcode='42501'; end if;\n if r.image_binding is not null and r.image_binding is distinct from p_images then raise exception 'Binding conflict' using errcode='23505'; end if;\n update furgo_ai.requests set image_binding=p_images where id=r.id and image_binding is null;\n return true;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_calculate_cost(uuid,bigint,bigint,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_calculate_cost(p_request uuid, p_input bigint, p_cached bigint, p_output bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r record; usd numeric; myr numeric; energy numeric;\nbegin\n select q.service_id,q.config_version,q.pricing_version,q.fx_version,q.created_at,m.model_id,m.reasoning,\n   m.max_input,m.max_output,p.input_usd,p.cached_usd,p.output_usd,f.usd_myr,f.observed_at,\n   a.multiplier,a.energy_per_myr,a.reservation_buffer\n into r from furgo_ai.requests q\n join furgo_ai.mode_versions m on (m.service_id,m.config_version,m.mode)=(q.service_id,q.config_version,q.mode)\n join furgo_ai.pricing_models p on (p.service_id,p.version,p.model_id,p.reasoning)=\n   (q.service_id,q.pricing_version,m.model_id,m.reasoning)\n join furgo_ai.pricing_parameters a on (a.service_id,a.version)=(q.service_id,q.pricing_version)\n join furgo_ai.fx_rates f on f.version=q.fx_version where q.id=p_request;\n if not found then raise exception 'Billable request unavailable' using errcode='22023'; end if;\n if p_input is null or p_cached is null or p_output is null or p_input not between 0 and r.max_input\n   or p_cached not between 0 and p_input or p_output not between 0 and r.max_output then\n   raise exception 'Invalid token usage' using errcode='22023';\n end if;\n usd := ((p_input-p_cached)*r.input_usd+p_cached*r.cached_usd+p_output*r.output_usd)/1000000;\n myr := usd*r.usd_myr;\n energy := round(myr*r.energy_per_myr*r.multiplier,8);\n return jsonb_build_object('service',r.service_id,'config_version',r.config_version,\n   'pricing_version',r.pricing_version,'fx_version',r.fx_version,'model_id',r.model_id,\n   'reasoning',r.reasoning,'input_usd',r.input_usd::text,'cached_usd',r.cached_usd::text,\n   'output_usd',r.output_usd::text,'usd_myr',r.usd_myr::text,'multiplier',r.multiplier::text,\n   'energy_per_myr',r.energy_per_myr::text,'reservation_buffer',r.reservation_buffer::text,\n   'request_created_at',r.created_at,'fx_observed_at',r.observed_at,'cost_usd',usd::text,\n   'cost_myr',myr::text,'energy',energy::text,\n   'buffered_energy',(ceil(myr*r.energy_per_myr*r.multiplier*r.reservation_buffer*100000000)/100000000)::text);\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_capture_response(uuid,text,jsonb,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_capture_response(p_request uuid, p_text text, p_usage jsonb, p_outcome text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; e furgo_ai.executions%rowtype; valid boolean;\nbegin\n select * into strict e from furgo_ai.executions where request_id=p_request for update;\n if e.state in ('captured','settled') then return; end if;\n if e.state not in ('dispatched','unknown') then raise exception 'Execution unavailable'; end if;\n select * into strict r from furgo_ai.requests where id=p_request;\n valid:=public.furgo_ai_execution_authorized(p_request);\n if valid and p_outcome in ('completed','limit','cancelled') and char_length(p_text) between 1 and 16000 and nullif(btrim(p_text),'') is not null then\n   perform public.furgo_ai_write_message(r.user_id,p_request,'assistant',p_text,r.selected_pet_id);\n else p_outcome:='failed'; end if;\n perform public.furgo_ai_capture_usage(p_request,p_usage,p_outcome);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_capture_usage(uuid,jsonb,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_capture_usage(p_request uuid, p_usage jsonb, p_outcome text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare e furgo_ai.executions%rowtype;\nbegin\n if p_outcome not in ('completed','limit','failed','cancelled') then raise exception 'Invalid outcome'; end if;\n select * into strict e from furgo_ai.executions where request_id=p_request for update;\n if e.state in ('captured','settled') then\n   if e.usage is distinct from p_usage or e.outcome is distinct from p_outcome then raise exception 'Capture conflict'; end if;\n   return;\n end if;\n if e.state not in ('dispatched','unknown') then raise exception 'Execution unavailable'; end if;\n if p_usage is not null then\n   if jsonb_typeof(p_usage) is distinct from 'object' or\n      jsonb_typeof(p_usage->'input') is distinct from 'number' or\n      jsonb_typeof(p_usage->'cached') is distinct from 'number' or\n      jsonb_typeof(p_usage->'output') is distinct from 'number' or\n      coalesce(p_usage->>'input','') !~ '^[0-9]{1,15}$' or\n      coalesce(p_usage->>'cached','') !~ '^[0-9]{1,15}$' or\n      coalesce(p_usage->>'output','') !~ '^[0-9]{1,15}$'\n   then raise exception 'Invalid usage'; end if;\n   if (p_usage->>'cached')::bigint>(p_usage->>'input')::bigint then raise exception 'Invalid usage'; end if;\n end if;\n update furgo_ai.executions set state='captured',usage=p_usage,outcome=p_outcome,updated_at=clock_timestamp()\n where request_id=p_request;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_checkpoint(uuid,bigint,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_checkpoint(p_request uuid, p_sequence bigint, p_text text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare e furgo_ai.executions%rowtype; r furgo_ai.requests%rowtype; c furgo_ai.stream_checkpoints%rowtype;\nbegin\n select * into strict e from furgo_ai.executions where request_id=p_request for update;\n select * into strict r from furgo_ai.requests where id=p_request;\n perform 1 from furgo_ai.conversations where id=r.conversation_id for share;\n if e.state<>'dispatched' or e.stop_requested_at is not null\n   or not public.furgo_ai_execution_authorized(p_request) then return false; end if;\n if p_sequence is null or p_sequence<1 or p_text is null or char_length(p_text) not between 1 and 16000\n then raise exception 'Invalid checkpoint'; end if;\n select * into c from furgo_ai.stream_checkpoints where request_id=p_request for update;\n if found then\n   if p_sequence=c.sequence and p_text=c.content then return true; end if;\n   if p_sequence<>c.sequence+1 or left(p_text,char_length(c.content))<>c.content\n   then raise exception 'Checkpoint conflict' using errcode='23505'; end if;\n   update furgo_ai.stream_checkpoints set sequence=p_sequence,content=p_text,updated_at=clock_timestamp()\n     where request_id=p_request;\n else\n   if p_sequence<>1 then raise exception 'Checkpoint sequence conflict'; end if;\n   insert into furgo_ai.stream_checkpoints(request_id,conversation_id,generation,sequence,content)\n     values(p_request,r.conversation_id,r.conversation_generation,p_sequence,p_text);\n end if;\n return true;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_claim(text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_claim(p_service text, p_operation uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid; eb numeric; ea numeric; d date; local_time timestamp; cfg furgo_ai.reward_versions%rowtype;\n t furgo_ai.financial_ledger%rowtype; claim uuid;\nbegin\n u := furgo_ai.require_financial_access(p_service);\n if p_operation is null then raise exception 'Operation required' using errcode='22023'; end if;\n insert into furgo_ai.energy_wallets(user_id,service_id) values(u,p_service) on conflict do nothing;\n select balance into strict eb from furgo_ai.energy_wallets where user_id=u and service_id=p_service for update;\n select * into t from furgo_ai.financial_ledger where user_id=u and operation_id=p_operation;\n if found then\n   if t.kind<>'daily_reward' or t.service_id<>p_service then\n     raise exception 'Operation identity conflict' using errcode='23505'; end if;\n   return jsonb_build_object('transaction',t.id,'claim',t.related_claim,'energy',t.energy_after::text,'replayed',true);\n end if;\n local_time := clock_timestamp() at time zone 'Asia/Kuala_Lumpur'; d := local_time::date;\n select * into strict cfg from furgo_ai.reward_versions where kind=p_service and effective_day<=d\n order by effective_day desc limit 1;\n if not cfg.enabled or extract(hour from local_time)*60+extract(minute from local_time)<cfg.reset_minute then\n   raise exception 'Reward unavailable' using errcode='42501'; end if;\n if exists(select from furgo_ai.reward_claims where user_id=u and service_id=p_service and claim_day=d) then\n   raise exception 'Daily reward already claimed' using errcode='23505'; end if;\n ea := eb+cfg.amount;\n if ea >= 1e30::numeric then raise exception 'Energy storage limit exceeded' using errcode='22003'; end if;\n insert into furgo_ai.reward_claims(user_id,service_id,claim_day,reward_version,amount)\n values(u,p_service,d,cfg.version,cfg.amount) returning id into claim;\n insert into furgo_ai.first_claims values(u,p_service,claim,d) on conflict do nothing;\n update furgo_ai.energy_wallets set balance=ea where user_id=u and service_id=p_service;\n insert into furgo_ai.financial_ledger(user_id,service_id,operation_id,kind,source,energy_before,energy_after,energy_amount,related_claim)\n values(u,p_service,p_operation,'daily_reward','daily_free_energy',eb,ea,cfg.amount,claim) returning * into t;\n return jsonb_build_object('transaction',t.id,'claim',claim,'energy',ea::text,'replayed',false);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_clear_chat(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_clear_chat(p_conversation uuid)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); g bigint;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true then\n   raise exception 'Access denied' using errcode='42501'; end if;\n select generation into g from furgo_ai.conversations where id=p_conversation for update;\n if not found or furgo_ai.owned_conversation(u,p_conversation) is not true then\n   raise exception 'Conversation unavailable' using errcode='42501'; end if;\n delete from furgo_ai.messages where conversation_id=p_conversation;\n update furgo_ai.conversations set generation=g+1,cleared_at=clock_timestamp() where id=p_conversation;\n return g+1;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_configure_reward(text,bigint,boolean,numeric,integer,bigint[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_configure_reward(p_kind text, p_expected bigint, p_enabled boolean, p_amount numeric, p_reset_minute integer, p_schedule bigint[] DEFAULT NULL::bigint[])\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare old bigint; v bigint; d date := furgo_ai.local_day(now())+1;\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n if p_kind is null or p_kind not in ('coin_checkin','pet_assistant','nutritionist') or p_enabled is null\n   or p_reset_minute is null or p_reset_minute not between 0 and 1439 then\n   raise exception 'Invalid reward configuration' using errcode='22023'; end if;\n if p_kind='coin_checkin' then\n   if p_amount is not null or cardinality(p_schedule) is distinct from 7\n     or array_position(p_schedule,null) is not null or exists(select from unnest(p_schedule) x where x<=0) then\n     raise exception 'Invalid Coin schedule' using errcode='22023'; end if;\n else\n   if furgo_ai.valid_decimal(p_amount,999999999999::numeric) is not true or p_amount<>trunc(p_amount,8)\n     or p_schedule is not null then raise exception 'Invalid reward amount' using errcode='22023'; end if;\n end if;\n perform pg_advisory_xact_lock(hashtextextended('furgo_ai_reward_'||p_kind,0));\n select max(version) into old from furgo_ai.reward_versions where kind=p_kind;\n if old is distinct from p_expected then raise exception 'Reward version changed' using errcode='40001'; end if;\n -- A pending future version is never overwritten. Schedule subsequent changes on the following day.\n select greatest(d,coalesce(max(effective_day)+1,d)) into d from furgo_ai.reward_versions where kind=p_kind;\n v := old+1;\n insert into furgo_ai.reward_versions(kind,version,effective_day,enabled,amount,reset_minute,coin_schedule,actor)\n values(p_kind,v,d,p_enabled,p_amount,p_reset_minute,p_schedule,auth.uid());\n return v;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_configure(text,bigint,text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_configure(p_service text, p_expected_version bigint, p_rollout text, p_modes jsonb)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare\n  old_version bigint;\n  new_version bigint;\n  old_pricing bigint;\n  m jsonb;\n  mode_name text;\n  model_name text;\n  effort text;\n  seen text[] := array[]::text[];\nbegin\n  if furgo_ai.is_director() is not true then\n    raise exception 'Director access required' using errcode = '42501';\n  end if;\n  if p_rollout is null or p_rollout not in ('disabled','internal','all')\n    or jsonb_typeof(p_modes) is distinct from 'array' then\n    raise exception 'Invalid configuration' using errcode = '22023';\n  end if;\n  if jsonb_array_length(p_modes) <> 2 then\n    raise exception 'Exactly two modes required' using errcode = '22023';\n  end if;\n  select active_version into old_version from furgo_ai.services where service_id = p_service for update;\n  if not found then raise exception 'Unknown service' using errcode = '22023'; end if;\n  if old_version is distinct from p_expected_version then\n    raise exception 'Configuration version changed' using errcode = '40001';\n  end if;\n  for m in select value from jsonb_array_elements(p_modes) loop\n    if jsonb_typeof(m) is distinct from 'object'\n      or not (m ?& array['mode','model_id','reasoning','display_name','enabled'])\n      or (select count(*) from jsonb_object_keys(m)) <> 5\n      or jsonb_typeof(m->'enabled') is distinct from 'boolean'\n      or jsonb_typeof(m->'display_name') is distinct from 'string' then\n      raise exception 'Invalid mode configuration' using errcode = '22023';\n    end if;\n    mode_name := m->>'mode'; model_name := m->>'model_id'; effort := m->>'reasoning';\n    if mode_name is null or mode_name not in ('instant','think') or mode_name = any(seen)\n      or char_length(btrim(m->>'display_name')) not between 1 and 60\n      or not exists (select from furgo_ai.models x where x.model_id = model_name and effort = any(x.reasoning_settings)) then\n      raise exception 'Invalid mode or model settings' using errcode = '22023';\n    end if;\n    seen := array_append(seen,mode_name);\n  end loop;\n  select pricing_version into old_pricing from furgo_ai.config_versions\n    where service_id = p_service and version = old_version;\n  new_version := old_version + 1;\n  insert into furgo_ai.config_versions(service_id,version,rollout,pricing_version,created_by)\n    values (p_service,new_version,p_rollout,old_pricing,auth.uid());\n  for m in select value from jsonb_array_elements(p_modes) loop\n    insert into furgo_ai.mode_versions(service_id,config_version,mode,model_id,reasoning,display_name,enabled,max_output,min_output)\n    values (p_service,new_version,m->>'mode',m->>'model_id',m->>'reasoning',btrim(m->>'display_name'),\n      (m->>'enabled')::boolean,case m->>'mode' when 'instant' then 400 else 800 end,\n      case m->>'mode' when 'instant' then 128 else 256 end);\n  end loop;\n  update furgo_ai.services set active_version = new_version where service_id = p_service;\n  insert into furgo_ai.config_audit(actor,service_id,action,previous_config,new_config,config_version)\n  values (auth.uid(),p_service,'configure',furgo_ai.configuration(p_service,old_version),\n    furgo_ai.configuration(p_service,new_version),new_version);\n  return new_version;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_confirm_nutrition_pet(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_confirm_nutrition_pet(p_conversation uuid, p_pet uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); c furgo_ai.conversations%rowtype;\nbegin\n if u is null or p_pet is null or furgo_ai.pet_owned(u,p_pet) is not true then raise exception 'Pet unavailable' using errcode='42501'; end if;\n select * into c from furgo_ai.conversations where id=p_conversation and user_id=u and service_id='nutritionist' and canonical for update;\n if not found then raise exception 'Conversation unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(u,'nutritionist',false);\n if furgo_ai.consent_allowed(u,'nutritionist') is not true or furgo_ai.allowed(u,'nutritionist') is not true\n then raise exception 'Consent required' using errcode='42501'; end if;\n update furgo_ai.conversations set confirmed_pet_id=p_pet where id=p_conversation;\n return true;\nend; $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_consent_status(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_consent_status(p_service text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); v text; d text;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true then\n   raise exception 'Access denied' using errcode='42501'; end if;\n select r.version,c.disclosure into v,d from furgo_ai.consent_required r\n left join furgo_ai.consent_documents c on (c.service_id,c.version)=(r.service_id,r.version)\n where r.service_id=p_service;\n if not found then raise exception 'Unknown service' using errcode='22023'; end if;\n return jsonb_build_object('version',v,'disclosure',d,'valid',furgo_ai.consent_allowed(u,p_service));\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_conversations(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_conversations(p_service text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); result jsonb;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true then\n   raise exception 'Access denied' using errcode='42501'; end if;\n select coalesce(jsonb_agg(jsonb_build_object('id',c.id,'pet_id',c.pet_id,'generation',c.generation)\n   order by c.id),'[]'::jsonb) into result from furgo_ai.conversations c\n where c.user_id=u and c.service_id=p_service and c.canonical\n   and furgo_ai.owned_conversation(u,c.id);\n return result;\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_exchange(text,numeric,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_exchange(p_service text, p_coins numeric, p_operation uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid; cb bigint; eb numeric; ea numeric; t furgo_ai.financial_ledger%rowtype; shared uuid;\nbegin\n u := furgo_ai.require_financial_access(p_service);\n if p_operation is null or furgo_ai.valid_decimal(p_coins,9223372036854775807) is not true\n   or p_coins<>trunc(p_coins) then raise exception 'Invalid exchange' using errcode='22023'; end if;\n insert into public.furgo_coin_wallets(user_id) values(u) on conflict do nothing;\n select balance into strict cb from public.furgo_coin_wallets where user_id=u for update;\n insert into furgo_ai.energy_wallets(user_id,service_id) values(u,p_service) on conflict do nothing;\n select balance into strict eb from furgo_ai.energy_wallets where user_id=u and service_id=p_service for update;\n select * into t from furgo_ai.financial_ledger where user_id=u and operation_id=p_operation;\n if found then\n   if t.kind<>'coin_exchange' or t.service_id<>p_service or t.coin_amount<>p_coins then\n     raise exception 'Operation identity conflict' using errcode='23505'; end if;\n   return jsonb_build_object('transaction',t.id,'energy',t.energy_after::text,'coins',t.coin_after::text,'replayed',true);\n end if;\n if cb < p_coins then raise exception 'Insufficient Coins' using errcode='22003'; end if;\n ea := eb+p_coins*100;\n if ea >= 1e30::numeric then raise exception 'Energy storage limit exceeded' using errcode='22003'; end if;\n update public.furgo_coin_wallets set balance=cb-p_coins::bigint,updated_at=now() where user_id=u;\n update furgo_ai.energy_wallets set balance=ea where user_id=u and service_id=p_service;\n insert into public.pet_assistant_energy_ledger(user_id,entry_type,coin_delta,energy_delta)\n values(u,'coin_top_up',-p_coins::bigint,0) returning id into shared;\n insert into furgo_ai.financial_ledger(user_id,service_id,operation_id,kind,source,energy_before,energy_after,\n   energy_amount,coin_before,coin_after,coin_amount,shared_ledger_id)\n values(u,p_service,p_operation,'coin_exchange','manual_coin_exchange',eb,ea,ea-eb,cb,cb-p_coins::bigint,p_coins::bigint,shared)\n returning * into t;\n return jsonb_build_object('transaction',t.id,'energy',ea::text,'coins',t.coin_after::text,'replayed',false);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_execution_authorized(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_execution_authorized(p_request uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype;\nbegin\n select * into r from furgo_ai.requests where id=p_request;\n if not found then return false; end if;\n perform furgo_ai.consent_lock(r.user_id,r.service_id,false);\n return furgo_ai.allowed(r.user_id,r.service_id) is true\n  and furgo_ai.consent_allowed(r.user_id,r.service_id) is true\n  and exists(select from furgo_ai.conversations c where c.id=r.conversation_id\n    and c.generation=r.conversation_generation and furgo_ai.owned_conversation(r.user_id,c.id))\n  and (r.selected_pet_id is null or furgo_ai.pet_owned(r.user_id,r.selected_pet_id))\n  and exists(select from furgo_ai.services s join furgo_ai.mode_versions m\n   on m.service_id=s.service_id and m.config_version=s.active_version\n   where s.service_id=r.service_id and m.mode=r.mode and m.enabled\n   and m.model_id=case r.mode when 'instant' then 'gpt-6-luna' else 'gpt-6.1-terra' end\n   and m.reasoning=case r.mode when 'instant' then 'none' else 'low' end);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_financial_configuration()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_financial_configuration()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n return jsonb_build_object(\n   'active_fx',(select to_jsonb(f) from furgo_ai.fx_state s join furgo_ai.fx_rates f on f.version=s.active_version),\n   'latest_fx_failure',(select to_jsonb(f) from furgo_ai.fx_failures f order by created_at desc,id desc limit 1),\n   'rewards',(select jsonb_agg(to_jsonb(r) order by r.kind,r.version) from furgo_ai.reward_versions r),\n   'pricing',(select jsonb_agg(jsonb_build_object('service',p.service_id,'version',p.version,\n     'created_at',v.created_at,'parameters',to_jsonb(p),'models',(\n       select jsonb_agg(to_jsonb(m) order by m.model_id,m.reasoning) from furgo_ai.pricing_models m\n       where (m.service_id,m.version)=(p.service_id,p.version))) order by p.service_id,p.version)\n     from furgo_ai.pricing_parameters p join furgo_ai.pricing_versions v using(service_id,version)),\n   'cutover_active',(select active from furgo_ai.cutover_state where singleton)\n );\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_financial_summary()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_financial_summary()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n return jsonb_build_object(\n   'outstanding_coins',(select coalesce(sum(balance),0)::text from public.furgo_coin_wallets),\n   'energy_by_service',(select jsonb_object_agg(s.service_id,coalesce(w.balance,0)::text)\n     from furgo_ai.services s left join (select service_id,sum(balance) balance from furgo_ai.energy_wallets group by service_id) w\n       using(service_id)),\n   'credits_by_service',(select jsonb_object_agg(service_id,amount::text) from\n      (select service_id,sum(energy_amount) amount from furgo_ai.financial_ledger group by service_id) x),\n   'estimated_potential_cost_myr_by_service',(select jsonb_object_agg(s.service_id,\n     case when p.version is null then null else (coalesce(w.balance,0)/p.energy_per_myr/p.multiplier)::text end)\n     from furgo_ai.services s join furgo_ai.config_versions c on (c.service_id,c.version)=(s.service_id,s.active_version)\n     left join furgo_ai.pricing_parameters p on (p.service_id,p.version)=(s.service_id,c.pricing_version)\n     left join (select service_id,sum(balance) balance from furgo_ai.energy_wallets group by service_id) w on w.service_id=s.service_id),\n   'reward_claims',(select count(*) from furgo_ai.reward_claims),\n   'actual_provider_cost_myr',(select sum(actual_cost_myr)::text from furgo_ai.financial_ledger)\n );\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_history(uuid,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_history(p_conversation uuid, p_before bigint DEFAULT NULL::bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); result jsonb;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true or\n   furgo_ai.owned_conversation(u,p_conversation) is not true then\n   raise exception 'Conversation unavailable' using errcode='42501'; end if;\n select coalesce(jsonb_agg((to_jsonb(x)-'sequence')||jsonb_build_object('sequence',x.sequence::text) order by x.sequence),'[]'::jsonb) into result from (\n   select m.id,m.sequence,m.role,m.content,m.created_at,m.pet_id,m.request_id,m.completion_status\n   from furgo_ai.messages m join furgo_ai.conversations c on c.id=m.conversation_id and c.generation=m.generation\n   where c.id=p_conversation and (p_before is null or m.sequence<p_before)\n   order by m.sequence desc limit 20\n ) x;\n return result;\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_accounting()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_accounting()\n RETURNS jsonb\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n with obligations as (\n select coalesce(a.object_path,q.object_path,t.object_path) path,\n a.id aid,q.attachment_id qid,t.attachment_id tid,a.state attachment_state,t.state attempt_state,\n a.reserved_bytes abytes,q.reserved_bytes qbytes,q.confirmed_at,\n q.object_path is not null has_cleanup,\n case when q.object_path is not null then case when q.confirmed_at is null then q.reserved_bytes else 0 end\n      else coalesce(a.reserved_bytes,0) end::numeric bytes,\n exists(select from furgo_ai.image_writers w join furgo_ai.image_writer_dispatches d on d.writer_id=w.id\n        where w.attachment_id=t.attachment_id and not exists(select from furgo_ai.image_terminal_receipts r where r.writer_id=w.id)) open_writer\n from furgo_ai.image_attachments a full join furgo_ai.image_cleanup_queue q on q.object_path=a.object_path\n full join furgo_ai.image_upload_attempts t on t.object_path=coalesce(a.object_path,q.object_path)\n ), classified as (\n select *,\n case when has_cleanup and confirmed_at is not null then 'released'\n      when attempt_state='uncertain' or open_writer or (has_cleanup and attempt_state<>'settled') then 'uncertain_writer'\n      when has_cleanup then 'cleanup_pending'\n      when attachment_state='ready' and attempt_state='settled' then 'active'\n      when attachment_state='pending' then 'pending_upload'\n      else 'unclassified' end category,\n (tid is null or (aid is not null and aid<>tid) or (qid is not null and qid<>tid)\n  or (abytes is not null and qbytes is not null and abytes<>qbytes)\n  or (qbytes is not null and qbytes<=0)\n  or (has_cleanup and attachment_state in ('ready','pending'))\n  or (not has_cleanup and attachment_state in ('deleted','expired'))\n  or (aid is null and qid is null and attempt_state<>'settled')\n  or (has_cleanup and confirmed_at is not null and (attempt_state<>'settled' or open_writer))) invalid\n from obligations\n ), totals as (\n select coalesce(sum(bytes),0) outstanding,\n coalesce(sum(bytes) filter(where category='active'),0) active,\n coalesce(sum(bytes) filter(where category='pending_upload'),0) pending,\n coalesce(sum(bytes) filter(where category='uncertain_writer'),0) uncertain,\n coalesce(sum(bytes) filter(where category='cleanup_pending'),0) cleanup,\n coalesce(sum(bytes) filter(where category='unclassified'),0) unclassified,\n coalesce(sum(qbytes) filter(where category='released'),0) released,\n count(*) filter(where category='released') released_count,\n count(*) filter(where invalid) integrity_errors\n from classified\n ), observation as (\n select c.limit_bytes,c.reserved_bytes,t.*,\n c.singleton is not null and t.integrity_errors=0 and c.reserved_bytes=t.outstanding verified\n from totals t left join furgo_ai.image_capacity c on c.singleton\n )\n select jsonb_build_object(\n 'contractVersion',1,'observedAt',statement_timestamp(),'consistentDatabaseSnapshot',true,\n 'configuredLimitBytes',limit_bytes,'authoritativeReservedBytes',reserved_bytes,\n 'outstandingReservationBytes',outstanding,'activeAttachmentBytes',active,'pendingUploadBytes',pending,\n 'uncertainWriterBytes',uncertain,'cleanupPendingBytes',cleanup,'unclassifiedReservationBytes',unclassified,\n 'releasedReservationBytes',released,'releasedReservationCount',released_count,\n 'integrityErrorCount',integrity_errors,'accountingDiscrepancyBytes',reserved_bytes-outstanding,\n 'accountingVerified',verified,'imageAdmissionSafe',verified,\n 'databaseAdmissionHeadroomBytes',case when verified then greatest(limit_bytes-reserved_bytes,0) else null end,\n 'verifiedPhysicalAvailableBytes',null,\n 'categoryContract','exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup') from observation\n$function$\n",
+      "volatility": "s",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_authorize(uuid,uuid,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_authorize(p_user uuid, p_image uuid, p_action text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a furgo_ai.image_attachments%rowtype; c furgo_ai.conversations%rowtype; r furgo_ai.requests%rowtype;\nbegin\n select * into a from furgo_ai.image_attachments where id=p_image and user_id=p_user;\n if not found or p_action not in ('finalize','view','delete') then raise exception 'Image unavailable' using errcode='42501'; end if;\n select * into r from furgo_ai.requests where id=a.request_id for update;\n perform furgo_ai.consent_lock(p_user,a.service_id,false);\n select * into c from furgo_ai.conversations where id=a.conversation_id for update;\n -- Match bind/provider/register lock order. Re-read after waiting: the first lookup\n -- only discovers the protected request/conversation; it grants no authorization.\n select * into a from furgo_ai.image_attachments where id=p_image and user_id=p_user for update;\n if not found or a.request_id is distinct from r.id or a.conversation_id is distinct from c.id or a.service_id is distinct from r.service_id then raise exception 'Image unavailable' using errcode='42501'; end if;\n if furgo_ai.owned_conversation(p_user,c.id) is not true then raise exception 'Image unavailable' using errcode='42501'; end if;\n -- Only a server-preserved ready attachment may be viewed or deleted across a pet-retirement generation.\n -- Finalization and all provider/request paths retain their original strict generation checks.\n if c.generation is distinct from a.generation and not (a.historical_view_allowed and a.state='ready' and p_action in ('view','delete')) then raise exception 'Image unavailable' using errcode='42501'; end if;\n if p_action='finalize' and (furgo_ai.allowed(p_user,a.service_id) is not true or furgo_ai.consent_allowed(p_user,a.service_id) is not true or r.state<>'created') then raise exception 'Image unavailable' using errcode='42501'; end if;\n if p_action='delete' then\n  if a.state in ('pending','ready') then update furgo_ai.image_attachments set state='deleted',deleted_at=clock_timestamp() where id=a.id; end if;\n  return jsonb_build_object('id',a.id,'path',a.object_path,'delete',true);\n end if;\n if a.expires_at<=clock_timestamp() or a.state in ('deleted','expired') then raise exception 'Image expired' using errcode='42501'; end if;\n if p_action='finalize' then\n  if not exists(select from furgo_ai.image_upload_attempts where attachment_id=a.id and state='settled') then raise exception 'Upload outcome unresolved' using errcode='55000'; end if;\n  if a.state<>'pending' or a.created_at<clock_timestamp()-interval '1 hour' then raise exception 'Upload expired' using errcode='42501'; end if;\n  update furgo_ai.image_attachments set state='ready' where id=a.id;\n elsif a.state<>'ready' then raise exception 'Image unavailable' using errcode='42501'; end if;\n return jsonb_build_object('id',a.id,'path',a.object_path,'expires_in',300);\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_cleanup_ack(text,uuid,uuid,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_cleanup_ack(p_path text, p_id uuid, p_token uuid, p_generation bigint)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare q furgo_ai.image_cleanup_queue%rowtype; a furgo_ai.image_upload_attempts%rowtype;\nbegin\n select * into q from furgo_ai.image_cleanup_queue where object_path=p_path and attachment_id=p_id for update;\n if not found or p_token is null or p_generation is null or q.claim_token is distinct from p_token or q.claim_generation is distinct from p_generation then raise exception 'Cleanup claim unavailable' using errcode='42501'; end if;\n select * into a from furgo_ai.image_upload_attempts where attachment_id=p_id and object_path=p_path for update;\n if not found or a.state<>'settled' or a.outcome_generation<>p_generation then raise exception 'Upload outcome unresolved' using errcode='55000'; end if;\n if q.confirmed_at is null then\n  update furgo_ai.image_cleanup_queue set confirmed_at=clock_timestamp() where object_path=p_path;\n  update furgo_ai.image_capacity set reserved_bytes=reserved_bytes-q.reserved_bytes where singleton and reserved_bytes>=q.reserved_bytes;\n  if not found then raise exception 'Capacity inconsistency' using errcode='23514'; end if;\n end if;\n return true;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_cleanup_candidates(integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_cleanup_candidates(p_limit integer DEFAULT 100)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare result jsonb;\nbegin\n if p_limit is null or p_limit not between 1 and 500 then raise exception 'Invalid limit' using errcode='22023'; end if;\n with selected as (select id from furgo_ai.image_attachments where state in ('pending','ready')\n  and (expires_at<=clock_timestamp() or (state='pending' and created_at<clock_timestamp()-interval '1 hour'))\n  order by created_at for update skip locked limit p_limit)\n update furgo_ai.image_attachments a set state='expired',deleted_at=clock_timestamp() from selected s where a.id=s.id;\n select coalesce(jsonb_agg(jsonb_build_object('path',object_path,'attachment_id',attachment_id)),'[]'::jsonb) into result\n from (select * from furgo_ai.image_cleanup_queue where confirmed_at is null order by queued_at limit p_limit) q;\n return result;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_cleanup_claim(text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_cleanup_claim(p_path text, p_id uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare q furgo_ai.image_cleanup_queue%rowtype; a furgo_ai.image_upload_attempts%rowtype; t uuid;\nbegin\n select * into q from furgo_ai.image_cleanup_queue where object_path=p_path and attachment_id=p_id for update;\n if not found or q.confirmed_at is not null then raise exception 'Cleanup unavailable' using errcode='42501'; end if;\n select * into a from furgo_ai.image_upload_attempts where attachment_id=p_id and object_path=p_path for update;\n if not found or a.state<>'settled' then raise exception 'Upload outcome unresolved' using errcode='55000'; end if;\n t:=gen_random_uuid();\n update furgo_ai.image_cleanup_queue set claim_token=t,claim_generation=a.outcome_generation where object_path=p_path;\n return jsonb_build_object('token',t,'generation',a.outcome_generation,'path',p_path);\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_preflight(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_preflight(p_request uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); r furgo_ai.requests%rowtype; c furgo_ai.conversations%rowtype;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true then raise exception 'Image unavailable' using errcode='42501'; end if;\n select * into r from furgo_ai.requests where id=p_request and user_id=u;\n if not found then raise exception 'Image unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(u,r.service_id,false);\n select * into c from furgo_ai.conversations where id=r.conversation_id and user_id=u and service_id=r.service_id;\n if not found or r.state<>'created' or c.generation is distinct from r.conversation_generation or\n furgo_ai.owned_conversation(u,c.id) is not true or furgo_ai.allowed(u,r.service_id) is not true or\n furgo_ai.consent_allowed(u,r.service_id) is not true or\n (r.selected_pet_id is not null and furgo_ai.pet_owned(u,r.selected_pet_id) is not true) or\n (select count(*) from furgo_ai.image_attachments where request_id=r.id and state in ('pending','ready'))>=3 then\n raise exception 'Image unavailable' using errcode='42501'; end if;\n return true;\nend $function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_provider_authorize(uuid,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_provider_authorize(p_user uuid, p_request uuid, p_image uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; c furgo_ai.conversations%rowtype;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n if not found then raise exception 'Image unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select * into c from furgo_ai.conversations where id=r.conversation_id for update;\n if r.state<>'created' or c.generation is distinct from r.conversation_generation or furgo_ai.owned_conversation(p_user,c.id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true or furgo_ai.consent_allowed(p_user,r.service_id) is not true or (r.selected_pet_id is not null and furgo_ai.pet_owned(p_user,r.selected_pet_id) is not true) or not coalesce(p_image=any(r.image_binding),false) or not exists(select from furgo_ai.image_attachments where id=p_image and user_id=p_user and request_id=r.id and service_id=r.service_id and conversation_id=r.conversation_id and generation=r.conversation_generation and state='ready' and expires_at>clock_timestamp()) then raise exception 'Image unavailable' using errcode='42501'; end if;\n return true;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_register(uuid,uuid,uuid,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_register(p_user uuid, p_request uuid, p_id uuid, p_bytes bigint)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; c furgo_ai.conversations%rowtype; cap furgo_ai.image_capacity%rowtype; path text;\nbegin\n if p_user is null or p_id is null or p_bytes is null or p_bytes not between 1 and 10485760 then raise exception 'Invalid image' using errcode='22023'; end if;\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n if not found then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select * into c from furgo_ai.conversations where id=r.conversation_id for update;\n if r.state<>'created' or c.generation is distinct from r.conversation_generation or\n furgo_ai.owned_conversation(p_user,c.id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true or\n furgo_ai.consent_allowed(p_user,r.service_id) is not true or\n (r.selected_pet_id is not null and furgo_ai.pet_owned(p_user,r.selected_pet_id) is not true) then\n raise exception 'Image access unavailable' using errcode='42501'; end if;\n if exists(select from furgo_ai.image_upload_attempts where attachment_id=p_id) then raise exception 'Duplicate image' using errcode='23505'; end if;\n if (select count(*) from furgo_ai.image_attachments where request_id=p_request and state in ('pending','ready'))>=3 then raise exception 'Image limit' using errcode='23514'; end if;\n select * into cap from furgo_ai.image_capacity where singleton for update;\n if coalesce((public.furgo_ai_image_accounting()->>'imageAdmissionSafe')::boolean,false) is not true then raise exception 'Image accounting unavailable' using errcode='54000'; end if;\n if cap.reserved_bytes+p_bytes>cap.limit_bytes then raise exception 'Image capacity unavailable' using errcode='54000'; end if;\n path:=p_user::text||'/'||r.service_id||'/'||c.id::text||'/'||p_id::text||'.jpg';\n insert into furgo_ai.image_attachments(id,user_id,service_id,conversation_id,request_id,generation,object_path,reserved_bytes)\n values(p_id,p_user,r.service_id,c.id,r.id,c.generation,path,p_bytes);\n insert into furgo_ai.image_upload_attempts(attachment_id,object_path) values(p_id,path);\n update furgo_ai.image_capacity set reserved_bytes=reserved_bytes+p_bytes where singleton;\n return jsonb_build_object('id',p_id,'path',path);\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_terminal_receipt(uuid,uuid,uuid,uuid,uuid,uuid,uuid,uuid,integer,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_terminal_receipt(p_writer uuid, p_attempt uuid, p_nonce uuid, p_token uuid, p_verifier uuid, p_receipt uuid, p_object uuid, p_version uuid, p_status integer, p_signature text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare w furgo_ai.image_writers%rowtype; t furgo_ai.image_upload_attempts%rowtype; k bytea; proof text; expected text; prior furgo_ai.image_terminal_receipts%rowtype;\nbegin\n select * into w from furgo_ai.image_writers where id=p_writer;\n if not found or w.attachment_id is distinct from p_attempt or w.nonce is distinct from p_nonce or\n p_token is null or p_verifier is null or p_receipt is null or p_object is null or p_version is null or p_status is null or p_status not in (200,201) then raise exception 'Receipt unavailable' using errcode='42501'; end if;\n select * into t from furgo_ai.image_upload_attempts where attachment_id=p_attempt for update;\n if not found or t.provenance_version<>1 or not exists(select from furgo_ai.image_writer_dispatches where writer_id=w.id and token=p_token) then raise exception 'Receipt unavailable' using errcode='42501'; end if;\n proof:=concat_ws(E'\\n','furgo-image-terminal-v1',p_verifier::text,w.id::text,p_attempt::text,w.object_path,w.nonce::text,p_token::text,w.sha256,w.bytes::text,p_object::text,p_version::text,p_status::text,p_receipt::text);\n select secret into k from furgo_ai.image_receipt_verifiers where id=p_verifier;\n if k is null or p_signature is null or p_signature !~ '^[0-9a-f]{64}$' then raise exception 'Receipt unavailable' using errcode='42501'; end if;\n expected:=encode(extensions.hmac(convert_to(proof,'UTF8'),k,'sha256'),'hex');\n if expected<>p_signature then raise exception 'Receipt unavailable' using errcode='42501'; end if;\n select * into prior from furgo_ai.image_terminal_receipts where writer_id=w.id;\n if found then\n  if prior.proof=proof and prior.signature=p_signature then return true; end if;\n  raise exception 'Conflicting receipt' using errcode='55000';\n end if;\n if t.state='settled' then raise exception 'Stale receipt' using errcode='55000'; end if;\n insert into furgo_ai.image_terminal_receipts(writer_id,receipt_id,dispatch_token,verifier_id,object_id,object_version,http_status,proof,signature)\n values(w.id,p_receipt,p_token,p_verifier,p_object,p_version,p_status,proof,p_signature);\n return true;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_upload_outcome(uuid,text,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_upload_outcome(p_id uuid, p_path text, p_outcome text)\n RETURNS text\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a furgo_ai.image_upload_attempts%rowtype;\nbegin\n if p_outcome is null or p_outcome not in ('settled','uncertain') then raise exception 'Invalid outcome' using errcode='22023'; end if;\n select * into a from furgo_ai.image_upload_attempts where attachment_id=p_id and object_path=p_path for update;\n if not found then raise exception 'Upload unavailable' using errcode='42501'; end if;\n if a.state='settled' then return 'settled'; end if;\n if p_outcome='settled' and (a.provenance_version<>1 or\n not exists(select from furgo_ai.image_writers where attachment_id=p_id) or\n exists(select from furgo_ai.image_writers w left join furgo_ai.image_writer_dispatches d on d.writer_id=w.id left join furgo_ai.image_terminal_receipts r on r.writer_id=w.id and r.dispatch_token=d.token where w.attachment_id=p_id and (d.writer_id is null or r.writer_id is null))) then\n raise exception 'Verified terminal evidence required' using errcode='55000'; end if;\n update furgo_ai.image_upload_attempts set state=p_outcome,outcome_generation=outcome_generation+1,settled_at=case when p_outcome='settled' then clock_timestamp() end where attachment_id=p_id;\n return p_outcome;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_writer_dispatch(uuid,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_writer_dispatch(p_user uuid, p_writer uuid, p_nonce uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare w furgo_ai.image_writers%rowtype; t furgo_ai.image_upload_attempts%rowtype; d furgo_ai.image_writer_dispatches%rowtype;\nbegin\n select * into w from furgo_ai.image_writers where id=p_writer and user_id=p_user;\n if not found or w.nonce is distinct from p_nonce then raise exception 'Writer unavailable' using errcode='42501'; end if;\n perform furgo_ai.image_writer_live(p_user,w.attachment_id);\n select * into t from furgo_ai.image_upload_attempts where attachment_id=w.attachment_id for update;\n if t.state<>'in_flight' or t.provenance_version<>1 or exists(select from furgo_ai.image_writer_dispatches where writer_id=w.id) then raise exception 'Dispatch already consumed or fenced' using errcode='55000'; end if;\n insert into furgo_ai.image_writer_dispatches(writer_id) values(w.id) returning * into d;\n return jsonb_build_object('writer',w.id,'attempt',w.attachment_id,'nonce',w.nonce,'path',w.object_path,'bytes',w.bytes,'sha256',w.sha256,'token',d.token);\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_image_writer_prepare(uuid,uuid,text,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_image_writer_prepare(p_user uuid, p_id uuid, p_path text, p_sha256 text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a furgo_ai.image_attachments%rowtype; t furgo_ai.image_upload_attempts%rowtype; w furgo_ai.image_writers%rowtype;\nbegin\n if p_sha256 is null or p_sha256 !~ '^[0-9a-f]{64}$' then raise exception 'Invalid digest' using errcode='22023'; end if;\n a:=furgo_ai.image_writer_live(p_user,p_id);\n select * into t from furgo_ai.image_upload_attempts where attachment_id=p_id for update;\n if not found or t.provenance_version<>1 or t.state<>'in_flight' or t.object_path is distinct from p_path or a.object_path is distinct from p_path then raise exception 'Writer unavailable' using errcode='55000'; end if;\n if exists(select from furgo_ai.image_writers where attachment_id=p_id) then raise exception 'Writer already issued' using errcode='55000'; end if;\n insert into furgo_ai.image_writers(attachment_id,object_path,user_id,service_id,request_id,conversation_id,conversation_generation,pet_id,bytes,sha256)\n values(a.id,a.object_path,a.user_id,a.service_id,a.request_id,a.conversation_id,a.generation,a.pet_provenance,a.reserved_bytes,p_sha256) returning * into w;\n return jsonb_build_object('writer',w.id,'attempt',w.attachment_id,'nonce',w.nonce,'path',w.object_path,'bytes',w.bytes,'sha256',w.sha256);\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_import_legacy()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_import_legacy()\n RETURNS integer\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); payload jsonb; pet text; entries jsonb; item jsonb;\n p uuid; c uuid; g bigint; n integer:=0;\n source public.app_data%rowtype; candidate public.app_data%rowtype;\n source_count integer:=0; deleted_count integer;\n canonical_id text:='customer:furgo-pet-assistant-preview-history:'||u::text;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true then\n   raise exception 'Access denied' using errcode='42501'; end if;\n perform 1 from furgo_ai.legacy_state where singleton and active for share;\n if not found then raise exception 'Legacy migration not activated' using errcode='42501'; end if;\n perform pg_advisory_xact_lock(hashtextextended(u::text,7305));\n if exists(select from furgo_ai.legacy_imports where user_id=u) then return 0; end if;\n -- Lock every candidate, including a canonical ID occupied by an invalid row.\n -- The active legacy-write guard prevents new matching inserts or replacements.\n for candidate in select d.* from public.app_data d\n   where (d.owner_id=u and d.storage_key='furgo-pet-assistant-preview-history')\n      or d.record_id=canonical_id\n   order by d.record_id for update\n loop\n   source_count:=source_count+1;\n   if source_count>1 or candidate.record_id<>canonical_id or candidate.owner_id is distinct from u\n     or candidate.scope<>'customer' or candidate.storage_key<>'furgo-pet-assistant-preview-history' then\n     raise exception 'Ambiguous or noncanonical legacy source' using errcode='22023';\n   end if;\n   source:=candidate;\n end loop;\n if source_count=0 then return 0; end if;\n payload:=source.payload;\n if jsonb_typeof(payload) is distinct from 'object' or octet_length(payload::text)>2000000 then\n   raise exception 'Invalid legacy history' using errcode='22023'; end if;\n for pet,entries in select key,value from jsonb_each(payload) loop\n   if pet !~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'\n     or jsonb_typeof(entries) is distinct from 'array' then\n     raise exception 'Invalid legacy history' using errcode='22023'; end if;\n   p:=pet::uuid;\n   if furgo_ai.pet_owned(u,p) is not true then raise exception 'Pet unavailable' using errcode='42501'; end if;\n   c:=furgo_ai.conversation_for(u,'pet_assistant',p);\n   select generation into g from furgo_ai.conversations where id=c for update;\n   for item in select value from jsonb_array_elements(entries) loop\n     if jsonb_typeof(item) is distinct from 'object' or item->>'role' is null\n       or item->>'role' not in ('user','assistant') or jsonb_typeof(item->'text') is distinct from 'string'\n       or char_length(item->>'text') not between 1 and 16000 then\n       raise exception 'Invalid legacy message' using errcode='22023'; end if;\n     -- A cleared conversation can never be restored from a legacy snapshot.\n     if g=1 and not exists(select from furgo_ai.messages where conversation_id=c) then\n       null;\n     end if;\n   end loop;\n   -- Never discard a source that conflicts with newer active history.\n   if g=1 and exists(select from furgo_ai.messages where conversation_id=c) then\n     raise exception 'Legacy history conflicts with active conversation' using errcode='40001';\n   end if;\n   -- Cleared or transferred pets cannot be restored from a stale snapshot.\n   if g=1 and not exists(select from furgo_ai.legacy_pet_tombstones where user_id=u and pet_id=p)\n     and not exists(select from furgo_ai.messages where conversation_id=c) then\n     for item in select value from jsonb_array_elements(entries) loop\n       insert into furgo_ai.messages(conversation_id,user_id,service_id,pet_id,generation,role,content,completion_status,created_at)\n       values(c,u,'pet_assistant',p,g,case item->>'role' when 'user' then 'legacy_user' else 'legacy_assistant' end,\n         item->>'text','complete',case when jsonb_typeof(item->'createdAt')='string'\n           and pg_input_is_valid(item->>'createdAt','timestamp with time zone')\n           then (item->>'createdAt')::timestamptz else clock_timestamp() end);\n       n:=n+1;\n     end loop;\n   end if;\n end loop;\n insert into furgo_ai.legacy_imports(user_id,message_count) values(u,n);\n delete from public.app_data d where d.record_id=source.record_id and d.record_id=canonical_id\n   and d.scope='customer' and d.owner_id=u and d.storage_key='furgo-pet-assistant-preview-history'\n   and d.payload=source.payload;\n get diagnostics deleted_count=row_count;\n if deleted_count<>1 then raise exception 'Legacy source retirement failed' using errcode='40001'; end if;\n return n;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_link_paused(uuid,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_link_paused(p_user uuid, p_parent uuid, p_child uuid)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a furgo_ai.requests%rowtype; b furgo_ai.requests%rowtype;\nbegin\n select * into strict a from furgo_ai.requests where id=p_parent and user_id=p_user for update;\n select * into strict b from furgo_ai.requests where id=p_child and user_id=p_user for update;\n if a.id=b.id or b.state<>'created' or a.service_id<>b.service_id or a.conversation_id<>b.conversation_id or a.mode<>b.mode\n   or a.conversation_generation is distinct from b.conversation_generation\n   or a.fingerprint<>b.fingerprint or a.selected_pet_id is distinct from b.selected_pet_id\n   or public.furgo_ai_execution_authorized(p_child) is not true\n   or not exists(select from furgo_ai.executions where request_id=p_parent and state='paused')\n then raise exception 'Invalid continuation' using errcode='42501'; end if;\n if exists(select from furgo_ai.requests where parent_id=p_parent and id<>p_child) then\n   raise exception 'Continuation already exists' using errcode='23505'; end if;\n update furgo_ai.requests set parent_id=p_parent where id=p_child and (parent_id is null or parent_id=p_parent);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_local_response(uuid,uuid,text,jsonb)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_local_response(p_user uuid, p_request uuid, p_reply text, p_metadata jsonb)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype;\nbegin\n select * into strict r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||r.service_id,7320));\n if not public.furgo_ai_execution_authorized(p_request) or p_reply is null or char_length(p_reply) not between 1 and 16000\n   or jsonb_typeof(p_metadata) is distinct from 'object' then raise exception 'Local response unavailable' using errcode='42501'; end if;\n if exists(select from furgo_ai.executions where request_id=p_request) then raise exception 'Request already executed'; end if;\n if exists(select from furgo_ai.local_responses where request_id=p_request) then return false; end if;\n if (select count(*) from furgo_ai.local_responses where user_id=p_user and service_id=r.service_id\n      and created_at>clock_timestamp()-interval '1 minute')\n    + (select count(*) from furgo_ai.quick_replies where user_id=p_user and service_id=r.service_id\n      and created_at>clock_timestamp()-interval '1 minute') >= 20 then\n   raise exception 'Rate limited' using errcode='54000';\n end if;\n perform public.furgo_ai_write_message(p_user,p_request,'assistant',p_reply,r.selected_pet_id);\n update furgo_ai.messages set response_metadata=p_metadata where request_id=p_request and role='assistant';\n insert into furgo_ai.local_responses(request_id,user_id,service_id,metadata) values(p_request,p_user,r.service_id,p_metadata);\n update furgo_ai.requests set state='completed',updated_at=clock_timestamp() where id=p_request;\n return true;\nend; $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_management()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_management()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n  if furgo_ai.is_director() is not true then\n    raise exception 'Director access required' using errcode = '42501';\n  end if;\n  return jsonb_build_object(\n    'services',(select jsonb_agg(furgo_ai.configuration(s.service_id,s.active_version) order by s.service_id)\n      from furgo_ai.services s),\n    'models',(select jsonb_agg(jsonb_build_object('model_id',model_id,'reasoning_settings',reasoning_settings)\n      order by model_id) from furgo_ai.models)\n  );\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_mark_unknown(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_mark_unknown(p_request uuid)\n RETURNS void\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n update furgo_ai.executions set state='unknown',updated_at=clock_timestamp()\n where request_id=p_request and state='dispatched';\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_my_pets()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_my_pets()\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); result jsonb;\nbegin\n if u is null then raise exception 'Sign in required' using errcode='42501'; end if;\n select coalesce(jsonb_agg(jsonb_build_object('id',id,'name',name,'species',coalesce(to_jsonb(p)->>'species','')) order by name,id),'[]'::jsonb)\n into result from public.pet_profiles p where user_id=u;\n return result;\nend; $function$\n",
+      "volatility": "s",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_nutrition_context(uuid,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_nutrition_context(p_user uuid, p_request uuid, p_pet uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; result jsonb;\nbegin\n perform furgo_ai.consent_lock(p_user,'nutritionist',false);\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user and service_id='nutritionist' and selected_pet_id=p_pet;\n if not found or public.furgo_ai_execution_authorized(p_request) is not true\n   or furgo_ai.pet_owned(p_user,p_pet) is not true then raise exception 'Context unavailable' using errcode='42501'; end if;\n select jsonb_build_object('species',coalesce(to_jsonb(p)->>'species',''),'weight_kg',p.weight_kg,\n   'birth_date',p.birth_date,'birth_date_type',p.birth_date_type,'neutered',p.neutered)\n into result from public.pet_profiles p where p.id=p_pet and p.user_id=p_user;\n return result;\nend; $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_override_fx(numeric,bigint)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_override_fx(p_rate numeric, p_expected bigint)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n return furgo_ai.set_fx(p_rate,'manual',now(),p_expected,auth.uid());\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_pending_requests(text,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_pending_requests(p_service text, p_conversation uuid, p_pet uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); result jsonb;\nbegin\n if u is null or furgo_ai.allowed(u,p_service) is not true or furgo_ai.consent_allowed(u,p_service) is not true\n   or furgo_ai.owned_conversation(u,p_conversation) is not true\n then raise exception 'Access denied' using errcode='42501'; end if;\n select coalesce(jsonb_agg(jsonb_build_object('request_id',q.id,'state',q.state) order by q.created_at desc),'[]'::jsonb)\n into result from (\n   select r.id,e.state,r.created_at from furgo_ai.requests r join furgo_ai.executions e on e.request_id=r.id\n   join furgo_ai.conversations c on c.id=r.conversation_id\n   where r.user_id=u and r.service_id=p_service and r.conversation_id=p_conversation\n    and r.selected_pet_id is not distinct from p_pet and r.conversation_generation=c.generation\n    and e.state in ('paused','dispatched','unknown','captured')\n    and public.furgo_ai_execution_authorized(r.id) order by r.created_at desc limit 20\n ) q;\n return result;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_pet_context(uuid,text,uuid,text[],date,date,uuid,text[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_pet_context(p_user uuid, p_service text, p_pet uuid, p_topics text[], p_from date DEFAULT NULL::date, p_to date DEFAULT NULL::date, p_request uuid DEFAULT NULL::uuid, p_terms text[] DEFAULT NULL::text[])\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare result jsonb; today date:=furgo_ai.local_day(now()); r furgo_ai.requests%rowtype; g bigint;\nbegin\n if p_user is null or furgo_ai.allowed(p_user,p_service) is not true\n   or furgo_ai.consent_allowed(p_user,p_service) is not true then\n   raise exception 'Consent required' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,p_service,false);\n if furgo_ai.consent_allowed(p_user,p_service) is not true then\n   raise exception 'Consent required' using errcode='42501'; end if;\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user and service_id=p_service;\n if not found or r.selected_pet_id is distinct from p_pet then\n   raise exception 'Request context mismatch' using errcode='42501'; end if;\n select generation into g from furgo_ai.conversations where id=r.conversation_id for share;\n if g is distinct from r.conversation_generation or furgo_ai.owned_conversation(p_user,r.conversation_id) is not true\n then raise exception 'Context expired' using errcode='42501'; end if;\n if p_pet is null then\n   if p_service='nutritionist' then return jsonb_build_object('clarification_required',true); end if;\n   raise exception 'Pet required' using errcode='42501';\n end if;\n if furgo_ai.pet_owned(p_user,p_pet) is not true then raise exception 'Pet unavailable' using errcode='42501'; end if;\n if (p_from is null) <> (p_to is null) or (p_from is not null and (p_to<p_from or p_to-p_from>366)) then\n   raise exception 'Invalid date range' using errcode='22023'; end if;\n if p_topics is null or not p_topics <@ array['profile','care_notes','health','daily','medicine','reminders','bookings','knowledge']::text[]\n then raise exception 'Invalid context topics' using errcode='22023'; end if;\n result:=jsonb_build_object('pet_id',p_pet,'untrusted_data',true);\n if 'profile'=any(p_topics) or 'care_notes'=any(p_topics) then\n   result:=result||coalesce((select jsonb_build_object('profile',\n     (case when 'profile'=any(p_topics) then jsonb_build_object('breed',breed,'sex',sex,'birth_date',birth_date,\n       'weight_kg',weight_kg,'neutered',neutered) else '{}'::jsonb end) ||\n     (case when 'care_notes'=any(p_topics) then jsonb_build_object('remarks',remarks) else '{}'::jsonb end))\n     from public.pet_profiles where id=p_pet and user_id=p_user),'{}'::jsonb);\n end if;\n if 'health'=any(p_topics) then\n   result:=result||jsonb_build_object('health',coalesce((select jsonb_agg(to_jsonb(h) order by h.completed_on desc nulls last,h.id)\n     from (select id,care_type,care_name,product_name,completed_on,next_due_on,notes from public.pet_health_records\n       where pet_id=p_pet and (p_from is null or completed_on between p_from and p_to or next_due_on between p_from and p_to)\n       order by completed_on desc nulls last,id limit 30) h),'[]'::jsonb));\n end if;\n -- Daily care and medicines are legacy per-pet JSON collections. Project only known fields.\n if 'daily'=any(p_topics) then\n   result:=result||jsonb_build_object('daily',coalesce((select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(\n     'date',x->'date','weightKg',x->'weightKg','foodCount',x->'foodCount','waterCount',x->'waterCount','medicineCount',x->'medicineCount','exerciseKm',x->'exerciseKm')))\n     from public.app_data d cross join lateral jsonb_array_elements(case when jsonb_typeof(d.payload->p_pet::text)='array'\n       then d.payload->p_pet::text else '[]'::jsonb end) x\n     where d.scope='customer' and d.owner_id=p_user and d.storage_key='furgo-demo-pet-records'\n       and x->>'date' between coalesce(p_from,today-6)::text and coalesce(p_to,today)::text),'[]'::jsonb));\n end if;\n if 'medicine'=any(p_topics) then\n   result:=result||jsonb_build_object('care_schedule',coalesce((select jsonb_agg(distinct jsonb_strip_nulls(jsonb_build_object(\n     'name',x->'name','startDate',x->'startDate','endDate',x->'endDate','frequency',x->'frequency','dosage',x->'dosage')))\n     from public.app_data d cross join lateral jsonb_array_elements(case\n       when 'medicine'=any(p_topics) then\n       (case when jsonb_typeof(d.payload->p_pet::text->'medicines')='array'\n         then d.payload->p_pet::text->'medicines' else '[]'::jsonb end) ||\n       (case when jsonb_typeof(d.payload->p_pet::text->'medicine')='object'\n         then jsonb_build_array(d.payload->p_pet::text->'medicine') else '[]'::jsonb end)\n       else '[]'::jsonb end) x\n     where d.scope='customer' and d.owner_id=p_user and d.storage_key='furgo-demo-pet-reminders'\n       and coalesce(x->>'startDate','0000')<=coalesce(p_to,today+7)::text\n       and coalesce(x->>'endDate','9999')>=coalesce(p_from,today)::text),'[]'::jsonb));\n end if;\n if 'reminders'=any(p_topics) then\n   result:=result||jsonb_build_object('reminders',coalesce((select jsonb_agg(jsonb_build_object('kind',kind,'due_at',next_due_at)\n     order by next_due_at) from public.pet_care_reminder_schedule where user_id=p_user and pet_id=p_pet\n     and next_due_at is not null and furgo_ai.local_day(next_due_at) between coalesce(p_from,today) and coalesce(p_to,today+7)\n   ),'[]'::jsonb));\n end if;\n if 'bookings'=any(p_topics) then\n   result:=result||jsonb_build_object('bookings',coalesce((select jsonb_agg(jsonb_build_object('service',kind,'date',booking_day,'status',status))\n   from (select 'hotel' kind,check_in as booking_day,status,details from public.pet_hotel_bookings where user_id=p_user\n     union all select 'daycare',visit_date,status,details from public.pet_daycare_bookings where user_id=p_user\n     union all select 'grooming',appointment_date,status,details from public.grooming_bookings where user_id=p_user) b\n   where booking_day between coalesce(p_from,today) and coalesce(p_to,today+30)\n     and lower(status) not in ('cancelled','completed','rejected')\n     and (details->>'petId'=p_pet::text or exists (\n       select from jsonb_array_elements(case when jsonb_typeof(details->'pets')='array'\n         then details->'pets' else '[]'::jsonb end) pet where pet->>'id'=p_pet::text) or\n       (jsonb_typeof(details->'petIds')='array' and (details->'petIds') ? p_pet::text))\n   ),'[]'::jsonb));\n end if;\n if 'knowledge'=any(p_topics) and p_topics is not null then\n   if p_terms is not null and cardinality(p_terms)>10 then raise exception 'Too many terms' using errcode='22023'; end if;\n   result:=result||jsonb_build_object('knowledge',coalesce((select jsonb_agg(to_jsonb(h) order by h.id)\n     from (select id,topic,answer from public.help_faqs f where exists(\n       select from unnest(p_terms) t where char_length(t) between 3 and 80\n         and strpos(lower(f.topic),lower(t))>0) order by id limit 5) h),'[]'::jsonb));\n end if;\n return result;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_publish_consent(text,text,text,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_publish_consent(p_service text, p_version text, p_disclosure text, p_expected text)\n RETURNS void\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v text;\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n if p_version is null or p_version !~ '^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$'\n   or p_disclosure is null or char_length(btrim(p_disclosure)) not between 1 and 20000 then\n   raise exception 'Invalid document' using errcode='22023'; end if;\n select version into v from furgo_ai.consent_required where service_id=p_service for update;\n if not found or v is distinct from p_expected then raise exception 'Version changed' using errcode='40001'; end if;\n insert into furgo_ai.consent_documents values(p_service,p_version,p_disclosure,auth.uid(),now());\n update furgo_ai.consent_required set version=p_version where service_id=p_service;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_publish_pricing(text,jsonb,numeric,numeric,numeric)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_publish_pricing(p_service text, p_models jsonb, p_multiplier numeric, p_energy_per_myr numeric DEFAULT 10000, p_buffer numeric DEFAULT 1.05)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare v bigint; m jsonb; seen text[] := array[]::text[]; k text; a numeric; b numeric; c numeric;\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Director required' using errcode='42501'; end if;\n if furgo_ai.valid_decimal(p_multiplier,1000) is not true or p_multiplier <> trunc(p_multiplier,8)\n   or furgo_ai.valid_decimal(p_energy_per_myr,1000000) is not true or p_energy_per_myr<>trunc(p_energy_per_myr,8)\n   or furgo_ai.valid_decimal(p_buffer,10) is not true or p_buffer<1 or p_buffer<>trunc(p_buffer,8)\n   or jsonb_typeof(p_models) is distinct from 'array' then\n   raise exception 'Invalid pricing' using errcode='22023';\n end if;\n if jsonb_array_length(p_models) <> 2 then raise exception 'Two model rates required' using errcode='22023'; end if;\n perform 1 from furgo_ai.services where service_id=p_service for update;\n if not found then raise exception 'Unknown service' using errcode='22023'; end if;\n select coalesce(max(version),0)+1 into v from furgo_ai.pricing_versions where service_id=p_service;\n insert into furgo_ai.pricing_versions(service_id,version) values(p_service,v);\n insert into furgo_ai.pricing_parameters values(p_service,v,p_multiplier,p_energy_per_myr,p_buffer,100);\n for m in select value from jsonb_array_elements(p_models) loop\n   if jsonb_typeof(m) is distinct from 'object' or not (m ?& array['model_id','reasoning','input_usd','cached_usd','output_usd'])\n     or (select count(*) from jsonb_object_keys(m)) <> 5\n     or jsonb_typeof(m->'input_usd') is distinct from 'number'\n     or jsonb_typeof(m->'cached_usd') is distinct from 'number'\n     or jsonb_typeof(m->'output_usd') is distinct from 'number' then\n     raise exception 'Invalid model pricing' using errcode='22023';\n   end if;\n   k := (m->>'model_id') || ':' || (m->>'reasoning');\n   a := (m->>'input_usd')::numeric; b := (m->>'cached_usd')::numeric; c := (m->>'output_usd')::numeric;\n   if k is null or k=any(seen) or not exists(select from furgo_ai.models\n     where model_id=m->>'model_id' and m->>'reasoning'=any(reasoning_settings))\n     or a::text in ('NaN','Infinity','-Infinity') or b::text in ('NaN','Infinity','-Infinity')\n     or c::text in ('NaN','Infinity','-Infinity') or a not between 0 and 1000000\n     or b not between 0 and a or c not between 0 and 1000000\n     or a<>trunc(a,8) or b<>trunc(b,8) or c<>trunc(c,8) then\n     raise exception 'Invalid model pricing' using errcode='22023';\n   end if;\n   seen := array_append(seen,k);\n   insert into furgo_ai.pricing_models values(p_service,v,m->>'model_id',m->>'reasoning',a,b,c);\n end loop;\n return v;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_quick_reply(uuid,uuid,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_quick_reply(p_user uuid, p_request uuid, p_reply text)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype;\nbegin\n select * into strict r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n perform pg_advisory_xact_lock(hashtextextended(p_user::text||':'||r.service_id,7320));\n if not public.furgo_ai_execution_authorized(p_request) then raise exception 'Access denied' using errcode='42501'; end if;\n if p_reply not in ('Hello! How can I help?', 'You''re welcome!') then raise exception 'Invalid reply'; end if;\n if exists(select from furgo_ai.quick_replies where request_id=p_request) then return false; end if;\n if exists(select from furgo_ai.executions where request_id=p_request) then raise exception 'Request already executed'; end if;\n if (select count(*) from furgo_ai.quick_replies where user_id=p_user and service_id=r.service_id\n   and created_at>clock_timestamp()-interval '1 minute')>=20 then raise exception 'Rate limited' using errcode='54000'; end if;\n perform public.furgo_ai_write_message(p_user,p_request,'assistant',p_reply,r.selected_pet_id);\n insert into furgo_ai.quick_replies(request_id,user_id,service_id) values(p_request,p_user,r.service_id);\n update furgo_ai.requests set state='completed',updated_at=clock_timestamp() where id=p_request;\n return true;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_reconciliation_read(text[],text,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_reconciliation_read(p_paths text[] DEFAULT NULL::text[], p_after text DEFAULT NULL::text, p_limit integer DEFAULT 100)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare out_rows jsonb;\nbegin\n if p_limit is null or p_limit not between 1 and 100 or (p_paths is not null and (cardinality(p_paths)>100 or array_position(p_paths,null) is not null)) then raise exception 'Invalid scan request' using errcode='22023'; end if;\n with paths as (\n   select path from unnest(coalesce(p_paths,array[]::text[])) path where p_paths is not null\n   union\n   (select object_path from furgo_ai.image_attachments where p_paths is null and (p_after is null or object_path collate \"C\">p_after collate \"C\") order by object_path collate \"C\" limit p_limit)\n   union\n   (select object_path from furgo_ai.image_upload_attempts where p_paths is null and (p_after is null or object_path collate \"C\">p_after collate \"C\") order by object_path collate \"C\" limit p_limit)\n   union\n   (select object_path from furgo_ai.image_cleanup_queue where p_paths is null and (p_after is null or object_path collate \"C\">p_after collate \"C\") order by object_path collate \"C\" limit p_limit)\n ), chosen as (\n   select path from paths where (p_after is null or path collate \"C\">p_after collate \"C\") order by path collate \"C\" limit p_limit\n )\n select coalesce(jsonb_agg(jsonb_build_object('path',p.path,'attachment',case when a.id is null then null else jsonb_build_object('id',a.id,'state',a.state,'reserved_bytes',a.reserved_bytes,'expires_at',a.expires_at) end,'attempt',case when t.attachment_id is null then null else jsonb_build_object('id',t.attachment_id,'state',t.state,'outcome_generation',t.outcome_generation) end,'cleanup',case when q.attachment_id is null then null else jsonb_build_object('id',q.attachment_id,'reserved_bytes',q.reserved_bytes,'confirmed',q.confirmed_at is not null) end) order by p.path collate \"C\"),'[]'::jsonb) into out_rows\n from chosen p left join furgo_ai.image_attachments a on a.object_path=p.path left join furgo_ai.image_upload_attempts t on t.object_path=p.path left join furgo_ai.image_cleanup_queue q on q.object_path=p.path where a.id is not null or t.attachment_id is not null or q.attachment_id is not null;\n return out_rows;\nend $function$\n",
+      "volatility": "s",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_record_fx(numeric,timestamp with time zone,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_record_fx(p_rate numeric, p_observed timestamp with time zone, p_failure text DEFAULT NULL::text)\n RETURNS bigint\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if p_failure is not null then\n   if p_rate is not null or p_failure not in ('network','invalid_response','provider') then\n     raise exception 'Invalid FX failure' using errcode='22023';\n   end if;\n   insert into furgo_ai.fx_failures(code) values(p_failure);\n   return null;\n end if;\n return furgo_ai.set_fx(p_rate,'automatic',p_observed,null,null);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_recovery_candidates()",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_recovery_candidates()\n RETURNS SETOF uuid\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select request_id from furgo_ai.executions\n where state='captured' or (state in ('dispatched','unknown') and updated_at<clock_timestamp()-interval '5 minutes')\n order by updated_at limit 100;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_release_stale(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_release_stale(p_request uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare e furgo_ai.executions%rowtype;\nbegin\n select * into strict e from furgo_ai.executions where request_id=p_request for update;\n if e.state not in ('dispatched','unknown') or e.updated_at>clock_timestamp()-interval '5 minutes' then return false; end if;\n update furgo_ai.energy_wallets set balance=balance+e.reserved where user_id=e.user_id and service_id=e.service_id;\n insert into furgo_ai.execution_entries(request_id,user_id,service_id,reserved,charged,released,outcome)\n values(p_request,e.user_id,e.service_id,e.reserved,0,e.reserved,'unknown');\n update furgo_ai.executions set state='released',outcome='unknown',updated_at=clock_timestamp() where request_id=p_request;\n update furgo_ai.requests set state='failed',failure_code='timeout',updated_at=clock_timestamp() where id=p_request;\n return true;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_request_status(uuid,text,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_request_status(p_request uuid, p_service text, p_conversation uuid, p_pet uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; e furgo_ai.executions%rowtype; c furgo_ai.stream_checkpoints%rowtype;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=auth.uid()\n   and service_id=p_service and conversation_id=p_conversation and selected_pet_id is not distinct from p_pet;\n if not found or public.furgo_ai_execution_authorized(p_request) is not true\n then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform 1 from furgo_ai.conversations where id=r.conversation_id for share;\n if public.furgo_ai_execution_authorized(p_request) is not true then raise exception 'Request expired' using errcode='42501'; end if;\n select * into e from furgo_ai.executions where request_id=p_request;\n select * into c from furgo_ai.stream_checkpoints where request_id=p_request and generation=r.conversation_generation;\n return jsonb_build_object('request_id',r.id,'conversation_id',r.conversation_id,'pet_id',r.selected_pet_id,\n   'service',r.service_id,'generation',r.conversation_generation,'state',coalesce(e.state,r.state),\n   'mode',r.mode,'outcome',e.outcome,'stop_requested',e.stop_requested_at is not null,'sequence',coalesce(c.sequence,0),\n   'partial',c.content,'message',(with recursive ancestry as (\n     select id,parent_id from furgo_ai.requests where id=r.id\n     union all select p.id,p.parent_id from furgo_ai.requests p join ancestry a on p.id=a.parent_id\n       where p.user_id=r.user_id and p.service_id=r.service_id and p.conversation_id=r.conversation_id\n   ) select m.content from furgo_ai.messages m join ancestry a on a.id=m.request_id\n     where m.role='user' and m.generation=r.conversation_generation limit 1),'additional_energy',case when e.state='paused' then\n     greatest(0,(e.snapshot->>'buffered_energy')::numeric-coalesce((select balance from furgo_ai.energy_wallets\n       where user_id=r.user_id and service_id=r.service_id),0))::text end,\n   'response',(select content from furgo_ai.messages where request_id=r.id and role='assistant'));\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_reserve_execution(uuid,uuid,integer)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_reserve_execution(p_user uuid, p_request uuid, p_input integer)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; e furgo_ai.executions%rowtype;\n b numeric; n integer; minimum integer; maximum integer; cost numeric; snap jsonb;\nbegin\n if p_input is null or p_input not between 1 and 4000 then raise exception 'Invalid input budget' using errcode='22023'; end if;\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user for update;\n if not found then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n if furgo_ai.allowed(p_user,r.service_id) is not true or furgo_ai.consent_allowed(p_user,r.service_id) is not true\n   or not exists(select from furgo_ai.conversations c where c.id=r.conversation_id\n     and c.generation=r.conversation_generation and furgo_ai.owned_conversation(p_user,c.id))\n   or (r.selected_pet_id is not null and not furgo_ai.pet_owned(p_user,r.selected_pet_id))\n then raise exception 'Authorization expired' using errcode='42501'; end if;\n insert into furgo_ai.energy_wallets(user_id,service_id) values(p_user,r.service_id) on conflict do nothing;\n select balance into b from furgo_ai.energy_wallets where user_id=p_user and service_id=r.service_id for update;\n select * into e from furgo_ai.executions where request_id=p_request for update;\n if found then return jsonb_build_object('dispatch',false,'state',e.state); end if;\n if exists(select from furgo_ai.executions where user_id=p_user and service_id=r.service_id\n   and state in ('dispatched','captured','unknown')) then raise exception 'Wallet busy' using errcode='55000'; end if;\n if (select count(*) from furgo_ai.executions where user_id=p_user and service_id=r.service_id\n   and dispatched_at>clock_timestamp()-interval '1 minute')>=10\n or (select count(*) from furgo_ai.executions where user_id=p_user and service_id=r.service_id\n   and dispatched_at>clock_timestamp()-interval '1 hour')>=100\n then raise exception 'Rate limited' using errcode='54000'; end if;\n if not exists(select from furgo_ai.mode_versions m where m.service_id=r.service_id\n   and m.config_version=r.config_version and m.mode=r.mode\n   and m.model_id=case r.mode when 'instant' then 'gpt-6-luna' else 'gpt-6.1-terra' end\n   and m.reasoning=case r.mode when 'instant' then 'none' else 'low' end)\n then raise exception 'Model unavailable' using errcode='42501'; end if;\n if r.parent_id is not null and (\n   not exists(select from furgo_ai.requests parent join furgo_ai.executions pe on pe.request_id=parent.id\n     where parent.id=r.parent_id and parent.user_id=p_user and parent.service_id=r.service_id\n       and parent.mode=r.mode and ((pe.state='settled' and pe.outcome='limit') or\n         (pe.state='paused' and parent.fingerprint=r.fingerprint)))\n   or exists(select from furgo_ai.requests child join furgo_ai.executions ce on ce.request_id=child.id\n     where child.parent_id=r.parent_id and child.id<>r.id and ce.state<>'paused')\n ) then raise exception 'Continuation unavailable' using errcode='42501'; end if;\n if not exists(select from furgo_ai.services s join furgo_ai.mode_versions m\n   on m.service_id=s.service_id and m.config_version=s.active_version\n   where s.service_id=r.service_id and m.mode=r.mode and m.enabled\n    and m.model_id=case r.mode when 'instant' then 'gpt-6-luna' else 'gpt-6.1-terra' end\n    and m.reasoning=case r.mode when 'instant' then 'none' else 'low' end)\n then raise exception 'Model unavailable' using errcode='42501'; end if;\n if r.pricing_version is null or r.fx_version is null then raise exception 'Pricing unavailable' using errcode='22023'; end if;\n minimum:=case r.mode when 'instant' then 128 else 256 end;\n maximum:=case r.mode when 'instant' then 400 else 800 end;\n snap:=public.furgo_ai_calculate_cost(p_request,p_input,0,minimum);\n cost:=(snap->>'buffered_energy')::numeric;\n if cost>b then\n   insert into furgo_ai.executions(request_id,user_id,service_id,state,snapshot,reserved,max_output,input_bound)\n    values(p_request,p_user,r.service_id,'paused',snap,0,minimum,p_input)\n    on conflict(request_id) do update set snapshot=excluded.snapshot,input_bound=excluded.input_bound,updated_at=clock_timestamp();\n   return jsonb_build_object('dispatch',false,'state','paused','additional_energy',(cost-b)::text);\n end if;\n n:=minimum;\n while n<maximum loop\n   snap:=public.furgo_ai_calculate_cost(p_request,p_input,0,n+1);\n   exit when (snap->>'buffered_energy')::numeric>b;\n   n:=n+1;\n end loop;\n snap:=public.furgo_ai_calculate_cost(p_request,p_input,0,n);\n cost:=(snap->>'buffered_energy')::numeric;\n update furgo_ai.energy_wallets set balance=balance-cost where user_id=p_user and service_id=r.service_id;\n insert into furgo_ai.executions(request_id,user_id,service_id,state,snapshot,reserved,max_output,input_bound,dispatched_at)\n values(p_request,p_user,r.service_id,'dispatched',snap,cost,n,p_input,clock_timestamp())\n on conflict(request_id) do update set state='dispatched',snapshot=excluded.snapshot,reserved=excluded.reserved,\n max_output=excluded.max_output,input_bound=excluded.input_bound,dispatched_at=excluded.dispatched_at,updated_at=clock_timestamp();\n update furgo_ai.requests set state='processing',updated_at=clock_timestamp() where id=p_request;\n return jsonb_build_object('dispatch',true,'mode',r.mode,'maxOutput',n);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_select_history(uuid,uuid,text[],date)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_select_history(p_user uuid, p_request uuid, p_terms text[], p_date date DEFAULT NULL::date)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; g bigint;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user;\n if not found then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select generation into g from furgo_ai.conversations where id=r.conversation_id for share;\n if furgo_ai.owned_conversation(p_user,r.conversation_id) is not true\n   or furgo_ai.consent_allowed(p_user,r.service_id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true\n   or g is distinct from r.conversation_generation then raise exception 'History expired' using errcode='42501'; end if;\n return coalesce((select jsonb_agg(jsonb_build_object('role',role,'content',content,'created_at',created_at) order by sequence)\n   from (select m.* from furgo_ai.messages m where conversation_id=r.conversation_id and generation=g\n     and role in ('user','assistant') and (p_date is null or furgo_ai.local_day(created_at)=p_date)\n     order by case when p_terms is not null and exists(select from unnest(p_terms) t\n       where char_length(t) between 3 and 80 and strpos(lower(m.content),lower(t))>0) then 0 else 1 end,\n       sequence desc limit 12) q),'[]'::jsonb);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_select_pet_history(uuid,uuid,uuid,text[])",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_select_pet_history(p_user uuid, p_request uuid, p_pet uuid, p_terms text[] DEFAULT NULL::text[])\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; g bigint;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user;\n if not found or r.service_id<>'nutritionist' or r.selected_pet_id is distinct from p_pet\n then raise exception 'History unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select generation into g from furgo_ai.conversations where id=r.conversation_id for share;\n if furgo_ai.owned_conversation(p_user,r.conversation_id) is not true or furgo_ai.pet_owned(p_user,p_pet) is not true\n   or furgo_ai.consent_allowed(p_user,r.service_id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true\n   or g is distinct from r.conversation_generation then raise exception 'History expired' using errcode='42501'; end if;\n return coalesce((select jsonb_agg(jsonb_build_object('role',role,'content',content,'created_at',created_at) order by sequence)\n   from (select m.* from furgo_ai.messages m where conversation_id=r.conversation_id and generation=g\n     and pet_id=p_pet and role in ('user','assistant')\n     order by case when p_terms is not null and exists(select from unnest(p_terms) t\n       where char_length(t) between 3 and 80 and strpos(lower(m.content),lower(t))>0) then 0 else 1 end,\n       sequence desc limit 12) q),'[]'::jsonb);\nend; $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_set_consent(text,text,boolean,boolean)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_set_consent(p_service text, p_version text, p_grant boolean, p_explicit boolean)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid:=auth.uid(); v text; last_event furgo_ai.consent_events%rowtype; state text;\nbegin\n if u is null or p_service is null or furgo_registration.current_access_allowed() is not true\n   or p_grant is null then raise exception 'Access denied' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(u,p_service,true);\n select version into v from furgo_ai.consent_required where service_id=p_service for share;\n if not found then raise exception 'Unknown service' using errcode='22023'; end if;\n select * into last_event from furgo_ai.consent_events where user_id=u and service_id=p_service order by id desc limit 1;\n if p_grant then\n   if p_explicit is not true or v is null or p_version is distinct from v then\n     raise exception 'Explicit current consent required' using errcode='42501'; end if;\n   state:='granted';\n else\n   if last_event.id is null then return jsonb_build_object('valid',false); end if;\n   v:=last_event.version; state:='withdrawn';\n end if;\n if last_event.status is distinct from state or last_event.version is distinct from v then\n   insert into furgo_ai.consent_events(user_id,service_id,version,status) values(u,p_service,v,state);\n end if;\n return jsonb_build_object('valid',furgo_ai.consent_allowed(u,p_service));\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_settle_execution(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_settle_execution(p_request uuid)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare e furgo_ai.executions%rowtype; calc jsonb; charge numeric:=0; actual numeric; credit numeric;\nbegin\n select * into strict e from furgo_ai.executions where request_id=p_request for update;\n if e.state in ('settled','released') then return jsonb_build_object('charged',e.charged::text,'state',e.state); end if;\n if e.state<>'captured' then raise exception 'Capture required'; end if;\n -- WP02 calculator bounds usage to configured model limits; overages beyond\n -- those limits require separate provider-cost reconciliation.\n if e.usage is not null then\n   -- Calculate full provider cost from the immutable snapshot, even for overages.\n   actual:=(((e.usage->>'input')::numeric-(e.usage->>'cached')::numeric)*(e.snapshot->>'input_usd')::numeric\n      +(e.usage->>'cached')::numeric*(e.snapshot->>'cached_usd')::numeric\n      +(e.usage->>'output')::numeric*(e.snapshot->>'output_usd')::numeric)\n      /1000000*(e.snapshot->>'usd_myr')::numeric;\n   calc:=jsonb_build_object('energy',round(actual*(e.snapshot->>'energy_per_myr')::numeric\n     *(e.snapshot->>'multiplier')::numeric,8));\n   if e.outcome in ('completed','limit','cancelled') then charge:=least(e.reserved,(calc->>'energy')::numeric); end if;\n end if;\n credit:=e.reserved-charge;\n update furgo_ai.energy_wallets set balance=balance+credit where user_id=e.user_id and service_id=e.service_id;\n insert into furgo_ai.execution_entries(request_id,user_id,service_id,reserved,charged,released,actual_myr,outcome)\n values(p_request,e.user_id,e.service_id,e.reserved,charge,credit,actual,coalesce(e.outcome,'unknown'));\n update furgo_ai.executions set state='settled',charged=charge,actual_myr=actual,updated_at=clock_timestamp() where request_id=p_request;\n update furgo_ai.requests set state=case when e.outcome in ('completed','limit') then 'completed' else 'failed' end,\n   updated_at=clock_timestamp() where id=p_request and state in ('created','processing','recovery_pending');\n return jsonb_build_object('charged',charge::text,'state','settled');\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_stop_request(uuid,text,uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_stop_request(p_request uuid, p_service text, p_conversation uuid, p_pet uuid)\n RETURNS boolean\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; e furgo_ai.executions%rowtype;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=auth.uid()\n   and service_id=p_service and conversation_id=p_conversation and selected_pet_id is not distinct from p_pet;\n if not found or public.furgo_ai_execution_authorized(p_request) is not true\n then raise exception 'Request unavailable' using errcode='42501'; end if;\n select * into e from furgo_ai.executions where request_id=p_request for update;\n if not found or e.state not in ('dispatched','unknown') then return false; end if;\n update furgo_ai.executions set stop_requested_at=coalesce(stop_requested_at,clock_timestamp())\n   where request_id=p_request;\n return true;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_transition_request(uuid,text,uuid,text,uuid,text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_transition_request(p_user uuid, p_service text, p_id uuid, p_state text, p_reservation uuid DEFAULT NULL::uuid, p_failure text DEFAULT NULL::text)\n RETURNS jsonb\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype;\nbegin\n  select * into r from furgo_ai.requests\n    where id = p_id and user_id = p_user and service_id = p_service for update;\n  if not found then raise exception 'Request unavailable' using errcode = '42501'; end if;\n  if p_failure is not null and (p_state <> 'failed' or p_failure not in ('validation','provider','timeout','cancelled','internal')) then\n    raise exception 'Invalid failure code' using errcode = '22023';\n  end if;\n  if r.reservation_id is not null and p_reservation is not null and r.reservation_id <> p_reservation then\n    raise exception 'Reservation cannot change' using errcode = '22023';\n  end if;\n  if r.state = p_state then\n    if r.failure_code is distinct from p_failure\n      or (p_reservation is not null and r.reservation_id is distinct from p_reservation) then\n      raise exception 'Conflicting replay' using errcode = '22023';\n    end if;\n    return jsonb_build_object('id',r.id,'state',r.state,'replayed',true);\n  end if;\n  if p_state is null or not (\n    (r.state = 'created' and p_state in ('processing','failed')) or\n    (r.state = 'processing' and p_state in ('completed','failed','recovery_pending')) or\n    (r.state = 'recovery_pending' and p_state in ('completed','failed'))\n  ) then raise exception 'Invalid transition' using errcode = '22023'; end if;\n  update furgo_ai.requests set state = p_state, reservation_id = coalesce(p_reservation,reservation_id),\n    failure_code = p_failure, updated_at = now() where id = r.id;\n  return jsonb_build_object('id',r.id,'state',p_state,'replayed',false);\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_wallet(text)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_wallet(p_service text)\n RETURNS jsonb\n LANGUAGE plpgsql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare u uuid := auth.uid(); b numeric;\nbegin\n if u is null or furgo_registration.current_access_allowed() is not true\n   or furgo_ai.allowed(u,p_service) is not true then raise exception 'Access denied' using errcode='42501'; end if;\n select balance into b from furgo_ai.energy_wallets where user_id=u and service_id=p_service;\n b := coalesce(b,0);\n return jsonb_build_object('service',p_service,'energy',b::text,'display_floor',floor(b)::text);\nend;\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_worker_active(uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_worker_active(p_request uuid)\n RETURNS boolean\n LANGUAGE sql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select exists(select from furgo_ai.executions where request_id=p_request\n   and state='dispatched' and stop_requested_at is null)\n   and public.furgo_ai_execution_authorized(p_request);\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai_write_message(uuid,uuid,text,text,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION public.furgo_ai_write_message(p_user uuid, p_request uuid, p_role text, p_content text, p_pet uuid DEFAULT NULL::uuid)\n RETURNS uuid\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare r furgo_ai.requests%rowtype; g bigint; m uuid; existing text;\nbegin\n select * into r from furgo_ai.requests where id=p_request and user_id=p_user;\n if not found then raise exception 'Request unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,r.service_id,false);\n select generation into g from furgo_ai.conversations where id=r.conversation_id for update;\n if furgo_ai.owned_conversation(p_user,r.conversation_id) is not true or\n   furgo_ai.consent_allowed(p_user,r.service_id) is not true or furgo_ai.allowed(p_user,r.service_id) is not true\n   or r.conversation_generation is distinct from g or\n   (p_pet is not null and not furgo_ai.pet_owned(p_user,p_pet)) or\n   (r.service_id='pet_assistant' and p_pet is distinct from\n     (select pet_id from furgo_ai.conversations where id=r.conversation_id))\n then raise exception 'Message access expired' using errcode='42501'; end if;\n if p_role is null or p_role not in ('user','assistant') or p_content is null\n   or char_length(p_content) not between 1 and 16000\n   or (p_role='user' and char_length(p_content)>1200) then\n   raise exception 'Invalid message' using errcode='22023'; end if;\n select id,content into m,existing from furgo_ai.messages where request_id=p_request and role=p_role;\n if found then\n   if existing<>p_content then raise exception 'Message conflict' using errcode='23505'; end if;\n   return m;\n end if;\n insert into furgo_ai.messages(conversation_id,user_id,service_id,pet_id,generation,role,content,request_id,\n   parent_request_id,completion_status)\n values(r.conversation_id,p_user,r.service_id,p_pet,g,p_role,p_content,p_request,r.parent_id,\n   case when p_role='assistant' then 'complete' end) returning id into m;\n return m;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": false
+    },
+    {
+      "anon": true,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.capture_image_pet_provenance()",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.capture_image_pet_provenance()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n select r.selected_pet_id into new.pet_provenance from furgo_ai.requests r where r.id=new.request_id and r.user_id=new.user_id and r.service_id=new.service_id;\n return new;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.image_writer_live(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.image_writer_live(p_user uuid, p_id uuid)\n RETURNS furgo_ai.image_attachments\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare a furgo_ai.image_attachments%rowtype; r furgo_ai.requests%rowtype; c furgo_ai.conversations%rowtype;\nbegin\n select * into a from furgo_ai.image_attachments where id=p_id and user_id=p_user;\n if not found or a.state<>'pending' or a.expires_at<=clock_timestamp() or a.created_at<=clock_timestamp()-interval '1 hour' then raise exception 'Writer unavailable' using errcode='42501'; end if;\n select * into r from furgo_ai.requests where id=a.request_id and user_id=p_user for update;\n if not found then raise exception 'Writer unavailable' using errcode='42501'; end if;\n perform furgo_ai.consent_lock(p_user,a.service_id,false);\n select * into c from furgo_ai.conversations where id=a.conversation_id for update;\n select * into a from furgo_ai.image_attachments where id=p_id and user_id=p_user for update;\n if not found or a.request_id is distinct from r.id or a.conversation_id is distinct from c.id or a.service_id is distinct from r.service_id\n or a.state<>'pending' or a.expires_at<=clock_timestamp() or a.created_at<=clock_timestamp()-interval '1 hour' then raise exception 'Writer unavailable' using errcode='42501'; end if;\n if not found or r.state<>'created' or r.service_id<>a.service_id or r.conversation_id<>a.conversation_id or\n c.generation is distinct from a.generation or c.generation is distinct from r.conversation_generation or\n furgo_ai.owned_conversation(p_user,c.id) is not true or furgo_ai.allowed(p_user,a.service_id) is not true or\n furgo_ai.consent_allowed(p_user,a.service_id) is not true or\n (r.selected_pet_id is not null and furgo_ai.pet_owned(p_user,r.selected_pet_id) is not true) then\n raise exception 'Writer unavailable' using errcode='42501'; end if;\n return a;\nend $function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.owned_conversation(uuid,uuid)",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.owned_conversation(u uuid, c uuid)\n RETURNS boolean\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n select exists(select from furgo_ai.conversations x where x.id=c and x.user_id=u and x.canonical\n   and (x.service_id='nutritionist' or furgo_ai.pet_owned(u,x.pet_id)));\n$function$\n",
+      "volatility": "s",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "anon": true,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.queue_image_cleanup()",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.queue_image_cleanup()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n insert into furgo_ai.image_cleanup_queue(object_path,attachment_id,reserved_bytes)\n values(old.object_path,old.id,old.reserved_bytes) on conflict(object_path) do nothing;\n return old;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": true,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.queue_invalidated_images()",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.queue_invalidated_images()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\ndeclare retired uuid;\nbegin\n if new.generation is distinct from old.generation or (old.canonical and not new.canonical) then\n  select pet_id into retired from furgo_ai.image_retirement_context where xid=txid_current() and conversation_id=old.id;\n  if retired is null then\n   -- Clear Chat and all other invalidations continue to tombstone every attachment.\n   update furgo_ai.image_attachments set state='deleted',deleted_at=clock_timestamp() where conversation_id=old.id and state in ('pending','ready');\n  else\n   update furgo_ai.image_attachments set state='deleted',deleted_at=clock_timestamp() where conversation_id=old.id and state in ('pending','ready') and pet_provenance=retired;\n   -- Preserve only settled ready images for viewing; stale pending uploads stay fenced.\n   update furgo_ai.image_attachments a set historical_view_allowed=true where a.conversation_id=old.id and a.state='ready' and a.pet_provenance is distinct from retired\n     and exists(select from furgo_ai.image_upload_attempts t where t.attachment_id=a.id and t.object_path=a.object_path and t.state='settled');\n  end if;\n end if;\n return new;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": true,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.queue_marked_image()",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.queue_marked_image()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if new.state in ('deleted','expired') and old.state in ('pending','ready') then\n  insert into furgo_ai.image_cleanup_queue(object_path,attachment_id,reserved_bytes)\n  values(new.object_path,new.id,new.reserved_bytes) on conflict(object_path) do nothing;\n end if;\n return new;\nend $function$\n",
+      "volatility": "v",
+      "service_role": true,
+      "authenticated": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "definer": true,
+      "signature": "furgo_ai.retire_pet_context()",
+      "definition": "CREATE OR REPLACE FUNCTION furgo_ai.retire_pet_context()\n RETURNS trigger\n LANGUAGE plpgsql\n SECURITY DEFINER\n SET search_path TO ''\nAS $function$\nbegin\n if tg_op='UPDATE' and new.user_id is not distinct from old.user_id then return new; end if;\n insert into furgo_ai.legacy_pet_tombstones values(old.user_id,old.id) on conflict do nothing;\n if tg_op='DELETE' and not exists(select from auth.users where id=old.user_id) then return old; end if;\n -- Nutrition conversations can contain messages associated with this pet too.\n -- Private transactional context is written only by this server-owned trigger.\n insert into furgo_ai.image_retirement_context(xid,conversation_id,pet_id)\n select txid_current(),c.id,old.id from furgo_ai.conversations c\n where c.service_id='nutritionist' and c.canonical and c.user_id=old.user_id\n   and (exists(select from furgo_ai.messages m where m.conversation_id=c.id and m.pet_id=old.id)\n     or exists(select from furgo_ai.requests r where r.conversation_id=c.id and r.selected_pet_id=old.id));\n update furgo_ai.conversations set generation=generation+1,cleared_at=clock_timestamp()\n where service_id='nutritionist' and canonical and user_id=old.user_id\n   and (exists(select from furgo_ai.messages m where m.conversation_id=furgo_ai.conversations.id and m.pet_id=old.id)\n     or exists(select from furgo_ai.requests r where r.conversation_id=furgo_ai.conversations.id and r.selected_pet_id=old.id));\n delete from furgo_ai.messages where pet_id=old.id or conversation_id in\n   (select id from furgo_ai.conversations where pet_id=old.id and canonical);\n update furgo_ai.messages m set generation=c.generation from furgo_ai.conversations c\n where m.conversation_id=c.id and c.service_id='nutritionist' and c.user_id=old.user_id\n   and m.generation=c.generation-1\n   and exists(select from furgo_ai.image_retirement_context x where x.xid=txid_current() and x.conversation_id=c.id and x.pet_id=old.id);\n delete from furgo_ai.image_retirement_context where xid=txid_current() and pet_id=old.id;\n update furgo_ai.conversations set generation=generation+1,cleared_at=clock_timestamp(),\n   canonical=false where pet_id=old.id and canonical;\n if tg_op='DELETE' then return old; end if;\n return new;\nend;\n$function$\n",
+      "volatility": "v",
+      "service_role": false,
+      "authenticated": false
+    }
+  ],
+  "tables": [
+    {
+      "rls": true,
+      "anon": false,
+      "name": "config_audit",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "config_versions",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "consent_documents",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "consent_events",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "consent_required",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "conversations",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "cutover_state",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "energy_wallets",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "execution_entries",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "executions",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "financial_ledger",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "first_claims",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "fx_failures",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "fx_rates",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "fx_state",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_attachments",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_capacity",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_cleanup_queue",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_receipt_verifiers",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_retirement_context",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_terminal_receipts",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_upload_attempts",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_writer_dispatches",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "image_writers",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "legacy_imports",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "legacy_pet_tombstones",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "legacy_reset_accounts",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "legacy_reset_reservations",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "legacy_state",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "local_responses",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "messages",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "mode_versions",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "models",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "pricing_models",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "pricing_parameters",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "pricing_versions",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "quick_replies",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "requests",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "reward_claims",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "reward_versions",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "services",
+      "service_role": false,
+      "authenticated": false
+    },
+    {
+      "rls": true,
+      "anon": false,
+      "name": "stream_checkpoints",
+      "service_role": false,
+      "authenticated": false
+    }
+  ],
+  "triggers": [
+    {
+      "table": "config_audit",
+      "enabled": "O",
+      "trigger": "immutable_audit",
+      "definition": "CREATE TRIGGER immutable_audit BEFORE DELETE OR UPDATE ON furgo_ai.config_audit FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "config_versions",
+      "enabled": "O",
+      "trigger": "immutable_config",
+      "definition": "CREATE TRIGGER immutable_config BEFORE DELETE OR UPDATE ON furgo_ai.config_versions FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "consent_documents",
+      "enabled": "O",
+      "trigger": "documents_immutable",
+      "definition": "CREATE TRIGGER documents_immutable BEFORE DELETE OR UPDATE ON furgo_ai.consent_documents FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "consent_events",
+      "enabled": "O",
+      "trigger": "consent_immutable",
+      "definition": "CREATE TRIGGER consent_immutable BEFORE DELETE OR UPDATE ON furgo_ai.consent_events FOR EACH ROW EXECUTE FUNCTION furgo_ai.consent_event_guard()"
+    },
+    {
+      "table": "conversations",
+      "enabled": "O",
+      "trigger": "clear_stream_checkpoints",
+      "definition": "CREATE TRIGGER clear_stream_checkpoints AFTER UPDATE OF generation ON furgo_ai.conversations FOR EACH ROW EXECUTE FUNCTION furgo_ai.clear_stream_checkpoints()"
+    },
+    {
+      "table": "conversations",
+      "enabled": "O",
+      "trigger": "invalidate_images_on_clear",
+      "definition": "CREATE TRIGGER invalidate_images_on_clear AFTER UPDATE OF generation, canonical ON furgo_ai.conversations FOR EACH ROW EXECUTE FUNCTION furgo_ai.queue_invalidated_images()"
+    },
+    {
+      "table": "execution_entries",
+      "enabled": "O",
+      "trigger": "execution_entries_immutable",
+      "definition": "CREATE TRIGGER execution_entries_immutable BEFORE DELETE OR UPDATE ON furgo_ai.execution_entries FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "financial_ledger",
+      "enabled": "O",
+      "trigger": "immutable_financial",
+      "definition": "CREATE TRIGGER immutable_financial BEFORE DELETE OR UPDATE ON furgo_ai.financial_ledger FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "first_claims",
+      "enabled": "O",
+      "trigger": "immutable_first_claims",
+      "definition": "CREATE TRIGGER immutable_first_claims BEFORE DELETE OR UPDATE ON furgo_ai.first_claims FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "fx_failures",
+      "enabled": "O",
+      "trigger": "immutable_fx_failures",
+      "definition": "CREATE TRIGGER immutable_fx_failures BEFORE DELETE OR UPDATE ON furgo_ai.fx_failures FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "fx_rates",
+      "enabled": "O",
+      "trigger": "immutable_fx",
+      "definition": "CREATE TRIGGER immutable_fx BEFORE DELETE OR UPDATE ON furgo_ai.fx_rates FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "image_attachments",
+      "enabled": "O",
+      "trigger": "capture_image_pet_provenance",
+      "definition": "CREATE TRIGGER capture_image_pet_provenance BEFORE INSERT ON furgo_ai.image_attachments FOR EACH ROW EXECUTE FUNCTION furgo_ai.capture_image_pet_provenance()"
+    },
+    {
+      "table": "image_attachments",
+      "enabled": "O",
+      "trigger": "queue_deleted_image",
+      "definition": "CREATE TRIGGER queue_deleted_image BEFORE DELETE ON furgo_ai.image_attachments FOR EACH ROW EXECUTE FUNCTION furgo_ai.queue_image_cleanup()"
+    },
+    {
+      "table": "image_attachments",
+      "enabled": "O",
+      "trigger": "queue_marked_image",
+      "definition": "CREATE TRIGGER queue_marked_image AFTER UPDATE OF state ON furgo_ai.image_attachments FOR EACH ROW EXECUTE FUNCTION furgo_ai.queue_marked_image()"
+    },
+    {
+      "table": "image_receipt_verifiers",
+      "enabled": "O",
+      "trigger": "immutable_writer_record",
+      "definition": "CREATE TRIGGER immutable_writer_record BEFORE DELETE OR UPDATE ON furgo_ai.image_receipt_verifiers FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "image_terminal_receipts",
+      "enabled": "O",
+      "trigger": "immutable_writer_record",
+      "definition": "CREATE TRIGGER immutable_writer_record BEFORE DELETE OR UPDATE ON furgo_ai.image_terminal_receipts FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "image_writer_dispatches",
+      "enabled": "O",
+      "trigger": "immutable_writer_record",
+      "definition": "CREATE TRIGGER immutable_writer_record BEFORE DELETE OR UPDATE ON furgo_ai.image_writer_dispatches FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "image_writers",
+      "enabled": "O",
+      "trigger": "immutable_writer_record",
+      "definition": "CREATE TRIGGER immutable_writer_record BEFORE DELETE OR UPDATE ON furgo_ai.image_writers FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "legacy_reset_accounts",
+      "enabled": "O",
+      "trigger": "immutable_reset_accounts",
+      "definition": "CREATE TRIGGER immutable_reset_accounts BEFORE DELETE OR UPDATE ON furgo_ai.legacy_reset_accounts FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "legacy_reset_reservations",
+      "enabled": "O",
+      "trigger": "immutable_reset_reservations",
+      "definition": "CREATE TRIGGER immutable_reset_reservations BEFORE DELETE OR UPDATE ON furgo_ai.legacy_reset_reservations FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "mode_versions",
+      "enabled": "O",
+      "trigger": "immutable_modes",
+      "definition": "CREATE TRIGGER immutable_modes BEFORE DELETE OR UPDATE ON furgo_ai.mode_versions FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "mode_versions",
+      "enabled": "O",
+      "trigger": "validate_priced_mode",
+      "definition": "CREATE TRIGGER validate_priced_mode BEFORE INSERT ON furgo_ai.mode_versions FOR EACH ROW EXECUTE FUNCTION furgo_ai.validate_priced_mode()"
+    },
+    {
+      "table": "pet_profiles",
+      "enabled": "O",
+      "trigger": "customer_pet_profile_update_notification",
+      "definition": "CREATE TRIGGER customer_pet_profile_update_notification AFTER UPDATE ON public.pet_profiles FOR EACH ROW EXECUTE FUNCTION notify_customer_pet_profile_update()"
+    },
+    {
+      "table": "pet_profiles",
+      "enabled": "O",
+      "trigger": "retire_ai_pet_context",
+      "definition": "CREATE TRIGGER retire_ai_pet_context BEFORE DELETE OR UPDATE OF user_id ON public.pet_profiles FOR EACH ROW EXECUTE FUNCTION furgo_ai.retire_pet_context()"
+    },
+    {
+      "table": "pet_profiles",
+      "enabled": "O",
+      "trigger": "sync_legacy_vaccination_health_records",
+      "definition": "CREATE TRIGGER sync_legacy_vaccination_health_records AFTER UPDATE OF vaccination_cards, vaccination_valid_until ON public.pet_profiles FOR EACH ROW EXECUTE FUNCTION sync_legacy_vaccination_health_records()"
+    },
+    {
+      "table": "pet_profiles",
+      "enabled": "O",
+      "trigger": "wp05_milestone_notification_revalidate",
+      "definition": "CREATE TRIGGER wp05_milestone_notification_revalidate AFTER UPDATE OF birth_date, birth_date_type ON public.pet_profiles FOR EACH ROW EXECUTE FUNCTION wp05_retire_stale_milestone_notification()"
+    },
+    {
+      "table": "pet_profiles",
+      "enabled": "O",
+      "trigger": "wp05_weight_profile_reschedule",
+      "definition": "CREATE TRIGGER wp05_weight_profile_reschedule AFTER UPDATE OF weight_kg ON public.pet_profiles FOR EACH ROW EXECUTE FUNCTION wp05_weight_change_reschedule()"
+    },
+    {
+      "table": "pricing_models",
+      "enabled": "O",
+      "trigger": "immutable_pricing_models",
+      "definition": "CREATE TRIGGER immutable_pricing_models BEFORE DELETE OR UPDATE ON furgo_ai.pricing_models FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "pricing_parameters",
+      "enabled": "O",
+      "trigger": "immutable_pricing_parameters",
+      "definition": "CREATE TRIGGER immutable_pricing_parameters BEFORE DELETE OR UPDATE ON furgo_ai.pricing_parameters FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "pricing_versions",
+      "enabled": "O",
+      "trigger": "immutable_pricing",
+      "definition": "CREATE TRIGGER immutable_pricing BEFORE DELETE OR UPDATE ON furgo_ai.pricing_versions FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "requests",
+      "enabled": "O",
+      "trigger": "lock_request_pricing",
+      "definition": "CREATE TRIGGER lock_request_pricing BEFORE INSERT OR UPDATE ON furgo_ai.requests FOR EACH ROW EXECUTE FUNCTION furgo_ai.lock_request_fx()"
+    },
+    {
+      "table": "reward_claims",
+      "enabled": "O",
+      "trigger": "immutable_claims",
+      "definition": "CREATE TRIGGER immutable_claims BEFORE DELETE OR UPDATE ON furgo_ai.reward_claims FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "reward_versions",
+      "enabled": "O",
+      "trigger": "immutable_rewards",
+      "definition": "CREATE TRIGGER immutable_rewards BEFORE DELETE OR UPDATE ON furgo_ai.reward_versions FOR EACH ROW EXECUTE FUNCTION furgo_ai.immutable_record()"
+    },
+    {
+      "table": "users",
+      "enabled": "O",
+      "trigger": "furgo_guard_phone_confirmation",
+      "definition": "CREATE TRIGGER furgo_guard_phone_confirmation BEFORE UPDATE OF phone, phone_confirmed_at, phone_change_sent_at ON auth.users FOR EACH ROW EXECUTE FUNCTION furgo_registration.guard_phone_confirmation()"
+    },
+    {
+      "table": "users",
+      "enabled": "O",
+      "trigger": "on_auth_user_contact_updated",
+      "definition": "CREATE TRIGGER on_auth_user_contact_updated AFTER UPDATE OF email, phone, phone_confirmed_at ON auth.users FOR EACH ROW EXECUTE FUNCTION furgo_registration.sync_contact()"
+    },
+    {
+      "table": "users",
+      "enabled": "O",
+      "trigger": "on_auth_user_created",
+      "definition": "CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION handle_new_auth_user()"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "table": "config_audit",
+      "definition": "FOREIGN KEY (service_id, config_version) REFERENCES furgo_ai.config_versions(service_id, version)"
+    },
+    {
+      "table": "config_audit",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "config_versions",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "config_versions",
+      "definition": "FOREIGN KEY (service_id, pricing_version) REFERENCES furgo_ai.pricing_versions(service_id, version)"
+    },
+    {
+      "table": "consent_documents",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "consent_events",
+      "definition": "FOREIGN KEY (service_id, version) REFERENCES furgo_ai.consent_documents(service_id, version)"
+    },
+    {
+      "table": "consent_events",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "consent_required",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "consent_required",
+      "definition": "FOREIGN KEY (service_id, version) REFERENCES furgo_ai.consent_documents(service_id, version)"
+    },
+    {
+      "table": "conversations",
+      "definition": "FOREIGN KEY (confirmed_pet_id) REFERENCES pet_profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "table": "conversations",
+      "definition": "FOREIGN KEY (pet_id) REFERENCES pet_profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "table": "conversations",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "conversations",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "energy_wallets",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "energy_wallets",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "execution_entries",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.executions(request_id)"
+    },
+    {
+      "table": "executions",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.requests(id) ON DELETE RESTRICT"
+    },
+    {
+      "table": "financial_ledger",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "first_claims",
+      "definition": "FOREIGN KEY (claim_id) REFERENCES furgo_ai.reward_claims(id)"
+    },
+    {
+      "table": "first_claims",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "fx_state",
+      "definition": "FOREIGN KEY (active_version) REFERENCES furgo_ai.fx_rates(version)"
+    },
+    {
+      "table": "image_attachments",
+      "definition": "FOREIGN KEY (conversation_id, user_id, service_id) REFERENCES furgo_ai.conversations(id, user_id, service_id) ON DELETE CASCADE"
+    },
+    {
+      "table": "image_attachments",
+      "definition": "FOREIGN KEY (request_id, user_id, service_id) REFERENCES furgo_ai.requests(id, user_id, service_id) ON DELETE CASCADE"
+    },
+    {
+      "table": "image_terminal_receipts",
+      "definition": "FOREIGN KEY (verifier_id) REFERENCES furgo_ai.image_receipt_verifiers(id)"
+    },
+    {
+      "table": "image_terminal_receipts",
+      "definition": "FOREIGN KEY (writer_id, dispatch_token) REFERENCES furgo_ai.image_writer_dispatches(writer_id, token)"
+    },
+    {
+      "table": "image_terminal_receipts",
+      "definition": "FOREIGN KEY (writer_id) REFERENCES furgo_ai.image_writers(id)"
+    },
+    {
+      "table": "image_writer_dispatches",
+      "definition": "FOREIGN KEY (writer_id) REFERENCES furgo_ai.image_writers(id)"
+    },
+    {
+      "table": "image_writers",
+      "definition": "FOREIGN KEY (attachment_id) REFERENCES furgo_ai.image_upload_attempts(attachment_id)"
+    },
+    {
+      "table": "local_responses",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.requests(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "local_responses",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "local_responses",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "messages",
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES furgo_ai.conversations(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "messages",
+      "definition": "FOREIGN KEY (pet_id) REFERENCES pet_profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "table": "messages",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.requests(id) ON DELETE SET NULL"
+    },
+    {
+      "table": "messages",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "mode_versions",
+      "definition": "FOREIGN KEY (model_id) REFERENCES furgo_ai.models(model_id)"
+    },
+    {
+      "table": "mode_versions",
+      "definition": "FOREIGN KEY (service_id, config_version) REFERENCES furgo_ai.config_versions(service_id, version)"
+    },
+    {
+      "table": "pricing_models",
+      "definition": "FOREIGN KEY (model_id) REFERENCES furgo_ai.models(model_id)"
+    },
+    {
+      "table": "pricing_models",
+      "definition": "FOREIGN KEY (service_id, version) REFERENCES furgo_ai.pricing_parameters(service_id, version)"
+    },
+    {
+      "table": "pricing_parameters",
+      "definition": "FOREIGN KEY (service_id, version) REFERENCES furgo_ai.pricing_versions(service_id, version)"
+    },
+    {
+      "table": "pricing_versions",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "quick_replies",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.requests(id)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (conversation_id, user_id, service_id) REFERENCES furgo_ai.conversations(id, user_id, service_id) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (fx_version) REFERENCES furgo_ai.fx_rates(version)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (parent_id, user_id, service_id) REFERENCES furgo_ai.requests(id, user_id, service_id)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (selected_pet_id) REFERENCES pet_profiles(id) ON DELETE SET NULL"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (service_id, config_version, mode) REFERENCES furgo_ai.mode_versions(service_id, config_version, mode)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (service_id, pricing_version) REFERENCES furgo_ai.pricing_versions(service_id, version)"
+    },
+    {
+      "table": "requests",
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "reward_claims",
+      "definition": "FOREIGN KEY (service_id) REFERENCES furgo_ai.services(service_id)"
+    },
+    {
+      "table": "reward_claims",
+      "definition": "FOREIGN KEY (service_id, reward_version) REFERENCES furgo_ai.reward_versions(kind, version)"
+    },
+    {
+      "table": "services",
+      "definition": "FOREIGN KEY (service_id, active_version) REFERENCES furgo_ai.config_versions(service_id, version) DEFERRABLE INITIALLY DEFERRED"
+    },
+    {
+      "table": "stream_checkpoints",
+      "definition": "FOREIGN KEY (conversation_id) REFERENCES furgo_ai.conversations(id) ON DELETE CASCADE"
+    },
+    {
+      "table": "stream_checkpoints",
+      "definition": "FOREIGN KEY (request_id) REFERENCES furgo_ai.executions(request_id) ON DELETE CASCADE"
+    }
+  ],
+  "schema_usage": {
+    "anon": false,
+    "service_role": false,
+    "authenticated": false
+  },
+  "storage_policies": [
+    {
+      "cmd": "SELECT",
+      "qual": "(bucket_id = 'service-banners'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Public can view service promotion banners",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Owners can upload pet records",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'pet-records'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((bucket_id = 'pet-records'::text) AND (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) OR has_role(( SELECT uid() AS uid), 'admin'::app_role)))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Owners and admins can update pet records",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'pet-records'::text) AND (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) OR has_role(( SELECT uid() AS uid), 'admin'::app_role)))"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers can upload service promotion banners",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'service-banners'::text) AND (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((bucket_id = 'service-banners'::text) AND (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers can replace service promotion banners",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'service-banners'::text) AND (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'service-banners'::text) AND (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers can remove service promotion banners",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Assigned suppliers upload their marketplace submission images",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'marketplace-submissions'::text) AND (split_part(name, '/'::text, 1) = (uid())::text) AND (EXISTS ( SELECT 1\n   FROM marketplace_supplier_access access\n  WHERE (access.supplier_user_id = uid()))))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'marketplace-submissions'::text) AND (current_portal_level(uid()) >= 3))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Directors can delete marketplace submission images",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((bucket_id = 'supplier-profile-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Suppliers can view their profile photos",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Customers upload their own Marketplace return photos",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'marketplace-return-evidence'::text) AND (split_part(name, '/'::text, 1) = (uid())::text))"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Suppliers can upload their profile photos",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'supplier-profile-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) AND (EXISTS ( SELECT 1\n   FROM marketplace_supplier_access access\n  WHERE (access.supplier_user_id = ( SELECT uid() AS uid)))))"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((bucket_id = 'marketplace-return-evidence'::text) AND ((split_part(name, '/'::text, 1) = (uid())::text) OR (EXISTS ( SELECT 1\n   FROM marketplace_item_returns item_return\n  WHERE ((item_return.photo_path = objects.name) AND ((item_return.customer_id = uid()) OR (current_portal_level(uid()) >= 1) OR (EXISTS ( SELECT 1\n           FROM marketplace_supplier_access access\n          WHERE ((access.supplier_user_id = uid()) AND (lower(access.supplier_name) = lower(item_return.supplier_name)))))))))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Marketplace return participants read evidence",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'marketplace-return-evidence'::text) AND (split_part(name, '/'::text, 1) = (uid())::text) AND (NOT (EXISTS ( SELECT 1\n   FROM marketplace_item_returns item_return\n  WHERE (item_return.photo_path = objects.name)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Customers delete their unsubmitted Marketplace return photos",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'supplier-profile-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) AND (EXISTS ( SELECT 1\n   FROM marketplace_supplier_access access\n  WHERE (access.supplier_user_id = ( SELECT uid() AS uid)))))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Suppliers can delete their profile photos",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(bucket_id = 'local-finder-photos'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Public can view Local Finder photos",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Customers and managers upload Local Finder photos",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'local-finder-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) AND (( SELECT has_role(uid(), 'customer'::app_role) AS has_role) OR (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2)))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "(((bucket_id = 'local-finder-photos'::text) AND ((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text)) OR ((bucket_id = 'local-finder-photos'::text) AND (( SELECT current_portal_level(uid()) AS current_portal_level) >= 2)))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Customers and managers delete own Local Finder photos",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "(bucket_id = 'furgo-coin-rewards'::text)",
+      "roles": [
+        "anon",
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Public can view Furgo Coin reward images",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers upload Furgo Coin reward images",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'furgo-coin-rewards'::text) AND (current_portal_level(uid()) >= 2))"
+    },
+    {
+      "cmd": "UPDATE",
+      "qual": "((bucket_id = 'furgo-coin-rewards'::text) AND (current_portal_level(uid()) >= 2))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers update Furgo Coin reward images",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'furgo-coin-rewards'::text) AND (current_portal_level(uid()) >= 2))"
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'furgo-coin-rewards'::text) AND (current_portal_level(uid()) >= 2))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers delete Furgo Coin reward images",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Managers upload marketplace product images",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'marketplace-submissions'::text) AND ((split_part(name, '/'::text, 1) = (uid())::text) OR (COALESCE((current_portal_level(uid()))::integer, 0) >= 3)) AND (COALESCE((current_portal_level(uid()))::integer, 0) >= 2))"
+    },
+    {
+      "cmd": "INSERT",
+      "qual": null,
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Sellers upload marketplace product request images",
+      "schemaname": "storage",
+      "with_check": "((bucket_id = 'marketplace-submissions'::text) AND (split_part(name, '/'::text, 1) = (uid())::text) AND seller_portal_has_access())"
+    },
+    {
+      "cmd": "SELECT",
+      "qual": "((bucket_id = 'pet-records'::text) AND (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) OR\nCASE\n    WHEN ((storage.foldername(name))[3] = 'health'::text) THEN\n    CASE\n        WHEN ((storage.foldername(name))[2] ~ '^[0-9a-f-]{36}$'::text) THEN admin_pet_health_allowed(((storage.foldername(name))[2])::uuid)\n        ELSE false\n    END\n    ELSE has_role(( SELECT uid() AS uid), 'admin'::app_role)\nEND))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Owners and admins can view pet records",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id = 'pet-records'::text) AND\nCASE\n    WHEN ((storage.foldername(name))[3] = 'health'::text) THEN (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) AND customer_health_attachment_can_remove(name))\n    ELSE (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) OR has_role(( SELECT uid() AS uid), 'admin'::app_role))\nEND)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "PERMISSIVE",
+      "policyname": "Owners and admins can delete pet records",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "DELETE",
+      "qual": "((bucket_id <> 'pet-records'::text) OR ((storage.foldername(name))[3] IS DISTINCT FROM 'health'::text) OR (((storage.foldername(name))[1] = (( SELECT uid() AS uid))::text) AND customer_health_attachment_can_remove(name)))",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "RESTRICTIVE",
+      "policyname": "Guard referenced health attachments",
+      "schemaname": "storage",
+      "with_check": null
+    },
+    {
+      "cmd": "ALL",
+      "qual": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+      "roles": [
+        "authenticated"
+      ],
+      "tablename": "objects",
+      "permissive": "RESTRICTIVE",
+      "policyname": "furgo_registration_required",
+      "schemaname": "storage",
+      "with_check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)"
+    }
+  ]
+}

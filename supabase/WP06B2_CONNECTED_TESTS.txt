@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "authorizedPayloads": [
+    {
+      "service": "pet_assistant",
+      "mode": "think",
+      "images": 2,
+      "identity": "708be62fefe7017660049c079eed9315dd0805f16c93f99ee94466ae7b82c4f9",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "instant",
+      "images": 2,
+      "identity": "3a4b67bbe587aef39777d56fb6f3013c1a295ea4de543a5232edd5f5ba9b887e",
+      "inputTokens": 1500
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 3,
+      "identity": "7c4de882f5c9b66014c9b7fde5181e6f5e61739f35f7ea6b340c2869e5908e10",
+      "inputTokens": 1500
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "think",
+      "images": 3,
+      "identity": "71a1dc354e52131170e99cac843f870c430d339eda7479fc473c0e5ba7f7e49a",
+      "inputTokens": 1500
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 2,
+      "identity": "16c9e4234c5ad07221c6d102fe33cfc2f7853a16e674af5c2b33706d48b1a641",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "instant",
+      "images": 3,
+      "identity": "465defeb9089db3d5e65525dd4a5d89a595bc59491fbe93df14c61c08fd150ba",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "think",
+      "images": 3,
+      "identity": "52f26cde267f5431d3569e3ae1209b4f699930735512815b17d6005dc24d1c62",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "think",
+      "images": 2,
+      "identity": "44386493ccfb7845bd4611e3aff7961c7bc2cab38585ec481a04ec1f110468d8",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "instant",
+      "images": 1,
+      "identity": "a1db0e4734b2c7e84b1395ccba2c6cca9db61b95bb191dd266095a413501d788",
+      "inputTokens": 1500
+    },
+    {
+      "service": "nutritionist",
+      "mode": "think",
+      "images": 1,
+      "identity": "97c246574a48df720899155b2887c12c23809403c746b37ef8e1228c865ef31e",
+      "inputTokens": 1500
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "think",
+      "images": 1,
+      "identity": "9f7a3bc65d30ee7303228550d0e7d6d6e06e77a835b7ad406f6c4a5073e79e24",
+      "inputTokens": 1500
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "identity": "f8a6d5876d13e08a3ebe907de267803d1e5081327304671d7fce54beb3826a28",
+      "inputTokens": 1500
+    }
+  ],
+  "denials": [
+    "cross_customer",
+    "cross_service",
+    "cross_pet",
+    "pending",
+    "deleted",
+    "expired",
+    "timestamp_expired",
+    "stale_attachment",
+    "stale_conversation",
+    "rollout",
+    "consent",
+    "delete_after_prepare"
+  ],
+  "walletsAndExecutionsUnchanged": true,
+  "externalProviderCalls": 0,
+  "storage": "bounded mock byte retrieval; synthetic signed SQL writer receipts; not real Storage/decoder acceptance"
+}

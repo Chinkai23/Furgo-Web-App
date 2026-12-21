@@ -1,0 +1,30 @@
+{
+  "objects": 0,
+  "writers": 3,
+  "receipts": 3,
+  "reserved": 0,
+  "dispatches": 3,
+  "executions": 0,
+  "count_records": 0,
+  "think_eligible": false,
+  "instant_eligible": false,
+  "execution_entries": 0,
+  "confirmed_cleanups": 3,
+  "unresolved_uploads": 0,
+  "runtime": {
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "containerMemoryBytes": 805306368,
+    "containerNanoCpus": 2000000000,
+    "network": "none",
+    "oomKilled": false,
+    "tested_production_modules_match_final_sources": true
+  },
+  "new_unresolved_evidence": [],
+  "stopped_with_data_retained": [
+    "furgo-wp06c2-probe",
+    "furgo-wp06c2-edge",
+    "furgo-wp069-accept-c2-storage",
+    "furgo-wp069-accept-c2-auth",
+    "furgo-wp069-accept-c2-db"
+  ]
+}

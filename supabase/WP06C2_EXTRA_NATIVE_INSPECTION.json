@@ -1,0 +1,181 @@
+[
+  {
+    "file" : "alpha16_12MP.png",
+    "height" : 4000,
+    "properties" : {
+      "{PNG}" : {
+        "InterlaceType" : 0
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 16,
+      "HasAlpha" : true,
+      "PixelHeight" : 4000,
+      "PixelWidth" : 3000
+    },
+    "quadrantRGB" : [
+      [
+        156,
+        31,
+        195
+      ],
+      [
+        156,
+        31,
+        195
+      ],
+      [
+        156,
+        31,
+        195
+      ],
+      [
+        156,
+        31,
+        195
+      ]
+    ],
+    "type" : "public.png",
+    "width" : 3000
+  },
+  {
+    "file" : "progressive_12MP.jpg",
+    "height" : 4000,
+    "properties" : {
+      "{Exif}" : {
+        "ColorSpace" : 1,
+        "PixelXDimension" : 3000,
+        "PixelYDimension" : 4000
+      },
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "IsProgressive" : true,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 4000,
+      "PixelWidth" : 3000,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        89,
+        92,
+        63
+      ],
+      [
+        82,
+        80,
+        65
+      ],
+      [
+        44,
+        54,
+        64
+      ],
+      [
+        43,
+        54,
+        60
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 3000
+  },
+  {
+    "file" : "alpha16_12MP.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 960,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        179,
+        88,
+        210
+      ],
+      [
+        179,
+        88,
+        210
+      ],
+      [
+        179,
+        88,
+        210
+      ],
+      [
+        179,
+        88,
+        210
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 960
+  },
+  {
+    "file" : "progressive_12MP.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 960,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        121,
+        129,
+        118
+      ],
+      [
+        140,
+        130,
+        131
+      ],
+      [
+        128,
+        131,
+        138
+      ],
+      [
+        124,
+        119,
+        124
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 960
+  }
+]

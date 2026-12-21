@@ -29,8 +29,10 @@ test("verified identity and access gate precede privileged RPC", async () => {
     rpc:async(name)=>{calls.push(name);return {data:name==="furgo_ai_consent_status"?{valid:true}:true,error:null}}};
   const server = {rpc:async(name,args)=>{calls.push(name);assert.equal(args.p_user,request.clientRequestId);
     assert.match(args.p_fingerprint,/^[0-9a-f]{64}$/);assert.equal("message" in args,false);
-    return {data:{id:request.clientRequestId,state:"created",created:true,conversation_id:request.clientRequestId,config_version:1,pricing_version:null},error:null}}};
-  assert.equal((await beginAiRequest(request,user,server)).created,true);
+    return {data:{id:request.clientRequestId,state:"created",created:true,conversation_id:request.clientRequestId,selected_pet_id:request.petId,config_version:1,pricing_version:null},error:null}}};
+  const receipt = await beginAiRequest(request,user,server);
+  assert.equal(receipt.created,true);
+  assert.equal(receipt.selected_pet_id,request.petId);
   assert.deepEqual(calls,["furgo_ai_access","furgo_ai_consent_status","furgo_ai_begin_context_request"]);
   calls.length=0;
   await assert.rejects(beginAiRequest(request,{...user,rpc:async()=>({data:false,error:null})},server),/access_denied/);

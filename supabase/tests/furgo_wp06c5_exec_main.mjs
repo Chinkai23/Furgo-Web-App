@@ -1,0 +1,2 @@
+// Local QA user-worker supervisor: counting/generation are deterministic test dependencies.
+Deno.serve(async req=>{try{return await(await EdgeRuntime.userWorkers.create({servicePath:'/c5qa/exec',maybeEntrypoint:'file:///c5qa/exec/index.ts',customModuleRoot:'/',context:{useReadSyncFileAPI:true},memoryLimitMb:256,cpuTimeSoftLimitMs:2000,cpuTimeHardLimitMs:2000,workerTimeoutMs:150000,envVars:Object.entries(Deno.env.toObject()),noModuleCache:true})).fetch(req)}catch{return Response.json({error:'qa_worker_unavailable'},{status:546})}});

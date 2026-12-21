@@ -1,0 +1,18 @@
+{
+  "containerMemoryBytes": 536870912,
+  "state": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": true,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 137,
+    "Error": "",
+    "StartedAt": "2026-12-19T02:09:45.565480338Z",
+    "FinishedAt": "2026-12-19T02:14:05.832855792Z"
+  },
+  "workerMemoryLimitMiB": 256,
+  "disposition": "Shared diagnostic container retained; not interpreted as per-worker hosted memory. B upload already settled; sign failure changed no data."
+}

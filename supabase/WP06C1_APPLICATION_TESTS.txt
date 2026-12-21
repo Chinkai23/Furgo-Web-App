@@ -1,0 +1,59 @@
+Affected processing/storage/preparation/writer units: 36/36 PASS
+✔ pet_assistant/instant/1: ordered immutable multimodal payload and counting identity (5.432459ms)
+✔ pet_assistant/instant/2: ordered immutable multimodal payload and counting identity (0.536334ms)
+✔ pet_assistant/instant/3: ordered immutable multimodal payload and counting identity (0.482542ms)
+✔ pet_assistant/think/1: ordered immutable multimodal payload and counting identity (0.372291ms)
+✔ pet_assistant/think/2: ordered immutable multimodal payload and counting identity (0.294125ms)
+✔ pet_assistant/think/3: ordered immutable multimodal payload and counting identity (0.371875ms)
+✔ nutritionist/instant/1: ordered immutable multimodal payload and counting identity (0.309625ms)
+✔ nutritionist/instant/2: ordered immutable multimodal payload and counting identity (0.302667ms)
+✔ nutritionist/instant/3: ordered immutable multimodal payload and counting identity (0.316542ms)
+✔ nutritionist/think/1: ordered immutable multimodal payload and counting identity (0.281833ms)
+✔ nutritionist/think/2: ordered immutable multimodal payload and counting identity (0.278541ms)
+✔ nutritionist/think/3: ordered immutable multimodal payload and counting identity (0.766375ms)
+✔ selection invalidity rejects before authority/retrieval (0.321541ms)
+✔ authority denials fail entire request before any provider count (0.1335ms)
+✔ retrieval validates immutable digest, byte size, processed format and dimensions (0.395458ms)
+✔ revalidation before and after count denies revoked requests (0.186292ms)
+✔ count identity, bounds and forged prepared inputs are rejected (0.444ms)
+✔ billable engine rejects image input before reservation or provider execution (0.420917ms)
+✔ customer image requests cannot downgrade into quick/local/text execution or enable overrides (14.839875ms)
+✔ bounded private reader uses fixed bucket, server credentials and redirect denial (0.979167ms)
+✔ validates size, type, dimensions and attachment count (2.613041ms)
+✔ rejects truncated and animated PNG (0.158583ms)
+✔ orients, strips and encodes under resource limits (0.263167ms)
+✔ sanitizes decoder exceptions (0.174708ms)
+✔ transparent pixels are composited onto white before resize and JPEG encode (0.151458ms)
+✔ signing requires server authorized 300 second contract (1.521208ms)
+✔ delete obtains claim before storage and ack (0.2445ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=false (4.035167ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=true (0.352542ms)
+✔ permit precedes one request; complete exact response produces bound verifier signature (63.291041ms)
+✔ duplicate and concurrent consumption never causes a second fetch (0.495292ms)
+✔ network errors, generic failures and malformed or wrong-object successes issue no receipts or retries (1.175834ms)
+✔ wrong attempt, hash, path and nonce grants cannot dispatch HTTP (0.336875ms)
+✔ payload is snapshotted before asynchronous authorization (0.308541ms)
+✔ receipt persistence failure never redispatches and missing verifier configuration fails closed (0.463709ms)
+✔ Buffer payload is copied before hashing and asynchronous dispatch authorization (0.698916ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 281.290959
+
+Authority units: 4/4 PASS
+✔ preflight uses user RPC and actor is fixed (2.295291ms)
+✔ server operations use fixed RPC names and verified user (0.167667ms)
+✔ binding and provider RPCs use verified actor and exact target (0.195583ms)
+✔ binding errors are sanitized and legacy provider action denied (0.072416ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.890625

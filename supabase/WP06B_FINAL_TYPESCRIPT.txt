@@ -1,0 +1,2 @@
+PASS exit 0: supabase/tests/wp043b/node_modules/.bin/tsc -p supabase/tests/furgo_wp06b4_tsconfig.json
+PASS exit 0: supabase/tests/wp043b/node_modules/.bin/tsc -p supabase/tests/furgo_wp06a9_tsconfig.json

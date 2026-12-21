@@ -1,0 +1,22 @@
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+{"id": "df68ad33-3bb3-4f13-a0fc-0423b69f1ab2", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "68540ab5-020e-4282-b7de-867efdc32f9f", "pricing_version": null, "selected_pet_id": null}
+{"id": "1b3080f0-1bb9-4048-939d-dc655d9bdef4", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "68540ab5-020e-4282-b7de-867efdc32f9f", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+{"id": "5a42ec5f-1c28-4d2c-bf79-56d5c14ad062", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "68540ab5-020e-4282-b7de-867efdc32f9f", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/68540ab5-020e-4282-b7de-867efdc32f9f/99000000-0000-4000-8000-000000000051.jpg"}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/68540ab5-020e-4282-b7de-867efdc32f9f/99000000-0000-4000-8000-000000000052.jpg"}
+ERROR:  55000: Verified terminal evidence required
+CONTEXT:  PL/pgSQL function public.furgo_ai_image_upload_outcome(uuid,text,text) line 11 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913

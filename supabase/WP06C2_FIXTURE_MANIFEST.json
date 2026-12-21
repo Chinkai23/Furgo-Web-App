@@ -1,0 +1,309 @@
+{
+  "malformed": [
+    {
+      "name": "empty",
+      "file": "empty.bin",
+      "bytes": 0,
+      "expected": "reject",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "truncated_png",
+      "file": "truncated_png.bin",
+      "bytes": 25,
+      "expected": "reject",
+      "sha256": "36f2ded08686a86da72b767fba02e8c1a987c989e938eb6a6f4ed7bd2ed74e9e"
+    },
+    {
+      "name": "truncated_jpeg",
+      "file": "truncated_jpeg.bin",
+      "bytes": 831,
+      "expected": "reject",
+      "sha256": "07d41b8c519624b01ceb62235cc3483e601c09a2d15c8888ef6a97738dfae167"
+    },
+    {
+      "name": "invalid_png_structure",
+      "file": "invalid_png_structure.bin",
+      "bytes": 35,
+      "expected": "reject",
+      "sha256": "956de7588ef415e7f79e2aec375bf3e3089226d5f94725ce2594b940e6dd3637"
+    },
+    {
+      "name": "invalid_jpeg_structure",
+      "file": "invalid_jpeg_structure.bin",
+      "bytes": 8,
+      "expected": "reject",
+      "sha256": "af947c5db39a133fc2506d2e124fba3b3120a1d83a92eaa9c6b69aa50484b4d4"
+    },
+    {
+      "name": "fake_png_signature",
+      "file": "fake_png_signature.bin",
+      "bytes": 72,
+      "expected": "reject",
+      "sha256": "6813dfb20dd9da918e4dfd749d348b60588829e435b7e588d884ad46472d57c1"
+    },
+    {
+      "name": "heic",
+      "file": "heic.bin",
+      "bytes": 52,
+      "expected": "reject",
+      "sha256": "e387065422ab9bc0eb0b32a4526aee5474b9b07ca2dea2e5935896ebf6f7209b"
+    },
+    {
+      "name": "gif",
+      "file": "gif.bin",
+      "bytes": 46,
+      "expected": "reject",
+      "sha256": "2cf9e4d5656dd52d3682c7af1ed46a11034df88dde8385d879fe625bfbe9a9cc"
+    },
+    {
+      "name": "webp",
+      "file": "webp.bin",
+      "bytes": 52,
+      "expected": "reject",
+      "sha256": "2e129777b6b32b721a60eb90e679f50eaf485c21d93bf377ebeb5a81191507ef"
+    },
+    {
+      "name": "apng",
+      "file": "apng.bin",
+      "bytes": 176,
+      "expected": "reject",
+      "sha256": "14b3c57c66d220f8c31b2a951b77cd20b569f7e121238177b286659d6dbb20b7"
+    },
+    {
+      "name": "zero_width",
+      "file": "zero_width.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "c579226429a8ed22bf466ee71514dab7b46a63d7058ed923f410a86325094013"
+    },
+    {
+      "name": "zero_height",
+      "file": "zero_height.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "7629d4c49de89d5addb62bdd7c596b800ed965a2ef1ad9c7715fd7d574e175d4"
+    },
+    {
+      "name": "dimension_over",
+      "file": "dimension_over.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "1b70bb6c9c35fe2e6057bb77e33352c2bfa0adbaab46d31665b03a125455e027"
+    },
+    {
+      "name": "pixels_over",
+      "file": "pixels_over.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "64e0de2b112cdaedbba7b7e4953cab6ff02e23f3cfdecdf92b0fdaed3e50ab60"
+    },
+    {
+      "name": "oversize_header_claim",
+      "file": "oversize_header_claim.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "30a6367b6bcdc9fe57c29ac2cf5a9793fbd2a0293a1c30ebcaf9ab29b5498e94"
+    },
+    {
+      "name": "mobile_4032x3024_header",
+      "file": "mobile_4032x3024_header.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "2240819fcaed7725edfa94b7c1865813f1024803912cd1751e36569e8f1f56b1"
+    },
+    {
+      "name": "compressed_oversized_15MP",
+      "file": "compressed_oversized_15MP.bin",
+      "bytes": 51306,
+      "expected": "reject",
+      "sha256": "0911b7c3291f61d1e5c8585358a4bf36b8edc06d4e1530c8d3e452ff3f3f5472"
+    },
+    {
+      "name": "bad_png_crc",
+      "file": "bad_png_crc.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "65b3522c6b177b3ea6a45d06cfe9d349629880e975cf4ad06570ba776f16bec4"
+    },
+    {
+      "name": "png_no_idat",
+      "file": "png_no_idat.bin",
+      "bytes": 45,
+      "expected": "reject",
+      "sha256": "be9b2e5967061641629325907a6fe9d86539cf7887356df15bb2881c7d4fd4cf"
+    },
+    {
+      "name": "png_duplicate_ihdr",
+      "file": "png_duplicate_ihdr.bin",
+      "bytes": 181,
+      "expected": "reject",
+      "sha256": "fc59ec6b7b015ee9bf371be88c07b0d4a735070050b8cc52b7513a25dc49c68e"
+    },
+    {
+      "name": "png_trailing",
+      "file": "png_trailing.bin",
+      "bytes": 189,
+      "expected": "reject",
+      "sha256": "8790233cd80cfc2632e7058387626631f2cd85d0ee6fad5d85973959de1dce01"
+    },
+    {
+      "name": "jpeg_trailing_eoi",
+      "file": "jpeg_trailing_eoi.bin",
+      "bytes": 861,
+      "expected": "reject",
+      "sha256": "ffd8c889c39f7d7a8c0b977e2e4e9b83695cd6ee72da4ea1625ad81d3d3dac90"
+    },
+    {
+      "name": "jpeg_concatenated",
+      "file": "jpeg_concatenated.bin",
+      "bytes": 1686,
+      "expected": "reject",
+      "sha256": "6a6e0ce6d85c2e8e21a843c825bb29b0c9a1e0a85bf01de3534ca342f7f13dc0"
+    },
+    {
+      "name": "png_bad_compression",
+      "file": "png_bad_compression.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "a4ed250f0c9a9ce452b8446f8b2ec10d05eeb7bd6671cec33c87202dc316ab77"
+    },
+    {
+      "name": "png_bad_zlib",
+      "file": "png_bad_zlib.bin",
+      "bytes": 64,
+      "expected": "reject",
+      "sha256": "87aea5642a981d7f59d3645334f8cffa1d69c71c891fd06f138c4540a270e312"
+    },
+    {
+      "name": "png_extra_critical",
+      "file": "png_extra_critical.bin",
+      "bytes": 175,
+      "expected": "reject",
+      "sha256": "b28ec3e6767c6112bcf0bbc4a8fa0dbc862a5461d70bc6f57fb4fd283cd8217d"
+    },
+    {
+      "name": "corrupt_exif_segment",
+      "file": "corrupt_exif_segment.bin",
+      "bytes": 861,
+      "expected": "reject",
+      "sha256": "2a11fb1cb8f728e3315fdc6c36d26c453e74ca18fbc5c9700d2f76a4ae46f94c"
+    },
+    {
+      "name": "corrupt_exif_offset",
+      "file": "corrupt_exif_offset.bin",
+      "bytes": 861,
+      "expected": "sanitize_or_reject",
+      "sha256": "da979d4ef26b41bb32741d663e9b2472bb9bc23cc2d3288bd10656113e622c8f"
+    },
+    {
+      "name": "jpeg_embedded_comment",
+      "file": "jpeg_embedded_comment.bin",
+      "bytes": 880,
+      "expected": "sanitize",
+      "sha256": "8ef668239b6aa1ae4de72118178e26168fbe36e3f9b35561b5d6d157b264ab0f"
+    },
+    {
+      "name": "mime_spoof_valid_png",
+      "file": "mime_spoof_valid_png.bin",
+      "bytes": 156,
+      "expected": "sanitize",
+      "sha256": "0ee74c0a86b100c9ae67888183366e1908ae3954c555112578094723a7598a5a"
+    },
+    {
+      "name": "below_10MiB",
+      "file": "below_10MiB.bin",
+      "bytes": 10485759,
+      "expected": "sanitize",
+      "sha256": "33aafe05ad38547d05b4a5781265ddceaa3df48d336e1265ed85579bfac4f899"
+    },
+    {
+      "name": "at_10MiB",
+      "file": "at_10MiB.bin",
+      "bytes": 10485760,
+      "expected": "sanitize",
+      "sha256": "af3cd8179b78a0596c29428012cb63c204241334aab4b1924ec5399c6cb38ecf"
+    },
+    {
+      "name": "above_10MiB",
+      "file": "above_10MiB.bin",
+      "bytes": 10485761,
+      "expected": "reject",
+      "sha256": "551bfe0b88498a2aa0bdd4c432a50022e00b0d3f94ea19b48ee8569d7dfca952"
+    }
+  ],
+  "resources": [
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "5bfed847d7fb2156d2a5d0ec87f1a1019531b21481353f49803b2781b61a2ef1"
+    },
+    {
+      "name": "landscape_12MP",
+      "file": "landscape_12MP.jpg",
+      "bytes": 215314,
+      "width": 4000,
+      "height": 3000,
+      "format": "jpeg",
+      "sha256": "0c5fe68897f38219c1fc8e74472f5a4bad862210d342454d71dd6d7a303e5b62"
+    },
+    {
+      "name": "portrait_12MP",
+      "file": "portrait_12MP.jpg",
+      "bytes": 13692418,
+      "width": 3000,
+      "height": 4000,
+      "format": "jpeg",
+      "sha256": "386532e8a404ba94ea080672e12781a3a53b4a69eebbd4a118cbd206adb38028"
+    },
+    {
+      "name": "png_12MP",
+      "file": "png_12MP.png",
+      "bytes": 43015,
+      "width": 4000,
+      "height": 3000,
+      "format": "png",
+      "sha256": "91273a86dc515c5b53936d380a1a26b3f4c106f80c9b27b8a8dc27603cf659e8"
+    },
+    {
+      "name": "entropy_png",
+      "file": "entropy_png.png",
+      "bytes": 9724833,
+      "width": 1800,
+      "height": 1800,
+      "format": "png",
+      "sha256": "9be67b9e32530ef55b8c19dcc8ef6348300ae37deb1caf09f29be9a2c36dabdd"
+    },
+    {
+      "name": "alpha_12MP",
+      "file": "alpha_12MP.png",
+      "bytes": 64180,
+      "width": 3000,
+      "height": 4000,
+      "format": "png",
+      "sha256": "28c4636ee4c353027752abc488f5ddc8d602b4ea1b8b8791cd62933dccb8e049"
+    },
+    {
+      "name": "panorama_8192",
+      "file": "panorama_8192.png",
+      "bytes": 107,
+      "width": 8192,
+      "height": 1,
+      "format": "png",
+      "sha256": "f06672fe2f4f7414bdc9786a127211fa06f459873409dd183ea4e3590386186e"
+    },
+    {
+      "name": "portrait_supported_12MP",
+      "file": "portrait_supported_12MP.jpg",
+      "bytes": 8358105,
+      "width": 3000,
+      "height": 4000,
+      "format": "jpeg",
+      "sha256": "690e01da59155f7fee46a3c1fd80cbef736b7f3c2c71b4b6dbb5adb800533b5a"
+    }
+  ]
+}

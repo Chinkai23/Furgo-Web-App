@@ -1,0 +1,28 @@
+Initial final-clean startup failure (no application request):
+Traceback (most recent call last):
+  File "/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/furgo_wp06a9_qa.py", line 15, in <module>
+    exec(compile(source,'existing-qa-isolated-a9','exec'),{'__name__':'__main__'})
+  File "existing-qa-isolated-a9", line 29, in <module>
+  File "existing-qa-isolated-a9", line 8, in sql
+  File "existing-qa-isolated-a9", line 7, in docker
+  File "existing-qa-isolated-a9", line 5, in run
+RuntimeError: psql: error: connection to server on socket "/run/postgresql/.s.PGSQL.5432" failed: FATAL:  the database system is shutting down
+
+
+Successful final canonical clean installation:
+Auth started
+Migrations initialized from 180 worktree files
+PASS local Storage HTTP 200
+PASS verified local Storage 0002 last_accessed_at compatibility; migration history untouched
+
+Original reservation and settlement body preservation:
+{
+  "furgo_ai.reserve_execution_base(uuid,uuid,integer)": {
+    "original_body_preserved": true,
+    "sha256": "c44e0c5082401948d60763057aff1b87c3f8e9b327ac9e86ed514f461829d92a"
+  },
+  "public.furgo_ai_settle_execution(uuid)": {
+    "original_body_preserved": true,
+    "sha256": "d170aaeb10c3738ac3b41568345a889276639c4c45a2519fb9504230a139fcca"
+  }
+}

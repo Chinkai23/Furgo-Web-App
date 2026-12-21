@@ -1,0 +1,85 @@
+{
+  "alpha16_12MP": {
+    "status": 546,
+    "data": {
+      "error": "qa_worker_unavailable",
+      "resourceName": "WorkerResourceExhausted"
+    },
+    "elapsedMs": 6109.072212,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 542268,
+        "peakRssKiB": 762108,
+        "cpuTicks": 3625
+      },
+      "workers": {}
+    }
+  },
+  "progressive_12MP": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 1,
+      "wasCold": true,
+      "initMs": 135.192625,
+      "inputBytes": 4956736,
+      "inputWidth": 3000,
+      "inputHeight": 4000,
+      "outputBytes": 443251,
+      "width": 960,
+      "height": 1280,
+      "sha256": "9e1ddef31b4dd6d0c18581a10c5a95694a778d1e1029daf9b6ed6a211abd0e04",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "declaredLength": "4956736",
+        "bodyMs": 25.105708,
+        "validationMs": 12.031042,
+        "decodeMs": 549.860584,
+        "autoOrientMs": 0.33550000000002456,
+        "resizeMs": 896.393333,
+        "stripMs": 0.6305839999999989,
+        "writeMs": 59.822999999999865,
+        "processingMs": 1518.5910840000001,
+        "hashMs": 6.889084000000139,
+        "transferMs": 10.972000000000207
+      },
+      "totalMs": 1709.3756669999998,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 88211456
+      }
+    },
+    "elapsedMs": 1820.745501,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 732240,
+        "peakRssKiB": 762108,
+        "cpuTicks": 3841
+      },
+      "workers": {
+        "1e21b4d0-123b-4f9b-82ed-17e848cd25a0": {
+          "servicePath": "/main/worker",
+          "stats": {
+            "totalHeapSize": 14487552,
+            "totalHeapSizeExecutable": 524288,
+            "totalPhysicalSize": 14319616,
+            "totalAvailableSize": 256748912,
+            "totalGlobalHandlesSize": 24576,
+            "usedGlobalHandlesSize": 21312,
+            "usedHeapSize": 11673976,
+            "mallocedMemory": 303304,
+            "externalMemory": 113690283,
+            "peakMallocedMemory": 83241632
+          }
+        }
+      }
+    }
+  }
+}

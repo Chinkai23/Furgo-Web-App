@@ -1,0 +1,22 @@
+✔ decimal costs and affordable output (1.049334ms)
+✔ budget and narrow quick replies (0.390291ms)
+✔ mock dispatch once and capture before settlement (2.160541ms)
+✔ ambiguous dispatch is never retried (0.148958ms)
+✔ settlement failure leaves captured result for recovery (0.433958ms)
+✔ Responses streaming uses explicit parameters and parses terminal usage (22.318291ms)
+✔ stop before validated terminal prevents all checkpoint and client delivery (0.137167ms)
+✔ limit response preserves reliable usage for settlement (0.108125ms)
+✔ preflight uses user RPC and actor is fixed (3.40175ms)
+✔ server operations use fixed RPC names and verified user (0.499667ms)
+✔ binding and provider RPCs use verified actor and exact target (0.459166ms)
+✔ binding errors are sanitized and legacy provider action denied (0.267625ms)
+✔ signing requires server authorized 300 second contract (0.687875ms)
+✔ delete obtains claim before storage and ack (0.131625ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.4075

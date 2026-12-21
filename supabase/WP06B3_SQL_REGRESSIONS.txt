@@ -1,0 +1,131 @@
+furgo_ai_financial_local.sql
+
+
+
+
+
+
+
+{"accounts": 1, "reservations": 1, "already_active": false}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"valid": true}
+{"valid": true}
+
+
+
+
+
+
+
+
+
+{"claim": "a2126727-68f2-4cad-b16d-cf4467b7b9c0", "energy": "300.00000000", "replayed": false, "transaction": "677da101-163f-45db-9e7c-1a98f23d4675"}
+
+
+{"claim": "39e00dcb-d3f3-415e-b303-8ffe6f0cc7f9", "energy": "100.00000000", "replayed": false, "transaction": "d9db2738-0e82-4ec4-9f89-91220a632936"}
+
+{"today": "2026-12-18", "streak": 1, "checkin_day": 1, "coin_balance": 6, "reward_coins": 1, "checked_in_now": true, "checked_in_today": true, "last_checkin_date": "2026-12-18"}
+
+{"ok": true, "item_id": "45000000-0000-4000-8000-000000000001", "coin_cost": 1, "coin_balance": 5, "voucher_code": null, "redemption_id": "bdf40817-d512-4ed9-aceb-c072d1f498e2", "voucher_category": "marketplace"}
+
+
+
+
+
+
+
+d7f74470-3687-400f-b22f-5b917edd5c5f
+
+
+
+
+2
+
+
+
+
+
+
+
+{"valid": false}
+
+
+
+
+{"valid": true}
+
+
+3
+
+
+{"valid": true}
+6e295410-ac67-4a86-827d-de167a2643ac
+
+
+
+
+
+
+
+
+55c01ac7-1c8e-4864-905d-87dceecc37fd
+
+
+
+
+
+
+
+
+furgo_ai_execution_local.sql
+
+
+
+2
+2
+4
+3
+3
+
+{"valid": true}
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+376c487e-cd45-4f35-a423-09d725f2e7ed
+
+
+
+{"state": "settled", "charged": "5.90625000"}
+{"state": "settled", "charged": "5.90625000"}
+
+
+
+
+
+8f19b960-e5de-46e9-8d71-8202510f5b55
+
+
+{"state": "settled", "charged": "354.37500000"}
+

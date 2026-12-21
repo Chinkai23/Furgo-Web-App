@@ -1,0 +1,78 @@
+{
+  "verdict": "PASS for scoped local backend mock-provider workflow; production remains unapproved",
+  "branch": "codex/furgo-ai-integration",
+  "head": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "migrationCount": 181,
+  "prior180MigrationHashesPreserved": true,
+  "priorInventoryFiles": 698,
+  "unchangedPriorFiles": 697,
+  "modifiedPriorFiles": [
+    "supabase/WP06_FINAL_GATE_REGISTER.md"
+  ],
+  "gateBeforeCopyMatchesBaseline": true,
+  "allWP09RowsUnchanged": true,
+  "connectedCases": 16,
+  "actualSuccessfulUploads": 19,
+  "independentNativeProcessingCases": 3,
+  "applicationTests": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0
+  },
+  "strictTypeScript": "passed; retained no-diagnostic log",
+  "syntaxCheckedFiles": 17,
+  "financial": {
+    "objects": 0,
+    "writers": 19,
+    "receipts": 19,
+    "walletSum": "6716.75312500",
+    "chargedSum": "283.24687500",
+    "countRecords": 15,
+    "thinkEligible": false,
+    "executionCount": 16,
+    "instantEligible": false,
+    "negativeWallets": 0,
+    "executionEntries": 15,
+    "confirmedCleanups": 19,
+    "releasedEnergySum": "764.65181250",
+    "reservedEnergySum": "1047.89868750",
+    "unresolvedAttempts": 0,
+    "imageMockDispatches": 12,
+    "reservedStorageBytes": 0,
+    "unfinishedExecutions": 0,
+    "unclaimedMockDispatches": 0
+  },
+  "productionCapabilities": [
+    {
+      "model": "gpt-6-luna",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    }
+  ],
+  "databaseProductionEligibility": {
+    "instant": false,
+    "think": false
+  },
+  "originalQuarantinesPreserved": true,
+  "C4Pending372BytesPreserved": true,
+  "C5ContainersStopped": 14,
+  "unresolvedC5Writers": 0,
+  "actualOpenAIHTTPCalls": 0,
+  "hostedOperations": 0,
+  "commitsMergesPushes": 0,
+  "nextPhaseStarted": false,
+  "exactChangedFileCount": 52
+}

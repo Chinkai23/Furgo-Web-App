@@ -1,0 +1,266 @@
+{
+  "runtime": "supabase/edge-runtime:v1.80.0",
+  "initialization": "actual Deno.readFile from read-only local diagnostic mount; not static deployment packaging",
+  "rows": [
+    {
+      "name": "landscape",
+      "file": "landscape.jpg",
+      "width": 1280,
+      "height": 640,
+      "orientation": 1,
+      "bytes": 6960,
+      "sha256": "807416dabd8a9cd56fddc0bf6c72b3c0c82a88eb134b8e95cffcb3f8ce60f75a",
+      "format": "jpeg",
+      "durationMs": 728.1626260000048,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 285888,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1205
+      },
+      "memoryAfter": {
+        "rssKiB": 285896,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1265
+      },
+      "outputWidth": 1280,
+      "outputHeight": 640,
+      "outputBytes": 6960,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "portrait",
+      "file": "portrait.jpg",
+      "width": 640,
+      "height": 1280,
+      "orientation": 1,
+      "bytes": 7464,
+      "sha256": "e741fe4883494dc9c38332bb9c5b77c75e9bc86c25f2d3e278ca240c980837d7",
+      "format": "jpeg",
+      "durationMs": 145.50108399998862,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 285908,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1268
+      },
+      "memoryAfter": {
+        "rssKiB": 285916,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1286
+      },
+      "outputWidth": 640,
+      "outputHeight": 1280,
+      "outputBytes": 7464,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "square",
+      "file": "square.png",
+      "width": 1280,
+      "height": 1280,
+      "orientation": 1,
+      "bytes": 11245,
+      "sha256": "0937f49b9f096f1c41b5f8c8ef181ceaa45a35e7cc3d78c783319b1a6ecc1cbe",
+      "format": "png",
+      "durationMs": 674.3630840000114,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 285916,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1288
+      },
+      "memoryAfter": {
+        "rssKiB": 285932,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1337
+      },
+      "outputWidth": 1280,
+      "outputHeight": 1280,
+      "outputBytes": 11245,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "small",
+      "file": "small.jpg",
+      "width": 320,
+      "height": 200,
+      "orientation": 1,
+      "bytes": 1390,
+      "sha256": "91abd7a54b8c00705b6d33b85e49905ff7ec8f5904ba39a3a0769c08632d1ede",
+      "format": "jpeg",
+      "durationMs": 12.230791999958456,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 285932,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1339
+      },
+      "memoryAfter": {
+        "rssKiB": 285932,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1342
+      },
+      "outputWidth": 320,
+      "outputHeight": 200,
+      "outputBytes": 1390,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "large",
+      "file": "large.png",
+      "width": 1280,
+      "height": 853,
+      "orientation": 1,
+      "bytes": 10056,
+      "sha256": "c511c7a4012505a742f4ebd50e461f4276865ecb08c0dd7d5532da6078ec629b",
+      "format": "png",
+      "durationMs": 450.7930000000051,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 285944,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1357
+      },
+      "memoryAfter": {
+        "rssKiB": 285948,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1403
+      },
+      "outputWidth": 1280,
+      "outputHeight": 853,
+      "outputBytes": 10056,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "orientation6",
+      "file": "orientation6.jpg",
+      "width": 853,
+      "height": 1280,
+      "orientation": 6,
+      "bytes": 10301,
+      "sha256": "a09a160773de8f07accaadf28a82d9f24089a89b4ef371bad0ad77ab2b67f9cd",
+      "format": "jpeg",
+      "durationMs": 174.79504199995426,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 286076,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1403
+      },
+      "memoryAfter": {
+        "rssKiB": 286216,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1422
+      },
+      "outputWidth": 853,
+      "outputHeight": 1280,
+      "outputBytes": 10301,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "orientation8",
+      "file": "orientation8.jpg",
+      "width": 853,
+      "height": 1280,
+      "orientation": 8,
+      "bytes": 10325,
+      "sha256": "7348750273b20a5a93f38e7994960c46cd458ceed00b20e5616cca9eac6ec708",
+      "format": "jpeg",
+      "durationMs": 158.0177089999779,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 286248,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1423
+      },
+      "memoryAfter": {
+        "rssKiB": 286392,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1439
+      },
+      "outputWidth": 853,
+      "outputHeight": 1280,
+      "outputBytes": 10325,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "gps_exif_xmp",
+      "file": "gps_exif_xmp.jpg",
+      "width": 800,
+      "height": 600,
+      "orientation": 1,
+      "bytes": 4964,
+      "sha256": "87dee6e5010613f3a134c68c17c841efd4057df69ddb87e23b8d011dae08ac11",
+      "format": "jpeg",
+      "durationMs": 16.922583000035957,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 286424,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1439
+      },
+      "memoryAfter": {
+        "rssKiB": 286504,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1441
+      },
+      "outputWidth": 800,
+      "outputHeight": 600,
+      "outputBytes": 4964,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "transparent",
+      "file": "transparent.png",
+      "width": 600,
+      "height": 400,
+      "orientation": 1,
+      "bytes": 3009,
+      "sha256": "a7ab6abfaaaa2e23bc3ef34d02f1dd44f3b3b14281fd72938f08cf1a591892fb",
+      "format": "png",
+      "durationMs": 19.54275000002235,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 286540,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1442
+      },
+      "memoryAfter": {
+        "rssKiB": 286608,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1444
+      },
+      "outputWidth": 600,
+      "outputHeight": 400,
+      "outputBytes": 3009,
+      "contentType": "image/jpeg"
+    },
+    {
+      "name": "png_metadata",
+      "file": "png_metadata.png",
+      "width": 900,
+      "height": 600,
+      "orientation": 1,
+      "bytes": 6478,
+      "sha256": "fb81c77fbacab575e955ef345163e753782a4dc0c1f3c15f57453cef485d8bff",
+      "format": "png",
+      "durationMs": 16.75150000001304,
+      "initMs": 1749.8263339999976,
+      "memoryBefore": {
+        "rssKiB": 286640,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1444
+      },
+      "memoryAfter": {
+        "rssKiB": 286728,
+        "peakRssKiB": 316712,
+        "cpuTicks": 1447
+      },
+      "outputWidth": 900,
+      "outputHeight": 600,
+      "outputBytes": 6478,
+      "contentType": "image/jpeg"
+    }
+  ]
+}

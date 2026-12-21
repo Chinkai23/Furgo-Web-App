@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "originalSQLAssertions": "all passed",
+  "additionalAssertions": [
+    "stale_pet_version",
+    "actor_mismatch",
+    "actual_writer_receipts",
+    "real_storage_delete",
+    "duplicate_cleanup_ack"
+  ],
+  "proof": {
+    "objects": 0,
+    "writers": 7,
+    "receipts": 7,
+    "dispatches": 7,
+    "reserved_bytes": 0,
+    "confirmed_cleanup": 7
+  },
+  "storageHTTP": [
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "status": 200
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    },
+    {
+      "method": "DELETE",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "status": 400
+    }
+  ],
+  "externalProviderCalls": 0
+}

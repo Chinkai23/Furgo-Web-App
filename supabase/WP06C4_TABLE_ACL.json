@@ -1,0 +1,77 @@
+[
+  {
+    "anon": false,
+    "table": "energy_wallets",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "execution_entries",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "executions",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "financial_ledger",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_attachments",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_capacity",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_cleanup_queue",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_input_counts",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_receipt_verifiers",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_retirement_context",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_terminal_receipts",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_upload_attempts",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_writer_dispatches",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "image_writers",
+    "authenticated": false
+  },
+  {
+    "anon": false,
+    "table": "requests",
+    "authenticated": false
+  }
+]

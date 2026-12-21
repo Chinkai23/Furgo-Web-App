@@ -1,0 +1,1900 @@
+{
+  "runtime": "v26.13.1",
+  "initMs": 87.16216699999998,
+  "initCpu": {
+    "user": 110223,
+    "system": 46527
+  },
+  "initialWasm": {
+    "instances": 1,
+    "linearBytes": 16777216
+  },
+  "malformed": [
+    {
+      "name": "empty",
+      "file": "empty.bin",
+      "bytes": 0,
+      "expected": "reject",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 20.102833000000032,
+      "cpu": {
+        "user": 18349,
+        "system": 9903
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "truncated_png",
+      "file": "truncated_png.bin",
+      "bytes": 25,
+      "expected": "reject",
+      "sha256": "36f2ded08686a86da72b767fba02e8c1a987c989e938eb6a6f4ed7bd2ed74e9e",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.7788340000000176,
+      "cpu": {
+        "user": 286,
+        "system": 133
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "truncated_jpeg",
+      "file": "truncated_jpeg.bin",
+      "bytes": 831,
+      "expected": "reject",
+      "sha256": "07d41b8c519624b01ceb62235cc3483e601c09a2d15c8888ef6a97738dfae167",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.5829169999999522,
+      "cpu": {
+        "user": 183,
+        "system": 85
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "invalid_png_structure",
+      "file": "invalid_png_structure.bin",
+      "bytes": 35,
+      "expected": "reject",
+      "sha256": "956de7588ef415e7f79e2aec375bf3e3089226d5f94725ce2594b940e6dd3637",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.5062090000000126,
+      "cpu": {
+        "user": 0,
+        "system": 561
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "invalid_jpeg_structure",
+      "file": "invalid_jpeg_structure.bin",
+      "bytes": 8,
+      "expected": "reject",
+      "sha256": "af947c5db39a133fc2506d2e124fba3b3120a1d83a92eaa9c6b69aa50484b4d4",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.48441700000000765,
+      "cpu": {
+        "user": 409,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "fake_png_signature",
+      "file": "fake_png_signature.bin",
+      "bytes": 72,
+      "expected": "reject",
+      "sha256": "6813dfb20dd9da918e4dfd749d348b60588829e435b7e588d884ad46472d57c1",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.5327499999999645,
+      "cpu": {
+        "user": 277,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "heic",
+      "file": "heic.bin",
+      "bytes": 52,
+      "expected": "reject",
+      "sha256": "e387065422ab9bc0eb0b32a4526aee5474b9b07ca2dea2e5935896ebf6f7209b",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.43779200000000174,
+      "cpu": {
+        "user": 197,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "gif",
+      "file": "gif.bin",
+      "bytes": 46,
+      "expected": "reject",
+      "sha256": "2cf9e4d5656dd52d3682c7af1ed46a11034df88dde8385d879fe625bfbe9a9cc",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.47083300000002737,
+      "cpu": {
+        "user": 213,
+        "system": 99
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "webp",
+      "file": "webp.bin",
+      "bytes": 52,
+      "expected": "reject",
+      "sha256": "2e129777b6b32b721a60eb90e679f50eaf485c21d93bf377ebeb5a81191507ef",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.4407920000000445,
+      "cpu": {
+        "user": 198,
+        "system": 92
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "apng",
+      "file": "apng.bin",
+      "bytes": 176,
+      "expected": "reject",
+      "sha256": "14b3c57c66d220f8c31b2a951b77cd20b569f7e121238177b286659d6dbb20b7",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.7053750000000036,
+      "cpu": {
+        "user": 852,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "zero_width",
+      "file": "zero_width.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "c579226429a8ed22bf466ee71514dab7b46a63d7058ed923f410a86325094013",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.43437499999998863,
+      "cpu": {
+        "user": 129,
+        "system": 32
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "zero_height",
+      "file": "zero_height.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "7629d4c49de89d5addb62bdd7c596b800ed965a2ef1ad9c7715fd7d574e175d4",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.3867089999999962,
+      "cpu": {
+        "user": 139,
+        "system": 64
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "dimension_over",
+      "file": "dimension_over.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "1b70bb6c9c35fe2e6057bb77e33352c2bfa0adbaab46d31665b03a125455e027",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.26020799999997735,
+      "cpu": {
+        "user": 70,
+        "system": 33
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "pixels_over",
+      "file": "pixels_over.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "64e0de2b112cdaedbba7b7e4953cab6ff02e23f3cfdecdf92b0fdaed3e50ab60",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.25,
+      "cpu": {
+        "user": 75,
+        "system": 35
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "oversize_header_claim",
+      "file": "oversize_header_claim.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "30a6367b6bcdc9fe57c29ac2cf5a9793fbd2a0293a1c30ebcaf9ab29b5498e94",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.30270799999999554,
+      "cpu": {
+        "user": 70,
+        "system": 33
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "mobile_4032x3024_header",
+      "file": "mobile_4032x3024_header.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "2240819fcaed7725edfa94b7c1865813f1024803912cd1751e36569e8f1f56b1",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.33391699999998536,
+      "cpu": {
+        "user": 132,
+        "system": 61
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "compressed_oversized_15MP",
+      "file": "compressed_oversized_15MP.bin",
+      "bytes": 51306,
+      "expected": "reject",
+      "sha256": "0911b7c3291f61d1e5c8585358a4bf36b8edc06d4e1530c8d3e452ff3f3f5472",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.5444999999999709,
+      "cpu": {
+        "user": 175,
+        "system": 82
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "bad_png_crc",
+      "file": "bad_png_crc.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "65b3522c6b177b3ea6a45d06cfe9d349629880e975cf4ad06570ba776f16bec4",
+      "accepted": false,
+      "error": "processing_failed",
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 10.334292000000005,
+      "cpu": {
+        "user": 10174,
+        "system": 4530
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_no_idat",
+      "file": "png_no_idat.bin",
+      "bytes": 45,
+      "expected": "reject",
+      "sha256": "be9b2e5967061641629325907a6fe9d86539cf7887356df15bb2881c7d4fd4cf",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.38041700000002265,
+      "cpu": {
+        "user": 475,
+        "system": 221
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_duplicate_ihdr",
+      "file": "png_duplicate_ihdr.bin",
+      "bytes": 181,
+      "expected": "reject",
+      "sha256": "fc59ec6b7b015ee9bf371be88c07b0d4a735070050b8cc52b7513a25dc49c68e",
+      "accepted": false,
+      "error": "processing_failed",
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 0.685374999999965,
+      "cpu": {
+        "user": 290,
+        "system": 135
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_trailing",
+      "file": "png_trailing.bin",
+      "bytes": 189,
+      "expected": "reject",
+      "sha256": "8790233cd80cfc2632e7058387626631f2cd85d0ee6fad5d85973959de1dce01",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.38345800000001873,
+      "cpu": {
+        "user": 87,
+        "system": 41
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "jpeg_trailing_eoi",
+      "file": "jpeg_trailing_eoi.bin",
+      "bytes": 861,
+      "expected": "reject",
+      "sha256": "ffd8c889c39f7d7a8c0b977e2e4e9b83695cd6ee72da4ea1625ad81d3d3dac90",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.2902920000000222,
+      "cpu": {
+        "user": 88,
+        "system": 40
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "jpeg_concatenated",
+      "file": "jpeg_concatenated.bin",
+      "bytes": 1686,
+      "expected": "reject",
+      "sha256": "6a6e0ce6d85c2e8e21a843c825bb29b0c9a1e0a85bf01de3534ca342f7f13dc0",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.2702499999999759,
+      "cpu": {
+        "user": 128,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_bad_compression",
+      "file": "png_bad_compression.bin",
+      "bytes": 156,
+      "expected": "reject",
+      "sha256": "a4ed250f0c9a9ce452b8446f8b2ec10d05eeb7bd6671cec33c87202dc316ab77",
+      "accepted": false,
+      "error": "processing_failed",
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 0.6209580000000301,
+      "cpu": {
+        "user": 353,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_bad_zlib",
+      "file": "png_bad_zlib.bin",
+      "bytes": 64,
+      "expected": "reject",
+      "sha256": "87aea5642a981d7f59d3645334f8cffa1d69c71c891fd06f138c4540a270e312",
+      "accepted": false,
+      "error": "processing_failed",
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 3.0422499999999673,
+      "cpu": {
+        "user": 2814,
+        "system": 79
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "png_extra_critical",
+      "file": "png_extra_critical.bin",
+      "bytes": 175,
+      "expected": "reject",
+      "sha256": "b28ec3e6767c6112bcf0bbc4a8fa0dbc862a5461d70bc6f57fb4fd283cd8217d",
+      "accepted": false,
+      "error": "processing_failed",
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 0.5826250000000073,
+      "cpu": {
+        "user": 495,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "corrupt_exif_segment",
+      "file": "corrupt_exif_segment.bin",
+      "bytes": 861,
+      "expected": "reject",
+      "sha256": "2a11fb1cb8f728e3315fdc6c36d26c453e74ca18fbc5c9700d2f76a4ae46f94c",
+      "accepted": false,
+      "error": "invalid_image",
+      "stage": "header",
+      "decoderCalls": 0,
+      "durationMs": 0.3435829999999669,
+      "cpu": {
+        "user": 167,
+        "system": 0
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "corrupt_exif_offset",
+      "file": "corrupt_exif_offset.bin",
+      "bytes": 861,
+      "expected": "sanitize_or_reject",
+      "sha256": "da979d4ef26b41bb32741d663e9b2472bb9bc23cc2d3288bd10656113e622c8f",
+      "accepted": true,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 21.82091600000001,
+      "cpu": {
+        "user": 15029,
+        "system": 9133
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "jpeg_embedded_comment",
+      "file": "jpeg_embedded_comment.bin",
+      "bytes": 880,
+      "expected": "sanitize",
+      "sha256": "8ef668239b6aa1ae4de72118178e26168fbe36e3f9b35561b5d6d157b264ab0f",
+      "accepted": true,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 1.8812500000000227,
+      "cpu": {
+        "user": 2541,
+        "system": 170
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "mime_spoof_valid_png",
+      "file": "mime_spoof_valid_png.bin",
+      "bytes": 156,
+      "expected": "sanitize",
+      "sha256": "0ee74c0a86b100c9ae67888183366e1908ae3954c555112578094723a7598a5a",
+      "accepted": true,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 5.606666000000018,
+      "cpu": {
+        "user": 5696,
+        "system": 3383
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    {
+      "name": "below_10MiB",
+      "file": "below_10MiB.bin",
+      "bytes": 10485759,
+      "expected": "sanitize",
+      "sha256": "33aafe05ad38547d05b4a5781265ddceaa3df48d336e1265ed85579bfac4f899",
+      "accepted": true,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 40.572834,
+      "cpu": {
+        "user": 76700,
+        "system": 41795
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 24576000
+      }
+    },
+    {
+      "name": "at_10MiB",
+      "file": "at_10MiB.bin",
+      "bytes": 10485760,
+      "expected": "sanitize",
+      "sha256": "af3cd8179b78a0596c29428012cb63c204241334aab4b1924ec5399c6cb38ecf",
+      "accepted": true,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "stage": "decode",
+      "decoderCalls": 1,
+      "durationMs": 55.700458000000026,
+      "cpu": {
+        "user": 63727,
+        "system": 25587
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 24576000
+      }
+    },
+    {
+      "name": "above_10MiB",
+      "file": "above_10MiB.bin",
+      "bytes": 10485761,
+      "expected": "reject",
+      "sha256": "551bfe0b88498a2aa0bdd4c432a50022e00b0d3f94ea19b48ee8569d7dfca952",
+      "accepted": false,
+      "error": "image_too_large",
+      "stage": "body",
+      "decoderCalls": 0,
+      "durationMs": 18.50870900000001,
+      "cpu": {
+        "user": 32319,
+        "system": 23645
+      },
+      "wasm": {
+        "instances": 1,
+        "linearBytes": 24576000
+      }
+    }
+  ],
+  "resources": [
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.2917500000000359,
+        "decodeMs": 108.537375,
+        "autoOrientMs": 0.03458299999999781,
+        "resizeMs": 494.792292,
+        "stripMs": 0.026499999999941792,
+        "writeMs": 14.620833000000175,
+        "processingMs": 620.0269169999999,
+        "hashMs": 7.373250000000098
+      },
+      "durationMs": 629.583209,
+      "cpu": {
+        "user": 707985,
+        "system": 23846
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 24576000
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 215932928,
+        "heapTotal": 22065152,
+        "heapUsed": 15673528,
+        "external": 108627425,
+        "arrayBuffers": 37130112
+      },
+      "resourceUsage": {
+        "userCPUTime": 1240563,
+        "systemCPUTime": 282179,
+        "maxRSS": 288492,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 83655,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 609,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2724,
+        "involuntaryContextSwitches": 1382
+      }
+    },
+    {
+      "name": "landscape_12MP",
+      "file": "landscape_12MP.jpg",
+      "bytes": 215314,
+      "width": 4000,
+      "height": 3000,
+      "format": "jpeg",
+      "sha256": "0c5fe68897f38219c1fc8e74472f5a4bad862210d342454d71dd6d7a303e5b62",
+      "ok": false,
+      "error": "processing_failed",
+      "stages": {
+        "bodyMs": 0.3663330000001679
+      },
+      "durationMs": 7.760875000000169,
+      "cpu": {
+        "user": 6626,
+        "system": 1925
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 216997888,
+        "heapTotal": 22065152,
+        "heapUsed": 16011800,
+        "external": 46354866,
+        "arrayBuffers": 38206682
+      },
+      "resourceUsage": {
+        "userCPUTime": 1247353,
+        "systemCPUTime": 284142,
+        "maxRSS": 288492,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 84198,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 646,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2737,
+        "involuntaryContextSwitches": 1382
+      }
+    },
+    {
+      "name": "portrait_12MP",
+      "file": "portrait_12MP.jpg",
+      "bytes": 13692418,
+      "width": 3000,
+      "height": 4000,
+      "format": "jpeg",
+      "sha256": "386532e8a404ba94ea080672e12781a3a53b4a69eebbd4a118cbd206adb38028",
+      "ok": false,
+      "error": "image_too_large",
+      "stages": {},
+      "durationMs": 15.825666000000183,
+      "cpu": {
+        "user": 4743,
+        "system": 8357
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 258109440,
+        "heapTotal": 22065152,
+        "heapUsed": 15967272,
+        "external": 87432120,
+        "arrayBuffers": 79283936
+      },
+      "resourceUsage": {
+        "userCPUTime": 1252339,
+        "systemCPUTime": 292554,
+        "maxRSS": 288492,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 85552,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 685,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2812,
+        "involuntaryContextSwitches": 1386
+      }
+    },
+    {
+      "name": "png_12MP",
+      "file": "png_12MP.png",
+      "bytes": 43015,
+      "width": 4000,
+      "height": 3000,
+      "format": "png",
+      "sha256": "91273a86dc515c5b53936d380a1a26b3f4c106f80c9b27b8a8dc27603cf659e8",
+      "ok": false,
+      "error": "processing_failed",
+      "stages": {
+        "bodyMs": 0.41295800000011695
+      },
+      "durationMs": 1.4177079999999478,
+      "cpu": {
+        "user": 2209,
+        "system": 276
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 258371584,
+        "heapTotal": 22065152,
+        "heapUsed": 16075568,
+        "external": 87647195,
+        "arrayBuffers": 79499011
+      },
+      "resourceUsage": {
+        "userCPUTime": 1254729,
+        "systemCPUTime": 292872,
+        "maxRSS": 288492,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 85681,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 727,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2838,
+        "involuntaryContextSwitches": 1386
+      }
+    },
+    {
+      "name": "entropy_png",
+      "file": "entropy_png.png",
+      "bytes": 9724833,
+      "width": 1800,
+      "height": 1800,
+      "format": "png",
+      "sha256": "a3d97a595bd7eebf392450aabc8bc2f03c6177f9ffbb270e843a45d9d3c85280",
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 1280,
+      "outputBytes": 987899,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 12.821290999999974,
+        "decodeMs": 21.833082999999988,
+        "autoOrientMs": 0.04241700000011406,
+        "resizeMs": 112.10133299999984,
+        "stripMs": 0.018667000000050393,
+        "writeMs": 43.91191600000002,
+        "processingMs": 178.2700830000001,
+        "hashMs": 1.251207999999906
+      },
+      "durationMs": 204.84770799999978,
+      "cpu": {
+        "user": 257029,
+        "system": 30849
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 267661312,
+        "heapTotal": 22327296,
+        "heapUsed": 15798536,
+        "external": 95711312,
+        "arrayBuffers": 87563096
+      },
+      "resourceUsage": {
+        "userCPUTime": 1516682,
+        "systemCPUTime": 323981,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 101124,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 2701,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3075,
+        "involuntaryContextSwitches": 1393
+      }
+    },
+    {
+      "name": "alpha_12MP",
+      "file": "alpha_12MP.png",
+      "bytes": 64180,
+      "width": 3000,
+      "height": 4000,
+      "format": "png",
+      "sha256": "28c4636ee4c353027752abc488f5ddc8d602b4ea1b8b8791cd62933dccb8e049",
+      "ok": false,
+      "error": "processing_failed",
+      "stages": {
+        "bodyMs": 0.3657909999999447
+      },
+      "durationMs": 1.352999999999838,
+      "cpu": {
+        "user": 743,
+        "system": 159
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 267923456,
+        "heapTotal": 22327296,
+        "heapUsed": 15913224,
+        "external": 96032212,
+        "arrayBuffers": 87883996
+      },
+      "resourceUsage": {
+        "userCPUTime": 1517585,
+        "systemCPUTime": 324174,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 101240,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 2749,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3085,
+        "involuntaryContextSwitches": 1393
+      }
+    },
+    {
+      "name": "panorama_8192",
+      "file": "panorama_8192.png",
+      "bytes": 107,
+      "width": 8192,
+      "height": 1,
+      "format": "png",
+      "sha256": "1f11bb6998347d46c3701951bd442a069cc5290ed0f7260ebd5f8d0bf3367955",
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 1,
+      "outputBytes": 406,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.0722089999999298,
+        "decodeMs": 0.2712909999997919,
+        "autoOrientMs": 0.019457999999985987,
+        "resizeMs": 0.9988749999999982,
+        "stripMs": 0.00887500000021646,
+        "writeMs": 0.19141700000000128,
+        "processingMs": 1.5830000000000837,
+        "hashMs": 0.15550000000007458
+      },
+      "durationMs": 2.516499999999951,
+      "cpu": {
+        "user": 1982,
+        "system": 641
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 266969088,
+        "heapTotal": 22327296,
+        "heapUsed": 16054456,
+        "external": 96033484,
+        "arrayBuffers": 87885236
+      },
+      "resourceUsage": {
+        "userCPUTime": 1519581,
+        "systemCPUTime": 324967,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 101289,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 2801,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3102,
+        "involuntaryContextSwitches": 1393
+      }
+    }
+  ],
+  "repeated": [
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 1,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.14512500000000728,
+        "decodeMs": 44.28266699999995,
+        "autoOrientMs": 0.027749999999969077,
+        "resizeMs": 173.55316700000003,
+        "stripMs": 0.017166999999972177,
+        "writeMs": 12.805624999999964,
+        "processingMs": 231.440791,
+        "hashMs": 0.18333300000017516
+      },
+      "durationMs": 232.41662500000007,
+      "cpu": {
+        "user": 233585,
+        "system": 2219
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 267776000,
+        "heapTotal": 22327296,
+        "heapUsed": 16376856,
+        "external": 96763836,
+        "arrayBuffers": 88615556
+      },
+      "resourceUsage": {
+        "userCPUTime": 1753311,
+        "systemCPUTime": 327216,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 102119,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 2892,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3121,
+        "involuntaryContextSwitches": 1404
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 2,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.2443749999999909,
+        "decodeMs": 44.59745799999996,
+        "autoOrientMs": 0.025374999999939973,
+        "resizeMs": 160.242125,
+        "stripMs": 0.010125000000016371,
+        "writeMs": 12.956042000000025,
+        "processingMs": 218.60958299999993,
+        "hashMs": 0.2003340000001117
+      },
+      "durationMs": 219.74658299999987,
+      "cpu": {
+        "user": 226166,
+        "system": 3202
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 268697600,
+        "heapTotal": 22327296,
+        "heapUsed": 16707720,
+        "external": 97494188,
+        "arrayBuffers": 89345876
+      },
+      "resourceUsage": {
+        "userCPUTime": 1979651,
+        "systemCPUTime": 330450,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 103789,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 2988,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3140,
+        "involuntaryContextSwitches": 1411
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 3,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.210709000000179,
+        "decodeMs": 43.848583999999846,
+        "autoOrientMs": 0.018790999999964697,
+        "resizeMs": 162.12966700000015,
+        "stripMs": 0.010457999999971435,
+        "writeMs": 12.926167000000078,
+        "processingMs": 219.23962500000016,
+        "hashMs": 0.15687500000012733
+      },
+      "durationMs": 220.36079100000006,
+      "cpu": {
+        "user": 221310,
+        "system": 0
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 269352960,
+        "heapTotal": 22327296,
+        "heapUsed": 17026528,
+        "external": 98224540,
+        "arrayBuffers": 90076196
+      },
+      "resourceUsage": {
+        "userCPUTime": 2201232,
+        "systemCPUTime": 330488,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 104151,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 3086,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3159,
+        "involuntaryContextSwitches": 1421
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 4,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.2297089999999571,
+        "decodeMs": 44.409417000000076,
+        "autoOrientMs": 0.019874999999956344,
+        "resizeMs": 161.87754099999984,
+        "stripMs": 0.011500000000069122,
+        "writeMs": 13.050291000000016,
+        "processingMs": 219.6926249999999,
+        "hashMs": 0.16150000000016007
+      },
+      "durationMs": 220.82841700000017,
+      "cpu": {
+        "user": 221643,
+        "system": 1175
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 270233600,
+        "heapTotal": 22327296,
+        "heapUsed": 17331624,
+        "external": 98954892,
+        "arrayBuffers": 90806516
+      },
+      "resourceUsage": {
+        "userCPUTime": 2423101,
+        "systemCPUTime": 331667,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 104755,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 3189,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3185,
+        "involuntaryContextSwitches": 1432
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 5,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.19916700000021592,
+        "decodeMs": 44.264958000000206,
+        "autoOrientMs": 0.025291999999808468,
+        "resizeMs": 161.38187500000004,
+        "stripMs": 0.011292000000139524,
+        "writeMs": 13.603875000000244,
+        "processingMs": 219.589833,
+        "hashMs": 0.20637500000020736
+      },
+      "durationMs": 220.67737499999976,
+      "cpu": {
+        "user": 220215,
+        "system": 1658
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 47906816
+      },
+      "memory": {
+        "rss": 270954496,
+        "heapTotal": 22327296,
+        "heapUsed": 17641464,
+        "external": 99685244,
+        "arrayBuffers": 91536836
+      },
+      "resourceUsage": {
+        "userCPUTime": 2643532,
+        "systemCPUTime": 333354,
+        "maxRSS": 319172,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 105192,
+        "majorPageFault": 41,
+        "swappedOut": 0,
+        "fsRead": 240632,
+        "fsWrite": 3294,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 3210,
+        "involuntaryContextSwitches": 1448
+      }
+    }
+  ],
+  "triple": {
+    "selected": 3,
+    "authorizations": 6,
+    "bytesEach": 987899,
+    "encodedChars": 3951669,
+    "durationMs": 175.25520800000004,
+    "cpu": {
+      "user": 228987,
+      "system": 36795
+    },
+    "memoryBefore": {
+      "rss": 272920576,
+      "heapTotal": 22327296,
+      "heapUsed": 17732768,
+      "external": 100673175,
+      "arrayBuffers": 92524735
+    },
+    "memoryAfter": {
+      "rss": 310042624,
+      "heapTotal": 44048384,
+      "heapUsed": 22237048,
+      "external": 60783310,
+      "arrayBuffers": 48692986
+    },
+    "wasm": {
+      "instances": 1,
+      "linearBytes": 47906816
+    },
+    "resourceUsage": {
+      "userCPUTime": 2874255,
+      "systemCPUTime": 370153,
+      "maxRSS": 319172,
+      "sharedMemorySize": 0,
+      "unsharedDataSize": 0,
+      "unsharedStackSize": 0,
+      "minorPageFault": 134890,
+      "majorPageFault": 41,
+      "swappedOut": 0,
+      "fsRead": 240632,
+      "fsWrite": 3365,
+      "ipcSent": 0,
+      "ipcReceived": 0,
+      "signalsCount": 0,
+      "voluntaryContextSwitches": 3843,
+      "involuntaryContextSwitches": 1455
+    }
+  },
+  "complete": true,
+  "areaRetestInitialization": {
+    "runtime": "v26.13.1",
+    "initMs": 96.616208,
+    "initCpu": {
+      "user": 119402,
+      "system": 48732
+    },
+    "initialWasm": {
+      "instances": 1,
+      "linearBytes": 16777216
+    },
+    "malformed": [],
+    "resources": [],
+    "repeated": []
+  },
+  "resourcesAfterCorrection": [
+    {
+      "name": "landscape_12MP",
+      "file": "landscape_12MP.jpg",
+      "bytes": 215314,
+      "width": 4000,
+      "height": 3000,
+      "format": "jpeg",
+      "sha256": "11b004f27738a008e40ba2de847a92eb1e52ecc7db398a62aa15958ec2745f26",
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 20745,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 22.881583000000035,
+        "decodeMs": 123.851,
+        "autoOrientMs": 0.2591249999999832,
+        "resizeMs": 691.9504589999999,
+        "stripMs": 0.2135000000000673,
+        "writeMs": 32.1892499999999,
+        "processingMs": 851.918542,
+        "hashMs": 5.484165999999959
+      },
+      "durationMs": 882.7547920000001,
+      "cpu": {
+        "user": 946343,
+        "system": 69063
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 16777216
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 66584576
+      },
+      "memory": {
+        "rss": 234962944,
+        "heapTotal": 21540864,
+        "heapUsed": 18191136,
+        "external": 40494777,
+        "arrayBuffers": 32346633
+      },
+      "resourceUsage": {
+        "userCPUTime": 1267060,
+        "systemCPUTime": 234108,
+        "maxRSS": 230116,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 53827,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 113,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2095,
+        "involuntaryContextSwitches": 168
+      }
+    },
+    {
+      "name": "png_12MP",
+      "file": "png_12MP.png",
+      "bytes": 43015,
+      "width": 4000,
+      "height": 3000,
+      "format": "png",
+      "sha256": "cc37ac7b21ebdbcb98025dbb9ef0c87746a391dfcf1a93ab01a56645cdb0e829",
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 20253,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.7891660000000229,
+        "decodeMs": 216.29950000000008,
+        "autoOrientMs": 0.062374999999974534,
+        "resizeMs": 276.22575000000006,
+        "stripMs": 0.05662499999993997,
+        "writeMs": 14.933958999999959,
+        "processingMs": 507.93437599999993,
+        "hashMs": 0.4483339999999316
+      },
+      "durationMs": 510.8839579999999,
+      "cpu": {
+        "user": 691904,
+        "system": 68362
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 66584576
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 66584576
+      },
+      "memory": {
+        "rss": 222744576,
+        "heapTotal": 22065152,
+        "heapUsed": 18680200,
+        "external": 40750430,
+        "arrayBuffers": 32602214
+      },
+      "resourceUsage": {
+        "userCPUTime": 1961320,
+        "systemCPUTime": 302522,
+        "maxRSS": 259880,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 79262,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 230,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2362,
+        "involuntaryContextSwitches": 227
+      }
+    },
+    {
+      "name": "alpha_12MP",
+      "file": "alpha_12MP.png",
+      "bytes": 64180,
+      "width": 3000,
+      "height": 4000,
+      "format": "png",
+      "sha256": "8a5c1dba72b2579799c47458cc63b31ddc7db03634bad4f557008e25c50d467c",
+      "ok": true,
+      "outputWidth": 960,
+      "outputHeight": 1280,
+      "outputBytes": 21202,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.4954170000000886,
+        "decodeMs": 267.33266700000013,
+        "autoOrientMs": 0.12079199999993762,
+        "alphaMs": 265.07441700000004,
+        "resizeMs": 228.9385000000002,
+        "stripMs": 0.03175000000010186,
+        "writeMs": 14.159249999999702,
+        "processingMs": 776.7889999999998,
+        "hashMs": 2.1376249999998436
+      },
+      "durationMs": 780.8091250000002,
+      "cpu": {
+        "user": 765341,
+        "system": 28801
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 66584576
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "memory": {
+        "rss": 253984768,
+        "heapTotal": 23900160,
+        "heapUsed": 16844704,
+        "external": 41113766,
+        "arrayBuffers": 31593449
+      },
+      "resourceUsage": {
+        "userCPUTime": 2726992,
+        "systemCPUTime": 331373,
+        "maxRSS": 259880,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 80305,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 351,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2434,
+        "involuntaryContextSwitches": 331
+      }
+    },
+    {
+      "name": "portrait_supported_12MP",
+      "file": "portrait_supported_12MP.jpg",
+      "bytes": 8358105,
+      "width": 3000,
+      "height": 4000,
+      "format": "jpeg",
+      "sha256": "174cce5575f30867602e0e87dcf39c6d3e35378139a58a131f9cebec2cc4c575",
+      "ok": true,
+      "outputWidth": 960,
+      "outputHeight": 1280,
+      "outputBytes": 450273,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 11.942999999999756,
+        "decodeMs": 212.6553329999997,
+        "autoOrientMs": 0.06354199999987031,
+        "resizeMs": 231.401167,
+        "stripMs": 0.0512919999996484,
+        "writeMs": 29.075582999999824,
+        "processingMs": 488.38541699999996,
+        "hashMs": 2.6186250000000655
+      },
+      "durationMs": 518.386,
+      "cpu": {
+        "user": 515106,
+        "system": 24844
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "memory": {
+        "rss": 256217088,
+        "heapTotal": 22327296,
+        "heapUsed": 15373376,
+        "external": 82432736,
+        "arrayBuffers": 33413411
+      },
+      "resourceUsage": {
+        "userCPUTime": 3242449,
+        "systemCPUTime": 356224,
+        "maxRSS": 290304,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 83339,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 1314,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2561,
+        "involuntaryContextSwitches": 352
+      }
+    }
+  ],
+  "repeatedAfterCorrection": [
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 1,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.6836659999999029,
+        "decodeMs": 43.58354199999985,
+        "autoOrientMs": 0.02358299999968949,
+        "resizeMs": 162.13837600000033,
+        "stripMs": 0.013541999999688414,
+        "writeMs": 12.752791999999772,
+        "processingMs": 219.90279200000032,
+        "hashMs": 0.29100000000016735
+      },
+      "durationMs": 222.77166699999998,
+      "cpu": {
+        "user": 224715,
+        "system": 737
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "memory": {
+        "rss": 256581632,
+        "heapTotal": 22327296,
+        "heapUsed": 15812856,
+        "external": 42291947,
+        "arrayBuffers": 34143731
+      },
+      "resourceUsage": {
+        "userCPUTime": 3467529,
+        "systemCPUTime": 356966,
+        "maxRSS": 290304,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 83614,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 1439,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2586,
+        "involuntaryContextSwitches": 363
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 2,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.5461660000000848,
+        "decodeMs": 44.65912500000013,
+        "autoOrientMs": 0.02695899999980611,
+        "resizeMs": 169.60149999999976,
+        "stripMs": 0.02616699999998673,
+        "writeMs": 13.247499999999945,
+        "processingMs": 227.98062500000015,
+        "hashMs": 0.26116700000011406
+      },
+      "durationMs": 229.58241700000008,
+      "cpu": {
+        "user": 232204,
+        "system": 1984
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "memory": {
+        "rss": 257744896,
+        "heapTotal": 22327296,
+        "heapUsed": 16193880,
+        "external": 43022299,
+        "arrayBuffers": 34874051
+      },
+      "resourceUsage": {
+        "userCPUTime": 3700110,
+        "systemCPUTime": 358988,
+        "maxRSS": 290304,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 84155,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 1568,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2686,
+        "involuntaryContextSwitches": 380
+      }
+    },
+    {
+      "name": "mobile_3200x2400",
+      "file": "mobile_3200x2400.jpg",
+      "bytes": 138272,
+      "width": 3200,
+      "height": 2400,
+      "format": "jpeg",
+      "sha256": "1e91eb974a6f37c369f33a8a0cb0a5755a9158fa9b51852c03a348e0554d9cb7",
+      "iteration": 3,
+      "ok": true,
+      "outputWidth": 1280,
+      "outputHeight": 960,
+      "outputBytes": 19480,
+      "disposed": true,
+      "stages": {
+        "bodyMs": 0.5050840000003518,
+        "decodeMs": 45.37579199999982,
+        "autoOrientMs": 0.03312500000038199,
+        "resizeMs": 162.35195900000008,
+        "stripMs": 0.022582999999940512,
+        "writeMs": 13.020915999999943,
+        "processingMs": 221.63137499999993,
+        "hashMs": 0.19158400000014808
+      },
+      "durationMs": 223.1934580000002,
+      "cpu": {
+        "user": 224194,
+        "system": 0
+      },
+      "wasmBefore": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "wasmAfter": {
+        "instances": 1,
+        "linearBytes": 94371840
+      },
+      "memory": {
+        "rss": 258531328,
+        "heapTotal": 22327296,
+        "heapUsed": 16573936,
+        "external": 43752651,
+        "arrayBuffers": 35604371
+      },
+      "resourceUsage": {
+        "userCPUTime": 3924595,
+        "systemCPUTime": 359012,
+        "maxRSS": 290304,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 84389,
+        "majorPageFault": 0,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 1700,
+        "ipcSent": 0,
+        "ipcReceived": 0,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 2703,
+        "involuntaryContextSwitches": 400
+      }
+    }
+  ]
+}

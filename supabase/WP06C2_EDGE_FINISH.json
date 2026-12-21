@@ -1,0 +1,196 @@
+{
+  "tripleFreshWorker": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "kind": "triple",
+      "selected": 3,
+      "authorizations": 6,
+      "bytesEach": 987899,
+      "encodedChars": 3951669,
+      "durationMs": 303.86679100000003,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      }
+    },
+    "elapsedMs": 413.88233399999996,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 620852,
+        "peakRssKiB": 762108,
+        "cpuTicks": 2057
+      },
+      "workers": {
+        "6a5c3fdd-48c0-4dfa-baf2-73a07665ce09": {
+          "servicePath": "/main/worker",
+          "stats": {
+            "totalHeapSize": 15843328,
+            "totalHeapSizeExecutable": 262144,
+            "totalPhysicalSize": 15675392,
+            "totalAvailableSize": 258404336,
+            "totalGlobalHandlesSize": 24576,
+            "usedGlobalHandlesSize": 21120,
+            "usedHeapSize": 12594344,
+            "mallocedMemory": 278632,
+            "externalMemory": 15882747,
+            "peakMallocedMemory": 83241632
+          }
+        }
+      }
+    }
+  },
+  "linearMemoryCold12MP": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 1,
+      "wasCold": true,
+      "initMs": 134.15774999999996,
+      "inputBytes": 43015,
+      "inputWidth": 4000,
+      "inputHeight": 3000,
+      "outputBytes": 20253,
+      "width": 1280,
+      "height": 960,
+      "sha256": "cc37ac7b21ebdbcb98025dbb9ef0c87746a391dfcf1a93ab01a56645cdb0e829",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "bodyMs": 1.3212090000000671,
+        "validationMs": 0.021292000000016742,
+        "decodeMs": 355.25966700000004,
+        "autoOrientMs": 2.6392909999999574,
+        "resizeMs": 693.909042,
+        "stripMs": 0.23300000000017462,
+        "writeMs": 41.43729200000007,
+        "processingMs": 1097.394792,
+        "hashMs": 19.082750000000033,
+        "transferMs": 42.80362500000001
+      },
+      "totalMs": 1295.517751,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 66387968
+      }
+    },
+    "elapsedMs": 1341.337959,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 711180,
+        "peakRssKiB": 762108,
+        "cpuTicks": 2251
+      },
+      "workers": {
+        "6a5c3fdd-48c0-4dfa-baf2-73a07665ce09": {
+          "servicePath": "/main/worker",
+          "stats": {
+            "totalHeapSize": 14749696,
+            "totalHeapSizeExecutable": 524288,
+            "totalPhysicalSize": 14581760,
+            "totalAvailableSize": 259444176,
+            "totalGlobalHandlesSize": 24576,
+            "usedGlobalHandlesSize": 21312,
+            "usedHeapSize": 11068952,
+            "mallocedMemory": 303304,
+            "externalMemory": 85261081,
+            "peakMallocedMemory": 83241632
+          }
+        }
+      }
+    }
+  },
+  "linearMemoryWarmSmall": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 2,
+      "wasCold": false,
+      "initMs": 134.15774999999996,
+      "inputBytes": 156,
+      "inputWidth": 64,
+      "inputHeight": 48,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "sha256": "fe51ec8aefd871b9a69e91edfd9577f3643a463e78b3fa9add8e61962575f543",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "bodyMs": 0.442833999999948,
+        "validationMs": 0.053167000000030384,
+        "decodeMs": 0.7321249999999964,
+        "autoOrientMs": 0.034750000000258296,
+        "stripMs": 0.030749999999898137,
+        "writeMs": 1.078125,
+        "processingMs": 2.0442079999997986,
+        "hashMs": 0.2460839999998825,
+        "transferMs": 0.7502919999997175
+      },
+      "totalMs": 3.6772500000001855,
+      "wasmBefore": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 66387968
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 66387968
+      }
+    },
+    "elapsedMs": 39.630416999999994,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 715176,
+        "peakRssKiB": 762108,
+        "cpuTicks": 2253
+      },
+      "workers": {
+        "6a5c3fdd-48c0-4dfa-baf2-73a07665ce09": {
+          "servicePath": "/main/worker",
+          "stats": {
+            "totalHeapSize": 14749696,
+            "totalHeapSizeExecutable": 524288,
+            "totalPhysicalSize": 14581760,
+            "totalAvailableSize": 260077776,
+            "totalGlobalHandlesSize": 24576,
+            "usedGlobalHandlesSize": 21312,
+            "usedHeapSize": 11244280,
+            "mallocedMemory": 303304,
+            "externalMemory": 85393634,
+            "peakMallocedMemory": 83241632
+          }
+        }
+      }
+    }
+  },
+  "memoryFence64Large": {
+    "status": 546,
+    "data": {
+      "error": "qa_worker_unavailable",
+      "resourceName": "WorkerResourceExhausted"
+    },
+    "elapsedMs": 233.00612499999997,
+    "metricsAfter": {
+      "process": {
+        "rssKiB": 578844,
+        "peakRssKiB": 762108,
+        "cpuTicks": 2291
+      },
+      "workers": {}
+    }
+  }
+}

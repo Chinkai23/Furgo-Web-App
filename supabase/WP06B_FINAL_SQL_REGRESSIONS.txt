@@ -1,0 +1,227 @@
+furgo_ai_financial_local.sql — PASS (exit 0), original suite rolls back
+
+
+
+
+
+
+
+{"accounts": 1, "reservations": 1, "already_active": false}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"valid": true}
+{"valid": true}
+
+
+
+
+
+
+
+
+
+{"claim": "81188a1d-0279-42dc-a4f7-591ec7c8b5e2", "energy": "300.00000000", "replayed": false, "transaction": "8bb65e19-3ea6-4ce5-81af-0fe6da18f2d0"}
+
+
+{"claim": "c43473f1-4daf-4626-95a5-f8c72a38944d", "energy": "100.00000000", "replayed": false, "transaction": "86f88f52-678d-415d-9762-0048a3465026"}
+
+{"today": "2026-12-18", "streak": 1, "checkin_day": 1, "coin_balance": 6, "reward_coins": 1, "checked_in_now": true, "checked_in_today": true, "last_checkin_date": "2026-12-18"}
+
+{"ok": true, "item_id": "45000000-0000-4000-8000-000000000001", "coin_cost": 1, "coin_balance": 5, "voucher_code": null, "redemption_id": "3074ae1d-cf93-4625-8e5d-6c2a1c92bf98", "voucher_category": "marketplace"}
+
+
+
+
+
+
+
+789dfc74-b0ec-470d-98b9-2bd47a470a5d
+
+
+
+
+2
+
+
+
+
+
+
+
+{"valid": false}
+
+
+
+
+{"valid": true}
+
+
+3
+
+
+{"valid": true}
+150f5a4f-11d1-4a2b-bac9-7ab754676da7
+
+
+
+
+
+
+
+
+545ee76e-54d2-4fcd-a63e-5b660ca1bdc8
+
+
+
+
+
+
+
+
+furgo_ai_execution_local.sql — PASS (exit 0), original suite rolls back
+
+
+
+2
+2
+4
+3
+3
+
+{"valid": true}
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+6819ce24-db76-4324-9fb6-6bd7c6407c88
+
+
+
+{"state": "settled", "charged": "5.90625000"}
+{"state": "settled", "charged": "5.90625000"}
+
+
+
+
+
+64b4012b-345d-4d43-93ee-8336e5a3fd63
+
+
+{"state": "settled", "charged": "354.37500000"}
+
+
+
+furgo_ai_settlement_acceptance.sql — PASS (exit 0), original suite rolls back
+
+
+2
+5
+3
+
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+
+
+
+
+
+
+
+3f93c667-661e-400b-be23-3c5737e14f0d
+{"mode": "instant", "dispatch": true, "maxOutput": 400}
+
+946.84375000
+
+
+{"state": "settled", "charged": "5.90625000"}
+
+
+
+
+847298da-83a9-46eb-87fe-a99c08e2ced2
+{"mode": "instant", "dispatch": true, "maxOutput": 400}
+940.93750000
+
+
+
+
+
+furgo_ai_lifecycle_local.sql — PASS (exit 0), original suite rolls back
+
+
+2
+6
+3
+
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+{"id": "4cc72685-910f-499c-87d0-93cff1a2c71e", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 3, "pricing_version": 1}, "config_version": 3, "conversation_id": "1f8e732d-a9c5-442c-935d-7e07236d5bfc", "pricing_version": 1, "selected_pet_id": "94000000-0000-4000-8000-000000000001"}
+4cc72685-910f-499c-87d0-93cff1a2c71e
+1f8e732d-a9c5-442c-935d-7e07236d5bfc
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+
+
+1bce7be1-7c22-4800-8a0c-67fd4df890f9
+
+
+1f8e732d-a9c5-442c-935d-7e07236d5bfc
+
+7faa442e-8d96-4891-b305-48061cccb04b
+b387d2be-b4e8-42a3-a5a4-b6f45d939408
+
+
+
+
+{"state": "settled", "charged": "8.71875000"}
+f9a909a5-1f4d-4461-a2fa-e2cb0ba7b27c
+
+
+
+
+{"state": "settled", "charged": "8.43750000"}
+
+
+40b262c0-71c8-4825-8402-a3dad1b01e62
+{"mode": "instant", "dispatch": true, "maxOutput": 400}
+
+{"valid": false}
+

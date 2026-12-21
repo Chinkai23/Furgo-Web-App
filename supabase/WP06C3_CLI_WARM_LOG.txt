@@ -1,0 +1,45 @@
+Setting up Edge Functions runtime...
+Warning: failed to reload Kong: Error response from daemon: No such container: supabase_kong_furgo-wp06c3-cli
+2026-12-18T10:58:06.902923298Z Serving functions on http://127.0.0.1:55471/functions/v1/<function-name>
+2026-12-18T10:58:06.902988465Z  - http://127.0.0.1:55471/functions/v1/asset-invalid
+2026-12-18T10:58:06.902990798Z  - http://127.0.0.1:55471/functions/v1/asset-missing
+2026-12-18T10:58:06.902991507Z  - http://127.0.0.1:55471/functions/v1/furgo-ai-image
+2026-12-18T10:58:06.902992048Z  - http://127.0.0.1:55471/functions/v1/packaging-acceptance
+2026-12-18T10:58:06.902992632Z Using supabase-edge-runtime-1.80.0 (compatible with Deno v2.1.4)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/wasm.ts (WRITE)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/wasm.ts (WRITE)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/wasm.ts (WRITE)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/packaging-acceptance/index.ts (WRITE)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/index.ts (WRITE)
+File change detected: /tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/index.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/wasm.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/index.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/wasm.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/index.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/wasm.ts (WRITE)
+File change detected: /private/tmp/furgo-wp06c3/clean/supabase/functions/packaging-acceptance/index.ts (WRITE)
+Setting up Edge Functions runtime...
+Warning: failed to reload Kong: Error response from daemon: No such container: supabase_kong_furgo-wp06c3-cli
+2026-12-18T10:58:28.322260544Z Serving functions on http://127.0.0.1:55471/functions/v1/<function-name>
+2026-12-18T10:58:28.322304336Z  - http://127.0.0.1:55471/functions/v1/asset-invalid
+2026-12-18T10:58:28.322306961Z  - http://127.0.0.1:55471/functions/v1/asset-missing
+2026-12-18T10:58:28.322307669Z  - http://127.0.0.1:55471/functions/v1/furgo-ai-image
+2026-12-18T10:58:28.322308378Z  - http://127.0.0.1:55471/functions/v1/packaging-acceptance
+2026-12-18T10:58:28.322308961Z Using supabase-edge-runtime-1.80.0 (compatible with Deno v2.1.4)
+2026-12-18T10:58:46.211050845Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:58:46.418033678Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:58:46.440027553Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:58:46.449293470Z serving the request with supabase/functions/asset-missing
+2026-12-18T10:58:46.488621178Z serving the request with supabase/functions/asset-missing
+2026-12-18T10:58:46.491555386Z serving the request with supabase/functions/asset-invalid
+2026-12-18T10:58:46.526267886Z serving the request with supabase/functions/asset-invalid
+2026-12-18T10:58:46.528691136Z serving the request with supabase/functions/furgo-ai-image
+2026-12-18T10:58:46.573713636Z serving the request with supabase/functions/furgo-ai-image
+2026-12-18T11:02:06.299490006Z wall clock duration warning: isolate: d41f0663-0f04-4738-bb8e-30736d86ed27
+2026-12-18T11:02:06.335870715Z early termination has been triggered: isolate: d41f0663-0f04-4738-bb8e-30736d86ed27
+2026-12-18T11:02:06.489941007Z wall clock duration warning: isolate: dafbea51-c9f7-44cf-8a9f-0ce878cb793b
+2026-12-18T11:02:06.499403007Z early termination has been triggered: isolate: dafbea51-c9f7-44cf-8a9f-0ce878cb793b
+2026-12-18T11:02:06.525125840Z wall clock duration warning: isolate: e0696f00-c6ec-4514-98d3-5983bafd66aa
+2026-12-18T11:02:06.538178757Z early termination has been triggered: isolate: e0696f00-c6ec-4514-98d3-5983bafd66aa
+2026-12-18T11:02:06.573289798Z wall clock duration warning: isolate: abbc23a3-0efc-42ea-9afb-7d712f964d5c
+2026-12-18T11:02:06.587042882Z early termination has been triggered: isolate: abbc23a3-0efc-42ea-9afb-7d712f964d5c

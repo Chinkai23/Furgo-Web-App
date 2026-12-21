@@ -1,0 +1,64 @@
+{
+  "verdict": "CONDITIONAL PASS \u2014 scoped local WP06 accepted; ready for owner-approved local commit and WP07 local development; production unapproved",
+  "branch": "codex/furgo-ai-integration",
+  "head": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "migrationCount": 181,
+  "all181CurrentHashesPreserved": true,
+  "all171CommittedMigrationBlobsMatchHEAD": true,
+  "newMigrationFilesInWP06": 10,
+  "newFinalReviewMigrations": 0,
+  "priorFilesChecked": 959,
+  "changedPriorFiles": [
+    "supabase/WP06_FINAL_GATE_REGISTER.md"
+  ],
+  "priorGatePreservedByteIdentically": true,
+  "previous12WP09RowsUnchanged": true,
+  "newWP09Rows": [
+    "09-13 resource envelope",
+    "09-14 JWT lifecycle",
+    "09-15 redistribution"
+  ],
+  "applicationOrDatabaseCorrections": [],
+  "financialEvidenceRowsReconciled": {
+    "B3": 21,
+    "B4RetainedRerun": 21,
+    "C5": 16
+  },
+  "newChecks": {
+    "sixFileOfflineWASMIntegrity": true,
+    "cleanProductionLoaderTests": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "strictCleanProductionAndC5Typescript": true,
+    "exhaustiveSuitesRepeated": false
+  },
+  "freshPreservation": {
+    "fourOriginalQuarantines": true,
+    "C4Unresolved372Bytes": true,
+    "allContainersStopped": true
+  },
+  "mainWorkspaceReadOnlyFingerprints": {
+    "statusSha256": "fa3599ae3d32fa6fbb254e4d2c8448777a908e703584c66b4d20c6bc4076afa1",
+    "diffSha256": "6413d7d4c3c03d85d529dd84af0dbed9991e1aee60432a75a92a4ef23d120207",
+    "cachedDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "mainWorkspaceChanged": false,
+  "gitIndexUnchanged": true,
+  "gitStagedChanges": false,
+  "productionApplicationEligibility": {
+    "instant": false,
+    "think": false
+  },
+  "productionSQLAccountingEligible": "immutable literal false; current migration hash unchanged",
+  "proposedCommitFiles": 439,
+  "excludedCurrentUntrackedFiles": 10,
+  "privateDataAndCredentialScan": "passed; exact known private fixture values plus JWT/private-key/provider-key signatures; two password assignment regex findings were nonliteral environment-reading false positives",
+  "liveOpenAICalls": 0,
+  "hostedSupabaseOperations": 0,
+  "paidResources": 0,
+  "commitsMergesPushes": 0,
+  "WP07Started": false,
+  "awaiting": "owner approval for independent local WP06 commit"
+}

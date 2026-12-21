@@ -1,0 +1,53 @@
+
+
+
+
+
+
+
+{"accounts": 1, "reservations": 1, "already_active": false}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"claim": "075b73c6-34e7-4c60-a352-052a486b987b", "energy": "300.00000000", "replayed": false, "transaction": "35009754-1014-4ea4-93db-102fecaf84f9"}
+
+
+{"claim": "57371e37-b484-4cf6-acca-e42fd1dea66b", "energy": "100.00000000", "replayed": false, "transaction": "cbd30f15-b10a-4a61-8b81-c809b60ea47c"}
+
+{"today": "2026-12-18", "streak": 1, "checkin_day": 1, "coin_balance": 6, "reward_coins": 1, "checked_in_now": true, "checked_in_today": true, "last_checkin_date": "2026-12-18"}
+
+{"ok": true, "item_id": "45000000-0000-4000-8000-000000000001", "coin_cost": 1, "coin_balance": 5, "voucher_code": null, "redemption_id": "dff62ee2-1c7a-404b-b37d-b142846cf20b", "voucher_category": "marketplace"}
+
+
+
+
+
+
+ERROR:  42501: permission denied for function furgo_ai_begin_request
+LOCATION:  aclcheck_error, aclchk.c:2843

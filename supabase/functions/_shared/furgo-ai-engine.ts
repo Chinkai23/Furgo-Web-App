@@ -1,3 +1,5 @@
+import { safetyFilteredProvider } from "./furgo-ai-safety.ts";
+import { aggregateUsage } from "./furgo-ai-image-tokens.ts";
 import { MODELS, inputBound, type ModelMode, type Provider, type Usage } from "./furgo-ai-provider.ts";
 
 // Monetary values use fixed-point integer units. Rates have eight decimal places.
@@ -40,20 +42,34 @@ export type Captured = { text: string; status: "completed" | "limit" | "failed" 
 export interface ExecutionStore {
   reserveAndAuthorize(id: string, inputBound: number): Promise<
     { dispatch: false; state: string } | { dispatch: true; mode: ModelMode; maxOutput: number }>;
+  reservePrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput): Promise<
+    {dispatch:false;state:string}|{dispatch:true;mode:ModelMode;maxOutput:number;identity:string}>;
+  claimPrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput):Promise<boolean>;
   reauthorizeDisclosure(id: string): Promise<boolean>;
   checkpoint?(id: string, sequence: number, text: string): Promise<boolean>;
   capture(id: string, result: Captured): Promise<void>;
   settle(id: string): Promise<void>;
   markUnknown(id: string): Promise<void>;
 }
-export async function executeRequest(id: string, prompt: string, store: ExecutionStore,
+export async function executeRequest(id: string, prompt: string | import("./furgo-ai-image-input.ts").PreparedImageInput, store: ExecutionStore,
   provider: Provider, emit: (text: string) => void = () => {}, signal?: AbortSignal): Promise<string> {
-  if (inputBound(prompt)>4000) throw new Error("input_budget_exceeded");
-  const grant = await store.reserveAndAuthorize(id,inputBound(prompt));
+  provider=safetyFilteredProvider(provider);
+  const image=typeof prompt!=="string";
+  if(image && (!store.reservePrepared || !store.claimPrepared || !provider.executePrepared)) throw new Error("image_reservation_unavailable");
+  if(!image && inputBound(prompt)>4000) throw new Error("input_budget_exceeded");
+  if(image && prompt.request.request!==id) throw new Error("input_identity_mismatch");
+  const grant = image ? await store.reservePrepared!(prompt) : await store.reserveAndAuthorize(id,inputBound(prompt));
   if (!grant.dispatch) return grant.state;
   if (!await store.reauthorizeDisclosure(id)) {
     await store.markUnknown(id); // recovery releases without a new provider call
     return "authorization_expired";
+  }
+  if(image) {
+    try {
+      if(!("identity" in grant) || grant.identity!==prompt.identity || grant.mode!==prompt.request.mode || !await store.claimPrepared!(prompt)) {
+        await store.markUnknown(id);return "authorization_expired";
+      }
+    } catch {await store.markUnknown(id);return "authorization_expired";}
   }
   const controller=new AbortController();
   const abort=()=>controller.abort();
@@ -67,7 +83,7 @@ export async function executeRequest(id: string, prompt: string, store: Executio
   let text="", terminal: Captured | undefined;
   let sequence=0, lastLength=0, lastTime=Date.now();
   try {
-    for await (const event of provider.execute(grant.mode,prompt,grant.maxOutput,controller.signal)) {
+    for await (const event of (image ? provider.executePrepared!(prompt,grant.maxOutput,controller.signal) : provider.execute(grant.mode,prompt,grant.maxOutput,controller.signal))) {
       if (event.type==="text") {
         text+=event.text;
         if (text.length>16000) throw new Error("response_too_large");
@@ -78,7 +94,11 @@ export async function executeRequest(id: string, prompt: string, store: Executio
           sequence++; lastLength=text.length; lastTime=Date.now();
         }
         try { emit(event.text); } catch { /* disconnected client does not cancel settlement */ }
-      } else { terminal={text,status:event.status,usage:event.usage}; break; }
+      } else {
+        let usage=event.usage;
+        if(image && usage!==null){try{usage=aggregateUsage(usage);}catch{usage=null;}}
+        terminal={text,status:event.status,usage};break;
+      }
     }
     if (!terminal) throw new Error("provider_outcome_unknown");
     await store.capture(id,terminal);

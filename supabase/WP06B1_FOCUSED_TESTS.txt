@@ -1,0 +1,24 @@
+✔ decimal costs and affordable output (2.881459ms)
+✔ budget and narrow quick replies (2.018916ms)
+✔ mock dispatch once and capture before settlement (0.868416ms)
+✔ ambiguous dispatch is never retried (0.167042ms)
+✔ settlement failure leaves captured result for recovery (0.108958ms)
+✔ Responses streaming uses explicit parameters and parses terminal usage (25.7695ms)
+✔ checkpoints are cumulative and stop prevents further delivery (0.484ms)
+✔ limit response preserves reliable usage for settlement (0.110666ms)
+✔ gpt-6-luna: verified image support, unverified accounting denied (3.642208ms)
+✔ gpt-6.1-terra: verified image support, unverified accounting denied (0.13375ms)
+✔ unknown and unsupported configurations never inherit a family rule (0.08675ms)
+✔ limits, IDs and trusted resolver failures (0.11225ms)
+✔ metadata rejects original, malformed and oversize dimensions (0.125875ms)
+✔ combined boundaries count each image once, reject overflow and never drop images (0.189583ms)
+✔ text-only preparation preserves context, history and byte bound (0.193625ms)
+✔ aggregate usage does not add image estimates or subtract cached twice (1.011875ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.854166

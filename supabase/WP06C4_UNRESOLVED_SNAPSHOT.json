@@ -1,0 +1,36 @@
+{
+  "attempts": [
+    {
+      "state": "in_flight",
+      "created_at": "2026-12-19T02:05:14.075775+00:00",
+      "settled_at": null,
+      "object_path": "4dcf3bf3-482d-4c75-897c-d1e647394494/pet_assistant/29c85c77-3d11-4fb7-b589-b52233ef36f4/a26de9a0-2364-4da0-8dae-38bc168df3b3.jpg",
+      "attachment_id": "a26de9a0-2364-4da0-8dae-38bc168df3b3",
+      "outcome_generation": 0,
+      "provenance_version": 1
+    }
+  ],
+  "capacity": {
+    "singleton": true,
+    "limit_bytes": 67108864,
+    "reserved_bytes": 372
+  },
+  "attachments": [
+    {
+      "id": "a26de9a0-2364-4da0-8dae-38bc168df3b3",
+      "state": "pending",
+      "user_id": "4dcf3bf3-482d-4c75-897c-d1e647394494",
+      "created_at": "2026-12-19T02:05:14.075524+00:00",
+      "deleted_at": null,
+      "expires_at": "2027-01-18T02:05:14.075524+00:00",
+      "generation": 1,
+      "request_id": "894634f3-f8e0-4bf1-9545-cc339bb81b6a",
+      "service_id": "pet_assistant",
+      "object_path": "4dcf3bf3-482d-4c75-897c-d1e647394494/pet_assistant/29c85c77-3d11-4fb7-b589-b52233ef36f4/a26de9a0-2364-4da0-8dae-38bc168df3b3.jpg",
+      "pet_provenance": "68db620d-3d80-4319-9e80-ee7be94ec9ea",
+      "reserved_bytes": 372,
+      "conversation_id": "29c85c77-3d11-4fb7-b589-b52233ef36f4",
+      "historical_view_allowed": false
+    }
+  ]
+}

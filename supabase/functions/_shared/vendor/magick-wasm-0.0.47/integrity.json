@@ -1,0 +1,13 @@
+{
+  "package": "@imagemagick/magick-wasm",
+  "version": "0.0.47",
+  "npm_integrity": "sha512-RaFsyqRNx2o6RfLEVdYLoj9HbEG3vO0boZjQoVPBvk4O8rQPjXzeh54ttLDW8RfTj9WGYshtCccs0D+khPsYGQ==",
+  "files": {
+    "supabase/functions/_shared/vendor/magick-wasm-0.0.47/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.js": "fb1e8bf6e29d0abc5ef2a8c2f48375c7ccbba28aab5b023fdea10e972be04688",
+    "supabase/functions/_shared/vendor/magick-wasm-0.0.47/NOTICE": "4f7c50cb112f291af221ec162181e10965aa958f72cac589100de880a7ab44da",
+    "supabase/functions/_shared/vendor/magick-wasm-0.0.47/package.json": "b53233f1968313ce749ed8a6b9fe6b4cfd6deb345fe6195e25d2ca865135dfd3",
+    "supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.d.ts": "ee0e8ea7ac50c998ce1488565f63c144184538b491943d7b9a05228c5f82d986",
+    "supabase/functions/furgo-ai-image/magick.wasm": "c4a8388424d5cd4989918ac953bb977d6c7ddccc1a76ad2a95fe3eeda86c0157"
+  }
+}

@@ -1,0 +1,884 @@
+WP06A.4S isolated local acceptance 2026-12-16. SQL fixture outcomes are transactional and do not establish Storage deletion; connected logs include actual Storage operations.
+
+CONNECTED NUTRITIONIST AND SIGNED RETRIEVAL
+BASELINE {"consent":{"nutritionist":"","pet_assistant":"diag-547d8a30"},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":15},"fixture_users":0}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","Id":"60614369-04ce-4440-9df1-555538593b21","version":"bd71e50a-1669-4670-b9c3-d49fdc1509b7"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg 200 {"id":"60614369-04ce-4440-9df1-555538593b21","name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","version":"bd71e50a-1669-4670-b9c3-d49fdc1509b7","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:29:43.654Z","created_at":"2026-12-16T11:29:43.654Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE pet_deleted {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:43.032489+00:00","settled_at":"2026-12-16T11:29:46.887064+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","attachment_id":"c3858119-dde7-44f5-b563-a294427ca8d7","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"c3858119-dde7-44f5-b563-a294427ca8d7","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:43.031287+00:00","deleted_at":null,"expires_at":"2027-01-15T11:29:43.031287+00:00","generation":1,"request_id":"44988b73-be92-4024-8c09-035faf300106","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":false}}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","Id":"96814ac9-20a2-4828-a82e-9fef7bc875ae","version":"4fc3b6d0-929a-4c16-8c22-52c3e92d317f"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 200 {"id":"96814ac9-20a2-4828-a82e-9fef7bc875ae","name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","version":"4fc3b6d0-929a-4c16-8c22-52c3e92d317f","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:29:56.832Z","created_at":"2026-12-16T11:29:56.832Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:56.640547+00:00","settled_at":"2026-12-16T11:29:59.92309+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","attachment_id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:56.639982+00:00","deleted_at":null,"expires_at":"2027-01-15T11:29:56.639982+00:00","generation":1,"request_id":"6bf69c5c-596a-46eb-b6ff-14c42c35a483","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":false}}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","Id":"1d2e5678-5f37-463c-8493-c9d1ba022759","version":"0ead0f34-bfaa-47f8-992d-1a5dae63d13e"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 200 {"id":"1d2e5678-5f37-463c-8493-c9d1ba022759","name":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","version":"0ead0f34-bfaa-47f8-992d-1a5dae63d13e","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:30:09.819Z","created_at":"2026-12-16T11:30:09.819Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:30:09.607855+00:00","settled_at":"2026-12-16T11:30:12.914803+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","attachment_id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":66},"attachment":{"id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","state":"ready","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:30:09.607344+00:00","deleted_at":null,"expires_at":"2027-01-15T11:30:09.607344+00:00","generation":1,"request_id":"fe66b66c-15ce-4d8b-82f9-4bd6bbe105cc","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"d6b403da-b34a-4d80-8879-1dd70e798d7d","historical_view_allowed":false}}
+CROSS CUSTOMER DENIED ERROR:  42501: Session changed
+CONTEXT:  PL/pgSQL function public.delete_pet_with_care(uuid,uuid,uuid,jsonb) line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+
+CROSS CUSTOMER OWN ACTOR DENIED ERROR:  P0002: Pet profile not found
+CONTEXT:  PL/pgSQL function public.delete_pet_with_care(uuid,uuid,uuid,jsonb) line 12 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+
+CARE BEFORE [{"key": "furgo-demo-pet-assistant-preferences", "payload": {"enabledPetIds": ["99000000-0000-4000-8000-000000000011", "99000000-0000-4000-8000-000000000012"], "selectedPetId": "99000000-0000-4000-8000-000000000011"}, "version": "93065be0-0d2a-4a93-9bcc-fb4592a1abf2"}, {"key": "furgo-demo-pet-records", "payload": {"99000000-0000-4000-8000-000000000011": [], "99000000-0000-4000-8000-000000000012": []}, "version": "2d06bb48-ffae-4c5d-813b-7fd4658a9b41"}, {"key": "furgo-demo-pet-reminders", "payload": {"99000000-0000-4000-8000-000000000011": [], "99000000-0000-4000-8000-000000000012": []}, "version": "24a82ee9-13ae-47fc-9b44-2d8a9a3ce775"}]
+PET DELETE RPC RESULT 99000000-0000-4000-8000-000000000011
+CARE AFTER {"furgo-demo-pet-records":{"99000000-0000-4000-8000-000000000012":[]},"furgo-demo-pet-reminders":{"99000000-0000-4000-8000-000000000012":[]},"furgo-demo-pet-assistant-preferences":{"enabledPetIds":["99000000-0000-4000-8000-000000000012"],"selectedPetId":"99000000-0000-4000-8000-000000000012"}}
+FINANCIAL AND EXECUTION SNAPSHOTS UNCHANGED
+AFTER PET DELETE {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:43.032489+00:00","settled_at":"2026-12-16T11:29:46.887064+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","attachment_id":"c3858119-dde7-44f5-b563-a294427ca8d7","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:31:00.167238+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","confirmed_at":null,"attachment_id":"c3858119-dde7-44f5-b563-a294427ca8d7","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":66},"attachment":{"id":"c3858119-dde7-44f5-b563-a294427ca8d7","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:43.031287+00:00","deleted_at":"2026-12-16T11:31:00.166996+00:00","expires_at":"2027-01-15T11:29:43.031287+00:00","generation":1,"request_id":"44988b73-be92-4024-8c09-035faf300106","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":false}}
+DENIED 42501
+DENIED 42501
+DENIED 42501
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg 200 {"id":"60614369-04ce-4440-9df1-555538593b21","name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","version":"bd71e50a-1669-4670-b9c3-d49fdc1509b7","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:29:43.654Z","created_at":"2026-12-16T11:29:43.654Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+PET CLEANUP CLAIM {"path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","token":"f4ce6a69-1998-4a5c-b290-5836d56f6125","generation":1}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"bd71e50a-1669-4670-b9c3-d49fdc1509b7","id":"60614369-04ce-4440-9df1-555538593b21","updated_at":"2026-12-16T11:29:43.654Z","created_at":"2026-12-16T11:29:43.654Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:29:43.644Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+PET TARGET CLEANED {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:43.032489+00:00","settled_at":"2026-12-16T11:29:46.887064+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","attachment_id":"c3858119-dde7-44f5-b563-a294427ca8d7","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:31:00.167238+00:00","claim_token":"f4ce6a69-1998-4a5c-b290-5836d56f6125","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","confirmed_at":"2026-12-16T11:31:34.823626+00:00","attachment_id":"c3858119-dde7-44f5-b563-a294427ca8d7","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"c3858119-dde7-44f5-b563-a294427ca8d7","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:43.031287+00:00","deleted_at":"2026-12-16T11:31:00.166996+00:00","expires_at":"2027-01-15T11:29:43.031287+00:00","generation":1,"request_id":"44988b73-be92-4024-8c09-035faf300106","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/c3858119-dde7-44f5-b563-a294427ca8d7.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":false}}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 200 {"id":"96814ac9-20a2-4828-a82e-9fef7bc875ae","name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","version":"4fc3b6d0-929a-4c16-8c22-52c3e92d317f","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:29:56.832Z","created_at":"2026-12-16T11:29:56.832Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+STORAGE POST /object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 200 [signed response]
+STORAGE GET /object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 200 [signed response]
+CONTROL UNCHANGED, SIGNED AND RETRIEVED pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:56.640547+00:00","settled_at":"2026-12-16T11:29:59.92309+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","attachment_id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:56.639982+00:00","deleted_at":null,"expires_at":"2027-01-15T11:29:56.639982+00:00","generation":1,"request_id":"6bf69c5c-596a-46eb-b6ff-14c42c35a483","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":true}}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 200 {"id":"1d2e5678-5f37-463c-8493-c9d1ba022759","name":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","version":"0ead0f34-bfaa-47f8-992d-1a5dae63d13e","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:30:09.819Z","created_at":"2026-12-16T11:30:09.819Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+STORAGE POST /object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 200 [signed response]
+STORAGE GET /object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 200 [signed response]
+CONTROL UNCHANGED, SIGNED AND RETRIEVED account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:30:09.607855+00:00","settled_at":"2026-12-16T11:30:12.914803+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","attachment_id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","state":"ready","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:30:09.607344+00:00","deleted_at":null,"expires_at":"2027-01-15T11:30:09.607344+00:00","generation":1,"request_id":"fe66b66c-15ce-4d8b-82f9-4bd6bbe105cc","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"d6b403da-b34a-4d80-8879-1dd70e798d7d","historical_view_allowed":false}}
+PASS NUTRITIONIST PET LIFECYCLE, SIGNED STORAGE AND ISOLATION
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"4fc3b6d0-929a-4c16-8c22-52c3e92d317f","id":"96814ac9-20a2-4828-a82e-9fef7bc875ae","updated_at":"2026-12-16T11:29:56.832Z","created_at":"2026-12-16T11:29:56.832Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:29:56.826Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+TEARDOWN CLEANED pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:29:56.640547+00:00","settled_at":"2026-12-16T11:29:59.92309+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","attachment_id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:32:15.028906+00:00","claim_token":"daddccfc-b28d-495d-a308-c557c121ddfb","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","confirmed_at":"2026-12-16T11:32:24.966213+00:00","attachment_id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"72d3120a-4dac-402d-97cf-2a0c09ab485f","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:29:56.639982+00:00","deleted_at":"2026-12-16T11:32:15.02824+00:00","expires_at":"2027-01-15T11:29:56.639982+00:00","generation":1,"request_id":"6bf69c5c-596a-46eb-b6ff-14c42c35a483","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/b03ce68b-08a3-476d-b624-387befb422b4/72d3120a-4dac-402d-97cf-2a0c09ab485f.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"b03ce68b-08a3-476d-b624-387befb422b4","historical_view_allowed":true}}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"0ead0f34-bfaa-47f8-992d-1a5dae63d13e","id":"1d2e5678-5f37-463c-8493-c9d1ba022759","updated_at":"2026-12-16T11:30:09.819Z","created_at":"2026-12-16T11:30:09.819Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:30:09.816Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+TEARDOWN CLEANED account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:30:09.607855+00:00","settled_at":"2026-12-16T11:30:12.914803+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","attachment_id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:32:43.497387+00:00","claim_token":"18549e92-e12b-4e95-a1af-101f26688805","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","confirmed_at":"2026-12-16T11:32:53.187849+00:00","attachment_id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":0},"attachment":{"id":"0a8e800b-7e3a-4170-8b94-6aa130d8fe86","state":"deleted","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:30:09.607344+00:00","deleted_at":"2026-12-16T11:32:43.496964+00:00","expires_at":"2027-01-15T11:30:09.607344+00:00","generation":1,"request_id":"fe66b66c-15ce-4d8b-82f9-4bd6bbe105cc","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/d6b403da-b34a-4d80-8879-1dd70e798d7d/0a8e800b-7e3a-4170-8b94-6aa130d8fe86.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"d6b403da-b34a-4d80-8879-1dd70e798d7d","historical_view_allowed":false}}
+RESTORED baseline closed capacity and disabled rollouts; synthetic fixtures removed
+
+CONNECTED PET ASSISTANT RERUN
+BASELINE {"consent":{"nutritionist":"","pet_assistant":"diag-547d8a30"},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":15},"fixture_users":0}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","Id":"ad42c782-bd3b-49ec-bfb2-2350d05981c9","version":"fa98bf31-eb2d-48f2-ac98-258a6c5c682c"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg 200 {"id":"ad42c782-bd3b-49ec-bfb2-2350d05981c9","name":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","version":"fa98bf31-eb2d-48f2-ac98-258a6c5c682c","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:21.405Z","created_at":"2026-12-16T11:34:21.405Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE pet_deleted {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:21.127793+00:00","settled_at":"2026-12-16T11:34:24.57808+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","attachment_id":"747cd994-ee08-433e-a395-583d18727aea","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"747cd994-ee08-433e-a395-583d18727aea","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:21.126874+00:00","deleted_at":null,"expires_at":"2027-01-15T11:34:21.126874+00:00","generation":1,"request_id":"156ea6b6-32ce-43b6-aec5-3b293f9ee507","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"4aa25371-9f3a-405c-9961-1ce94ff1fa6d","historical_view_allowed":false}}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","Id":"ba3d1f59-b23c-40f0-9633-93fc1c6a28fb","version":"2656ae16-9eba-4c98-b4ed-3dceed7a531f"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg 200 {"id":"ba3d1f59-b23c-40f0-9633-93fc1c6a28fb","name":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","version":"2656ae16-9eba-4c98-b4ed-3dceed7a531f","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:34.249Z","created_at":"2026-12-16T11:34:34.249Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:34.086588+00:00","settled_at":"2026-12-16T11:34:37.427175+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","attachment_id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:34.086164+00:00","deleted_at":null,"expires_at":"2027-01-15T11:34:34.086164+00:00","generation":1,"request_id":"84b0e6e9-8d98-411f-a935-41585de81aae","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"dba99bd5-352f-4ea4-b702-773e30aa401e","historical_view_allowed":false}}
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","Id":"e6a94a19-f124-44cb-bb19-991070aa56ca","version":"8eba3bd7-f083-4937-80b4-5f6b81b264e6"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg 200 {"id":"e6a94a19-f124-44cb-bb19-991070aa56ca","name":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","version":"8eba3bd7-f083-4937-80b4-5f6b81b264e6","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:47.228Z","created_at":"2026-12-16T11:34:47.228Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+FIXTURE account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:47.038392+00:00","settled_at":"2026-12-16T11:34:50.320673+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","attachment_id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":66},"attachment":{"id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","state":"ready","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:34:47.037818+00:00","deleted_at":null,"expires_at":"2027-01-15T11:34:47.037818+00:00","generation":1,"request_id":"35f43d2f-08f9-4da4-9c36-d93dc62ca374","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"db972964-d64c-4531-a947-72a5a6849130","historical_view_allowed":false}}
+CROSS CUSTOMER DENIED ERROR:  42501: Session changed
+CONTEXT:  PL/pgSQL function public.delete_pet_with_care(uuid,uuid,uuid,jsonb) line 7 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+
+CROSS CUSTOMER OWN ACTOR DENIED ERROR:  P0002: Pet profile not found
+CONTEXT:  PL/pgSQL function public.delete_pet_with_care(uuid,uuid,uuid,jsonb) line 12 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+
+CARE BEFORE [{"key": "furgo-demo-pet-assistant-preferences", "payload": {"enabledPetIds": ["99000000-0000-4000-8000-000000000011", "99000000-0000-4000-8000-000000000012"], "selectedPetId": "99000000-0000-4000-8000-000000000011"}, "version": "e44d978b-582e-4ab4-897e-99607a550afb"}, {"key": "furgo-demo-pet-records", "payload": {"99000000-0000-4000-8000-000000000011": [], "99000000-0000-4000-8000-000000000012": []}, "version": "6baa4ce4-8229-42e1-992f-437855c676cb"}, {"key": "furgo-demo-pet-reminders", "payload": {"99000000-0000-4000-8000-000000000011": [], "99000000-0000-4000-8000-000000000012": []}, "version": "3fec1e76-0d2a-4e06-9a72-38c05d708ded"}]
+PET DELETE RPC RESULT 99000000-0000-4000-8000-000000000011
+CARE AFTER {"furgo-demo-pet-records":{"99000000-0000-4000-8000-000000000012":[]},"furgo-demo-pet-reminders":{"99000000-0000-4000-8000-000000000012":[]},"furgo-demo-pet-assistant-preferences":{"enabledPetIds":["99000000-0000-4000-8000-000000000012"],"selectedPetId":"99000000-0000-4000-8000-000000000012"}}
+FINANCIAL AND EXECUTION SNAPSHOTS UNCHANGED
+AFTER PET DELETE {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:21.127793+00:00","settled_at":"2026-12-16T11:34:24.57808+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","attachment_id":"747cd994-ee08-433e-a395-583d18727aea","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:35:37.43049+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","confirmed_at":null,"attachment_id":"747cd994-ee08-433e-a395-583d18727aea","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":66},"attachment":{"id":"747cd994-ee08-433e-a395-583d18727aea","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:21.126874+00:00","deleted_at":"2026-12-16T11:35:37.430127+00:00","expires_at":"2027-01-15T11:34:21.126874+00:00","generation":1,"request_id":"156ea6b6-32ce-43b6-aec5-3b293f9ee507","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"4aa25371-9f3a-405c-9961-1ce94ff1fa6d","historical_view_allowed":false}}
+DENIED 42501
+DENIED 42501
+DENIED 42501
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg 200 {"id":"ad42c782-bd3b-49ec-bfb2-2350d05981c9","name":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","version":"fa98bf31-eb2d-48f2-ac98-258a6c5c682c","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:21.405Z","created_at":"2026-12-16T11:34:21.405Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+PET CLEANUP CLAIM {"path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","token":"fb663921-38f3-481c-883c-b0cc7d098382","generation":1}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"fa98bf31-eb2d-48f2-ac98-258a6c5c682c","id":"ad42c782-bd3b-49ec-bfb2-2350d05981c9","updated_at":"2026-12-16T11:34:21.405Z","created_at":"2026-12-16T11:34:21.405Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:34:21.401Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+PET TARGET CLEANED {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:21.127793+00:00","settled_at":"2026-12-16T11:34:24.57808+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","attachment_id":"747cd994-ee08-433e-a395-583d18727aea","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:35:37.43049+00:00","claim_token":"fb663921-38f3-481c-883c-b0cc7d098382","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","confirmed_at":"2026-12-16T11:36:12.332047+00:00","attachment_id":"747cd994-ee08-433e-a395-583d18727aea","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"747cd994-ee08-433e-a395-583d18727aea","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:21.126874+00:00","deleted_at":"2026-12-16T11:35:37.430127+00:00","expires_at":"2027-01-15T11:34:21.126874+00:00","generation":1,"request_id":"156ea6b6-32ce-43b6-aec5-3b293f9ee507","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/4aa25371-9f3a-405c-9961-1ce94ff1fa6d/747cd994-ee08-433e-a395-583d18727aea.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"4aa25371-9f3a-405c-9961-1ce94ff1fa6d","historical_view_allowed":false}}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg 200 {"id":"ba3d1f59-b23c-40f0-9633-93fc1c6a28fb","name":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","version":"2656ae16-9eba-4c98-b4ed-3dceed7a531f","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:34.249Z","created_at":"2026-12-16T11:34:34.249Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+CONTROL UNCHANGED AND AUTHORIZED pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:34.086588+00:00","settled_at":"2026-12-16T11:34:37.427175+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","attachment_id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","state":"ready","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:34.086164+00:00","deleted_at":null,"expires_at":"2027-01-15T11:34:34.086164+00:00","generation":1,"request_id":"84b0e6e9-8d98-411f-a935-41585de81aae","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"dba99bd5-352f-4ea4-b702-773e30aa401e","historical_view_allowed":false}}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg 200 {"id":"e6a94a19-f124-44cb-bb19-991070aa56ca","name":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","version":"8eba3bd7-f083-4937-80b4-5f6b81b264e6","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:34:47.228Z","created_at":"2026-12-16T11:34:47.228Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+CONTROL UNCHANGED AND AUTHORIZED account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:47.038392+00:00","settled_at":"2026-12-16T11:34:50.320673+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","attachment_id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","outcome_generation":1},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":44},"attachment":{"id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","state":"ready","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:34:47.037818+00:00","deleted_at":null,"expires_at":"2027-01-15T11:34:47.037818+00:00","generation":1,"request_id":"35f43d2f-08f9-4da4-9c36-d93dc62ca374","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"db972964-d64c-4531-a947-72a5a6849130","historical_view_allowed":false}}
+PASS PET LIFECYCLE, CARE, ISOLATION, STORAGE AND CAPACITY
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"2656ae16-9eba-4c98-b4ed-3dceed7a531f","id":"ba3d1f59-b23c-40f0-9633-93fc1c6a28fb","updated_at":"2026-12-16T11:34:34.249Z","created_at":"2026-12-16T11:34:34.249Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:34:34.247Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+TEARDOWN CLEANED pet_remaining {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:34.086588+00:00","settled_at":"2026-12-16T11:34:37.427175+00:00","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","attachment_id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:36:50.41+00:00","claim_token":"5334d866-a1cb-4ca4-9d46-f641c39136ee","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","confirmed_at":"2026-12-16T11:37:00.286741+00:00","attachment_id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"cdfa3edf-0fc9-45aa-9dd0-36cc45407355","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:34:34.086164+00:00","deleted_at":"2026-12-16T11:36:50.408873+00:00","expires_at":"2027-01-15T11:34:34.086164+00:00","generation":1,"request_id":"84b0e6e9-8d98-411f-a935-41585de81aae","service_id":"pet_assistant","object_path":"99000000-0000-4000-8000-000000000001/pet_assistant/dba99bd5-352f-4ea4-b702-773e30aa401e/cdfa3edf-0fc9-45aa-9dd0-36cc45407355.jpg","pet_provenance":"99000000-0000-4000-8000-000000000012","reserved_bytes":22,"conversation_id":"dba99bd5-352f-4ea4-b702-773e30aa401e","historical_view_allowed":false}}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"8eba3bd7-f083-4937-80b4-5f6b81b264e6","id":"e6a94a19-f124-44cb-bb19-991070aa56ca","updated_at":"2026-12-16T11:34:47.228Z","created_at":"2026-12-16T11:34:47.228Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:34:47.225Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+TEARDOWN CLEANED account_nutrition {"attempt":{"state":"settled","created_at":"2026-12-16T11:34:47.038392+00:00","settled_at":"2026-12-16T11:34:50.320673+00:00","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","attachment_id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:37:19.00983+00:00","claim_token":"f1743364-9ab3-46ba-afc4-8d421882f872","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","confirmed_at":"2026-12-16T11:37:28.840138+00:00","attachment_id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":0},"attachment":{"id":"76135267-4da8-4e5b-bb76-50b1a5f8d873","state":"deleted","user_id":"99000000-0000-4000-8000-000000000002","created_at":"2026-12-16T11:34:47.037818+00:00","deleted_at":"2026-12-16T11:37:19.009485+00:00","expires_at":"2027-01-15T11:34:47.037818+00:00","generation":1,"request_id":"35f43d2f-08f9-4da4-9c36-d93dc62ca374","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000002/nutritionist/db972964-d64c-4531-a947-72a5a6849130/76135267-4da8-4e5b-bb76-50b1a5f8d873.jpg","pet_provenance":"99000000-0000-4000-8000-000000000013","reserved_bytes":22,"conversation_id":"db972964-d64c-4531-a947-72a5a6849130","historical_view_allowed":false}}
+RESTORED baseline closed capacity and disabled rollouts; synthetic fixtures removed
+
+CONNECTED CLEAR CHAT AND DELETE ATTACHMENT LATE UPLOAD RERUN
+BASELINE {"consent":{"nutritionist":"","pet_assistant":"diag-547d8a30"},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":15},"fixture_users":0}
+STATE A registered {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:38:41.583426+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","outcome_generation":0},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","state":"pending","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:38:41.582216+00:00","deleted_at":null,"expires_at":"2027-01-15T11:38:41.582216+00:00","generation":1,"request_id":"84fa56d7-bbd1-4bef-9862-5b99c9fc2eb9","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+BARRIER A write operation pending immediately before Storage HTTP dispatch
+STATE A invalidated {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:38:41.583426+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","outcome_generation":0},"cleanup":{"queued_at":"2026-12-16T11:38:50.995009+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","confirmed_at":null,"attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:38:41.582216+00:00","deleted_at":"2026-12-16T11:38:50.993273+00:00","expires_at":"2027-01-15T11:38:41.582216+00:00","generation":1,"request_id":"84fa56d7-bbd1-4bef-9862-5b99c9fc2eb9","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+DENIED 55000
+DENIED 42501
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","Id":"15a95852-356e-4ad9-adb3-5ba0c0a7b186","version":"413b29bc-0e8e-4a75-896a-1381e3997fb6"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg 200 {"id":"15a95852-356e-4ad9-adb3-5ba0c0a7b186","name":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","version":"413b29bc-0e8e-4a75-896a-1381e3997fb6","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:39:03.785Z","created_at":"2026-12-16T11:39:03.785Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+STATE A write_completed_unsettled {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:38:41.583426+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","outcome_generation":0},"cleanup":{"queued_at":"2026-12-16T11:38:50.995009+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","confirmed_at":null,"attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:38:41.582216+00:00","deleted_at":"2026-12-16T11:38:50.993273+00:00","expires_at":"2027-01-15T11:38:41.582216+00:00","generation":1,"request_id":"84fa56d7-bbd1-4bef-9862-5b99c9fc2eb9","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+DENIED 42501
+DENIED 42501
+DENIED 42501
+STATE A settled {"attempt":{"state":"settled","created_at":"2026-12-16T11:38:41.583426+00:00","settled_at":"2026-12-16T11:39:19.804266+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:38:50.995009+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","confirmed_at":null,"attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:38:41.582216+00:00","deleted_at":"2026-12-16T11:38:50.993273+00:00","expires_at":"2027-01-15T11:38:41.582216+00:00","generation":1,"request_id":"84fa56d7-bbd1-4bef-9862-5b99c9fc2eb9","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+CLAIM A {"path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","token":"c647cf3c-0e2d-46cb-9bca-6c8368f287ce","generation":1}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"413b29bc-0e8e-4a75-896a-1381e3997fb6","id":"15a95852-356e-4ad9-adb3-5ba0c0a7b186","updated_at":"2026-12-16T11:39:03.785Z","created_at":"2026-12-16T11:39:03.785Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:39:03.780Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+STATE A cleaned {"attempt":{"state":"settled","created_at":"2026-12-16T11:38:41.583426+00:00","settled_at":"2026-12-16T11:39:19.804266+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:38:50.995009+00:00","claim_token":"c647cf3c-0e2d-46cb-9bca-6c8368f287ce","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","confirmed_at":"2026-12-16T11:39:29.590617+00:00","attachment_id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":0},"attachment":{"id":"b6d95724-ec3b-4322-ba6c-855d03bb0513","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:38:41.582216+00:00","deleted_at":"2026-12-16T11:38:50.993273+00:00","expires_at":"2027-01-15T11:38:41.582216+00:00","generation":1,"request_id":"84fa56d7-bbd1-4bef-9862-5b99c9fc2eb9","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/b6d95724-ec3b-4322-ba6c-855d03bb0513.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+PASS A actual late write, trusted deletion, exactly-once release and unchanged financial/provider execution records
+STATE B registered {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:39:54.678107+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","outcome_generation":0},"cleanup":null,"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","state":"pending","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:39:54.677704+00:00","deleted_at":null,"expires_at":"2027-01-15T11:39:54.677704+00:00","generation":2,"request_id":"cbc82f52-fd96-4bc9-8932-a00e8138404e","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+BARRIER B write operation pending immediately before Storage HTTP dispatch
+STATE B invalidated {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:39:54.678107+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","outcome_generation":0},"cleanup":{"queued_at":"2026-12-16T11:40:04.1064+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","confirmed_at":null,"attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:39:54.677704+00:00","deleted_at":"2026-12-16T11:40:04.105894+00:00","expires_at":"2027-01-15T11:39:54.677704+00:00","generation":2,"request_id":"cbc82f52-fd96-4bc9-8932-a00e8138404e","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+DENIED 55000
+DENIED 42501
+STORAGE POST /object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","Id":"d77bef32-8530-4a9c-b4ba-fadd574a21e7","version":"f46a413e-3062-4d4d-9a8f-4933ce07e603"}
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg 200 {"id":"d77bef32-8530-4a9c-b4ba-fadd574a21e7","name":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","version":"f46a413e-3062-4d4d-9a8f-4933ce07e603","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-16T11:40:16.722Z","created_at":"2026-12-16T11:40:16.722Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+STATE B write_completed_unsettled {"attempt":{"state":"in_flight","created_at":"2026-12-16T11:39:54.678107+00:00","settled_at":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","outcome_generation":0},"cleanup":{"queued_at":"2026-12-16T11:40:04.1064+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","confirmed_at":null,"attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:39:54.677704+00:00","deleted_at":"2026-12-16T11:40:04.105894+00:00","expires_at":"2027-01-15T11:39:54.677704+00:00","generation":2,"request_id":"cbc82f52-fd96-4bc9-8932-a00e8138404e","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+DENIED 42501
+DENIED 42501
+DENIED 42501
+STATE B settled {"attempt":{"state":"settled","created_at":"2026-12-16T11:39:54.678107+00:00","settled_at":"2026-12-16T11:40:32.471814+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:40:04.1064+00:00","claim_token":null,"object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","confirmed_at":null,"attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","reserved_bytes":22,"claim_generation":null},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":22},"attachment":{"id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:39:54.677704+00:00","deleted_at":"2026-12-16T11:40:04.105894+00:00","expires_at":"2027-01-15T11:39:54.677704+00:00","generation":2,"request_id":"cbc82f52-fd96-4bc9-8932-a00e8138404e","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+CLAIM B {"path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","token":"0ea32c98-3fd1-4b79-b005-ec186fcef3e3","generation":1}
+STORAGE DELETE /object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"f46a413e-3062-4d4d-9a8f-4933ce07e603","id":"d77bef32-8530-4a9c-b4ba-fadd574a21e7","updated_at":"2026-12-16T11:40:16.722Z","created_at":"2026-12-16T11:40:16.722Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-16T11:40:16.719Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+STORAGE GET /object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+STATE B cleaned {"attempt":{"state":"settled","created_at":"2026-12-16T11:39:54.678107+00:00","settled_at":"2026-12-16T11:40:32.471814+00:00","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","outcome_generation":1},"cleanup":{"queued_at":"2026-12-16T11:40:04.1064+00:00","claim_token":"0ea32c98-3fd1-4b79-b005-ec186fcef3e3","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","confirmed_at":"2026-12-16T11:40:42.103054+00:00","attachment_id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","reserved_bytes":22,"claim_generation":1},"capacity":{"singleton":true,"limit_bytes":10000,"reserved_bytes":0},"attachment":{"id":"cd953c45-9b59-42d9-8054-d3d5d3674d55","state":"deleted","user_id":"99000000-0000-4000-8000-000000000001","created_at":"2026-12-16T11:39:54.677704+00:00","deleted_at":"2026-12-16T11:40:04.105894+00:00","expires_at":"2027-01-15T11:39:54.677704+00:00","generation":2,"request_id":"cbc82f52-fd96-4bc9-8932-a00e8138404e","service_id":"nutritionist","object_path":"99000000-0000-4000-8000-000000000001/nutritionist/9ce01850-f55c-42c6-9cf3-911feeec96d0/cd953c45-9b59-42d9-8054-d3d5d3674d55.jpg","pet_provenance":"99000000-0000-4000-8000-000000000011","reserved_bytes":22,"conversation_id":"9ce01850-f55c-42c6-9cf3-911feeec96d0","historical_view_allowed":false}}
+PASS B actual late write, trusted deletion, exactly-once release and unchanged financial/provider execution records
+RESTORED initial capacity, rollouts, consent and synthetic users
+
+FOCUSED SQL ON CONNECTED DB (TRANSACTION ROLLED BACK)
+ set_config 
+------------
+ 
+(1 row)
+
+  set_config   
+---------------
+ diag-547d8a30
+(1 row)
+
+ set_config 
+------------
+ 8
+(1 row)
+
+ set_config 
+------------
+ 22
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_publish_consent 
+--------------------------
+ 
+(1 row)
+
+ furgo_ai_publish_consent 
+--------------------------
+ 
+(1 row)
+
+ furgo_ai_configure 
+--------------------
+                  9
+(1 row)
+
+ furgo_ai_configure 
+--------------------
+                 23
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                        set_config                                                                                                                                                                                                                                                                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "5bf3fe00-bb23-4525-a5b3-5571df96eced", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "15ad528f-78b0-4538-b5cd-8529c5735f80", "pricing_version": null, "selected_pet_id": null}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "4cb6fe09-8a57-49d1-8def-a4d52ec14a36", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "15ad528f-78b0-4538-b5cd-8529c5735f80", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "5609c087-8a99-4cff-a238-45f10bf0b7e6", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "15ad528f-78b0-4538-b5cd-8529c5735f80", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000051.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000052.jpg"}
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000051.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000052.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "b72f562a-4d2e-4992-b60a-1cdfbdd11118", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "f56e58e1-5556-4e36-b5ad-de00674cb52a", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000013"}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                          set_config                                                                                                                                                                                                                                                                                                                                                                                           
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "aca136c6-ae41-46c3-b0c2-85f5b5740d32", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 23, "pricing_version": null}, "config_version": 23, "conversation_id": "61b9d013-6f01-4116-a04f-93e13beca395", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000053.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/f56e58e1-5556-4e36-b5ad-de00674cb52a/99000000-0000-4000-8000-000000000054.jpg"}
+(1 row)
+
+                                                                                         set_config                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/61b9d013-6f01-4116-a04f-93e13beca395/99000000-0000-4000-8000-000000000055.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000056", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000056.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000057", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000057.jpg"}
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+ settled
+ settled
+(3 rows)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/15ad528f-78b0-4538-b5cd-8529c5735f80/99000000-0000-4000-8000-000000000053.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/f56e58e1-5556-4e36-b5ad-de00674cb52a/99000000-0000-4000-8000-000000000054.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                            
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/61b9d013-6f01-4116-a04f-93e13beca395/99000000-0000-4000-8000-000000000055.jpg", "expires_in": 300}
+(1 row)
+
+ furgo_ai_bind_images 
+----------------------
+ t
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+        furgo_ai_write_message        
+--------------------------------------
+ a7e70828-9080-44af-9e81-66d1e22f56c9
+(1 row)
+
+        furgo_ai_write_message        
+--------------------------------------
+ ba3b0eff-4b37-4779-97da-1f08f54e0872
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "4bf7b9c4-a29a-44dd-b313-906b7e272edf", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "15ad528f-78b0-4538-b5cd-8529c5735f80", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                                set_config                                                                                                                                                                                                                                                                                                                                                                                                 
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ [[{"balance": 100.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "nutritionist"}, {"balance": 1000.00000000, "user_id": "0ff668a3-713a-415f-bfd9-4579bcf5b202", "service_id": "pet_assistant"}, {"balance": 1000.00000000, "user_id": "43ecf47d-64b2-4775-98de-3e4c567f9023", "service_id": "pet_assistant"}, {"balance": 1000.00000000, "user_id": "5345a02c-9362-435b-9776-90b2638aee50", "service_id": "pet_assistant"}, {"balance": 1000.00000000, "user_id": "99a659c1-532b-418c-8729-72dc42775061", "service_id": "pet_assistant"}, {"balance": 55.00000000, "user_id": "99000000-0000-4000-8000-000000000002", "service_id": "nutritionist"}, {"balance": 70.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "pet_assistant"}], [], [], []]
+(1 row)
+
+ ?column? |                                                                                                                 jsonb_agg                                                                                                                  
+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ BEFORE   | [{"id": "99000000-0000-4000-8000-000000000051", "state": "ready", "request": "4cb6fe09-8a57-49d1-8def-a4d52ec14a36"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "5609c087-8a99-4cff-a238-45f10bf0b7e6"}]
+(1 row)
+
+              set_config              
+--------------------------------------
+ bd056479-c05a-4a4d-bd8d-312babe33643
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+         delete_pet_with_care         
+--------------------------------------
+ 99000000-0000-4000-8000-000000000011
+(1 row)
+
+ ?column? |                                                                                                                  jsonb_agg                                                                                                                   
+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ AFTER    | [{"id": "99000000-0000-4000-8000-000000000051", "state": "deleted", "request": "4cb6fe09-8a57-49d1-8def-a4d52ec14a36"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "5609c087-8a99-4cff-a238-45f10bf0b7e6"}]
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "bce9ce12-8f16-4aa4-b6b2-51f6bc7e2a16", "state": "created", "created": true, "generation": 2, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 9, "pricing_version": null}, "config_version": 9, "conversation_id": "15ad528f-78b0-4538-b5cd-8529c5735f80", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_clear_chat 
+---------------------
+                   3
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+PASS WP06A.4S focused SQL isolation
+
+FOCUSED SQL ON FRESH DB (TRANSACTION ROLLED BACK)
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 7
+(1 row)
+
+ set_config 
+------------
+ 7
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_publish_consent 
+--------------------------
+ 
+(1 row)
+
+ furgo_ai_publish_consent 
+--------------------------
+ 
+(1 row)
+
+ furgo_ai_configure 
+--------------------
+                  8
+(1 row)
+
+ furgo_ai_configure 
+--------------------
+                  8
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                        set_config                                                                                                                                                                                                                                                                                                                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "ebd0fb1d-def8-4557-8e1e-b5971be8c10a", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "db253938-07b7-4b7e-9168-131b2ce8acb0", "pricing_version": null, "selected_pet_id": null}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "399d847d-4feb-4234-ace0-772d333389ef", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "db253938-07b7-4b7e-9168-131b2ce8acb0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "41393778-2e66-482d-9fdf-8a150c7f416d", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "db253938-07b7-4b7e-9168-131b2ce8acb0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000051.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000052.jpg"}
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000051.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000052.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "9443627c-ef91-4ff4-82e8-2dbc631f4f28", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "74017172-9160-4811-87c4-3c5326f77314", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000013"}
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                          
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "1f218e17-f756-4767-a13c-ba4e4f475ef0", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "ea281258-c10e-402a-bbf7-f07627b56581", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000053.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/74017172-9160-4811-87c4-3c5326f77314/99000000-0000-4000-8000-000000000054.jpg"}
+(1 row)
+
+                                                                                         set_config                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/ea281258-c10e-402a-bbf7-f07627b56581/99000000-0000-4000-8000-000000000055.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000056", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000056.jpg"}
+(1 row)
+
+                                                                                        set_config                                                                                         
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000057", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000057.jpg"}
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+ settled
+ settled
+(3 rows)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/db253938-07b7-4b7e-9168-131b2ce8acb0/99000000-0000-4000-8000-000000000053.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                           
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/74017172-9160-4811-87c4-3c5326f77314/99000000-0000-4000-8000-000000000054.jpg", "expires_in": 300}
+(1 row)
+
+                                                                                           furgo_ai_image_authorize                                                                                            
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/ea281258-c10e-402a-bbf7-f07627b56581/99000000-0000-4000-8000-000000000055.jpg", "expires_in": 300}
+(1 row)
+
+ furgo_ai_bind_images 
+----------------------
+ t
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+        furgo_ai_write_message        
+--------------------------------------
+ 8bd724aa-8868-4700-a358-5d861f6ff355
+(1 row)
+
+        furgo_ai_write_message        
+--------------------------------------
+ f2167f58-68be-40c1-a023-830de78c62f9
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "7c66ebe2-cf8e-4ee8-aec4-d17ca1853572", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "db253938-07b7-4b7e-9168-131b2ce8acb0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+                                                                                                                                                                    set_config                                                                                                                                                                     
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ [[{"balance": 100.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "nutritionist"}, {"balance": 55.00000000, "user_id": "99000000-0000-4000-8000-000000000002", "service_id": "nutritionist"}, {"balance": 70.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "pet_assistant"}], [], [], []]
+(1 row)
+
+ ?column? |                                                                                                                 jsonb_agg                                                                                                                  
+----------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ BEFORE   | [{"id": "99000000-0000-4000-8000-000000000051", "state": "ready", "request": "399d847d-4feb-4234-ace0-772d333389ef"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "41393778-2e66-482d-9fdf-8a150c7f416d"}]
+(1 row)
+
+              set_config              
+--------------------------------------
+ f8f1388f-fcf4-4fcf-85db-7560952bdd8b
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+         delete_pet_with_care         
+--------------------------------------
+ 99000000-0000-4000-8000-000000000011
+(1 row)
+
+ ?column? |                                                                                                                  jsonb_agg                                                                                                                   
+----------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ AFTER    | [{"id": "99000000-0000-4000-8000-000000000051", "state": "deleted", "request": "399d847d-4feb-4234-ace0-772d333389ef"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "41393778-2e66-482d-9fdf-8a150c7f416d"}]
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+                                                                                                                                                                                                                                                                                                                                                                                         set_config                                                                                                                                                                                                                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ {"id": "df50fa06-2d0c-42b1-a842-67d194bd7694", "state": "created", "created": true, "generation": 2, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 8, "pricing_version": null}, "config_version": 8, "conversation_id": "db253938-07b7-4b7e-9168-131b2ce8acb0", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ furgo_ai_image_upload_outcome 
+-------------------------------
+ settled
+(1 row)
+
+ err 
+-----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ actor 
+-------
+ 
+(1 row)
+
+ furgo_ai_clear_chat 
+---------------------
+                   3
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+PASS WP06A.4S focused SQL isolation
+

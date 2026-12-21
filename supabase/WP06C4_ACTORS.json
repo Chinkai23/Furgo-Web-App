@@ -1,0 +1,50 @@
+[
+  {
+    "role": "owner",
+    "id": "4dcf3bf3-482d-4c75-897c-d1e647394494",
+    "authPositive": true,
+    "staffAccess": false
+  },
+  {
+    "role": "other",
+    "id": "78317e40-c80f-4f2b-b566-9a6494181fc8",
+    "authPositive": true,
+    "staffAccess": false
+  },
+  {
+    "role": "director",
+    "id": "6707676b-0d6f-4053-b48e-3c353c3a42e5",
+    "authPositive": true,
+    "staffAccess": true
+  },
+  {
+    "role": "manager",
+    "id": "b9f53e4c-8ee4-4448-a9c7-3e72cfda2af2",
+    "authPositive": true,
+    "staffAccess": true
+  },
+  {
+    "role": "executive",
+    "id": "6509c0cc-8f4c-4f00-a850-7a53a46caf54",
+    "authPositive": true,
+    "staffAccess": true
+  },
+  {
+    "role": "store",
+    "id": "d19b877f-eb4c-4058-87fd-d0e662d01061",
+    "authPositive": true,
+    "staffAccess": true
+  },
+  {
+    "role": "driver",
+    "id": "08945d9e-055d-4007-8896-17f14cdb6f4f",
+    "authPositive": true,
+    "staffAccess": true
+  },
+  {
+    "role": "revoked",
+    "id": "c1632e6c-0499-4e84-a0e9-bb2ab9d92fe1",
+    "authPositive": true,
+    "staffAccess": false
+  }
+]

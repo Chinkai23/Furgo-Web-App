@@ -1,0 +1,452 @@
+[
+  {
+    "file" : "gps_exif_xmp.jpg",
+    "height" : 600,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 600,
+      "PixelWidth" : 800,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 800
+  },
+  {
+    "file" : "landscape.jpg",
+    "height" : 640,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 640,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "large.jpg",
+    "height" : 853,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 853,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        30,
+        29
+      ],
+      [
+        30,
+        200,
+        40
+      ],
+      [
+        29,
+        59,
+        229
+      ],
+      [
+        240,
+        200,
+        29
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "orientation6.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 853,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        29,
+        59,
+        229
+      ],
+      [
+        230,
+        30,
+        29
+      ],
+      [
+        240,
+        200,
+        29
+      ],
+      [
+        30,
+        200,
+        40
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 853
+  },
+  {
+    "file" : "orientation8.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 853,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        30,
+        200,
+        40
+      ],
+      [
+        240,
+        200,
+        29
+      ],
+      [
+        230,
+        30,
+        29
+      ],
+      [
+        29,
+        59,
+        229
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 853
+  },
+  {
+    "file" : "png_metadata.jpg",
+    "height" : 600,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 600,
+      "PixelWidth" : 900,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 900
+  },
+  {
+    "file" : "portrait.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 640,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 640
+  },
+  {
+    "file" : "small.jpg",
+    "height" : 200,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 200,
+      "PixelWidth" : 320,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        230,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 320
+  },
+  {
+    "file" : "square.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        229,
+        31,
+        30
+      ],
+      [
+        30,
+        200,
+        41
+      ],
+      [
+        29,
+        60,
+        229
+      ],
+      [
+        240,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "transparent.jpg",
+    "height" : 400,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 400,
+      "PixelWidth" : 600,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        142,
+        227,
+        146
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 600
+  }
+]

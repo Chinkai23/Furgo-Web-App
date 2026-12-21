@@ -1,0 +1,12 @@
+{
+  "originalInterruptionSnapshotUnchanged": true,
+  "snapshotSha256": "5221e4fc2394d0a6f98b81e5c9be2ce8822186fcae4ae938c85a41ffe6ec3482",
+  "reservedBytes": 372,
+  "fullSnapshotSha256": "d2ea71900b5df416a8583badc7a5369c8264098053297a6b263139a0b5b67f4c",
+  "backendManifestSha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "backendFileCount": 0,
+  "released": false,
+  "forceSettled": false,
+  "originalAttachmentRetried": false,
+  "recheckedAfterBoundLifecycleProbes": true
+}

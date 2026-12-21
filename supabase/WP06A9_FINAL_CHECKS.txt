@@ -1,0 +1,21 @@
+COMMAND ['node', '--check', 'supabase/tests/furgo_wp06a9_connected.mjs']
+EXIT 0
+
+
+COMMAND ['node', '--check', 'supabase/tests/furgo_wp06a9_finish.mjs']
+EXIT 0
+
+
+COMMAND ['supabase/tests/wp043b/node_modules/.bin/tsc', '-p', 'supabase/tests/furgo_wp06a9_tsconfig.json']
+EXIT 0
+
+
+COMMAND ['git', 'diff', '--check']
+EXIT 0
+
+FINAL HARNESS COMMAND ['node', '--check', 'supabase/tests/furgo_wp06a9_connected.mjs']
+EXIT 0
+FINAL HARNESS COMMAND ['node', '--check', 'supabase/tests/furgo_wp06a9_finish.mjs']
+EXIT 0
+QA Python syntax PASS
+Invalid/quarantine-like target rejected before Docker: PASS

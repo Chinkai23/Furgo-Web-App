@@ -1,0 +1,398 @@
+[
+  {
+    "reqId": "req-2",
+    "time": 1797504968953,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 95.36291699999128
+  },
+  {
+    "reqId": "req-3",
+    "time": 1797504968986,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 204,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 16.216749999992317
+  },
+  {
+    "reqId": "req-4",
+    "time": 1797504968993,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 204,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 4.773417000018526
+  },
+  {
+    "reqId": "req-5",
+    "time": 1797504969002,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 404,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 4.163583999994444
+  },
+  {
+    "reqId": "req-6",
+    "time": 1797504969009,
+    "method": "HEAD",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 404,
+    "operation": "storage.tus.upload.get",
+    "responseTime": 3.6515829999989364
+  },
+  {
+    "reqId": "req-7",
+    "time": 1797504969016,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 404,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 0.9644999999727588
+  },
+  {
+    "reqId": "req-8",
+    "time": 1797504969019,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvaW5jb21wbGV0ZS83YzA0ZWQ4ZC04MzIwLTRhZWItYWUxZC1mNDU2ZjM0NjFkNjUuanBnLzE3ZjQ4MzZmLWMzZDctNGVmNi1hODk1LTVjM2JkMzVlZmNhZg",
+    "status": 404,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 0.7702080000017304
+  },
+  {
+    "reqId": "req-9",
+    "time": 1797504969033,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/incomplete/7c04ed8d-8320-4aeb-ae1d-f456f3461d65.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 7.9565829999919515
+  },
+  {
+    "reqId": "req-a",
+    "time": 1797504969045,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 6.252708000014536
+  },
+  {
+    "reqId": "req-b",
+    "time": 1797504972110,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvc3RyZWFtaW5nLzNiNmE4ZDc0LWJiM2QtNGQ1NC1iODY3LTllNTczNjYxYzMxNS5qcGcvMjFjZjQyZjctYWQ5Zi00MjBkLTk2NjMtYmMxZWNlNDM4ZTc4",
+    "status": 204,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 3055.6588350000093
+  },
+  {
+    "reqId": "req-c",
+    "time": 1797504972162,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvc3RyZWFtaW5nLzNiNmE4ZDc0LWJiM2QtNGQ1NC1iODY3LTllNTczNjYxYzMxNS5qcGcvMjFjZjQyZjctYWQ5Zi00MjBkLTk2NjMtYmMxZWNlNDM4ZTc4",
+    "status": 204,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 3080.0967510000046
+  },
+  {
+    "reqId": "req-d",
+    "time": 1797504972248,
+    "method": "HEAD",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvc3RyZWFtaW5nLzNiNmE4ZDc0LWJiM2QtNGQ1NC1iODY3LTllNTczNjYxYzMxNS5qcGcvMjFjZjQyZjctYWQ5Zi00MjBkLTk2NjMtYmMxZWNlNDM4ZTc4",
+    "status": 404,
+    "operation": "storage.tus.upload.get",
+    "responseTime": 30.275832999992417
+  },
+  {
+    "reqId": "req-e",
+    "time": 1797504972270,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvc3RyZWFtaW5nLzNiNmE4ZDc0LWJiM2QtNGQ1NC1iODY3LTllNTczNjYxYzMxNS5qcGcvMjFjZjQyZjctYWQ5Zi00MjBkLTk2NjMtYmMxZWNlNDM4ZTc4",
+    "status": 404,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 6.342375000007451
+  },
+  {
+    "reqId": "req-f",
+    "time": 1797504972309,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/streaming/3b6a8d74-bb3d-4d54-b867-9e573661c315.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 21.263165999989724
+  },
+  {
+    "reqId": "req-g",
+    "time": 1797504972338,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 11.840875000023516
+  },
+  {
+    "reqId": "req-i",
+    "time": 1797504972382,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/finalizing/3d97df58-c8b3-4046-911c-75a3247e844d.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 2.056041000003461
+  },
+  {
+    "reqId": "req-j",
+    "time": 1797504972386,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvZmluYWxpemluZy8zZDk3ZGY1OC1jOGIzLTQwNDYtOTExYy03NWEzMjQ3ZTg0NGQuanBnLzNhNzVmOTg1LTNkNTYtNDMzOS1hMDA4LTgzOGVhYmM1NWI3Ng",
+    "status": 400,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 2.2119999999995343
+  },
+  {
+    "reqId": "req-k",
+    "time": 1797504972394,
+    "method": "HEAD",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvZmluYWxpemluZy8zZDk3ZGY1OC1jOGIzLTQwNDYtOTExYy03NWEzMjQ3ZTg0NGQuanBnLzNhNzVmOTg1LTNkNTYtNDMzOS1hMDA4LTgzOGVhYmM1NWI3Ng",
+    "status": 200,
+    "operation": "storage.tus.upload.get",
+    "responseTime": 5.918291000009049
+  },
+  {
+    "reqId": "req-h",
+    "time": 1797504972404,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvZmluYWxpemluZy8zZDk3ZGY1OC1jOGIzLTQwNDYtOTExYy03NWEzMjQ3ZTg0NGQuanBnLzNhNzVmOTg1LTNkNTYtNDMzOS1hMDA4LTgzOGVhYmM1NWI3Ng",
+    "status": 204,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 51.3375829999859
+  },
+  {
+    "reqId": "req-l",
+    "time": 1797504972409,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/finalizing/3d97df58-c8b3-4046-911c-75a3247e844d.jpg",
+    "status": 200,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 2.0239589999837335
+  },
+  {
+    "reqId": "req-m",
+    "time": 1797504972414,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvZmluYWxpemluZy8zZDk3ZGY1OC1jOGIzLTQwNDYtOTExYy03NWEzMjQ3ZTg0NGQuanBnLzNhNzVmOTg1LTNkNTYtNDMzOS1hMDA4LTgzOGVhYmM1NWI3Ng",
+    "status": 409,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 3.6117080000112765
+  },
+  {
+    "reqId": "req-n",
+    "time": 1797504972440,
+    "method": "DELETE",
+    "path": "/object/furgo-ai-images",
+    "status": 200,
+    "operation": "storage.object.delete_many",
+    "responseTime": 22.938583999988623
+  },
+  {
+    "reqId": "req-o",
+    "time": 1797504972443,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/finalizing/3d97df58-c8b3-4046-911c-75a3247e844d.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 1.4653749999997672
+  },
+  {
+    "reqId": "req-p",
+    "time": 1797504972451,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 5.132291999994777
+  },
+  {
+    "reqId": "req-q",
+    "time": 1797504972456,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvdHdvX3Nlc3Npb25zLzViNzZlMWJjLThhMDEtNGJkZC05ZGFkLTMyNzc5OTU5ZWRmZC5qcGcvNjJjZmMzY2ItYTljYy00YWYxLWE5YzEtYTNmNWE5YTg0NWNk",
+    "status": 204,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 3.1952499999897555
+  },
+  {
+    "reqId": "req-r",
+    "time": 1797504972462,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 3.9396249999990687
+  },
+  {
+    "reqId": "req-t",
+    "time": 1797504972507,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/two_sessions/5b76e1bc-8a01-4bdd-9dad-32779959edfd.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 2.3120420000050217
+  },
+  {
+    "reqId": "req-u",
+    "time": 1797504972512,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvdHdvX3Nlc3Npb25zLzViNzZlMWJjLThhMDEtNGJkZC05ZGFkLTMyNzc5OTU5ZWRmZC5qcGcvNjJjZmMzY2ItYTljYy00YWYxLWE5YzEtYTNmNWE5YTg0NWNk",
+    "status": 204,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 2.5149160000146367
+  },
+  {
+    "reqId": "req-v",
+    "time": 1797504972514,
+    "method": "HEAD",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvdHdvX3Nlc3Npb25zLzViNzZlMWJjLThhMDEtNGJkZC05ZGFkLTMyNzc5OTU5ZWRmZC5qcGcvNjJjZmMzY2ItYTljYy00YWYxLWE5YzEtYTNmNWE5YTg0NWNk",
+    "status": 404,
+    "operation": "storage.tus.upload.get",
+    "responseTime": 1.0716250000114087
+  },
+  {
+    "reqId": "req-w",
+    "time": 1797504972517,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvdHdvX3Nlc3Npb25zLzViNzZlMWJjLThhMDEtNGJkZC05ZGFkLTMyNzc5OTU5ZWRmZC5qcGcvNjJjZmMzY2ItYTljYy00YWYxLWE5YzEtYTNmNWE5YTg0NWNk",
+    "status": 404,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 0.6054579999763519
+  },
+  {
+    "reqId": "req-s",
+    "time": 1797504972521,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzL3dwMDY4YjIvdHdvX3Nlc3Npb25zLzViNzZlMWJjLThhMDEtNGJkZC05ZGFkLTMyNzc5OTU5ZWRmZC5qcGcvZDIxMzZkOTEtMGEzYy00ZjljLTkzZTgtOWI3ZTQyY2M5ZWY4",
+    "status": 204,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 41.551957999996375
+  },
+  {
+    "reqId": "req-x",
+    "time": 1797504972525,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/two_sessions/5b76e1bc-8a01-4bdd-9dad-32779959edfd.jpg",
+    "status": 200,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 1.2215410000062548
+  },
+  {
+    "reqId": "req-y",
+    "time": 1797504972533,
+    "method": "DELETE",
+    "path": "/object/furgo-ai-images",
+    "status": 200,
+    "operation": "storage.object.delete_many",
+    "responseTime": 5.865125000011176
+  },
+  {
+    "reqId": "req-z",
+    "time": 1797504972539,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/wp068b2/two_sessions/5b76e1bc-8a01-4bdd-9dad-32779959edfd.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 1.8792079999984708
+  },
+  {
+    "reqId": "req-10",
+    "time": 1797504972553,
+    "method": "POST",
+    "path": "/upload/resumable/",
+    "status": 201,
+    "operation": "storage.tus.upload.create",
+    "responseTime": 10.068250000011176
+  },
+  {
+    "reqId": "req-12",
+    "time": 1797504972602,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/62833e0d-683f-4f3d-830b-6b1fb8ca410c.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 2.8316669999912847
+  },
+  {
+    "reqId": "req-11",
+    "time": 1797504972605,
+    "method": "PATCH",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzLzk5MDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMS9udXRyaXRpb25pc3QvMTFiMmQ2ODMtNTJlMS00ZDNkLTliOWItZTlkYzYzMzViNDExLzYyODMzZTBkLTY4M2YtNGYzZC04MzBiLTZiMWZiOGNhNDEwYy5qcGcvYWUyNGRmYTQtODBjMi00ZTI3LTg5NzYtZjFiZDdmYWNkMWMy",
+    "status": null,
+    "operation": "storage.tus.upload.part",
+    "responseTime": 40.58566699997755
+  },
+  {
+    "reqId": "req-13",
+    "time": 1797504972610,
+    "method": "DELETE",
+    "path": "/upload/resumable/ZnVyZ28tYWktaW1hZ2VzLzk5MDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDAwMS9udXRyaXRpb25pc3QvMTFiMmQ2ODMtNTJlMS00ZDNkLTliOWItZTlkYzYzMzViNDExLzYyODMzZTBkLTY4M2YtNGYzZC04MzBiLTZiMWZiOGNhNDEwYy5qcGcvYWUyNGRmYTQtODBjMi00ZTI3LTg5NzYtZjFiZDdmYWNkMWMy",
+    "status": 400,
+    "operation": "storage.tus.upload.delete",
+    "responseTime": 2.3984589999890886
+  },
+  {
+    "reqId": "req-14",
+    "time": 1797504972631,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/62833e0d-683f-4f3d-830b-6b1fb8ca410c.jpg",
+    "status": 200,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 15.28987499998766
+  },
+  {
+    "reqId": "req-15",
+    "time": 1797504972639,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/62833e0d-683f-4f3d-830b-6b1fb8ca410c.jpg",
+    "status": 200,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 4.204166000010446
+  },
+  {
+    "reqId": "req-16",
+    "time": 1797505154520,
+    "method": "POST",
+    "path": "/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/dc0ebe04-31bb-47c5-86da-6aa2ecbeb888.jpg",
+    "status": 200,
+    "operation": "storage.object.upload",
+    "responseTime": 69.69904199999291
+  },
+  {
+    "reqId": "req-17",
+    "time": 1797505161209,
+    "method": "DELETE",
+    "path": "/object/furgo-ai-images",
+    "status": 200,
+    "operation": "storage.object.delete_many",
+    "responseTime": 24.38608299999032
+  },
+  {
+    "reqId": "req-18",
+    "time": 1797505161355,
+    "method": "GET",
+    "path": "/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/dc0ebe04-31bb-47c5-86da-6aa2ecbeb888.jpg",
+    "status": 400,
+    "operation": "object.get_authenticated_info",
+    "responseTime": 3.405124999990221
+  },
+  {
+    "reqId": "req-19",
+    "time": 1797505171049,
+    "method": "POST",
+    "path": "/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/11b2d683-52e1-4d3d-9b9b-e9dc6335b411/b55d54ec-4499-4853-aaea-edfe01b5e58c.jpg",
+    "status": 200,
+    "operation": "storage.object.upload",
+    "responseTime": 29.75820899999235
+  }
+]

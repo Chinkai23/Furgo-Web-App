@@ -1,0 +1,20 @@
+[
+  {
+    "case": "clean-a",
+    "exit": 0,
+    "output": "{\"package\":\"@imagemagick/magick-wasm\",\"version\":\"0.0.47\",\"verifiedFiles\":6,\"bytes\":16433292,\"root\":\"/private/tmp/furgo-wp06c3/clean-a/\"}\n",
+    "missingOrIntegrityFailure": false
+  },
+  {
+    "case": "missing",
+    "exit": 1,
+    "output": "",
+    "missingOrIntegrityFailure": true
+  },
+  {
+    "case": "invalid",
+    "exit": 1,
+    "output": "",
+    "missingOrIntegrityFailure": true
+  }
+]

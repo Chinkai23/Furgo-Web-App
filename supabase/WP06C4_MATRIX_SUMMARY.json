@@ -1,0 +1,86 @@
+{
+  "finalCases": 449,
+  "passed": 449,
+  "rawObservations": 453,
+  "supersededFailures": [
+    {
+      "id": "upload-primary",
+      "actor": "owner",
+      "operation": "upload",
+      "scope": "own",
+      "expected": 200,
+      "status": 400,
+      "code": "image_unavailable",
+      "responseKeys": [
+        "error"
+      ],
+      "responseBytes": 29,
+      "responseSha256": "7f1adbf60af3bb512c61fa8dc651796a216d4063069ac5c25b4a717a2e147487",
+      "before": "029ae8b4c060f71f9a2bd1c55f1da0d89e47dcc6e87da599522bd7a833a743a5",
+      "after": "029ae8b4c060f71f9a2bd1c55f1da0d89e47dcc6e87da599522bd7a833a743a5",
+      "unchanged": true,
+      "passed": false
+    },
+    {
+      "id": "revoked-auth-user",
+      "actor": "revoked real session",
+      "operation": "Auth user validation",
+      "scope": "own",
+      "expected": 401,
+      "status": 403,
+      "code": 403,
+      "responseKeys": [
+        "code",
+        "error_code",
+        "msg"
+      ],
+      "responseBytes": 105,
+      "responseSha256": "a505261a28911a94f196b119ae1bdde2accb88721be790577c60103987eeadf4",
+      "before": "7ce00d20d9dd158efe1027820fb2ce5fd9dc78cd3af7ebefd743856001009c49",
+      "after": "7ce00d20d9dd158efe1027820fb2ce5fd9dc78cd3af7ebefd743856001009c49",
+      "unchanged": true,
+      "passed": false
+    },
+    {
+      "id": "upload-rollout-deletion",
+      "actor": "owner",
+      "operation": "upload",
+      "scope": "own",
+      "expected": 200,
+      "status": 502,
+      "code": null,
+      "responseKeys": [],
+      "responseBytes": 25,
+      "responseSha256": "4ac21b5bc931073f1affea879f7c4206076b5be242d791e3564f4e7b33ea5272",
+      "before": "c430cf89c68aeceb8d5dda536e6c0b64a663ff3445985cc7b89fda03c88b48f3",
+      "after": "c430cf89c68aeceb8d5dda536e6c0b64a663ff3445985cc7b89fda03c88b48f3",
+      "unchanged": true,
+      "passed": false
+    },
+    {
+      "id": "other-customer-sign-positive",
+      "actor": "other",
+      "operation": "own signed URL",
+      "scope": "own",
+      "expected": 200,
+      "status": 502,
+      "code": null,
+      "responseKeys": [],
+      "responseBytes": 25,
+      "responseSha256": "4ac21b5bc931073f1affea879f7c4206076b5be242d791e3564f4e7b33ea5272",
+      "before": "83b2de3fb8870ce7ec10c68ab10ecf86c200394af41aeb75a1d7af6700f6206d",
+      "after": "83b2de3fb8870ce7ec10c68ab10ecf86c200394af41aeb75a1d7af6700f6206d",
+      "unchanged": true,
+      "passed": false
+    }
+  ],
+  "groups": {
+    "Real Auth account positives": 8,
+    "End-to-end, lifecycle and ownership controls": 148,
+    "Ordinary portal positive controls": 12,
+    "Client privileged RPC overload denials": 136,
+    "Private table/schema HTTP denials": 104,
+    "Direct Storage privacy": 41
+  },
+  "privilegedSignatures": 17
+}

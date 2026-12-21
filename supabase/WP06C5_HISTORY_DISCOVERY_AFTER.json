@@ -1,0 +1,26 @@
+{
+  "phase": "after",
+  "conversationListHTTP": 200,
+  "historyHTTP": 200,
+  "userMessagePresent": true,
+  "expectedImageCount": 1,
+  "actualImageIds": [
+    "1ac5eb73-2b25-4cd4-8937-0c38e3b55be9"
+  ],
+  "messageKeys": [
+    "id",
+    "role",
+    "pet_id",
+    "content",
+    "sequence",
+    "image_ids",
+    "created_at",
+    "request_id",
+    "completion_status"
+  ],
+  "associationPresent": true,
+  "retrievedImageSha256": "33eadd833afdf7413ccd734fdb59b1175d80777b389bce7126e33ce5c0e5cf93",
+  "foreignHistoryHTTP": 403,
+  "textOnlyShapePreserved": true,
+  "orderedThreeImagesPreserved": true
+}

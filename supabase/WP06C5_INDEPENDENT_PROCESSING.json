@@ -1,0 +1,101 @@
+{
+  "inspector": "Accepted macOS ImageIO/CoreGraphics native decoder plus independent JPEG marker parser",
+  "rows": [
+    {
+      "input": "orientation6.jpg",
+      "output": "pa_instant-0.jpg",
+      "inputDimensions": [
+        1800,
+        1200
+      ],
+      "outputDimensions": [
+        853,
+        1280
+      ],
+      "inputBytes": 42604,
+      "outputBytes": 10301,
+      "outputSha256": "33eadd833afdf7413ccd734fdb59b1175d80777b389bce7126e33ce5c0e5cf93",
+      "orientation": 6,
+      "nativeDecode": true,
+      "orientationPixelsVerified": true,
+      "metadataRemoved": true,
+      "alphaWhiteCompositeVerified": false,
+      "trustedMetadataMatches": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "input": "transparent.png",
+      "output": "pa_think-1.jpg",
+      "inputDimensions": [
+        600,
+        400
+      ],
+      "outputDimensions": [
+        600,
+        400
+      ],
+      "inputBytes": 3228,
+      "outputBytes": 3009,
+      "outputSha256": "206e66c55769b0638d81758e774dceb690f79e505c96f121c56abfdb8f619b54",
+      "orientation": 1,
+      "nativeDecode": true,
+      "orientationPixelsVerified": true,
+      "metadataRemoved": true,
+      "alphaWhiteCompositeVerified": true,
+      "trustedMetadataMatches": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    },
+    {
+      "input": "png_metadata.png",
+      "output": "pa_think-2.jpg",
+      "inputDimensions": [
+        900,
+        600
+      ],
+      "outputDimensions": [
+        900,
+        600
+      ],
+      "inputBytes": 4947,
+      "outputBytes": 6478,
+      "outputSha256": "55324012253cb57a6db7c6ee6b8de9a00c371adb511bf64d48d7eafa2e6d4dd8",
+      "orientation": 1,
+      "nativeDecode": true,
+      "orientationPixelsVerified": true,
+      "metadataRemoved": true,
+      "alphaWhiteCompositeVerified": false,
+      "trustedMetadataMatches": true,
+      "jpegMarkers": [
+        "0xe0",
+        "0xdb",
+        "0xdb",
+        "0xc0",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xc4",
+        "0xda"
+      ]
+    }
+  ]
+}

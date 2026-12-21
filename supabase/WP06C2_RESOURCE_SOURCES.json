@@ -1,0 +1,34 @@
+{
+  "verifiedAtUtc": "2026-12-18 08:23:00 UTC",
+  "sources": [
+    {
+      "title": "Supabase hosted Edge Function limits",
+      "url": "https://supabase.com/docs/guides/functions/limits",
+      "facts": {
+        "memoryAsDocumented": "256MB per worker",
+        "cpu": "2s actual CPU per worker; async I/O excluded",
+        "freeWall": "150s per worker",
+        "requestIdle": "150s",
+        "bundle": "20MB CLI locally bundled / 5MB server-side bundled",
+        "numericInvocationBodyCap": "Not specified on current limits page; no hosted request-body maximum inferred from bundle size or historical comments"
+      }
+    },
+    {
+      "title": "Supabase self-hosted functions: memory management",
+      "url": "https://supabase.com/docs/guides/self-hosting/self-hosted-functions",
+      "use": "Distinguishes shared container budget from individual worker limits; not evidence of hosted Free-plan container sizing"
+    },
+    {
+      "title": "Supabase Edge Function status codes",
+      "url": "https://supabase.com/docs/guides/functions/status-codes",
+      "use": "Resource-limit cancellation and request timeout context; C2 supervisor errors are local diagnostic responses, not hosted invocations"
+    },
+    {
+      "title": "Pinned v1.80.0 worker API and memory statistics",
+      "url": "https://github.com/supabase/edge-runtime/blob/v1.80.0/ext/workers/user_workers.js",
+      "use": "Actual userWorkers.create/memStats API, separate from process RSS"
+    }
+  ],
+  "hostedOperations": 0,
+  "openAIRequests": 0
+}

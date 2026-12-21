@@ -1,0 +1,11 @@
+{
+  "extends":"./furgo_wp06a9_tsconfig.json",
+  "files":[
+    "furgo_wp06a8b1_runtime.d.ts",
+    "furgo_wp06b3_runtime.d.ts",
+    "furgo_wp06b3_edge.ts",
+    "../functions/_shared/furgo-ai-engine.ts",
+    "../functions/_shared/furgo-ai-execution-store.ts",
+    "../functions/_shared/furgo-ai-handler.ts"
+  ]
+}

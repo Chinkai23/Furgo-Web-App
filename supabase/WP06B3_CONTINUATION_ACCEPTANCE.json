@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "financial": [
+    {
+      "label": "durable_insufficient_energy_pause",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "request": "a8d1b223-abff-4377-aecd-e90711052b94",
+      "inputCount": 1000,
+      "opening": "0.00000000",
+      "closing": "0.00000000",
+      "reserved": "0.00000000",
+      "charged": "0.00000000",
+      "released": "0.00000000",
+      "usage": null,
+      "entries": 0,
+      "state": "paused"
+    },
+    {
+      "label": "explicit_continue_fresh_images_and_count",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "request": "6340b175-cebd-402e-ba4c-aacc3ee1e0ca",
+      "identity": "9557cadfdf3cdfd1f4387ecbf6d7c4b53defd53b75884a4ac93757b41e25e9c5",
+      "inputCount": 1000,
+      "maxOutput": 400,
+      "opening": "1000.00000000",
+      "usage": {
+        "input": 900,
+        "cached": 0,
+        "output": 80
+      },
+      "closing": "992.68750000",
+      "charged": "7.31250000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "10.40625000",
+      "reserved": "17.71875000",
+      "actual_myr": "0.00058500000000000000000000000000"
+    },
+    {
+      "label": "interrupted_worker_existing_recovery",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "request": "fe3d3874-9184-4738-b481-bfd522a68db5",
+      "inputCount": 1000,
+      "opening": "1000.00000000",
+      "closing": "1000.00000000",
+      "usage": null,
+      "charged": "0.00000000",
+      "entries": 1,
+      "outcome": "unknown",
+      "released": "17.71875000",
+      "reserved": "17.71875000",
+      "actual_myr": null
+    }
+  ],
+  "pausedStatus": {
+    "state": "paused",
+    "additional_energy": "9.6862500000000000"
+  },
+  "stale_parent_images": "rejected for child request",
+  "externalOpenAICalls": 0
+}

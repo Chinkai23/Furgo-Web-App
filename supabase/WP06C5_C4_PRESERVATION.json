@@ -1,0 +1,9 @@
+{
+  "pendingReservedBytes": 372,
+  "snapshotMatchesC4": true,
+  "backendManifestMatchesC4": true,
+  "C4EvidenceFileSha256": "d2ea71900b5df416a8583badc7a5369c8264098053297a6b263139a0b5b67f4c",
+  "originalDatabaseRunningStateRestored": true,
+  "storageNotStarted": true,
+  "forceSettlementOrRelease": false
+}

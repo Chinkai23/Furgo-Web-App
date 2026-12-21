@@ -1,0 +1,44 @@
+✔ accounting projection allows only sanitized aggregate fields (50.784959ms)
+✔ transport failures and malformed, unsafe or inconsistent totals fail closed (1.431042ms)
+✔ unverified accounting has no certified database headroom (0.325875ms)
+✔ observed Storage bytes deduplicate identities and retain unknown bytes as advisory (0.072875ms)
+✔ changed size, provenance or presence is incomplete and excluded from byte sums (0.087792ms)
+✔ unknown size and failed traversal never certify physical or database headroom (0.094667ms)
+✔ actual scanner byte metadata is sanitized, bounded and not a snapshot (4.85725ms)
+✔ unsafe aggregate byte totals are unavailable instead of rounded accounting (0.090334ms)
+✔ preflight uses user RPC and actor is fixed (3.977458ms)
+✔ server operations use fixed RPC names and verified user (0.358375ms)
+✔ binding and provider RPCs use verified actor and exact target (0.430583ms)
+✔ binding errors are sanitized and legacy provider action denied (0.145333ms)
+✔ claim precedes deletion and acknowledgment (1.984791ms)
+✔ uncertain deletion failure never acknowledges (1.271375ms)
+✔ validates size, type, dimensions and attachment count (13.1595ms)
+✔ rejects truncated and animated PNG (0.237792ms)
+✔ orients, strips and encodes under resource limits (0.266375ms)
+✔ sanitizes decoder exceptions (0.142209ms)
+✔ listing failure and deadline never report a complete or verified scan (101.045375ms)
+✔ generic missing-looking HTTP errors are ambiguous (13.714667ms)
+✔ unknown path gets a stable opaque identifier and no capacity claim (5.2945ms)
+✔ monitoring projection excludes private continuation (0.330667ms)
+✔ HTTP listing failure remains incomplete and never falls through to database reads (0.192625ms)
+✔ conflicting trusted records produce an incomplete scan (0.449291ms)
+✔ aggregation deduplicates repeated IDs and treats changed classification as incomplete (0.277583ms)
+✔ signing requires server authorized 300 second contract (1.881917ms)
+✔ delete obtains claim before storage and ack (0.284125ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=false (7.223917ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=true (0.171791ms)
+✔ permit precedes one request; complete exact response produces bound verifier signature (18.530542ms)
+✔ duplicate and concurrent consumption never causes a second fetch (0.674667ms)
+✔ network errors, generic failures and malformed or wrong-object successes issue no receipts or retries (2.315458ms)
+✔ wrong attempt, hash, path and nonce grants cannot dispatch HTTP (0.853583ms)
+✔ payload is snapshotted before asynchronous authorization (0.5925ms)
+✔ receipt persistence failure never redispatches and missing verifier configuration fails closed (0.8045ms)
+✔ Buffer payload is copied before hashing and asynchronous dispatch authorization (0.973916ms)
+ℹ tests 36
+ℹ suites 0
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.671625

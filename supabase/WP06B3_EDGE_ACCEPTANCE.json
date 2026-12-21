@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "edgeCases": [
+    {
+      "label": "Edge Runtime mock image execution",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 2,
+      "opening": "690.79375000",
+      "closing": "681.62500000",
+      "charged": "9.16875000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "13.27500000",
+      "reserved": "22.44375000",
+      "actual_myr": "0.00073350000000000000000000000000"
+    },
+    {
+      "label": "Edge Runtime mock image execution",
+      "service": "pet_assistant",
+      "mode": "think",
+      "images": 2,
+      "opening": "681.62500000",
+      "closing": "590.78125000",
+      "charged": "90.84375000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "251.71875000",
+      "reserved": "342.56250000",
+      "actual_myr": "0.00726750000000000000000000000000"
+    },
+    {
+      "label": "Edge Runtime mock image execution",
+      "service": "nutritionist",
+      "mode": "instant",
+      "images": 2,
+      "opening": "639.95500000",
+      "closing": "628.95250000",
+      "charged": "11.00250000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "15.93000000",
+      "reserved": "26.93250000",
+      "actual_myr": "0.00073350000000000000000000000000"
+    },
+    {
+      "label": "Edge Runtime mock image execution",
+      "service": "nutritionist",
+      "mode": "think",
+      "images": 2,
+      "opening": "628.95250000",
+      "closing": "519.94000000",
+      "charged": "109.01250000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "302.06250000",
+      "reserved": "411.07500000",
+      "actual_myr": "0.00726750000000000000000000000000"
+    }
+  ],
+  "productionRPCs": "remain ineligible; test-only QA schema adapter",
+  "externalOpenAICalls": 0
+}

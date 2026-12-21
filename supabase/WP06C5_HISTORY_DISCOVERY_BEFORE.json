@@ -1,0 +1,19 @@
+{
+  "phase": "before",
+  "conversationListHTTP": 200,
+  "historyHTTP": 200,
+  "userMessagePresent": true,
+  "expectedImageCount": 1,
+  "actualImageIds": null,
+  "messageKeys": [
+    "id",
+    "role",
+    "pet_id",
+    "content",
+    "sequence",
+    "created_at",
+    "request_id",
+    "completion_status"
+  ],
+  "associationPresent": false
+}

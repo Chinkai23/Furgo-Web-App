@@ -1,0 +1,187 @@
+{
+  "acceptedReportsReviewed": [
+    {
+      "path": "supabase/WP06A4R_PET_DEPENDENCIES.md",
+      "sha256": "8ea3c4670ed126799371b557a4b7d03d5797f21732ed6cdfa333e8ab490075f3",
+      "bytes": 4824
+    },
+    {
+      "path": "supabase/WP06A4S_PET_ISOLATION.md",
+      "sha256": "aa56119e41e51590d4516c446057be495dc6176ea846659ea26b9af5c1eb9d63",
+      "bytes": 3893
+    },
+    {
+      "path": "supabase/WP06A6R1_STORAGE_COMPAT.md",
+      "sha256": "e2d99c621bd0f37d80dbcf8a46a821dbe7d718c3d150be3344451022772febfe",
+      "bytes": 3418
+    },
+    {
+      "path": "supabase/WP06A6R2A_SCANNER.md",
+      "sha256": "fe8b8574ef4a0a4027aff63aa344f1a64438fb5f89ba1a934d2e037cd30fab47",
+      "bytes": 4122
+    },
+    {
+      "path": "supabase/WP06A6R2B_MUTATION_ACCEPTANCE.md",
+      "sha256": "e9fda9f4cf8dccda7a25b83b36c8b07dda08a39952a8c28a816f379a86577ba8",
+      "bytes": 3700
+    },
+    {
+      "path": "supabase/WP06A6R_LISTING_PROBE.md",
+      "sha256": "dbb03abc2748592fb7844eca8b6f17f34cff8412354b942344eefcd3248ea62e",
+      "bytes": 1407
+    },
+    {
+      "path": "supabase/WP06A7_ACCOUNT_CASCADE.md",
+      "sha256": "0bf4249f586014a2b522406e7f8a6d31831294feceb0e9e45605597ec5957b5c",
+      "bytes": 7353
+    },
+    {
+      "path": "supabase/WP06A8A_UNCERTAIN_WRITER_ARCHITECTURE.md",
+      "sha256": "d7cb99296dbac4c4926585846e4708751539d019bbe89dde9cb7a2634aa3c98c",
+      "bytes": 22581
+    },
+    {
+      "path": "supabase/WP06A8B1_WRITER_FOUNDATION.md",
+      "sha256": "0e06d38854cb917a664f174f20a0686f732cd842143859aa6403990056276bc5",
+      "bytes": 17056
+    },
+    {
+      "path": "supabase/WP06A8B2_STORAGE_CLOSURE.md",
+      "sha256": "55d143b2346d53569ed961897a800edad37ea4381ffe0e2583e6cc3c06fa9630",
+      "bytes": 18569
+    },
+    {
+      "path": "supabase/WP06A8C_RECOVERY_ACCEPTANCE.md",
+      "sha256": "b9581489f028536c384cb07bc488aed0c7a7457a7e6551c65c2eddf23efed5e2",
+      "bytes": 13967
+    },
+    {
+      "path": "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md",
+      "sha256": "458e15345552993afad215b1d3e7d83ec72ac5b19f4e684683a4a4a5465418b3",
+      "bytes": 18212
+    },
+    {
+      "path": "supabase/WP06A_FINAL_GATE_REGISTER.md",
+      "sha256": "18bf99bfbc92b523945f32753611f6e6dc79a1897f957777b6dcd2fd7abd6ae0",
+      "bytes": 12572
+    },
+    {
+      "path": "supabase/WP06A_FINAL_SECURITY_REVIEW.md",
+      "sha256": "c3ee4d14137e47e08398e9daea99656712704c11917246866e4c2a53f65facad",
+      "bytes": 13851
+    },
+    {
+      "path": "supabase/WP06B1R_VERIFICATION_REVIEW.md",
+      "sha256": "bfc24f2572b649e9d3f987e2662c825d29adca20d6f59e63450a6020e2295546",
+      "bytes": 11672
+    },
+    {
+      "path": "supabase/WP06B1_ACCOUNTING_FOUNDATION.md",
+      "sha256": "169352b5c717148b8abc95fa8fd56f574b12c0e90c37c23bc09301ff2ddf48a3",
+      "bytes": 5215
+    },
+    {
+      "path": "supabase/WP06B2R_HISTORICAL_SQL_RESOLUTION.md",
+      "sha256": "97889ca912c8fc448e561c61cf680f4f0d52c972a37873b52587e5e1c125f095",
+      "bytes": 11505
+    },
+    {
+      "path": "supabase/WP06B2_REQUEST_BOUND_INTEGRATION.md",
+      "sha256": "7ee433ee3daa54204bc70b7ac0c3438a01d79885317184ccd3e16e4bea85f3b0",
+      "bytes": 10834
+    },
+    {
+      "path": "supabase/WP06B3_IMAGE_ENERGY_INTEGRATION.md",
+      "sha256": "00e4f35ef4c3437fe9cde43961ddc9e5c0b42d3e26484c6c3df5aff6000bc5c6",
+      "bytes": 15322
+    },
+    {
+      "path": "supabase/WP06B4_MULTIMODAL_SAFETY_ACCEPTANCE.md",
+      "sha256": "c115780ce844b6bb49c05e30210360db07bf94cfb8d9b343baff308769f7826d",
+      "bytes": 9850
+    },
+    {
+      "path": "supabase/WP06B_FINAL_SECURITY_REVIEW.md",
+      "sha256": "1d6fa4e6b392e08f60970cebc1696f86dd879fcaca7e49b8d84599d2c3085022",
+      "bytes": 14933
+    },
+    {
+      "path": "supabase/WP06C1_ACTUAL_WASM_ACCEPTANCE.md",
+      "sha256": "42fffc6952a1fca8c95e3f61296facac986514a387402ba6c54cb3324f8b5d60",
+      "bytes": 16440
+    },
+    {
+      "path": "supabase/WP06C2_VALIDATION_RESOURCE_ACCEPTANCE.md",
+      "sha256": "c4877275e70b6e1f6c46435c68bd824de1fe18039bb2ceb903efff8dd75409e0",
+      "bytes": 19557
+    },
+    {
+      "path": "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md",
+      "sha256": "e50a0192543e8c4ec24cc29df26934c3e19c3d2dfbc8a6a1c8843f70d2a62daa",
+      "bytes": 14570
+    },
+    {
+      "path": "supabase/WP06C4_AUTHORIZATION_MATRIX.md",
+      "sha256": "a97335f845dee864c3b212076ba92593c099934adc027b3318db54f16b940e4b",
+      "bytes": 60498
+    },
+    {
+      "path": "supabase/WP06C4_GATE_REGISTER_BEFORE.md",
+      "sha256": "4c5bd8932d69b111136e772bfedcefa48ab13c797c4af9b5c35a767a40685009",
+      "bytes": 19275
+    },
+    {
+      "path": "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md",
+      "sha256": "1e243a90ee002bde5ed3f882ecb83bb85c114589d21ea049bbc09d0447ea4c88",
+      "bytes": 17466
+    },
+    {
+      "path": "supabase/WP06C5_END_TO_END_ACCEPTANCE.md",
+      "sha256": "8d34333cb1afe05634a0e61ea5f35c7a3b168a684b1f13ae287cb0d35f3128cd",
+      "bytes": 22190
+    },
+    {
+      "path": "supabase/WP06C5_GATE_REGISTER_BEFORE.md",
+      "sha256": "008aeefd67bd6d6a127afa5979727daec7edac58d68200075f502c3a9e42f083",
+      "bytes": 20834
+    },
+    {
+      "path": "supabase/WP06_IMAGE_CLEANUP_GATE.md",
+      "sha256": "09dcf78a84b60247d03482a111facbfe5afa19bfe6d170215555088f174957cf",
+      "bytes": 4327
+    }
+  ],
+  "reusedEvidence": {
+    "A": "WP06A_FINAL_SECURITY_REVIEW.md",
+    "B": "WP06B_FINAL_SECURITY_REVIEW.md",
+    "C1": "WP06C1_ACTUAL_WASM_ACCEPTANCE.md",
+    "C2": "WP06C2_VALIDATION_RESOURCE_ACCEPTANCE.md",
+    "C3": "WP06C3_PRODUCTION_WASM_PACKAGING.md",
+    "C4": "WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md",
+    "C5": "WP06C5_END_TO_END_ACCEPTANCE.md"
+  },
+  "financialEvidenceConsistency": {
+    "B3Rows": 21,
+    "B4RetainedRows": 21,
+    "C5Rows": 16,
+    "reservedEqualsChargedPlusReleased": true,
+    "closingEqualsOpeningMinusCharged": true,
+    "chargesCappedAndNonnegative": true,
+    "negativeClosingBalances": 0
+  },
+  "historyMigrationReview": {
+    "sameSignature": "public.furgo_ai_history(uuid,bigint)",
+    "sameOwnershipCurrentAccessAndMessageGenerationGuards": true,
+    "samePaginationAndSequenceEncoding": true,
+    "optionalOrderedOpaqueIdsOnly": true,
+    "textOnlyShapeUnchanged": true,
+    "noNewGrants": true,
+    "acceptedBeforeAfterAndCleanInstall": "WP06C5_HISTORY_DISCOVERY_BEFORE.json / AFTER.json / CLEAN_INSTALL.json"
+  },
+  "productionControls": {
+    "applicationCapability": "unverified / eligible false for both configured models",
+    "SQLAccounting": "immutable literal false; no customer/env override",
+    "productionHTTP": "image selections rejected before shortcuts; no real executePrepared/count transport"
+  },
+  "newProductionCorrections": []
+}

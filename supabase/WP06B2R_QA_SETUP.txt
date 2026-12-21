@@ -1,0 +1,15 @@
+Auth started
+Migrations initialized from 179 worktree files
+PASS local Storage HTTP 200
+PASS verified local Storage 0002 last_accessed_at compatibility; migration history untouched
+
+Final separate pet QA:
+Auth started
+Migrations initialized from 179 worktree files
+PASS local Storage HTTP 200
+PASS verified local Storage 0002 last_accessed_at compatibility; migration history untouched
+
+Verified QA dependencies:
+PASS QA-only dependency 0142_version_favorites.sql 0a2de7279edcd7426384d5c6cee52c11d66bc14ddc7124cf44d8fcef394a20ff
+PASS QA-only dependency 0143_prepare_customer_documents.sql fcf31d04dd15baf1267dce014b460f383be66313fb9f1025366f9af15ef316fe
+PASS QA-only dependency 0145_delete_pet_with_care.sql 34940b873695d6a38d4db438250def793eedede39e8d277abaf7c8b0142744c3

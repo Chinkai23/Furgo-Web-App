@@ -1,0 +1,33 @@
+{
+  "rows": [
+    {
+      "operation": "mock controller without private QA key",
+      "status": 401
+    },
+    {
+      "operation": "restricted QA schema",
+      "actor": "owner",
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "operation": "restricted QA schema",
+      "actor": "anon",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "operation": "director cannot read foreign image history",
+      "status": 403
+    }
+  ],
+  "privateACL": {
+    "think": false,
+    "instant": false,
+    "customerSchema": false,
+    "anonymousSchema": false,
+    "customerFunctions": false
+  },
+  "walletsUnchanged": true,
+  "actualOpenAIRequests": 0
+}

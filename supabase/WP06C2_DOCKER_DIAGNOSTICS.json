@@ -1,0 +1,42 @@
+{
+  "beforeNormalLaunch": [
+    {
+      "command": [
+        "docker",
+        "version"
+      ],
+      "exit": 1,
+      "stdout": "\n",
+      "stderr": "Cannot connect to the Docker daemon at unix:///Users/CKdesign/.docker/run/docker.sock. Is the docker daemon running?\n",
+      "seconds": 0.191482166
+    },
+    {
+      "command": [
+        "docker",
+        "ps"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "Cannot connect to the Docker daemon at unix:///Users/CKdesign/.docker/run/docker.sock. Is the docker daemon running?\n",
+      "seconds": 0.014928875000000008
+    }
+  ],
+  "normalLaunchReadiness": [
+    {
+      "elapsed": 0.13,
+      "exit": 1,
+      "version": ""
+    },
+    {
+      "elapsed": 1.2,
+      "exit": 1,
+      "version": ""
+    },
+    {
+      "elapsed": 5.11,
+      "exit": 0,
+      "version": "29.10.1"
+    }
+  ],
+  "existingEnvironmentPolicy": "No reset, replacement or daemon restart. Original database running states restored after read-only checks; original Storage services not started by preservation check."
+}

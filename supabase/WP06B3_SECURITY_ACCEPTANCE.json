@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "checks": [
+    "input boundaries and overflow",
+    "production denial, private ACLs, legacy bypass blocked, expired/missing ticket",
+    "stale generation/model configuration cannot reserve",
+    "capture requires dispatch claim; count records immutable",
+    "real concurrent wallet lock, one debit, one dispatch claim and one settlement",
+    "delete before claim: no generation, exact existing recovery release",
+    "consent before claim: no generation, exact existing recovery release",
+    "rollout before claim: no generation, exact existing recovery release",
+    "stop before claim: no generation, exact existing recovery release"
+  ],
+  "financial": [
+    {
+      "label": "input_boundary_4000",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "images": 1,
+      "request": "5c62fb8e-151b-4999-88fe-da81cc5ad6c4",
+      "identity": "9ded8af90bc3be45f02618e66a34378386c64a8c01237ff384d7107cc57c81e5",
+      "inputCount": 4000,
+      "maxOutput": 400,
+      "opening": "1000.00000000",
+      "usage": {
+        "input": 3900,
+        "cached": 0,
+        "output": 100
+      },
+      "closing": "975.25000000",
+      "charged": "24.75000000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "10.68750000",
+      "reserved": "35.43750000",
+      "actual_myr": "0.00198000000000000000000000000000"
+    }
+  ],
+  "concurrency": {
+    "winner": "12b77984-f92e-4359-ba39-4efdf387bef6",
+    "loser": "ca8f7bf2-903f-4bf0-b24f-8628019bbac5",
+    "ledger": {
+      "charged": "7.42500000",
+      "entries": 1,
+      "outcome": "completed",
+      "released": "10.29375000",
+      "reserved": "17.71875000",
+      "actual_myr": "0.00059400000000000000000000000000"
+    }
+  },
+  "externalOpenAICalls": 0
+}

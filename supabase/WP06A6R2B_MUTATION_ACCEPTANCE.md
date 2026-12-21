@@ -1,0 +1,18 @@
+# WP06A.6R.2B scanner mutation and HTTP acceptance
+
+The scanner's page counts are page-local. `aggregateReconciliationPages` accepts at most 100 pages and 10,000 findings, deduplicates stable HMAC identifiers, and counts conflicting classifications for one identity as incomplete rather than clean. Its input must be the caller's ordered retained page set; a terminal cursor does not prove that earlier pages were retained, nor does it create a snapshot. All aggregate outputs retain `consistentSnapshot: false`, `verifiedAvailableCapacity: null`, and `revalidationRequired: true`. No scanner output authorizes deletion, settlement, or capacity release.
+
+A temporary test-only PostgREST v16.6 container joined the existing isolated QA database network namespace; it was removed after the HTTP tests. Real HTTP requests to `/rpc/furgo_ai_reconciliation_read` returned service role 200, anon 401, authenticated customer 403, and authenticated Director fixture 403. Unauthorized response bodies contained PostgreSQL 42501 permission-denied messages and did not echo synthetic private path or continuation sentinels. The HMAC secret and continuation are absent from `sanitizedReconciliationSummary`; the scanner module and internal continuation remain server-only. No public scanner endpoint was added.
+
+Connected deterministic fixture results:
+
+1. A real unknown object uploaded after a first page, sorting before its cursor, was absent from the remainder of that traversal and found after restart. The scan remained advisory and did not certify a snapshot or delete it.
+2. A real object was deleted after a Storage observation and before database reconciliation. Its same opaque ID appeared with `valid_active` and `missing_settled` observations; aggregation reported a conflict and incomplete status without changing reservation counters.
+3. A writer held before Storage HTTP dispatch was observed unresolved during database pagination. The test resumed it, received a successful actual write response, recorded settlement, then continued scanning and observed the same opaque ID as valid. The conflicting observations were incomplete; the scanner never settled the writer.
+4. A serialized continuation was resumed after a new real object appeared before the cursor. Results remained advisory; a repeated page was deduplicated by opaque ID. An invalid foreign cursor could not change the transport's fixed `furgo-ai-images` bucket.
+
+The test owner removed its own known synthetic unknown objects only after the scan; the scanner did not request deletion. The user's unrelated valid object remained present, and wallet, ledger, reservations, execution and capacity snapshots remained unchanged by scanning. A real HTTP RPC authorization failure was converted to an incomplete scan. Actual HTTP/Storage output is in `WP06A6R2B_EVIDENCE.txt` and contains synthetic fixture paths only.
+
+Object-size versus reservation mismatches remain advisory, as tested by the stable scanner regression. This work does not reconcile or certify the global capacity counter or available capacity. A separate global accounting reconciliation and fresh revalidation are required before any future remediation. WP06A.6R.2A stable results and WP09 gates remain intact. No scheduled work, automatic remediation, uncertain-writer recovery, account deletion or Director UI was introduced.
+
+The affected stable connected scanner regression passed again after the aggregation change. Seven focused scanner unit tests and strict TypeScript compilation passed. Final QA verification found zero AI bucket objects, zero capacity and reservations, no synthetic users, disabled rollouts, and no remaining temporary PostgREST container.

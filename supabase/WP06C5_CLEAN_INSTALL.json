@@ -1,0 +1,10 @@
+{
+  "migrationCount": 181,
+  "prior180HashesPreserved": true,
+  "catalog": {
+    "anonCanExecute": false,
+    "securityDefiner": true,
+    "imageIdsInHistory": true,
+    "authenticatedCanExecute": true
+  }
+}

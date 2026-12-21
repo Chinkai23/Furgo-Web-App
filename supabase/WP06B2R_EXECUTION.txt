@@ -1,0 +1,30 @@
+
+
+
+
+2
+2
+4
+3
+3
+
+{"valid": true}
+{"valid": true}
+{"accounts": 0, "reservations": 0, "already_active": false}
+07d16a4a-dd09-42f5-9589-59ddc3f6cd78
+
+
+
+{"state": "settled", "charged": "5.90625000"}
+{"state": "settled", "charged": "5.90625000"}
+
+
+
+
+
+06162e6e-02d4-4bf5-b78b-cbae7292f070
+
+
+{"state": "settled", "charged": "354.37500000"}
+
+

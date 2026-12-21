@@ -1,0 +1,959 @@
+{
+  "cases": [
+    {
+      "label": "pa_instant",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [
+        "1ac5eb73-2b25-4cd4-8937-0c38e3b55be9"
+      ],
+      "inputs": [
+        "orientation6.jpg"
+      ],
+      "request": "1fdd695a-33a4-4562-abe8-90d252d99cb9",
+      "conversation": "a09c8108-4cc9-42f4-b3ee-c4590f553985",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "9.16875000",
+      "released": "13.27500000",
+      "closing": "990.83125000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "b77a36707c4069f0e44246668919be7a23fec94843e0971ea55638cac2b3a49c",
+      "countHash": "2825c85d208c35333f964773f4a6f2aceb1457c754e2cb537c5cbf58417643a7",
+      "generationHash": "2825c85d208c35333f964773f4a6f2aceb1457c754e2cb537c5cbf58417643a7",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 2,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "pa_think",
+      "service": "pet_assistant",
+      "mode": "think",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [
+        "db50dd17-6c7d-4eec-a465-d0473fcf2c14",
+        "25cbc515-52d9-4e3a-a190-b317d04d7fbd",
+        "aa93c5e3-ea6d-44eb-8030-465855026aea"
+      ],
+      "inputs": [
+        "orientation6.jpg",
+        "transparent.png",
+        "png_metadata.png"
+      ],
+      "request": "4629c449-f870-40d8-8dce-b90a5aced21d",
+      "conversation": "a09c8108-4cc9-42f4-b3ee-c4590f553985",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "990.83125000",
+      "reserved": "342.56250000",
+      "charged": "90.84375000",
+      "released": "251.71875000",
+      "closing": "899.98750000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00726750000000000000000000000000",
+      "maxOutput": 800,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "350941dda351979fd4d275106bd4424c7268e0453ac38542193f62387b23d775",
+      "countHash": "41e39a55ed58db0905f778a067508637a4f7590f7d6e855a9d719a03aca01fe8",
+      "generationHash": "41e39a55ed58db0905f778a067508637a4f7590f7d6e855a9d719a03aca01fe8",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 4,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "nutrition_instant",
+      "service": "nutritionist",
+      "mode": "instant",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [
+        "9c72c49f-33d7-4629-a1b3-a5aa3c4cd63e",
+        "2ab8f21d-8b4c-4dc8-972a-5e676e343978",
+        "70823705-9d0c-495e-8f42-7315177283c2"
+      ],
+      "inputs": [
+        "orientation6.jpg",
+        "transparent.png",
+        "png_metadata.png"
+      ],
+      "request": "9125428e-a58a-4f13-a592-502b075a94cc",
+      "conversation": "f150301f-78f9-42ef-8ede-337aef831232",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "1000.00000000",
+      "reserved": "26.93250000",
+      "charged": "11.00250000",
+      "released": "15.93000000",
+      "closing": "988.99750000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "712d94dc5d5d071e559a2cfcf71cfd5eeed301fcf78f243ffa95d6663fd22727",
+      "countHash": "5fb3aaa3e22d948819e7d760074e831baaac13826b1745200ef6ef58a4b0c9a0",
+      "generationHash": "5fb3aaa3e22d948819e7d760074e831baaac13826b1745200ef6ef58a4b0c9a0",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 2,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "nutrition_think",
+      "service": "nutritionist",
+      "mode": "think",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [
+        "f6982e06-5385-49e3-9abc-1b464a17cfbb"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "04534661-44d1-4404-bd39-497c549e96b5",
+      "conversation": "f150301f-78f9-42ef-8ede-337aef831232",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "988.99750000",
+      "reserved": "411.07500000",
+      "charged": "109.01250000",
+      "released": "302.06250000",
+      "closing": "879.98500000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00726750000000000000000000000000",
+      "maxOutput": 800,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "8e3d5c3dd94d5f6b767e7bd637a36edbe84bc045a6b4b9f2ed078a4ec7692b08",
+      "countHash": "8277eede1fd6158dfb4e6f1b782e954723334acb17908db89790269abf307fdd",
+      "generationHash": "8277eede1fd6158dfb4e6f1b782e954723334acb17908db89790269abf307fdd",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 4,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "text_only",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [],
+      "inputs": [],
+      "request": "d1502027-ca5a-4a5e-8969-ea7557729715",
+      "conversation": "a09c8108-4cc9-42f4-b3ee-c4590f553985",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "899.98750000",
+      "reserved": "15.95868750",
+      "charged": "2.26687500",
+      "released": "13.69181250",
+      "closing": "897.72062500",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.000181350000000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": null,
+      "usage": {
+        "input": 130,
+        "cached": 30,
+        "output": 60
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 0,
+      "dispatchClaimVerified": true,
+      "countHash": "",
+      "generationHash": "",
+      "guards": [],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 6,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "insufficient",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "poor",
+      "scenario": "normal",
+      "images": [
+        "5f2b95e1-b1f5-40b1-bdaf-400b7f1c9944"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "c28e16e2-f905-49a4-927a-87feb6bc156a",
+      "conversation": "1e11b1ef-d552-4faa-8380-f83503953b62",
+      "pet": "bfffac80-19af-457e-81cf-ce28289992ef",
+      "opening": "0.00000000",
+      "reserved": "0.00000000",
+      "charged": "0.00000000",
+      "released": "0.00000000",
+      "closing": "0.00000000",
+      "balanceWhileRecovery": null,
+      "state": "paused",
+      "executionState": "paused",
+      "settlementOutcome": null,
+      "actualProviderMyr": null,
+      "maxOutput": 128,
+      "countedInput": 1800,
+      "usage": null,
+      "entryCount": 0,
+      "mockGenerationCalls": 0,
+      "dispatchClaimVerified": true,
+      "identity": "d5bce0ab7025c9d012f70d03148e000bda399fefff80f6d7bb6de9d8756b5132",
+      "countHash": "84e28ef1f5033d0fdd32e15d629adef8d5f40c79bdb52a078b698703994e2d99",
+      "generationHash": "",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 1,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "continuation",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "poor",
+      "scenario": "normal",
+      "images": [
+        "38745eb9-fa9a-4556-88b7-db6fbef49f49"
+      ],
+      "inputs": [
+        "orientation6.jpg"
+      ],
+      "request": "c0134ac8-c484-404a-80f0-eb60a6b83343",
+      "conversation": "1e11b1ef-d552-4faa-8380-f83503953b62",
+      "pet": "bfffac80-19af-457e-81cf-ce28289992ef",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "9.16875000",
+      "released": "13.27500000",
+      "closing": "990.83125000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "87fe1421c1c43f34f897854928c0c22cd8d2e7d77a67921424d9bd2ec652a5a1",
+      "countHash": "494c88fe972c7f7c1a8261a9a968de3f8947ee7544c9dce0ca078f76861bb9cb",
+      "generationHash": "494c88fe972c7f7c1a8261a9a968de3f8947ee7544c9dce0ca078f76861bb9cb",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 3,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "concurrent_duplicate",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "owner",
+      "scenario": "concurrent",
+      "images": [
+        "14b6cbf8-2a2c-47bc-adda-10545abe01da"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "0be26f61-8f63-421c-b199-325deb437d6e",
+      "conversation": "a09c8108-4cc9-42f4-b3ee-c4590f553985",
+      "pet": "786f5742-4a51-4389-98c3-7e58a484be0f",
+      "opening": "897.72062500",
+      "reserved": "22.44375000",
+      "charged": "9.16875000",
+      "released": "13.27500000",
+      "closing": "888.55187500",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "e5049b6a4fb8faa21fcc1d68657fd97bc66afe1462363c9a49c5290d7dcf8ad7",
+      "countHash": "6ffc5e7d697178b32f598381aa7a8f0f79d9b7a9fc77f3a3441b66c3f8ce72a8",
+      "generationHash": "6ffc5e7d697178b32f598381aa7a8f0f79d9b7a9fc77f3a3441b66c3f8ce72a8",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200,
+        400
+      ],
+      "historyRows": 8,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "failed",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "failed",
+      "images": [
+        "82d75de3-0417-4de8-a12a-6f2f2a0694e3"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "dc3f2ab2-7373-458c-91d8-3ec6f03ea328",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "0.00000000",
+      "released": "22.44375000",
+      "closing": "1000.00000000",
+      "balanceWhileRecovery": null,
+      "state": "failed",
+      "executionState": "settled",
+      "settlementOutcome": "failed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "f5c4207a8dd9b13d09a00c4079e9f83f03b3ede52b732346814a016b872c3033",
+      "countHash": "5807d2a31079152acb5e7d63ad2d8f8f9dbb94972c215057a29d402dc2201afe",
+      "generationHash": "5807d2a31079152acb5e7d63ad2d8f8f9dbb94972c215057a29d402dc2201afe",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 1,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "unknown_usage",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "unknown_usage",
+      "images": [
+        "de25ca5b-7157-4fcd-a552-7ca0a91aecc7"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "9533c76c-0ac8-47e3-ab45-fb112ac2038d",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "0.00000000",
+      "released": "22.44375000",
+      "closing": "1000.00000000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": null,
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": null,
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "4907a91bdb0a712a8afa2e4ac6e3f5eca8ab096549252b61124c1d610e7e3de5",
+      "countHash": "5bfd6b3d63b948cac5ba9d98a4c37d641fe0911b653d2ddcd66c00be71b3822f",
+      "generationHash": "5bfd6b3d63b948cac5ba9d98a4c37d641fe0911b653d2ddcd66c00be71b3822f",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 3,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "interrupted",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "interrupted",
+      "images": [
+        "342a09a6-769e-4b64-bf2c-3c8f4fc4d0e4"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "e67402b0-7658-4a67-ad90-e2f9d5c4c786",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "0.00000000",
+      "released": "22.44375000",
+      "closing": "1000.00000000",
+      "balanceWhileRecovery": "977.55625000",
+      "state": "recovery_pending",
+      "executionState": "unknown",
+      "settlementOutcome": "unknown",
+      "actualProviderMyr": null,
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": null,
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "6e986c4b21b9b6132303832290a9f212e1bdc4cd634ea98f435222325c6df75b",
+      "countHash": "eaaa9965e991111bf78329c3497fc28ef89b8233543729aeae18a4ebaaab7e7d",
+      "generationHash": "eaaa9965e991111bf78329c3497fc28ef89b8233543729aeae18a4ebaaab7e7d",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 4,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": true
+    },
+    {
+      "label": "delete_before_claim",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "delete_before_claim",
+      "images": [
+        "5618af67-0dd9-4db1-a89c-7d62a55bef1f"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "e2841c97-238c-41ab-ab39-1db24f5563a9",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "0.00000000",
+      "released": "22.44375000",
+      "closing": "1000.00000000",
+      "balanceWhileRecovery": "977.55625000",
+      "state": "authorization_expired",
+      "executionState": "unknown",
+      "settlementOutcome": "unknown",
+      "actualProviderMyr": null,
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": null,
+      "entryCount": 1,
+      "mockGenerationCalls": 0,
+      "dispatchClaimVerified": true,
+      "identity": "c6402448c89850a24ce4a97368986a87d218679910e6e613de34dfff789950d7",
+      "countHash": "ba536d34f559c342852420666c49dd463958462872a2fb967b321f6d7ab0c643",
+      "generationHash": "",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 5,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": true
+    },
+    {
+      "label": "withdraw_before_claim",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "withdraw_before_claim",
+      "images": [
+        "5a7ed1d6-0c3e-4cde-8c79-e648234fadf5"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "e454f4ec-1441-46c4-bf26-9a2b68320768",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "0.00000000",
+      "released": "22.44375000",
+      "closing": "1000.00000000",
+      "balanceWhileRecovery": "977.55625000",
+      "state": "authorization_expired",
+      "executionState": "unknown",
+      "settlementOutcome": "unknown",
+      "actualProviderMyr": null,
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": null,
+      "entryCount": 1,
+      "mockGenerationCalls": 0,
+      "dispatchClaimVerified": true,
+      "identity": "54a558b25768f43b4548e88a792ce320c1c066086041428c3671ddd642c2ee6f",
+      "countHash": "ba0a10688661288be9faaa0656735a73591bfaee946d7523924dc71bff8ca0b6",
+      "generationHash": "",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 6,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": true
+    },
+    {
+      "label": "overage",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "overage",
+      "images": [
+        "678115a7-f3cb-4bbf-bc87-14660813de9d"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "8dbc515d-0bed-40d7-926a-c614d1bd9fe4",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "1000.00000000",
+      "reserved": "22.44375000",
+      "charged": "22.44375000",
+      "released": "0.00000000",
+      "closing": "977.55625000",
+      "balanceWhileRecovery": null,
+      "state": "limit",
+      "executionState": "settled",
+      "settlementOutcome": "limit",
+      "actualProviderMyr": "0.00675000000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 5000,
+        "cached": 0,
+        "output": 2000
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "f24c2f465dd8dec29a48f7c75b9d6d0f1dee44e714cba460426c6ff60bae78c1",
+      "countHash": "cdcff8565f121162687e27b338682ee3a2d351871a65f2302d2851772ce55469",
+      "generationHash": "cdcff8565f121162687e27b338682ee3a2d351871a65f2302d2851772ce55469",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 8,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "partial",
+      "service": "pet_assistant",
+      "mode": "instant",
+      "actor": "other",
+      "scenario": "partial",
+      "images": [
+        "dddc0e9f-6a21-4ff8-9145-50cb569a5c92"
+      ],
+      "inputs": [
+        "png_metadata.png"
+      ],
+      "request": "17caf39d-5026-4023-909e-41fad80d7983",
+      "conversation": "4dfb14b2-b00a-4908-a3b3-5a6f914c1716",
+      "pet": "c923acdd-0ca6-4f9e-86d5-0b7e2fdc20e1",
+      "opening": "977.55625000",
+      "reserved": "22.44375000",
+      "charged": "9.16875000",
+      "released": "13.27500000",
+      "closing": "968.38750000",
+      "balanceWhileRecovery": null,
+      "state": "limit",
+      "executionState": "settled",
+      "settlementOutcome": "limit",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "6cd8e8a378ba63090c084a017e91cf74e29c27356cbdbc176c668fb42bf03002",
+      "countHash": "bcd8f0823f4e0df45ca00779d2c412934b2a786a80ea000175a416a30fe4fb8a",
+      "generationHash": "bcd8f0823f4e0df45ca00779d2c412934b2a786a80ea000175a416a30fe4fb8a",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 10,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    },
+    {
+      "label": "pet_isolation",
+      "service": "nutritionist",
+      "mode": "instant",
+      "actor": "owner",
+      "scenario": "normal",
+      "images": [
+        "ab0a2e88-4efb-452c-bacd-5392e556621a"
+      ],
+      "inputs": [
+        "transparent.png"
+      ],
+      "request": "08a0152c-49eb-45b6-ba77-ef8423c95951",
+      "conversation": "f150301f-78f9-42ef-8ede-337aef831232",
+      "pet": "e4434b2c-e103-4fcc-92f1-0eace4c7e0e5",
+      "opening": "879.98500000",
+      "reserved": "26.93250000",
+      "charged": "11.00250000",
+      "released": "15.93000000",
+      "closing": "868.98250000",
+      "balanceWhileRecovery": null,
+      "state": "completed",
+      "executionState": "settled",
+      "settlementOutcome": "completed",
+      "actualProviderMyr": "0.00073350000000000000000000000000",
+      "maxOutput": 400,
+      "countedInput": 1800,
+      "usage": {
+        "input": 1300,
+        "cached": 300,
+        "output": 120
+      },
+      "entryCount": 1,
+      "mockGenerationCalls": 1,
+      "dispatchClaimVerified": true,
+      "identity": "1199170a492ee326ee546320760cbb0d4beaac62913b9ff7f695d545dd5399e3",
+      "countHash": "34496877785342b4496d9a4621b12e4cf3c75398980fcd72e24e57a537d23eda",
+      "generationHash": "34496877785342b4496d9a4621b12e4cf3c75398980fcd72e24e57a537d23eda",
+      "guards": [
+        {
+          "name": "furgo_ai_record_image_count",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_reserve_image_execution",
+          "status": 403,
+          "code": "42501"
+        },
+        {
+          "name": "furgo_ai_claim_image_dispatch",
+          "status": 403,
+          "code": "42501"
+        }
+      ],
+      "httpStatuses": [
+        200
+      ],
+      "historyRows": 6,
+      "independentWalletUnchanged": true,
+      "recoveredExactlyOnce": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "counts": 0,
+  "objects": 0,
+  "writers": 10,
+  "receipts": 10,
+  "reserved": 0,
+  "dispatches": 10,
+  "executions": 0,
+  "think_eligible": false,
+  "instant_eligible": false,
+  "confirmed_cleanups": 10,
+  "unresolved_uploads": 0,
+  "runtime_processor_matches_production_module": true,
+  "runtime_image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+  "runtime_wasm_sha256": "c4a8388424d5cd4989918ac953bb977d6c7ddccc1a76ad2a95fe3eeda86c0157",
+  "cpu_clock_ticks_per_second": 100,
+  "stopped_with_data_retained": [
+    "furgo-wp06c1-probe",
+    "furgo-wp06c1-edge",
+    "furgo-wp069-accept-c1-storage",
+    "furgo-wp069-accept-c1-auth",
+    "furgo-wp069-accept-c1-db"
+  ]
+}

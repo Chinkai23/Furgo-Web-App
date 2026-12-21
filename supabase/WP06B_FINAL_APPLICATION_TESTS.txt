@@ -1,0 +1,99 @@
+Focused engine/input/accounting/filter/foundation: 49/49
+✔ decimal costs and affordable output (1.555041ms)
+✔ budget and narrow quick replies (5.991333ms)
+✔ mock dispatch once and capture before settlement (2.675708ms)
+✔ ambiguous dispatch is never retried (0.3475ms)
+✔ settlement failure leaves captured result for recovery (0.46325ms)
+✔ Responses streaming uses explicit parameters and parses terminal usage (47.353375ms)
+✔ stop before validated terminal prevents all checkpoint and client delivery (0.181209ms)
+✔ limit response preserves reliable usage for settlement (0.134292ms)
+✔ validates service, identity, mode and Unicode length (11.957792ms)
+✔ fingerprint binds service, mode, parent and message (39.211708ms)
+✔ verified identity and access gate precede privileged RPC (0.929583ms)
+✔ shared execution orders count, atomic reserve, claim, generation and existing capture/settle (20.630667ms)
+✔ malformed or mismatched counter cannot reserve: null (0.683959ms)
+✔ malformed or mismatched counter cannot reserve: {} (0.503875ms)
+✔ malformed or mismatched counter cannot reserve: {"identity":"wrong","inputTokens":100} (0.360625ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":-1} (0.858167ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":0} (0.666542ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":4001} (0.321416ms)
+✔ malformed or mismatched counter cannot reserve: {"inputTokens":null} (0.274ms)
+✔ claim rejection never calls generation; ambiguous dispatch uses existing recovery (0.316167ms)
+✔ pet_assistant/instant/1: ordered immutable multimodal payload and counting identity (11.602666ms)
+✔ pet_assistant/instant/2: ordered immutable multimodal payload and counting identity (0.59725ms)
+✔ pet_assistant/instant/3: ordered immutable multimodal payload and counting identity (0.565958ms)
+✔ pet_assistant/think/1: ordered immutable multimodal payload and counting identity (0.337792ms)
+✔ pet_assistant/think/2: ordered immutable multimodal payload and counting identity (0.369208ms)
+✔ pet_assistant/think/3: ordered immutable multimodal payload and counting identity (0.407125ms)
+✔ nutritionist/instant/1: ordered immutable multimodal payload and counting identity (0.310541ms)
+✔ nutritionist/instant/2: ordered immutable multimodal payload and counting identity (0.34325ms)
+✔ nutritionist/instant/3: ordered immutable multimodal payload and counting identity (0.3525ms)
+✔ nutritionist/think/1: ordered immutable multimodal payload and counting identity (0.266375ms)
+✔ nutritionist/think/2: ordered immutable multimodal payload and counting identity (0.240416ms)
+✔ nutritionist/think/3: ordered immutable multimodal payload and counting identity (0.628916ms)
+✔ selection invalidity rejects before authority/retrieval (0.385ms)
+✔ authority denials fail entire request before any provider count (0.168125ms)
+✔ retrieval validates immutable digest, byte size, processed format and dimensions (0.575334ms)
+✔ revalidation before and after count denies revoked requests (0.232416ms)
+✔ count identity, bounds and forged prepared inputs are rejected (0.572834ms)
+✔ billable engine rejects image input before reservation or provider execution (0.408916ms)
+✔ customer image requests cannot downgrade into quick/local/text execution or enable overrides (23.779666ms)
+✔ bounded private reader uses fixed bucket, server credentials and redirect denial (1.926875ms)
+✔ execute/completed: split adversarial output is buffered and replaced (12.894875ms)
+✔ execute/limit: split adversarial output is buffered and replaced (1.054917ms)
+✔ execute/cancelled: split adversarial output is buffered and replaced (0.254583ms)
+✔ executePrepared/completed: split adversarial output is buffered and replaced (0.336875ms)
+✔ executePrepared/limit: split adversarial output is buffered and replaced (0.330375ms)
+✔ executePrepared/cancelled: split adversarial output is buffered and replaced (0.247666ms)
+✔ shared engine filters image output before emission, checkpoint and capture (0.743291ms)
+✔ unknown/failed/oversized output exposes no buffered raw content; valid partial remains valid (0.688208ms)
+✔ both personalities retain read-only multimodal instructions and verified calculation policy (1.423125ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.803709
+
+Affected text safety/failure/authorization/capability: 31/31
+✔ boundary before_reserve (2.716083ms)
+✔ boundary after_reserve (0.096542ms)
+✔ boundary before_accept (0.292791ms)
+✔ boundary ambiguous_accept (0.07875ms)
+✔ boundary checkpoint (1.739416ms)
+✔ boundary before_capture (0.946917ms)
+✔ boundary after_capture (0.213916ms)
+✔ boundary settlement (0.185834ms)
+✔ boundary after_settlement (0.25375ms)
+✔ boundary none (0.124666ms)
+✔ cancelled visible partial with reliable usage reaches capture (0.148875ms)
+✔ model rejection never substitutes another model (230.130667ms)
+✔ reasoning tokens are included in output usage once; hidden events ignored (8.822ms)
+✔ preflight uses user RPC and actor is fixed (8.798375ms)
+✔ server operations use fixed RPC names and verified user (0.999625ms)
+✔ binding and provider RPCs use verified actor and exact target (0.957125ms)
+✔ binding errors are sanitized and legacy provider action denied (0.268125ms)
+✔ gpt-6-luna: verified image support, unverified accounting denied (3.369333ms)
+✔ gpt-6.1-terra: verified image support, unverified accounting denied (0.287125ms)
+✔ unknown and unsupported configurations never inherit a family rule (0.2ms)
+✔ limits, IDs and trusted resolver failures (0.216209ms)
+✔ metadata rejects original, malformed and oversize dimensions (0.287917ms)
+✔ combined boundaries count each image once, reject overflow and never drop images (0.378083ms)
+✔ text-only preparation preserves context, history and byte bound (2.053792ms)
+✔ aggregate usage does not add image estimates or subtract cached twice (3.00975ms)
+✔ nutrition estimates use RER and supported adult maintenance factors (71.941292ms)
+✔ nutrition estimate refuses unsafe or incomplete profile inputs (3.405708ms)
+✔ local emergency detection covers English, Malay and Chinese and handles negation per symptom (3.622542ms)
+✔ emergency notice is returned before auth, rollout or provider access and spends no Energy (146.695666ms)
+✔ shared safety contracts preserve service identities and mandatory boundaries (0.521917ms)
+✔ smart actions use a fixed registry and never return arbitrary URLs or petless protected routes (1.363125ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 637.422208

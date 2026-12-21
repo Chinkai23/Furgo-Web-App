@@ -1,0 +1,129 @@
+{
+  "package": "@imagemagick/magick-wasm@0.0.47",
+  "pinnedPackageLicense": "Apache-2.0",
+  "LICENSE_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "NOTICE_sha256": "4f7c50cb112f291af221ec162181e10965aa958f72cac589100de880a7ab44da",
+  "NOTICE_bytes": 221910,
+  "components": [
+    {
+      "component": "ImageMagick 7.1.2-37 (2026-12-06)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "aom 3.15.3 (2026-10-30)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "brotli 1.2.1 (2026-10-21)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "bzip2 1.0.8 (2019-07-13)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "de265 1.1.3 (2026-09-14)",
+      "containsLGPLTerms": true
+    },
+    {
+      "component": "exr 3.5.5 (2026-11-23)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "ffi 3.8.3 (2026-12-04)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "freetype 2.15.0 (2026-10-11)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "glib 2.64.3 (2020-05-20)",
+      "containsLGPLTerms": true
+    },
+    {
+      "component": "heif 1.23.7 (2026-10-26)",
+      "containsLGPLTerms": true
+    },
+    {
+      "component": "highway 1.4.0 (2026-04-23)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "imath 3.2.3 (2026-08-20)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "jpeg-turbo 3.2.1 (2026-10-27)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "jpeg-xl 0.13.0 (2026-11-11)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "lcms 2.20.0 (2026-10-31)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "lqr 0.4.2 (2012-12-04)",
+      "containsLGPLTerms": true
+    },
+    {
+      "component": "openjpeg 2.5.4 (2025-09-20)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "openjph 0.33.0 (2026-11-01)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "png 1.6.59 (2026-09-28)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "raw 0.22.3 (2026-10-26)",
+      "containsLGPLTerms": true
+    },
+    {
+      "component": "tiff 4.7.2 (2026-06-26)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "webp 1.6.0 (2025-07-09)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "xml 2.15.4 (2026-09-01)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "zlib 1.4.0 (2026-11-05)",
+      "containsLGPLTerms": false
+    },
+    {
+      "component": "zstd 1.6.0 (2026-11-23)",
+      "containsLGPLTerms": false
+    }
+  ],
+  "vendoredPayloadUnmodified": true,
+  "redistributionApproval": false,
+  "internalLocalCommitReadiness": "LICENSE, complete NOTICE, metadata and integrity manifest retained; no public distribution approved",
+  "openGate": "09-15: actual linked delegates, corresponding source/relinking or other applicable obligations, compliant notices accompanying any distribution",
+  "officialSources": [
+    {
+      "url": "https://github.com/dlemstra/magick-wasm",
+      "use": "upstream repository identifies Apache-2.0; pinned package bytes remain primary version evidence"
+    },
+    {
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "use": "redistribution section 4, attribution and modified-file notices"
+    },
+    {
+      "url": "https://imagemagick.org/license/",
+      "use": "ImageMagick license and attribution requirements"
+    }
+  ],
+  "primaryVersionEvidence": "vendored LICENSE, complete NOTICE, package.json and integrity.json at recorded C1 tarball hashes",
+  "GNUWebsiteAccess": "LGPL reference URLs were inaccessible through web tool; full pinned LGPL texts are present in NOTICE and were not replaced with current external text"
+}

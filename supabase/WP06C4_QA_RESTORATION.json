@@ -1,0 +1,63 @@
+{
+  "components": [
+    {
+      "name": "furgo-wp06c4-edge",
+      "running": false,
+      "exitCode": 15,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp06c4-edge-cpu-evidence",
+      "running": false,
+      "exitCode": 15,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp06c4-edge-memory-evidence",
+      "running": false,
+      "exitCode": 137,
+      "oomKilled": true
+    },
+    {
+      "name": "furgo-wp06c4-gateway",
+      "running": false,
+      "exitCode": 137,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp069-accept-c4-rest",
+      "running": false,
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp069-accept-c4-storage",
+      "running": false,
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp069-accept-c4-auth",
+      "running": false,
+      "exitCode": 0,
+      "oomKilled": false
+    },
+    {
+      "name": "furgo-wp069-accept-c4-db",
+      "running": false,
+      "exitCode": 0,
+      "oomKilled": false
+    }
+  ],
+  "allC4ServicesStopped": true,
+  "newPendingReservationPreservedBytes": 372,
+  "originalQuarantinesPreserved": true,
+  "databaseNotReset": true,
+  "dockerDaemonLeftRunning": true,
+  "privateQAStatePermissions": {
+    "private.json": "0o600",
+    "state.json": "0o600"
+  },
+  "generatedOriginalRemoved": true,
+  "derivedJPEGAndAuditArtifactsRetained": true
+}

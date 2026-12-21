@@ -1,0 +1,39 @@
+{
+  "status": 200,
+  "data": {
+    "ok": true,
+    "width": 960,
+    "height": 1280,
+    "inputBytes": 155531,
+    "outputBytes": 8244,
+    "sha256": "345cf02cf797a4e0937db82798c83e5f6087297e6da5c105abb0479bab2cef5f",
+    "totalMs": 1595.700375,
+    "observer": false
+  },
+  "elapsedMs": 1708.129792,
+  "metricsAfter": {
+    "process": {
+      "rssKiB": 406216,
+      "peakRssKiB": 415600,
+      "cpuTicks": 227
+    },
+    "workers": {
+      "9c7d7229-2b43-43d4-ad2d-086422cd3163": {
+        "servicePath": "/main/plain",
+        "stats": {
+          "totalHeapSize": 14487552,
+          "totalHeapSizeExecutable": 524288,
+          "totalPhysicalSize": 14061568,
+          "totalAvailableSize": 256288032,
+          "totalGlobalHandlesSize": 24576,
+          "usedGlobalHandlesSize": 21248,
+          "usedHeapSize": 11616328,
+          "mallocedMemory": 303304,
+          "externalMemory": 113571576,
+          "peakMallocedMemory": 66546352
+        }
+      }
+    }
+  },
+  "purpose": "minimal production-module comparison under 256 MiB / 2s CPU; no WASM observer or image Proxy"
+}

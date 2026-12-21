@@ -1,0 +1,283 @@
+[
+  {
+    "name": "furgo-wp06c3-bundles-probe",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3",
+        "Destination": "/qa",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "container:3b962555d234ba4466c04c7823dd9c402b187442b6ca726fa5bee5608d716621"
+  },
+  {
+    "name": "furgo-wp06c3-bundles",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3/standalone/artifacts",
+        "Destination": "/artifacts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3/standalone/main",
+        "Destination": "/main",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "none"
+  },
+  {
+    "name": "furgo-wp06c3-artifact-clean-a-probe",
+    "running": false,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3/fixtures",
+        "Destination": "/fixtures",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "container:77a194a7b6b1cf959f079dba79ec642fd66175e5552ad73ea58f486ec7546777"
+  },
+  {
+    "name": "furgo-wp06c3-artifact-clean-a",
+    "running": false,
+    "oomKilled": false,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3/clean-a/artifacts",
+        "Destination": "/artifacts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "none"
+  },
+  {
+    "name": "furgo-wp06c3-probe",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3",
+        "Destination": "/qa",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "container:ecbc48b825caee9f58cc5bfea440bb67ba19b83382ff5e55acd9923e164a13ad"
+  },
+  {
+    "name": "supabase_edge_runtime_furgo-wp06c3-cli",
+    "running": true,
+    "oomKilled": false,
+    "image": "sha256:67d7012508f07b252223480ab6b32586a320b29fa92cf8f814b0a85e247f504e",
+    "mounts": [
+      {
+        "Type": "volume",
+        "Name": "supabase_edge_runtime_furgo-wp06c3-cli",
+        "Source": "/var/lib/docker/volumes/supabase_edge_runtime_furgo-wp06c3-cli/_data",
+        "Destination": "/root/.cache/deno",
+        "Driver": "local",
+        "Mode": "rw",
+        "RW": true,
+        "Propagation": ""
+      },
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3/clean/supabase/functions",
+        "Destination": "/tmp/furgo-wp06c3/clean/supabase/functions",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-authority.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-authority.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-body.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-body.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-cleanup.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-cleanup.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-processing.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-processing.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-storage.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-storage.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-writer.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-image-writer.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-supabase-storage.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/furgo-ai-supabase-storage.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/index.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/index.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/magick.wasm",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/magick.wasm",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/wasm.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-invalid/wasm.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/index.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/index.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/wasm.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/asset-missing/wasm.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/index.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/index.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/magick.wasm",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/magick.wasm",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/wasm.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/furgo-ai-image/wasm.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/private/tmp/furgo-wp06c3/clean/supabase/functions/packaging-acceptance/index.ts",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/packaging-acceptance/index.ts",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/host_mnt/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.js",
+        "Destination": "/private/tmp/furgo-wp06c3/clean/supabase/functions/_shared/vendor/magick-wasm-0.0.47/index.js",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "furgo-wp06c3-cli-offline"
+  },
+  {
+    "name": "furgo-wp06c3-probe-cold",
+    "running": false,
+    "oomKilled": false,
+    "image": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+    "mounts": [
+      {
+        "Type": "bind",
+        "Source": "/tmp/furgo-wp06c3",
+        "Destination": "/qa",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "network": "container:8a17dd220e305ad58827418a975b8ec06f39a4834a732512233500ca2a314e41"
+  },
+  {
+    "name": "supabase_db_furgo-wp06c3-cli",
+    "running": false,
+    "oomKilled": false,
+    "image": "sha256:1fe65f6411963e7aee04b9bbf4dbec784879cf179e447ca54b040454bb01e6a7",
+    "mounts": [],
+    "network": "none"
+  }
+]

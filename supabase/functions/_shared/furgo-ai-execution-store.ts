@@ -27,3 +27,38 @@ export function executionStore(client: Rpc, user: string): ExecutionStore {
     async markUnknown(id) { await call("furgo_ai_mark_unknown",{p_request:id}); },
   };
 }
+
+// Server-only image extension. Public RPCs are production-gated in SQL; there is no
+// customer/env capability override and no real counting/generation transport here.
+export function imageExecutionStore(client:Rpc,user:string,
+  authority:import("./furgo-ai-image-input.ts").InputAuthority,
+  counter:import("./furgo-ai-image-input.ts").InputCounter):ExecutionStore {
+  const base=executionStore(client,user);
+  const counts=new WeakMap<object,{id:string;identity:string}>();
+  async function call(name:string,args:Record<string,unknown>):Promise<any>{
+    const r=await client.rpc(name,args);if(r.error||r.data===null)throw Error("image_execution_unavailable");return r.data;
+  }
+  return {...base,
+    async reservePrepared(input){
+      if(input.request.user!==user)throw Error("image_execution_unavailable");
+      const previous=counts.get(input);
+      if(previous)return await call("furgo_ai_reserve_image_execution",{p_user:user,p_request:input.request.request,p_count:previous.id,p_identity:previous.identity});
+      const mod=await import("./furgo-ai-image-input.ts");
+      await mod.reauthorizeImageInput(input,authority);
+      const args={p_user:user,p_request:input.request.request,p_images:[...input.images]};
+      const context=await call("furgo_ai_image_count_context",args);
+      if(context.user!==user||context.request!==input.request.request||context.service!==input.request.service
+        ||context.pet!==input.request.pet||context.mode!==input.request.mode||context.model!==input.counting.model
+        ||context.effort!==input.counting.reasoning.effort||JSON.stringify(context.images)!==JSON.stringify(input.images))throw Error("count_context_mismatch");
+      const counted=await mod.countPreparedInput(input,authority,counter);
+      if(counted.inputTokens<1)throw Error("invalid_input_count");
+      const id=await call("furgo_ai_record_image_count",{...args,p_identity:counted.identity,p_context:context,p_input:counted.inputTokens});
+      counts.set(input,{id,identity:counted.identity});
+      return await call("furgo_ai_reserve_image_execution",{p_user:user,p_request:input.request.request,p_count:id,p_identity:counted.identity});
+    },
+    async claimPrepared(input){
+      const k=counts.get(input);if(!k||k.identity!==input.identity)return false;
+      return await call("furgo_ai_claim_image_dispatch",{p_user:user,p_request:input.request.request,p_count:k.id,p_identity:k.identity})===true;
+    }
+  };
+}

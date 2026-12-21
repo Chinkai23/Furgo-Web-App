@@ -1,0 +1,3 @@
+Auth started
+Migrations initialized from 181 worktree files
+PASS clean 181-migration installation; all previous 180 hashes unchanged

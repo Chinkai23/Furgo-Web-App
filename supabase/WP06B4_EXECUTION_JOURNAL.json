@@ -1,0 +1,1654 @@
+[
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "completed",
+    "request": "656241ee-65d4-424b-ac9d-0bd44706cc64",
+    "service": "pet_assistant",
+    "reserved": "22.44375000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "154a8474-7752-4c5a-a5f5-6076a948db4b"
+    ],
+    "input_bound": 1800,
+    "count_record": "48324816-0660-41ba-9153-964df14681a4",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:00.809517+00:00",
+    "input_identity": "2c2ffe186525d62b62297d3c9328946c73ec3550cc546ac15724504ca5603309",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "13.27500000",
+    "ledger_reserved": "22.44375000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:00.822618+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "completed",
+    "request": "21f7d3dc-e915-4c03-acbb-b13c7165f5c2",
+    "service": "pet_assistant",
+    "reserved": "22.44375000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "c95e7a9e-ad58-4ffa-97ba-fda6d279bb17",
+      "527be484-f310-491a-a623-8d721448054e"
+    ],
+    "input_bound": 1800,
+    "count_record": "225264bc-af99-47e5-a5b6-802d7f99a6c4",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.069823+00:00",
+    "input_identity": "b4d89edb7712315a2deb75a9ea1ac76f179cc92f50b5c5c88934aa49edb67443",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "13.27500000",
+    "ledger_reserved": "22.44375000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.07499+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "completed",
+    "request": "f76b6755-820d-4510-8814-2e066c6d585b",
+    "service": "pet_assistant",
+    "reserved": "22.44375000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "a47e38ea-76ff-47c9-a256-f34939aa619f",
+      "0484857a-55c0-4173-a010-b799294dca30",
+      "16ac7d0e-ba44-4dc0-9a1b-c6aa782af36d"
+    ],
+    "input_bound": 1800,
+    "count_record": "62cdd2fb-995a-4008-a214-d1627862c71b",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.267879+00:00",
+    "input_identity": "18d2ab6a3f59530586d72af2d6f0732b15a4a7cd688ff0963b2e48473d86e272",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "13.27500000",
+    "ledger_reserved": "22.44375000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.272477+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "90.84375000",
+    "outcome": "completed",
+    "request": "d76ef80a-14e5-4fb4-bbb5-a033e9681c30",
+    "service": "pet_assistant",
+    "reserved": "342.56250000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "01ac9fa4-0d12-4043-9aaa-8d8609dbe0a2"
+    ],
+    "input_bound": 1800,
+    "count_record": "705ed671-f73a-4f55-8b5f-9d1a6935eb25",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.346041+00:00",
+    "input_identity": "5690ff32e8f2d153b9508ca1b63250e1c6c94ea5672a8bc1d55c2e701f6ada6f",
+    "ledger_charged": "90.84375000",
+    "ledger_released": "251.71875000",
+    "ledger_reserved": "342.56250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.349763+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "90.84375000",
+    "outcome": "completed",
+    "request": "03159e6d-4e8c-4704-aa91-c2759325144d",
+    "service": "pet_assistant",
+    "reserved": "342.56250000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "48f4779f-4955-47c5-b67a-4b938f5e5f77",
+      "53e471e5-d90f-4146-bb19-2a958e2778f5"
+    ],
+    "input_bound": 1800,
+    "count_record": "07cae78b-988b-4a12-b897-5eec18e435af",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.47668+00:00",
+    "input_identity": "eb95cfce8870c67352aea0e11076f67e07329f30e58462ea72234b31912a18cf",
+    "ledger_charged": "90.84375000",
+    "ledger_released": "251.71875000",
+    "ledger_reserved": "342.56250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.480412+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "90.84375000",
+    "outcome": "completed",
+    "request": "c45fe5be-8ffd-4595-ac00-cf0d1d0d8ebd",
+    "service": "pet_assistant",
+    "reserved": "342.56250000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "2a9d621b-7c7c-4645-a039-7de98bc9b24d",
+      "369f59f2-8b0d-4f2b-9826-69ae9ee1d2f4",
+      "0059d156-60f4-45f1-9e73-d682b0f2c673"
+    ],
+    "input_bound": 1800,
+    "count_record": "109b0b06-04ba-44a6-9754-b3ab265a882b",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.749237+00:00",
+    "input_identity": "7aaab2321ab83be4a1af770467543998e5b8ca77efc61ad2f929a1843d6f863e",
+    "ledger_charged": "90.84375000",
+    "ledger_released": "251.71875000",
+    "ledger_reserved": "342.56250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.757412+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "11.00250000",
+    "outcome": "completed",
+    "request": "fa6797db-67fd-48d7-817d-16ec681f01e2",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "e7a49fdb-ca6b-4521-bf19-73ef1c4dd054"
+    ],
+    "input_bound": 1800,
+    "count_record": "0c58908c-49fa-4c16-ac3d-ab8c03c24ee8",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:01.90382+00:00",
+    "input_identity": "78b594c2cfaf627cedaa6c5e0fbf4b94b4c730d78e7c3a3ff29e6923024ce32c",
+    "ledger_charged": "11.00250000",
+    "ledger_released": "15.93000000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:01.91776+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "11.00250000",
+    "outcome": "completed",
+    "request": "89b85526-9d5f-4277-bac3-d9dd93f8cfb7",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "5350478a-4ab5-4b72-87e0-5f0db79f83e5",
+      "cee13b37-5441-407e-8bab-ee8a055f8529"
+    ],
+    "input_bound": 1800,
+    "count_record": "da90cc9c-862d-4d46-b631-939a4c9dbd13",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:02.516065+00:00",
+    "input_identity": "3ee951b7ef8e2da4d58706816489e861bb93c3f48b29e9236574dd6d6e70833d",
+    "ledger_charged": "11.00250000",
+    "ledger_released": "15.93000000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:02.521528+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "11.00250000",
+    "outcome": "completed",
+    "request": "6c4ebf10-2a5f-4448-a29d-72dc5cf4de32",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "b0c14e13-8cc2-4bf3-8e19-bbf29c34a382",
+      "ad23a5f0-894f-4696-b425-c435925a5158",
+      "9362c537-6438-441a-96e6-245fbb276ed1"
+    ],
+    "input_bound": 1800,
+    "count_record": "be432060-a296-4211-ae88-ea11ef89c0fc",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:02.706132+00:00",
+    "input_identity": "c7b3316a1371142be6e285624b512522c79b88af4d415f836c61419e974621b4",
+    "ledger_charged": "11.00250000",
+    "ledger_released": "15.93000000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:02.709959+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "109.01250000",
+    "outcome": "completed",
+    "request": "8e533e51-bdd3-4d25-ba79-a6a63797837c",
+    "service": "nutritionist",
+    "reserved": "411.07500000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "563cb619-15b9-4cb2-b9bb-5e34e97b4b9d"
+    ],
+    "input_bound": 1800,
+    "count_record": "913d01fe-69f2-4749-9753-303d1f7a795e",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:02.803412+00:00",
+    "input_identity": "e523418f35fe37e8d043af14ab0f4020669ecc2f5dc00f6db0baacaefce78de8",
+    "ledger_charged": "109.01250000",
+    "ledger_released": "302.06250000",
+    "ledger_reserved": "411.07500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:02.807277+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "109.01250000",
+    "outcome": "completed",
+    "request": "507a3478-0b06-4dd5-acaa-8ff0ddfedb0a",
+    "service": "nutritionist",
+    "reserved": "411.07500000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "0e8c407f-6236-401e-9d54-e84d6eb02e01",
+      "a21d4667-bab3-4237-968d-27e5a539e50f"
+    ],
+    "input_bound": 1800,
+    "count_record": "6edcf685-4672-4f99-b32e-4c3823998489",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:02.922348+00:00",
+    "input_identity": "916b6b212d95b3db7f4fe39d666cf59005bb86ceba3f1ee76a370783e1580b03",
+    "ledger_charged": "109.01250000",
+    "ledger_released": "302.06250000",
+    "ledger_reserved": "411.07500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:02.925674+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "109.01250000",
+    "outcome": "completed",
+    "request": "5e5c3a55-1731-40f9-a61b-e774544e7a34",
+    "service": "nutritionist",
+    "reserved": "411.07500000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "52496e49-0631-4a3e-93d0-4ff945b6dcdd",
+      "a3bf0ca5-3894-4ab5-8604-110b6b5cd071",
+      "63c78831-9728-4402-b542-45f709eb13fb"
+    ],
+    "input_bound": 1800,
+    "count_record": "cb504c7e-0cb7-408b-8cf4-249e0509c1d4",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:03.085307+00:00",
+    "input_identity": "50e9013c7e2943fbd32ff9ae40642cf60cfe7618cb9ed91286cb3145a6a557a1",
+    "ledger_charged": "109.01250000",
+    "ledger_released": "302.06250000",
+    "ledger_reserved": "411.07500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:03.089556+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 900,
+      "cached": 0,
+      "output": 100
+    },
+    "charged": "7.87500000",
+    "outcome": "completed",
+    "request": "16fa7496-d0ba-4618-9c1b-592a9d531ef1",
+    "service": "pet_assistant",
+    "reserved": "11.81250000",
+    "actual_myr": "0.00063000000000000000000000000000",
+    "max_output": 200,
+    "image_order": [
+      "f86efdae-a1e9-44a4-9d32-88e1b5191fa1"
+    ],
+    "input_bound": 1000,
+    "count_record": "bed99f5c-a840-4b9e-9b5c-7e77036d054b",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:03.198223+00:00",
+    "input_identity": "0d5f38d4c49b521f8caaaab03fb69990ff8b46064f51421361b225d309030c57",
+    "ledger_charged": "7.87500000",
+    "ledger_released": "3.93750000",
+    "ledger_reserved": "11.81250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:03.20153+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 900,
+      "cached": 0,
+      "output": 100
+    },
+    "charged": "78.75000000",
+    "outcome": "completed",
+    "request": "3053455e-1052-4254-be65-3e2a6de019a8",
+    "service": "pet_assistant",
+    "reserved": "162.42187500",
+    "actual_myr": "0.00630000000000000000000000000000",
+    "max_output": 350,
+    "image_order": [
+      "b6cccf68-d3bf-457f-87fb-17bdc41a3759"
+    ],
+    "input_bound": 1000,
+    "count_record": "a2300a21-ed44-404b-b714-b38a194466a2",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:03.349053+00:00",
+    "input_identity": "917414142a98cb22e7a4a0573aad5731f7b4a0d5f4fee143f0a05805e7e65eea",
+    "ledger_charged": "78.75000000",
+    "ledger_released": "83.67187500",
+    "ledger_reserved": "162.42187500",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:03.354833+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "paused",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": null,
+    "request": "67336ecf-4a5e-4b6e-9a78-a0a7999e4e43",
+    "service": "pet_assistant",
+    "reserved": "0.00000000",
+    "actual_myr": null,
+    "max_output": 128,
+    "image_order": [
+      "58405c71-66f7-4345-ae26-6d04ccaf5c49"
+    ],
+    "input_bound": 1000,
+    "count_record": "a9654d16-0963-401a-9bca-fc729b81965c",
+    "counted_input": 1000,
+    "dispatched_at": null,
+    "input_identity": "b72da6719e07f8c6af235c25c519df62d849cc8ecc4ce652426fff079e6e7fdc",
+    "ledger_charged": null,
+    "ledger_released": null,
+    "ledger_reserved": null,
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "completed",
+    "request": "c387fce7-f648-4d97-ad93-284ba53298ba",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "fe85693e-bba4-4ff4-945c-634fb24d2000"
+    ],
+    "input_bound": 1000,
+    "count_record": "7d4849f6-6829-45ed-bdda-adb433ba08ef",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:03.853518+00:00",
+    "input_identity": "5d30ff5f2207585aaab68af994c1c430135c65894d958c8ad6b65772606ff503",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "8.55000000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:03.864148+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 800,
+      "cached": 100,
+      "output": 80
+    },
+    "charged": "0.00000000",
+    "outcome": "failed",
+    "request": "90ee70cf-22d7-4250-920b-ff60d00df20a",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00049950000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "75c036ec-9e66-4575-9178-5660c471f333"
+    ],
+    "input_bound": 1000,
+    "count_record": "9b43b8f2-d6e8-4545-a468-f4c2be9a5976",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:04.610712+00:00",
+    "input_identity": "d964da497d88432edac502741997f8bbd6f3f21c6f65c4dfd04653b6b82e80c4",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:04.616687+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "completed",
+    "request": "6ad06f08-07a6-4f51-b2e7-882a1c2d2ecf",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "89624404-ce2f-480e-bfc9-c57fd7facce9"
+    ],
+    "input_bound": 1000,
+    "count_record": "518d0754-41d3-4e69-9fb2-ec3d4771bfc9",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:04.720462+00:00",
+    "input_identity": "75b642bb406bb07873148074256dc455fc7dacafe377e5aa6399039a4efdfa87",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:04.723658+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "completed",
+    "request": "f89d38de-3ff5-4373-b31f-6087a2a537a5",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "822f5c0d-4732-479f-8019-3a274f76ec15"
+    ],
+    "input_bound": 1000,
+    "count_record": "36ee4aa2-dae0-4ef0-b4cb-717fd7e7f336",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:04.862929+00:00",
+    "input_identity": "50200c146ae3c2119d8d1ef6bc77d26cd5970e3ff670b51289484b528f57f2eb",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:04.86681+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 800,
+      "cached": 0,
+      "output": 80
+    },
+    "charged": "6.75000000",
+    "outcome": "cancelled",
+    "request": "ad157604-f6d0-4f25-acba-06a64efff5e5",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00054000000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "bf8fe05f-1d67-4936-a070-6a0f799584cd"
+    ],
+    "input_bound": 1000,
+    "count_record": "01d6b50d-e627-44df-babc-2be10b0ea228",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:04.965676+00:00",
+    "input_identity": "90552be2aed72a1d929a4ea94e3bdb5d34a4efddb7fd71f0456c45c55cc0571c",
+    "ledger_charged": "6.75000000",
+    "ledger_released": "10.96875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:04.970354+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 800,
+      "cached": 100,
+      "output": 80
+    },
+    "charged": "6.24375000",
+    "outcome": "limit",
+    "request": "da75f734-35a9-440b-b229-f266854e4826",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00049950000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "4cffac5f-8b88-4533-91d3-422d06ce32a0"
+    ],
+    "input_bound": 1000,
+    "count_record": "84ac4e9f-0b8b-4b08-9774-c6e2d3eb5f4c",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:05.077203+00:00",
+    "input_identity": "7a794d2798fbdbbf957cb609f302bafc9b89ed3e25c5c50c3d5c512e96b11bc5",
+    "ledger_charged": "6.24375000",
+    "ledger_released": "11.47500000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:05.08012+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 5000,
+      "cached": 0,
+      "output": 2000
+    },
+    "charged": "17.71875000",
+    "outcome": "limit",
+    "request": "efeb6a22-988d-4286-b39e-8f52cf8d89ae",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00675000000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "af84a4c4-589c-4e60-bbfb-9c3933440b2d"
+    ],
+    "input_bound": 1000,
+    "count_record": "6877f185-cc48-41b5-bb33-1b6710557bdf",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:05.188058+00:00",
+    "input_identity": "b38b71c7e717b20891a6f62172f7cb4c9baeb3c771cfa65def5b4a0e4e8b8d83",
+    "ledger_charged": "17.71875000",
+    "ledger_released": "0.00000000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:05.19395+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "e780e96f-75e3-47f9-bea3-ed87731ed1e6",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "ab5bd286-5aa7-454f-bc49-f197836e7efa"
+    ],
+    "input_bound": 1000,
+    "count_record": "ce4451f6-a957-440b-bb22-3d9730abc917",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:05.289291+00:00",
+    "input_identity": "59426ae10179da4eb32df1a1462a17182ec9d2896ac0a75ccdf499eb18ff9e27",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:05.312047+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 3900,
+      "cached": 0,
+      "output": 100
+    },
+    "charged": "24.75000000",
+    "outcome": "completed",
+    "request": "710a728d-3ac2-4544-aff7-bc31ea59a2f1",
+    "service": "pet_assistant",
+    "reserved": "35.43750000",
+    "actual_myr": "0.00198000000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "70922a55-d9e0-4917-8201-cc559fabaa6d"
+    ],
+    "input_bound": 4000,
+    "count_record": "9c646658-8c14-4656-8d92-cf935fbb7d5d",
+    "counted_input": 4000,
+    "dispatched_at": "2026-12-18T03:14:11.393945+00:00",
+    "input_identity": "8f50dd920fb2983516e8797c5bfd9f41e0e30fbf640b3a661287d88321c2a4f1",
+    "ledger_charged": "24.75000000",
+    "ledger_released": "10.68750000",
+    "ledger_reserved": "35.43750000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:11.405622+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "completed",
+    "request": "96e8f5e0-c6d6-436f-bc00-38a6f2d88ea8",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "100e4449-15ca-4d61-ad7d-e6a23ff520b1"
+    ],
+    "input_bound": 1000,
+    "count_record": "b3782fab-503e-4dc6-b291-364ede6a2a82",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.162718+00:00",
+    "input_identity": "cd688b2c8439307ddc9fd7cc913ae346149c75bc7c39500e2dcb1b63b58014d5",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:15.209157+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "8d554964-ffbe-4ad9-ac6e-3aea0c9c665a",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "456c3727-839a-472a-b5fb-452259b440ae"
+    ],
+    "input_bound": 1000,
+    "count_record": "05d13c27-452f-4def-89c8-86dc2dde25e2",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.431913+00:00",
+    "input_identity": "e16fdaa339e4e81a685a363ce43df4be1da24f670b67405c4f7de74666e29c2e",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "9364c2e9-ed95-411f-bf7a-04425b6d130e",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "ca7fcf5e-338c-4ce8-b62c-f175c5722cf7"
+    ],
+    "input_bound": 1000,
+    "count_record": "706a73da-80f9-470e-b4d9-5a489e974bad",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.512245+00:00",
+    "input_identity": "3c483e082de365ee74afb6f2d05579c5cb6fd2cb8fc052b57a75c1a2901db3db",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "42e270b7-3a75-4663-9b5c-d3b0da76cdb9",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "4e29e77a-350e-4ebc-b69f-1634c6223498"
+    ],
+    "input_bound": 1000,
+    "count_record": "8851c4a2-8b95-4fad-a7a4-4ac401e4676f",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.578153+00:00",
+    "input_identity": "0f4612f8bbda6978dd26b2c401d7ade6acae47261187f31e34293ec3bfef796a",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "3ee3052c-519c-454a-b146-b6b9741b402a",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "af7aba1a-c6f7-4bec-af13-a804b8bf89b2"
+    ],
+    "input_bound": 1000,
+    "count_record": "38e3ecaf-3a67-490c-9d4b-9c3107108f1e",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.637449+00:00",
+    "input_identity": "613bb46fcf60b2cb5daa4d6a9a2c457890e450de4a140a8d717e9a27494e7968",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "limit",
+    "request": "fcfe479b-4a0f-48e6-b81f-fbe068ac4e21",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "2765b9a4-9226-4d80-b676-646274095dcc"
+    ],
+    "input_bound": 1000,
+    "count_record": "0b7aae1d-55b3-470e-a3c1-0b2b6ab06b3e",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.698721+00:00",
+    "input_identity": "c7d335d84ac79118adbbde799fce96bc895212ba484572e5ecb7a8ef953e1f4c",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:15.702572+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "73.68750000",
+    "outcome": "limit",
+    "request": "c9760295-00b7-4eb7-9e4d-c359846f16ef",
+    "service": "pet_assistant",
+    "reserved": "295.31250000",
+    "actual_myr": "0.00589500000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "ca214795-d4ec-4e17-b232-3f11dce767ca"
+    ],
+    "input_bound": 1000,
+    "count_record": "7391e26e-12f1-4e6c-b2de-979be3def697",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:15.771576+00:00",
+    "input_identity": "4fab71c7827d22aa213c89260532fc4a6d5fa7500ec4e5af1d297530f7ba9595",
+    "ledger_charged": "73.68750000",
+    "ledger_released": "221.62500000",
+    "ledger_reserved": "295.31250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:15.776687+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "8.91000000",
+    "outcome": "limit",
+    "request": "64e984aa-0e52-4c3f-8327-cffa0d64a73b",
+    "service": "nutritionist",
+    "reserved": "21.26250000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "4f0a913b-ee57-4f41-9826-b9ef8c0d796d"
+    ],
+    "input_bound": 1000,
+    "count_record": "a69744c2-e53f-4852-a577-baf21e3608d7",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:16.125688+00:00",
+    "input_identity": "d401117aaac41c5bce63f9182a9d525d59cc3b192cf121fc9582446e148e554e",
+    "ledger_charged": "8.91000000",
+    "ledger_released": "12.35250000",
+    "ledger_reserved": "21.26250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:16.149228+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "88.42500000",
+    "outcome": "limit",
+    "request": "2dae2956-1bc3-458b-821b-cc18b0ef8c13",
+    "service": "nutritionist",
+    "reserved": "354.37500000",
+    "actual_myr": "0.00589500000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "08b374d6-df76-4ee0-98cf-0f1749a35de9"
+    ],
+    "input_bound": 1000,
+    "count_record": "537413bb-e759-4216-a297-c932d8cb4c1e",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:16.464449+00:00",
+    "input_identity": "08a766d82df7efac3b9350314868ff35fa1b51133cfc268e73864d80169bce44",
+    "ledger_charged": "88.42500000",
+    "ledger_released": "265.95000000",
+    "ledger_reserved": "354.37500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:16.469355+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "4798a02c-d0f7-475b-9465-686bec788622",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "30279090-3e0a-4b14-84cf-e796eb60678a"
+    ],
+    "input_bound": 1000,
+    "count_record": "32c9ce82-9926-412a-a6ab-b25177a6383e",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:16.713674+00:00",
+    "input_identity": "582429de39f2508e23de0e785a0a42e7f440a0df553202c46a2aa773b8e8a817",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:16.7213+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "1c12ecfd-469c-44af-b597-bf6058e519d8",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "412a5b07-be31-4713-b421-8796616021b6"
+    ],
+    "input_bound": 1000,
+    "count_record": "a6496a3c-dcd8-4789-9720-7c0e645e5045",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:14:16.79782+00:00",
+    "input_identity": "1c7268ebbb3d181e0b8de80938f7c0b8fb49df70c487675700ce518f4effdd86",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:14:16.801148+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "8bdd8ae3-7fc8-4f88-bca4-0f1486bfabf6",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "144b11c8-c87f-4a50-9a07-74925bd8eb37"
+    ],
+    "input_bound": 1800,
+    "count_record": "01bbc1fe-91fb-44d7-b39e-f2dd2440c7b6",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:14:16.954589+00:00",
+    "input_identity": "92a914e72a2d662e73cd64db4d8b39f24e590d0f7819bcfcc33a2eb2684af3a1",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "26.93250000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 3900,
+      "cached": 0,
+      "output": 100
+    },
+    "charged": "24.75000000",
+    "outcome": "completed",
+    "request": "fc3944d2-8ac3-4bb9-b1f6-bed6a42a2d91",
+    "service": "pet_assistant",
+    "reserved": "35.43750000",
+    "actual_myr": "0.00198000000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "8a5da241-c560-444d-94d2-fb69e1610330"
+    ],
+    "input_bound": 4000,
+    "count_record": "7793c92c-9bf7-4c25-95e5-c1b10581dc4d",
+    "counted_input": 4000,
+    "dispatched_at": "2026-12-18T03:16:05.279308+00:00",
+    "input_identity": "94c3bc0662b31863412da01f7ca8076e106cd54fc606177fc7305fca71d90748",
+    "ledger_charged": "24.75000000",
+    "ledger_released": "10.68750000",
+    "ledger_reserved": "35.43750000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:05.309404+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "completed",
+    "request": "6c473e2d-b721-4b04-beab-7cdb5b57b8a7",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "e5c23f43-a09a-4325-9de0-5e7e87b12e92"
+    ],
+    "input_bound": 1000,
+    "count_record": "b8c628e1-43aa-41e1-9bb4-6013c4271f56",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:09.800172+00:00",
+    "input_identity": "3047d2eee38cd8c060c3cfca54e28a45afb2ec1703e8ac604217f2547f7abbe6",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:09.864628+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "0502c375-7a2c-4828-bb39-9c13444a79d5",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "d2c9aca4-abc6-4fad-ab5e-b9ea4dd317fd"
+    ],
+    "input_bound": 1000,
+    "count_record": "924993a1-06f3-446e-b964-6a95ef6546ae",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.379971+00:00",
+    "input_identity": "16761c6a366bf4867db58bcd7153f4bf299a0c85a5090b07433ae20fd5847d93",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "f9c71881-d1e7-4222-b4ce-fc3d9cfac226",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "fbc972eb-e5b6-4331-b88f-962d2927bbcf"
+    ],
+    "input_bound": 1000,
+    "count_record": "bdabe51e-9b07-4995-9e83-270292f92ad6",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.54778+00:00",
+    "input_identity": "120684b80571f9c30552ca08ba1b74251f7af1697f1a98fba4d18ac91de83347",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "60f29caf-5731-479d-a3ec-6d20c461e294",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "26363d50-2fcd-4613-9811-7eea14a17060"
+    ],
+    "input_bound": 1000,
+    "count_record": "a5bdd53e-c3bf-420f-b6bd-e4c85f389f07",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.627287+00:00",
+    "input_identity": "8c79a5f19da52ddd86a94d626d985a1a66670fedccf78624189ac8f395a21cf7",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "e9dc8a52-65e3-4a9c-9e81-0bc50566b2a1",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "d3b18e17-38fa-4d6a-9f83-90c57560a24a"
+    ],
+    "input_bound": 1000,
+    "count_record": "c69fe19b-e118-4eb8-a56a-4b35fde74eb2",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.702205+00:00",
+    "input_identity": "eb088f55808fccf31ea16ed29aaa46da357efa29d1286727202e0992cdd1ad26",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "limit",
+    "request": "e5885223-4146-49a6-abe1-8278c0b773c7",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "43473e27-65eb-41f0-92e2-91aabb9d387e"
+    ],
+    "input_bound": 1000,
+    "count_record": "90157206-c438-4843-92b8-0eafe622e7b1",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.770291+00:00",
+    "input_identity": "ec7cc6e2f7be399f3660f515c284676c8d40bf84c64540d115b9568151ee0d83",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:10.774503+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "73.68750000",
+    "outcome": "limit",
+    "request": "497bcf87-f04e-4f8b-8a2a-a91913316519",
+    "service": "pet_assistant",
+    "reserved": "295.31250000",
+    "actual_myr": "0.00589500000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "7693b612-a97c-406a-87f4-1a1bf8b64b65"
+    ],
+    "input_bound": 1000,
+    "count_record": "6233fdbf-d3cc-471a-8824-e66e0025a5f6",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.843726+00:00",
+    "input_identity": "900187f80964029b140cb60f4124b7d964124fa5f830dab675ba5cad2bf3e274",
+    "ledger_charged": "73.68750000",
+    "ledger_released": "221.62500000",
+    "ledger_reserved": "295.31250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:10.847363+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "8.91000000",
+    "outcome": "limit",
+    "request": "f8d77bde-2ffc-4e42-8827-27d7de430b65",
+    "service": "nutritionist",
+    "reserved": "21.26250000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "0fc63a3b-9e4a-4dc4-945f-e9cda97d37e1"
+    ],
+    "input_bound": 1000,
+    "count_record": "c060f433-720a-4c4a-8c23-64d7847b3b05",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:10.911023+00:00",
+    "input_identity": "dc7893c4015e4f576c8f39478d135581f808a7f9dc90c2680ee09fbcc66fbce9",
+    "ledger_charged": "8.91000000",
+    "ledger_released": "12.35250000",
+    "ledger_reserved": "21.26250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:10.920368+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "88.42500000",
+    "outcome": "limit",
+    "request": "aa6baa61-32f0-4c60-87c7-fa5d9cf0867d",
+    "service": "nutritionist",
+    "reserved": "354.37500000",
+    "actual_myr": "0.00589500000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "e3512a04-9d19-49b2-a0af-24220e537a7f"
+    ],
+    "input_bound": 1000,
+    "count_record": "4874e02c-7aca-4ed0-bb1f-e2a3bfac460b",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:11.005994+00:00",
+    "input_identity": "623fc499cc3f878dedf660fdd24b31626a55c8ec2ba63b2faed01fb0a24f2196",
+    "ledger_charged": "88.42500000",
+    "ledger_released": "265.95000000",
+    "ledger_reserved": "354.37500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:11.011422+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "e4abda56-8c6f-4079-84d2-76613b059d79",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "af00d521-ef28-4932-b297-f69fd8f5b3a5"
+    ],
+    "input_bound": 1000,
+    "count_record": "f4120759-c59a-4816-84d4-b0cbfba7b37a",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:11.582642+00:00",
+    "input_identity": "c5d5409636e0c435bef1a76e793ce358fea689d5b4cc2c8bd99168fabeacd8dd",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:11.596426+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "589b1941-d16f-46d5-860b-78c497158a3b",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "5d46b062-6e82-48e3-8dbd-31e9b0e22544"
+    ],
+    "input_bound": 1000,
+    "count_record": "2ba4ddb1-120c-4e90-8fe5-3d509cbb614b",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:11.901204+00:00",
+    "input_identity": "313d03b727f41cb0c190e06578a0dd620c8f7cbbb5f5c44240da71e5e4b7d63f",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "17.71875000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:11.906106+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "released",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": "unknown",
+    "request": "63ac2f46-9172-4ed8-9048-325975e82f12",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": null,
+    "max_output": 400,
+    "image_order": [
+      "75881493-9395-4a6c-9d66-9a034cb4d5c3"
+    ],
+    "input_bound": 1800,
+    "count_record": "2dd8c031-c834-4a07-9984-8feb84bd9006",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:16:12.451202+00:00",
+    "input_identity": "25594b72000ad6391d3ceb551d2390c18e7bd3b000cd7a32a0ca637b298efada",
+    "ledger_charged": "0.00000000",
+    "ledger_released": "26.93250000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "paused",
+    "usage": null,
+    "charged": "0.00000000",
+    "outcome": null,
+    "request": "776334e5-7f25-4664-a2d1-d1afc592c214",
+    "service": "pet_assistant",
+    "reserved": "0.00000000",
+    "actual_myr": null,
+    "max_output": 128,
+    "image_order": [
+      "12e35fd1-ddaa-4e37-90f6-e2c5599f962b"
+    ],
+    "input_bound": 1000,
+    "count_record": "72217b62-3ef8-42c0-b205-2756754e540c",
+    "counted_input": 1000,
+    "dispatched_at": null,
+    "input_identity": "13de24ee67a3e2f42504320789d8d97102537b849701371d02f04470b54d1a71",
+    "ledger_charged": null,
+    "ledger_released": null,
+    "ledger_reserved": null,
+    "image_dispatch_claimed_at": null
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "completed",
+    "request": "84843ad7-9cf7-4e18-85c2-5a0944f534c6",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "aa71e825-9b9b-4d0b-98db-bba5295a4ec5"
+    ],
+    "input_bound": 1000,
+    "count_record": "10e7b805-f4ee-4d29-a20a-a53722520740",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:29.148847+00:00",
+    "input_identity": "5b847df519e53ef4751f9a95bda74da5e67c8cefd4a8dd66df3806b86063cf8e",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:29.194764+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "7.42500000",
+    "outcome": "completed",
+    "request": "4bc9b395-4a88-43a5-806a-44c8ef8a21dc",
+    "service": "pet_assistant",
+    "reserved": "17.71875000",
+    "actual_myr": "0.00059400000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "968e1c31-1179-4bd3-bef9-daf1481e195d"
+    ],
+    "input_bound": 1000,
+    "count_record": "aff0fd7d-0f9e-4c33-92b9-198af0083dc2",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:32.640573+00:00",
+    "input_identity": "d63ab5ff25b0d3e8566fbc672c1bade36703ce995156034a93225c1f3a958365",
+    "ledger_charged": "7.42500000",
+    "ledger_released": "10.29375000",
+    "ledger_reserved": "17.71875000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:32.714666+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1000,
+      "cached": 200,
+      "output": 100
+    },
+    "charged": "88.42500000",
+    "outcome": "completed",
+    "request": "df89488d-7adb-4f55-b285-1b0d8de52c98",
+    "service": "nutritionist",
+    "reserved": "354.37500000",
+    "actual_myr": "0.00589500000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "78a539ed-073b-4380-829d-4f567b2da05a"
+    ],
+    "input_bound": 1000,
+    "count_record": "6dd74708-7e0b-479a-b0fb-fa2734333478",
+    "counted_input": 1000,
+    "dispatched_at": "2026-12-18T03:16:32.671197+00:00",
+    "input_identity": "d3348239171e303abbcd5234d2c3ac94b8b4fe7da4f21d99fc771a5a116a5ac2",
+    "ledger_charged": "88.42500000",
+    "ledger_released": "265.95000000",
+    "ledger_reserved": "354.37500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:16:32.741918+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "limit",
+    "request": "bb5922ef-8174-4563-bf90-f9077164ab76",
+    "service": "pet_assistant",
+    "reserved": "22.44375000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "b739d032-bad2-4dfd-86d9-12fc94330498",
+      "ca6688c5-9047-43dd-8d87-60da14da7679"
+    ],
+    "input_bound": 1800,
+    "count_record": "5b205029-ef3f-430a-8589-127f3fc85a28",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:19:48.178266+00:00",
+    "input_identity": "143f2ac552a2eea3cdadfe30397bb18b42f1cd6bdd735cce6c8c34f1d48dbd1d",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "13.27500000",
+    "ledger_reserved": "22.44375000",
+    "image_dispatch_claimed_at": "2026-12-18T03:19:48.225136+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "90.84375000",
+    "outcome": "limit",
+    "request": "1cecba35-08f8-487c-b663-021ce402c00c",
+    "service": "pet_assistant",
+    "reserved": "342.56250000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "eeb11da8-3fa6-4f6e-949f-12f9e15bd784",
+      "addf1e62-dbf3-4df7-abdf-63e6be8884d3"
+    ],
+    "input_bound": 1800,
+    "count_record": "81b9d61d-6420-446d-9f16-1615c3b731d9",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:19:49.006323+00:00",
+    "input_identity": "7b7a8311d761131a18991fd7ca6bb73f697885e3f27d7cf78f0b23e7ac8d66ba",
+    "ledger_charged": "90.84375000",
+    "ledger_released": "251.71875000",
+    "ledger_reserved": "342.56250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:19:49.046779+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "11.00250000",
+    "outcome": "limit",
+    "request": "f447a9b4-f83a-4455-a8f0-fbb2a1a2d4bf",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "dabf6561-4b04-460b-8ab8-c7f7744dde92",
+      "11657dc3-afdc-4432-9942-a7171b83513e"
+    ],
+    "input_bound": 1800,
+    "count_record": "c64c75c1-b795-4a6a-a572-b5db60f12c81",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:19:57.124678+00:00",
+    "input_identity": "3bc9e09408fd9e53d33bd21c3a4d27244684c7d77acc8500b9739b4e8f41b4d3",
+    "ledger_charged": "11.00250000",
+    "ledger_released": "15.93000000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:19:57.270624+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "109.01250000",
+    "outcome": "limit",
+    "request": "a02a44e0-924f-42ca-98cd-bc2446de4c5f",
+    "service": "nutritionist",
+    "reserved": "411.07500000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "e872acef-6c58-4e2d-9462-babf29fc441b",
+      "10829fa9-fa93-4d00-91c3-7c2f863fa749"
+    ],
+    "input_bound": 1800,
+    "count_record": "92f95a9a-9913-4265-a334-3483daf6b81a",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:20:06.391715+00:00",
+    "input_identity": "04143424e1c4b04c4a8bc1edd34d0002e4379521d1d4a08c49c7511b14410d5a",
+    "ledger_charged": "109.01250000",
+    "ledger_released": "302.06250000",
+    "ledger_reserved": "411.07500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:20:06.510253+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "9.16875000",
+    "outcome": "limit",
+    "request": "a478dc95-8be0-4a1e-84bb-04163c0d4f39",
+    "service": "pet_assistant",
+    "reserved": "22.44375000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "09d66a90-19a9-4b8e-87d7-163ea9bbf8fc",
+      "52be5b69-c84f-452c-b70d-94a1258c8a21"
+    ],
+    "input_bound": 1800,
+    "count_record": "e67f8ce9-1f7b-44d3-bc72-12df154074e8",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:26:21.515526+00:00",
+    "input_identity": "262abbd545b10decaeabda8be73d4163c2009ba4ab3a258fa7d31bd5e866dedd",
+    "ledger_charged": "9.16875000",
+    "ledger_released": "13.27500000",
+    "ledger_reserved": "22.44375000",
+    "image_dispatch_claimed_at": "2026-12-18T03:26:21.559098+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "90.84375000",
+    "outcome": "limit",
+    "request": "a9891845-ebc1-47bf-97b6-aeebba1b6ea6",
+    "service": "pet_assistant",
+    "reserved": "342.56250000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "4c7c33a8-e6f1-4dfc-a11c-66ba11675a55",
+      "a25e1603-8060-4d5c-88fa-0d3264c7201b"
+    ],
+    "input_bound": 1800,
+    "count_record": "c0d09ddf-b2fb-4cd9-bedd-9dcdeeba1c38",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:26:24.97428+00:00",
+    "input_identity": "d01f228b12d3dd823220d9dcde09948a0ff9c10497bc465bc615ff2c93de6df8",
+    "ledger_charged": "90.84375000",
+    "ledger_released": "251.71875000",
+    "ledger_reserved": "342.56250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:26:25.113933+00:00"
+  },
+  {
+    "mode": "instant",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "11.00250000",
+    "outcome": "limit",
+    "request": "5b1231d1-b86c-418d-9930-b01f42be024e",
+    "service": "nutritionist",
+    "reserved": "26.93250000",
+    "actual_myr": "0.00073350000000000000000000000000",
+    "max_output": 400,
+    "image_order": [
+      "e18a979d-f4c9-4ef7-9a0a-9391ebc613d9",
+      "5ab32f75-14db-43f5-87dd-035f825597f0"
+    ],
+    "input_bound": 1800,
+    "count_record": "cb1c87e6-29ed-4196-a11f-d510ff83eccb",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:26:35.345551+00:00",
+    "input_identity": "c7f2e5534d58bb5072c215a54e2a247769385dd7069f9fef64e001590f1fd08b",
+    "ledger_charged": "11.00250000",
+    "ledger_released": "15.93000000",
+    "ledger_reserved": "26.93250000",
+    "image_dispatch_claimed_at": "2026-12-18T03:26:35.418551+00:00"
+  },
+  {
+    "mode": "think",
+    "state": "settled",
+    "usage": {
+      "input": 1300,
+      "cached": 300,
+      "output": 120
+    },
+    "charged": "109.01250000",
+    "outcome": "limit",
+    "request": "bb16c8ce-9c99-49ff-8de7-a5c5bd17f361",
+    "service": "nutritionist",
+    "reserved": "411.07500000",
+    "actual_myr": "0.00726750000000000000000000000000",
+    "max_output": 800,
+    "image_order": [
+      "a7ee1612-fdd5-40d9-bac4-397ecf6a8d50",
+      "c5569650-f66d-4764-9e8f-5585d053627b"
+    ],
+    "input_bound": 1800,
+    "count_record": "6697ef5a-84e6-48fc-b6d6-3d7ac01ad625",
+    "counted_input": 1800,
+    "dispatched_at": "2026-12-18T03:26:39.317263+00:00",
+    "input_identity": "b5188eb7ee5d06cf4dc22010093fe36289fe36a30d65e9c02ef66508f362606d",
+    "ledger_charged": "109.01250000",
+    "ledger_released": "302.06250000",
+    "ledger_reserved": "411.07500000",
+    "image_dispatch_claimed_at": "2026-12-18T03:26:39.350033+00:00"
+  }
+]

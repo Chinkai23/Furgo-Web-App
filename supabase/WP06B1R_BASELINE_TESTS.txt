@@ -1,0 +1,21 @@
+✔ validates service, identity, mode and Unicode length (1.619334ms)
+✔ fingerprint binds service, mode, parent and message (9.514792ms)
+✖ verified identity and access gate precede privileged RPC (0.398959ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 2
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.905333
+
+✖ failing tests:
+
+test at ../../../../../../private/var/folders/c5/4ljjht0x1gb87m8lfbhpmnl00000gn/T/wp06b1r-baseline-3us7lo3c/supabase/tests/furgo-ai-foundation.test.mjs:26:1
+✖ verified identity and access gate precede privileged RPC (0.398959ms)
+  Error: invalid_receipt
+      at beginAiRequest (file:///private/var/folders/c5/4ljjht0x1gb87m8lfbhpmnl00000gn/T/wp06b1r-baseline-3us7lo3c/supabase/functions/_shared/furgo-ai-foundation.ts:85:61)
+      at async TestContext.<anonymous> (file:///private/var/folders/c5/4ljjht0x1gb87m8lfbhpmnl00000gn/T/wp06b1r-baseline-3us7lo3c/supabase/tests/furgo-ai-foundation.test.mjs:33:17)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7)

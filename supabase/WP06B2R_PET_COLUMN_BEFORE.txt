@@ -1,0 +1,4 @@
+ERROR:  42703: column "pet_data_version" does not exist
+LINE 1: select pet_data_version::text from public.pet_profiles where...
+               ^
+LOCATION:  errorMissingColumn, parse_relation.c:3716

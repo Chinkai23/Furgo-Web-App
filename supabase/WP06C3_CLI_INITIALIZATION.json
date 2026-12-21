@@ -1,0 +1,122 @@
+{
+  "rows": [
+    {
+      "name": "packaging-acceptance",
+      "status": 200,
+      "headers": {
+        "content-length": "1390",
+        "content-type": "image/jpeg",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding",
+        "x-call": "1",
+        "x-duration-ms": "112.214125",
+        "x-height": "200",
+        "x-initialization-ms": "88.638333",
+        "x-same-promise": "true",
+        "x-sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "x-width": "320"
+      },
+      "bytes": 1390
+    },
+    {
+      "name": "packaging-acceptance",
+      "status": 200,
+      "headers": {
+        "content-length": "1390",
+        "content-type": "image/jpeg",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding",
+        "x-call": "2",
+        "x-duration-ms": "10.37899999999999",
+        "x-height": "200",
+        "x-initialization-ms": "0.007374999999996135",
+        "x-same-promise": "true",
+        "x-sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "x-width": "320"
+      },
+      "bytes": 1390
+    },
+    {
+      "name": "packaging-acceptance",
+      "status": 200,
+      "headers": {
+        "content-length": "1390",
+        "content-type": "image/jpeg",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding",
+        "x-call": "3",
+        "x-duration-ms": "4.300457999999992",
+        "x-height": "200",
+        "x-initialization-ms": "0.004582999999996673",
+        "x-same-promise": "true",
+        "x-sha256": "440b8de20b537ec396c670e440036e8067570d60260d43e25e7cc5da69d71c46",
+        "x-width": "320"
+      },
+      "bytes": 1390
+    },
+    {
+      "name": "asset-missing",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "name": "asset-missing",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "name": "asset-invalid",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "name": "asset-invalid",
+      "status": 400,
+      "headers": {
+        "content-encoding": "gzip",
+        "content-length": "49",
+        "content-type": "application/json",
+        "date": "Fri, 18 Dec 2026 10:58:46 GMT",
+        "vary": "Accept-Encoding"
+      },
+      "bytes": 29,
+      "error": "{\"error\":\"image_unavailable\"}"
+    },
+    {
+      "name": "production-handler",
+      "method": "GET",
+      "status": 405,
+      "response": "{\"error\":\"method_not_allowed\"}"
+    },
+    {
+      "name": "production-handler",
+      "method": "POST",
+      "status": 400,
+      "response": "{\"error\":\"invalid_request\"}"
+    }
+  ]
+}

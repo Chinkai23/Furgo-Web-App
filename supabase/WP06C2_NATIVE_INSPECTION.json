@@ -1,0 +1,362 @@
+[
+  {
+    "file" : "alpha_12MP.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 960,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        157,
+        155,
+        229
+      ],
+      [
+        157,
+        155,
+        229
+      ],
+      [
+        153,
+        154,
+        227
+      ],
+      [
+        153,
+        154,
+        227
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 960
+  },
+  {
+    "file" : "entropy_png.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        145,
+        168,
+        140
+      ],
+      [
+        138,
+        175,
+        134
+      ],
+      [
+        107,
+        59,
+        45
+      ],
+      [
+        110,
+        110,
+        136
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "landscape_12MP.jpg",
+    "height" : 960,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 960,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        94,
+        121,
+        219
+      ],
+      [
+        94,
+        121,
+        219
+      ],
+      [
+        25,
+        120,
+        219
+      ],
+      [
+        25,
+        120,
+        219
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "mobile_3200x2400.jpg",
+    "height" : 960,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 960,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        74,
+        119,
+        219
+      ],
+      [
+        74,
+        119,
+        219
+      ],
+      [
+        224,
+        121,
+        219
+      ],
+      [
+        224,
+        121,
+        219
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "panorama_8192.jpg",
+    "height" : 1,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        1,
+        120,
+        220
+      ],
+      [
+        1,
+        120,
+        220
+      ],
+      [
+        1,
+        120,
+        220
+      ],
+      [
+        1,
+        120,
+        220
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "png_12MP.jpg",
+    "height" : 960,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 960,
+      "PixelWidth" : 1280,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        94,
+        121,
+        219
+      ],
+      [
+        94,
+        121,
+        219
+      ],
+      [
+        25,
+        120,
+        219
+      ],
+      [
+        25,
+        120,
+        219
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 1280
+  },
+  {
+    "file" : "portrait_supported_12MP.jpg",
+    "height" : 1280,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 1280,
+      "PixelWidth" : 960,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        111,
+        132,
+        115
+      ],
+      [
+        137,
+        136,
+        130
+      ],
+      [
+        132,
+        134,
+        139
+      ],
+      [
+        115,
+        119,
+        121
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 960
+  },
+  {
+    "file" : "progressive.jpg",
+    "height" : 48,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 72,
+        "YDensity" : 72
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 48,
+      "PixelWidth" : 64,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        1,
+        120,
+        220
+      ],
+      [
+        1,
+        120,
+        220
+      ],
+      [
+        5,
+        120,
+        221
+      ],
+      [
+        5,
+        120,
+        221
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 64
+  }
+]

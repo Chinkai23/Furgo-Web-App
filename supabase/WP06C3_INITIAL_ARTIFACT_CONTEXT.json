@@ -1,0 +1,10 @@
+{
+  "source": "Retained tool transcript and stopped diagnostic containers",
+  "main_service_diagnostic_statuses": [
+    400,
+    400
+  ],
+  "error": "image_unavailable",
+  "accepted_as_pass": false,
+  "resolution": "Run ESZIP as a user worker through supported maybeEszip API and virtual filesystem, matching CLI worker context; source-free successful and negative results retained separately. Main-service diagnostic is not production packaging acceptance."
+}

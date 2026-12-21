@@ -1,0 +1,47 @@
+[
+  {
+    "file" : "processed.jpg",
+    "height" : 48,
+    "properties" : {
+      "{JFIF}" : {
+        "DensityUnit" : 0,
+        "JFIFVersion" : [
+          1,
+          0,
+          1
+        ],
+        "XDensity" : 1,
+        "YDensity" : 1
+      },
+      "ColorModel" : "RGB",
+      "Depth" : 8,
+      "PixelHeight" : 48,
+      "PixelWidth" : 64,
+      "ProfileName" : "sRGB IEC61966-2.1"
+    },
+    "quadrantRGB" : [
+      [
+        255,
+        255,
+        255
+      ],
+      [
+        142,
+        227,
+        146
+      ],
+      [
+        29,
+        60,
+        230
+      ],
+      [
+        241,
+        200,
+        30
+      ]
+    ],
+    "type" : "public.jpeg",
+    "width" : 64
+  }
+]

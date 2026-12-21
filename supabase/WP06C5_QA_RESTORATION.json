@@ -1,0 +1,89 @@
+{
+  "containers": [
+    {
+      "name": "furgo-wp06c5-clean-auth",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-clean-db",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-interrupt-edge",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-exec-edge",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-edge",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-interrupt-edge-expired-key-evidence",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-exec-edge-expired-key-evidence",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-exec-rest",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-edge-expired-key-evidence",
+      "running": false
+    },
+    {
+      "name": "furgo-wp06c5-gateway",
+      "running": false
+    },
+    {
+      "name": "furgo-wp069-accept-c5-rest",
+      "running": false
+    },
+    {
+      "name": "furgo-wp069-accept-c5-storage",
+      "running": false
+    },
+    {
+      "name": "furgo-wp069-accept-c5-auth",
+      "running": false
+    },
+    {
+      "name": "furgo-wp069-accept-c5-db",
+      "running": false
+    }
+  ],
+  "allC5Stopped": true,
+  "volumesAndAuditRecordsPreserved": true,
+  "networksPreserved": true,
+  "priorQARunningStatesRestored": true,
+  "forceSettlementOrRelease": false,
+  "temporarySyntheticOriginalCopiesRemoved": [
+    {
+      "file": "orientation6.jpg",
+      "bytes": 42604,
+      "sha256": "a09a160773de8f07accaadf28a82d9f24089a89b4ef371bad0ad77ab2b67f9cd"
+    },
+    {
+      "file": "resource-12MP.png",
+      "bytes": 52748,
+      "sha256": "9905eda5cd50b86429962f1370c498e0a445fa2b2f36aaa94ede83314f54f5f9"
+    },
+    {
+      "file": "transparent.png",
+      "bytes": 3228,
+      "sha256": "a7ab6abfaaaa2e23bc3ef34d02f1dd44f3b3b14281fd72938f08cf1a591892fb"
+    },
+    {
+      "file": "png_metadata.png",
+      "bytes": 4947,
+      "sha256": "fb81c77fbacab575e955ef345163e753782a4dc0c1f3c15f57453cef485d8bff"
+    }
+  ],
+  "derivedProcessedEvidenceRetained": true,
+  "privateStateMode": "0600"
+}

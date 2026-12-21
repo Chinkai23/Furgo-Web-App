@@ -1,0 +1,6 @@
+{
+  "initialDefaultPoolError": "all predefined address pools have been fully subnetted",
+  "initialErrorSource": "retained tool transcript",
+  "correction": "Dedicated non-overlapping internal test subnet; no existing network was pruned or reconfigured",
+  "inventoryCorrection": "Docker host/none networks have null IPAM Config; treat as no subnets"
+}

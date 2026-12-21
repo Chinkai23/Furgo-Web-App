@@ -1,0 +1,74 @@
+{
+  "status": 200,
+  "data": {
+    "ok": true,
+    "sequence": 1,
+    "wasCold": true,
+    "initMs": 162.016876,
+    "inputBytes": 155531,
+    "inputWidth": 3000,
+    "inputHeight": 4000,
+    "outputBytes": 8244,
+    "width": 960,
+    "height": 1280,
+    "sha256": "345cf02cf797a4e0937db82798c83e5f6087297e6da5c105abb0479bab2cef5f",
+    "disposed": true,
+    "decoderCalls": 1,
+    "stages": {
+      "declaredLength": "155531",
+      "bodyMs": 1.7928749999999951,
+      "validationMs": 0.1463329999999985,
+      "decodeMs": 503.47775,
+      "autoOrientMs": 0.5509590000000344,
+      "alphaMs": 391.81675000000007,
+      "resizeMs": 695.979417,
+      "stripMs": 0.2915419999999358,
+      "writeMs": 40.69833300000005,
+      "processingMs": 1634.0214170000002,
+      "hashMs": 6.679582999999866,
+      "transferMs": 133.882791
+    },
+    "totalMs": 1938.9670009999998,
+    "wasmBefore": {
+      "observedInstantiationCalls": 0,
+      "instances": 0,
+      "linearBytes": 0
+    },
+    "wasmAfter": {
+      "observedInstantiationCalls": 1,
+      "instances": 1,
+      "linearBytes": 94633984
+    }
+  },
+  "elapsedMs": 2083.0778760000003,
+  "metricsAfter": {
+    "process": {
+      "rssKiB": 718304,
+      "peakRssKiB": 762108,
+      "cpuTicks": 4121
+    },
+    "workers": {
+      "a3e50b65-32d7-497c-a372-a2c1acfae4de": {
+        "servicePath": "/main/worker",
+        "stats": {
+          "totalHeapSize": 14225408,
+          "totalHeapSizeExecutable": 524288,
+          "totalPhysicalSize": 13799424,
+          "totalAvailableSize": 256734928,
+          "totalGlobalHandlesSize": 24576,
+          "usedGlobalHandlesSize": 21312,
+          "usedHeapSize": 11689144,
+          "mallocedMemory": 303304,
+          "externalMemory": 113571576,
+          "peakMallocedMemory": 83241632
+        }
+      }
+    }
+  },
+  "diagnosticLimits": {
+    "workerMemoryMb": 256,
+    "workerCpuMs": 10000,
+    "productionLikeCpuMs": 2000
+  },
+  "purpose": "root-cause measurement only; cannot establish Free-plan compatibility"
+}

@@ -1,0 +1,11 @@
+{
+  "durationSeconds": 300,
+  "issuedAt": 1797645630,
+  "expiresAt": 1797645930,
+  "checkedAt": 1797646408,
+  "elapsedFromIssueSeconds": 778,
+  "initialHTTP": 200,
+  "afterExpiryHTTP": 400,
+  "originalObjectStillReady": true,
+  "urlSha256": "f9d48d901548324f453ed02feb7b396bdafbfe7d91ff30d886ced83aa24b071b"
+}

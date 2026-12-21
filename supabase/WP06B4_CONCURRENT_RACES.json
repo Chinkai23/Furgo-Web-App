@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "case": "duplicate Send same images",
+      "calls": 1,
+      "ledger": {
+        "charged": "7.42500000",
+        "entries": 1,
+        "outcome": "completed",
+        "released": "10.29375000",
+        "reserved": "17.71875000",
+        "actual_myr": "0.00059400000000000000000000000000"
+      }
+    },
+    {
+      "case": "independent wallet",
+      "service": "pet_assistant",
+      "calls": 1,
+      "ledger": {
+        "charged": "7.42500000",
+        "entries": 1,
+        "outcome": "completed",
+        "released": "10.29375000",
+        "reserved": "17.71875000",
+        "actual_myr": "0.00059400000000000000000000000000"
+      }
+    },
+    {
+      "case": "independent wallet",
+      "service": "nutritionist",
+      "calls": 1,
+      "ledger": {
+        "charged": "88.42500000",
+        "entries": 1,
+        "outcome": "completed",
+        "released": "265.95000000",
+        "reserved": "354.37500000",
+        "actual_myr": "0.00589500000000000000000000000000"
+      }
+    },
+    {
+      "case": "clear during preparation",
+      "executions": 0
+    }
+  ],
+  "externalOpenAICalls": 0
+}

@@ -68,7 +68,7 @@ test('Responses streaming uses explicit parameters and parses terminal usage',as
   assert.equal(body.instructions,'system');
   assert.deepEqual(events,[{type:'text',text:'hello'},{type:'terminal',status:'completed',usage:{input:10,cached:2,output:5}}]);
 });
-test('checkpoints are cumulative and stop prevents further delivery',async()=>{
+test('stop before validated terminal prevents all checkpoint and client delivery',async()=>{
   const checkpoints=[], emitted=[]; let active=true,unknown=0;
   const store={
     async reserveAndAuthorize(){return {dispatch:true,mode:'instant',maxOutput:400};},
@@ -82,8 +82,8 @@ test('checkpoints are cumulative and stop prevents further delivery',async()=>{
     active=false; yield {type:'text',text:'private'};
   }};
   assert.equal(await executeRequest('id','prompt',store,provider,t=>emitted.push(t.length)),'recovery_pending');
-  assert.deepEqual(checkpoints,[[1,512]]);
-  assert.deepEqual(emitted,[512]); assert.equal(unknown,1);
+  assert.deepEqual(checkpoints,[]);
+  assert.deepEqual(emitted,[]); assert.equal(unknown,1);
 });
 test('limit response preserves reliable usage for settlement',async()=>{
   let captured,settled=0;

@@ -1,0 +1,8 @@
+{
+  "database": {
+    "think": false,
+    "instant": false
+  },
+  "read_only": true,
+  "original_running_state_restored": true
+}

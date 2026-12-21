@@ -1,0 +1,83 @@
+{
+  "functions": [
+    {
+      "name": "furgo_ai.image_accounting_eligible",
+      "body_sha256": "e0805d296115dbaf664eef9d28a3821c87bb304accd055432088cc96edc89a02",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.image_execution_binding_guard",
+      "body_sha256": "a28491707c6b7ee6b9df3c81ae327837b63531af53fb4432d3c482def0487e3b",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.image_execution_context",
+      "body_sha256": "0e6200ca3125fde39b36da020f29dc97d3104d8b1f13dfb37c6c56be7ea6ad9f",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_image_count_context",
+      "body_sha256": "a095d7125d1da7e369c4581b59dcc80e39e68f0af8d45a6012a1d8f6f069ae8c",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.record_image_count",
+      "body_sha256": "7627bdd262f9b66cd92b38576c13f3fef8040375eca4d953f2d0a4cec4fcabd7",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_record_image_count",
+      "body_sha256": "d9df9d3abc41f592be8981f7b4df16651baa4efd57cfb63cdec2c7a60db1148a",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.reserve_execution_base",
+      "body_sha256": "bb56674cbc33190f6a07f8f50cdce2b6114466695d3565fe76c6ee11f36a8fe0",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_reserve_execution",
+      "body_sha256": "135f6dfac71521ebf8c48834f5450adc538e731b15e1301881d6131faf7abff9",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.reserve_image_execution",
+      "body_sha256": "83dcfba537734ed6fe54bff11b938a65ab6fcbd8a766ddc7986c3d1738b95d94",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_reserve_image_execution",
+      "body_sha256": "917636348edfd50f3dbcd0ce22b78df0d00d4c7aef0a399f6a8f54ce25e3c0ea",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.claim_image_dispatch",
+      "body_sha256": "9b44612ea158e272a39524f05c19259d23f620801d4e974477872a86acb96e62",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_claim_image_dispatch",
+      "body_sha256": "44d7eafc09ad85ceafc8cf3cd4e903b268cdf1a1c766003a480b19cb1a633fdb",
+      "matches_final_migration": true
+    },
+    {
+      "name": "furgo_ai.execution_authorized_base",
+      "body_sha256": "991a3668dce1ed54269579579d9387c0240fb569b8fe2ad2783f49e332c87a33",
+      "matches_final_migration": true
+    },
+    {
+      "name": "public.furgo_ai_execution_authorized",
+      "body_sha256": "6582c16d1fb536b663d8a3398f1d42a68f78737c0f0c5e85f0b7580feb18e360",
+      "matches_final_migration": true
+    }
+  ],
+  "clean_state": {
+    "counts": 0,
+    "objects": 0,
+    "executions": 0,
+    "reserved_bytes": 0,
+    "think_eligible": false,
+    "instant_eligible": false,
+    "private_base_service_execute": false
+  }
+}

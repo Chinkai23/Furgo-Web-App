@@ -1,0 +1,101 @@
+
+
+
+
+
+
+
+
+{"accounts": 1, "reservations": 1, "already_active": false}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"valid": true}
+{"valid": true}
+
+
+
+
+
+
+
+
+
+{"claim": "4b4b3774-9967-4fc0-9488-8f2ac777f13e", "energy": "300.00000000", "replayed": false, "transaction": "0d500c52-4dea-4d22-95a1-d5e2d9049864"}
+
+
+{"claim": "01548f38-b3d7-4edf-9cc2-232ae124ee43", "energy": "100.00000000", "replayed": false, "transaction": "29e62a9e-6fc1-4724-878a-df6b4b04722f"}
+
+{"today": "2026-12-18", "streak": 1, "checkin_day": 1, "coin_balance": 6, "reward_coins": 1, "checked_in_now": true, "checked_in_today": true, "last_checkin_date": "2026-12-18"}
+
+{"ok": true, "item_id": "45000000-0000-4000-8000-000000000001", "coin_cost": 1, "coin_balance": 5, "voucher_code": null, "redemption_id": "47117924-7582-46ba-86a6-6183b529cf5c", "voucher_category": "marketplace"}
+
+
+
+
+
+
+
+1b65e55d-1938-4553-9f7e-31730fb6f0e5
+
+
+
+
+2
+
+
+
+
+
+
+
+{"valid": false}
+
+
+
+
+{"valid": true}
+
+
+3
+
+
+{"valid": true}
+e4d40705-ab94-4ecd-aa83-3ddbab3b626a
+
+
+
+
+
+
+
+
+01f98217-d192-4e69-81e6-9ec58582391a
+
+
+
+
+
+
+

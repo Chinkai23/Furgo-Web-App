@@ -1,0 +1,211 @@
+{
+  "passed": true,
+  "initMs": 65.28483300000016,
+  "results": [
+    {
+      "fixture": "mobile_3200x2400",
+      "inputBytes": 138272,
+      "processedBytes": 19480,
+      "stages": {
+        "bodyMs": 31.012499999999818,
+        "decodeMs": 103.65354200000002,
+        "autoOrientMs": 0.19804199999998673,
+        "resizeMs": 451.6147920000003,
+        "stripMs": 0.15545800000018062,
+        "writeMs": 21.017249999999876,
+        "integrityAndStorageMs": 156.29979099999946
+      },
+      "totalMs": 887.6565840000003,
+      "cpu": {
+        "user": 737423,
+        "system": 55128
+      },
+      "memory": {
+        "rss": 155807360,
+        "heapTotal": 21037056,
+        "heapUsed": 18082352,
+        "external": 39324305,
+        "arrayBuffers": 31848973
+      },
+      "resourceUsage": {
+        "userCPUTime": 874570,
+        "systemCPUTime": 130794,
+        "maxRSS": 167712,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 13503,
+        "majorPageFault": 2659,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 0,
+        "ipcSent": 14,
+        "ipcReceived": 28,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 162,
+        "involuntaryContextSwitches": 6857
+      },
+      "wasm": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 47841280
+      },
+      "disposed": true
+    },
+    {
+      "fixture": "entropy_png",
+      "inputBytes": 9724833,
+      "processedBytes": 987899,
+      "stages": {
+        "bodyMs": 4.750500000000102,
+        "decodeMs": 85.61591700000008,
+        "autoOrientMs": 0.1187500000005457,
+        "resizeMs": 128.03300000000036,
+        "stripMs": 0.020958000000064203,
+        "writeMs": 41.76525000000038,
+        "integrityAndStorageMs": 59.2529999999997
+      },
+      "totalMs": 369.54904200000055,
+      "cpu": {
+        "user": 434442,
+        "system": 47184
+      },
+      "memory": {
+        "rss": 176484480,
+        "heapTotal": 23429120,
+        "heapUsed": 18327200,
+        "external": 48059228,
+        "arrayBuffers": 39266656
+      },
+      "resourceUsage": {
+        "userCPUTime": 1309777,
+        "systemCPUTime": 182187,
+        "maxRSS": 205312,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 22495,
+        "majorPageFault": 2660,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 0,
+        "ipcSent": 62,
+        "ipcReceived": 38,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 164,
+        "involuntaryContextSwitches": 12974
+      },
+      "wasm": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 47841280
+      },
+      "disposed": true
+    },
+    {
+      "fixture": "portrait_supported_12MP",
+      "inputBytes": 8358105,
+      "processedBytes": 450273,
+      "stages": {
+        "bodyMs": 8.989042000000154,
+        "decodeMs": 220.6667499999994,
+        "autoOrientMs": 0.0412079999996422,
+        "resizeMs": 207.34137499999997,
+        "stripMs": 0.014500000000225555,
+        "writeMs": 25.567958999999973,
+        "integrityAndStorageMs": 37.392125000000306
+      },
+      "totalMs": 601.8606659999996,
+      "cpu": {
+        "user": 527837,
+        "system": 21647
+      },
+      "memory": {
+        "rss": 220656064,
+        "heapTotal": 23248896,
+        "heapUsed": 17632576,
+        "external": 69287010,
+        "arrayBuffers": 61811638
+      },
+      "resourceUsage": {
+        "userCPUTime": 1838291,
+        "systemCPUTime": 206833,
+        "maxRSS": 221392,
+        "sharedMemorySize": 0,
+        "unsharedDataSize": 0,
+        "unsharedStackSize": 0,
+        "minorPageFault": 26927,
+        "majorPageFault": 2667,
+        "swappedOut": 0,
+        "fsRead": 0,
+        "fsWrite": 0,
+        "ipcSent": 88,
+        "ipcReceived": 48,
+        "signalsCount": 0,
+        "voluntaryContextSwitches": 168,
+        "involuntaryContextSwitches": 15993
+      },
+      "wasm": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 68943872
+      },
+      "disposed": true
+    }
+  ],
+  "preparation": {
+    "images": 3,
+    "durationMs": 146.48058299999957,
+    "cpu": {
+      "user": 95221,
+      "system": 23626
+    },
+    "identity": "d20d38e25852527a609208ef4702bb9d3ab6c50e0e2dbd2feb0045beacd2619e",
+    "memory": {
+      "rss": 263286784,
+      "heapTotal": 77135872,
+      "heapUsed": 16911456,
+      "external": 27744813,
+      "arrayBuffers": 20269473
+    },
+    "wasm": {
+      "observedInstantiationCalls": 1,
+      "instances": 1,
+      "linearBytes": 68943872
+    }
+  },
+  "rejected": [
+    {
+      "fixture": "compressed_oversized_15MP",
+      "writes": 0,
+      "newWriters": 0,
+      "capacityUnchanged": true
+    },
+    {
+      "fixture": "jpeg_concatenated",
+      "writes": 0,
+      "newWriters": 0,
+      "capacityUnchanged": true
+    },
+    {
+      "fixture": "above_10MiB",
+      "writes": 0,
+      "newWriters": 0,
+      "capacityUnchanged": true
+    },
+    {
+      "fixture": "bad_png_crc",
+      "writes": 0,
+      "newWriters": 0,
+      "capacityUnchanged": true
+    }
+  ],
+  "totalProcessedBytes": 1457652,
+  "writers": 3,
+  "dispatches": 3,
+  "genuineReceipts": 3,
+  "originalsStored": false,
+  "energyExecutions": 0,
+  "providerCalls": 0,
+  "countingCalls": 0
+}

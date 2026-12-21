@@ -1,0 +1,17 @@
+{
+  "objects": 0,
+  "reserved": 0,
+  "active_energy": 0,
+  "think_eligible": false,
+  "instant_eligible": false,
+  "negative_wallets": 0,
+  "duplicate_entries": 0,
+  "unresolved_uploads": 0,
+  "stopped_with_data_retained": [
+    "furgo-wp06b4-qa-edge",
+    "furgo-wp06b4-qa-rest",
+    "furgo-wp069-accept-b3b4-storage",
+    "furgo-wp069-accept-b3b4-auth",
+    "furgo-wp069-accept-b3b4-db"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "reviewedDate": "2026-12-19",
+  "sources": [
+    "https://supabase.com/docs/guides/auth/signout",
+    "https://supabase.com/docs/guides/auth/sessions",
+    "https://supabase.com/docs/guides/auth/server-side/advanced-guide"
+  ],
+  "observation": "Auth/production image handler rejects revoked session; unexpired JWT still passes own public PostgREST preflight. No private image RPC privilege is conferred."
+}

@@ -1,0 +1,184 @@
+{
+  "public_overloads": [
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_begin_context_request(uuid,text,uuid,uuid,text,text,uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_begin_request(uuid,text,uuid,text,text,uuid)",
+      "service_role": false,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_capture_response(uuid,text,jsonb,text)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_capture_usage(uuid,jsonb,text)",
+      "service_role": false,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_checkpoint(uuid,bigint,text)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_claim_image_dispatch(uuid,uuid,uuid,text)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_execution_authorized(uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_image_count_context(uuid,uuid,uuid[])",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_local_response(uuid,uuid,text,jsonb)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_quick_reply(uuid,uuid,text)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_record_image_count(uuid,uuid,uuid[],text,jsonb,integer)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_release_stale(uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_reserve_execution(uuid,uuid,integer)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_reserve_image_execution(uuid,uuid,uuid,text)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_settle_execution(uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_worker_active(uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    },
+    {
+      "anon": false,
+      "config": [
+        "search_path=\"\""
+      ],
+      "signature": "furgo_ai_write_message(uuid,uuid,text,text,uuid)",
+      "service_role": true,
+      "authenticated": false,
+      "security_definer": true
+    }
+  ],
+  "private_boundaries": {
+    "private_base": false,
+    "counts_insert": false,
+    "private_claim": false,
+    "private_count": false,
+    "think_eligible": false,
+    "private_reserve": false,
+    "instant_eligible": false,
+    "counts_rls": true
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "A": {
+    "reserved_bytes": 1048620,
+    "byte_identical": true,
+    "database_snapshot_sha256": "5a9912185fb5935201775e76668a81fc53e424b5865a0c4d3fc8652167b7125e",
+    "backend_manifest_sha256": "ffad808cbbf0239b87f98d6b2c9a09a8fb0a096bfb4c6b09ecda3631e190b306"
+  },
+  "B2": {
+    "reserved_bytes": 110,
+    "byte_identical": true,
+    "database_snapshot_sha256": "a98da71123f58d5059e7e13b6b6b5bf1f3c8cf628cded91530fc07cb45617d6e",
+    "backend_manifest_sha256": "3e03ab8e50c36c4396f1fed664ca230c34196c691e45a2e02609d910b2abe508"
+  },
+  "C": {
+    "reserved_bytes": 44,
+    "byte_identical": true,
+    "database_snapshot_sha256": "af0946ab7872d354002f90a6796184abba7ff42556261dbb85d7369438c1037d",
+    "backend_manifest_sha256": "53cc46786a21bf0d5fa4882ed67f160f3f1db930c72cd4f99870150c52c02f96"
+  },
+  "A9": {
+    "reserved_bytes": 22,
+    "byte_identical": true,
+    "database_snapshot_sha256": "e30e982d9e9804205757e3a3198b881abefebd362fbff4df73afcb0d9121836c",
+    "backend_manifest_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  }
+}

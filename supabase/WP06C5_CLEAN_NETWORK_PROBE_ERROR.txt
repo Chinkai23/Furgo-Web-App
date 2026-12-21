@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/furgo_wp06c5_clean_install.py", line 10, in <module>
+    used=[ipaddress.ip_network(c['Subnet'])for n in networks for c in n.get('IPAM',{}).get('Config',[])if c.get('Subnet')]
+  File "/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/furgo_wp06c5_clean_install.py", line 10, in <listcomp>
+    used=[ipaddress.ip_network(c['Subnet'])for n in networks for c in n.get('IPAM',{}).get('Config',[])if c.get('Subnet')]
+TypeError: 'NoneType' object is not iterable

@@ -1,0 +1,55 @@
+[
+  {
+    "command": [
+      "node",
+      "--check",
+      "supabase/tests/furgo_wp06a_final_probe.mjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "supabase/tests/furgo_wp06a_final_connected.mjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "node",
+      "--check",
+      "supabase/tests/furgo_wp06a_final_lock_probe.cjs"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "supabase/tests/wp043b/node_modules/.bin/tsc",
+      "-p",
+      "supabase/tests/furgo_wp06a9_tsconfig.json"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "preservation": "PASS preserved prior source/migrations/evidence 321\nPASS quarantine snapshots [('A', 1048620), ('B2', 110), ('C', 44), ('A9', 22)]"
+  }
+]

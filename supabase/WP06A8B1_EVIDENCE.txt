@@ -1,0 +1,486 @@
+FIRST ISOLATED BASELINE: 175 migration files
+Auth started
+Migrations initialized from 175 worktree files
+PASS local Storage HTTP 200
+PASS verified local Storage 0002 last_accessed_at compatibility; migration history untouched
+{"environment": "furgo-wp068b1-db", "migration_files": [{"name": "0001_accounts_and_pets.sql", "sha256": "41f6025353f0a7ee2bf1bc8e511c8e18538a60bfe6ea1a98fd170aeb592d3dfd"}, {"name": "0002_grooming_bookings.sql", "sha256": "b7d3b0c8242b7fed92856b7a8eaebafa86b93a778ffb39d07368faf54b57169b"}, {"name": "0003_shared_app_data.sql", "sha256": "0a7f89cf6ed873c76163bef3436e2bee058c3c6d9157f11f32bf060e3a4980fc"}, {"name": "0004_profile_contact_sync.sql", "sha256": "be6dfa58a11943922fb937e158074507d5b4cd2b6e2359a7544c277ad6c86adc"}, {"name": "0005_dedicated_service_orders.sql", "sha256": "26d40c87668a71c77e1b3f69dbe27769294829e492cbe933b47a4ce8788b5557"}, {"name": "0006_search_analytics.sql", "sha256": "71a3ec13bf38856a263b4a7b744e9030eca579d59954593acdf6161d50c7f250"}, {"name": "0007_staff_role.sql", "sha256": "e8e7b7b470abab13661512490815bbaf5d47d159ba04f8d5df2634e5b8a02b18"}, {"name": "0008_staff_order_access.sql", "sha256": "a957d45c9a3a0926fbb0aca048050ff7deb0d3bc234ec313cbbdc552dcbf7f24"}, {"name": "0009_admin_levels_and_audit.sql", "sha256": "ecb18977a2d28a907f33d0f249936339f3cca43588dfa37d677eb2c9217ff08f"}, {"name": "0010_manager_permissions.sql", "sha256": "dcd777675fa74a848d5ef8790d01fd30bf04c4bffa8749a87c0aaf12f403f821"}, {"name": "0011_director_peer_removal.sql", "sha256": "b3122c483dcf4a51174e810b191860c7cdabf73de29bc1eb925be0d4667ca330"}, {"name": "0012_director_removal_approvals.sql", "sha256": "c99ac1139bfdc5864fdfe1fc213e585f7bb3b2a64a48377ff131d146d6ed781f"}, {"name": "0013_director_product_service_insights.sql", "sha256": "362fd1d04e2c265b49b91867fc08381cd8f45e780e4a527f36db69ceffc5382f"}, {"name": "0014_director_vote_password_verification.sql", "sha256": "03e09e250b0a8aaa07a54a6f5d628409cf57636f5d8bfcf349043f0be03731e5"}, {"name": "0015_admin_help_enquiries_and_executive_audit.sql", "sha256": "6f33ff944164d38f7421947d5edef15817d2ad59793608be553d61d4c39ffa41"}, {"name": "0016_remove_admin_password_verification.sql", "sha256": "ffcc8b978edc1c21c5b847f53d63be431a25103a8ff55f9e1b3825620a40577d"}, {"name": "0017_staff_checkin_token_access.sql", "sha256": "69d3eac26bab3e21b0a0e3488968a724b2dc0b19e542fe5938daf07693d2f205"}, {"name": "0018_executive_marketplace_catalog_access.sql", "sha256": "aebdc5758a5521e518ea4410c2a8b7e88d43eaa219dc1c3e32c288bafc5b4391"}, {"name": "0019_restore_checkin_code_access.sql", "sha256": "491be3f134b742da7bffa1876879e3acdd49ee17f1dba76882d79dc3056398f0"}, {"name": "0020_grooming_order_lifecycle_statuses.sql", "sha256": "347657b7341bfe4b8c1b177b687d3bdc28d50504305de79411b36f5c87e150f0"}, {"name": "0021_pet_taxi_delivery_lifecycle.sql", "sha256": "4a4b8499511060b7d7714a1ffd5ecfe845fc824046f87431cd4c680c459f4ab0"}, {"name": "0022_manager_director_driver_access.sql", "sha256": "472344b7c62c7a8627c3437998144da138c60326f96c623be3de7f7201ed406f"}, {"name": "0023_pet_taxi_live_location.sql", "sha256": "b5b06272470cc4ea6c911925dedfe3997155877f2d12be16e2d364c8a2b63355"}, {"name": "0024_shared_pet_taxi_settings.sql", "sha256": "5f7769163ffbb72fc3b345a2c3e238c5045994e8c9e69431f08f6b0cf9640230"}, {"name": "0025_service_promotion_banners.sql", "sha256": "1d5a3841c22a64cf218d14579396a149d54450dd1db81b5e1d5c1cf74a3fe257"}, {"name": "0026_outlet_scoped_admin_access.sql", "sha256": "4cfec549b5a3e500693d712d0491546dc86b2860a4c7e3b3e0cacb6fd5ad3c5b"}, {"name": "0027_grooming_no_show_status.sql", "sha256": "7c98668e9faa6746dafb2e3c69368e817467282323683bf8881b8c6c0ceb668d"}, {"name": "0027_outlet_scoped_admin_team_list.sql", "sha256": "d1b9422ff745e7c27fca6dfd6718f64bb93fb63dc07b1c369256087887468b04"}, {"name": "0028_public_service_outlet_directory.sql", "sha256": "523e2336d7ed0c366361fbdebe7f4228c32436a604895cc57de1e06596808b72"}, {"name": "0029_manage_outlet_records.sql", "sha256": "9bc27164cbec06e61550c44f48558bf60c9eb8be441e4735745305e6c018aa7e"}, {"name": "0031_marketplace_supplier_portal.sql", "sha256": "d5cc5faa0af96bb59c90d6e371693349df1694e227b600363d3ba981217c6118"}, {"name": "0032_marketplace_supplier_fulfillment.sql", "sha256": "9d60a1d5d071bd936d2c7788e871e97cb2c6ccf05983c9907edbe1ea7e66907e"}, {"name": "0033_marketplace_supplier_catalog_reviews.sql", "sha256": "8724ef6eaf44b5c82ec680f4a9646e7fad46ca0b1554c7812d0ae93fb780aa62"}, {"name": "0034_supplier_instant_catalog_edits.sql", "sha256": "97d3b84d05da8d4ae34fff84fd34ecb1c47f09fbb01b3a61587a9ae2c8ee2574"}, {"name": "0035_marketplace_item_returns.sql", "sha256": "f89d7ec8d3128f3e05f4cf83acfd55c20de35929cc24a7a839d507c41a269be7"}, {"name": "0035_marketplace_supplier_tracking_edits.sql", "sha256": "b5e7602e6643d502b044b6a90e458cafc0bfcfa8a749feca2e514b5a25c33a1a"}, {"name": "0036_marketplace_cancellation_and_repayment.sql", "sha256": "1124a00f054d54fb2cc62fe37ce6d995e3ea14f381683ebe7f6bede0b7b0fcd0"}, {"name": "0037_service_booking_cancellation.sql", "sha256": "a7d7c4e305db4b8a8f9537a61386449a1b00d1f31f518d15833240b98bcd0bc8"}, {"name": "0038_service_payment_deadlines.sql", "sha256": "a1afe7f91819a3e6df0d20a13caa99c34d1077ba13ecebd024edb3663b171d6f"}, {"name": "0039_clear_marketplace_test_catalog.sql", "sha256": "6979b797f697e92f3c0e01932f29e39dc8b4d7473125e890148d5e749790622a"}, {"name": "0040_marketplace_product_codes.sql", "sha256": "64b11f7873de6932af65f841bb6233813b2aaedafec9a4831827e84d7adef3fa"}, {"name": "0041_marketplace_supplier_photo_limits.sql", "sha256": "6c54476163cabae8c10224137248d961ed83fe773ecdb8b12ff7bfacad991694"}, {"name": "0042_marketplace_portal_notifications.sql", "sha256": "a0679422cb10874d3236c81365a27aadcbb55d7b281e8bee3105fef084adf09a"}, {"name": "0043_supplier_pending_product_requests.sql", "sha256": "acf9490d515d244ac66bad072218d36d5da79bf6db211ff650191ae79c6e347e"}, {"name": "0044_supplier_rejected_product_requests.sql", "sha256": "164a4a01d19aaf036ec696147edab8e2c711e2526967ee82af81cd7d9388a65d"}, {"name": "0045_supplier_profile_editing.sql", "sha256": "f9c9aea27c181aec1e17cc2d9b671c9dbcf74d520365a44dc664455623ee1f9e"}, {"name": "0046_public_marketplace_supplier_profiles.sql", "sha256": "7048c8e4fca2f226aae607cb3ab81987d49399efcab4f2a84ee1cca022ac68fa"}, {"name": "0047_marketplace_admin_product_freeze.sql", "sha256": "6c852c46d5e74729350ed236ff9aca2751494f031320559ff81070d4273ec045"}, {"name": "0048_marketplace_supplier_vouchers.sql", "sha256": "d943c3f882d74d5a23e7fc6288cf75f88d3be19373b3e06e1c645ab13a28bc63"}, {"name": "0049_auto_generate_supplier_voucher_codes.sql", "sha256": "be9679185f466473173942c1cb64cd7bfd3c78bcbd2efd88c23b1c969f8ec672"}, {"name": "0050_supplier_free_shipping_vouchers.sql", "sha256": "d871af06e108fe51962f513c0714bfe9ff10a74fb2f2c1ec45ea0f90c0e8a446"}, {"name": "0051_local_finder_community_directory.sql", "sha256": "3129876eed9d4847bd2f8b67723a555734e7a4c0a82ce1046ac585f47aa4d545"}, {"name": "0052_local_finder_source_attribution.sql", "sha256": "e9893f07edb7765802c6349db8f93d127a36444cd73edeebd2eee2f4c51168cd"}, {"name": "0053_local_finder_admin_review_and_visibility.sql", "sha256": "3e204d76f5c5a37b2e4eb00a782399be47962e1bc300bb3562adfeb6c0e03062"}, {"name": "0054_disable_local_finder_submission_notifications.sql", "sha256": "61d754ef82da2373ded447ec05fbef65465eafe52a46b2ba4db3e3df1e4b6520"}, {"name": "0055_local_finder_google_places_search_limit.sql", "sha256": "011b7f45d351f04ab21110f742892dbd8c93dd2781d726dc4863c2e921b4a719"}, {"name": "0056_local_finder_duplicate_place_check.sql", "sha256": "737c3cf738191d049ed3d01d1fae03a8ee922c50673e36d4bcbcaf73a4f9469b"}, {"name": "0057_local_finder_google_coordinate_retention.sql", "sha256": "dbb812c16ce9f84e1955438f9dc3d68f62bc75c37288f6c3167659b058fabfcd"}, {"name": "0058_local_finder_openstreetmap_coordinates.sql", "sha256": "a20619211179464130fd5a42cf7f6f8553206e6c39f5d33fb0f564e4638b32cc"}, {"name": "0059_local_finder_customer_reviews.sql", "sha256": "c38d757fa624557e1d24843fb36949125a8806790ea1a2e364e9ca399134a73d"}, {"name": "0060_withdraw_rejected_marketplace_edits.sql", "sha256": "4ad667a6a8e8bc100be70fb3de7807f8f868dc352aaebb2837e3e7c45de396c4"}, {"name": "0061_portal_notification_preferences.sql", "sha256": "d1522e79935ae094aa1a2e04040cfc0a6cb1be4bf121756f9f11998c13abd89d"}, {"name": "0062_pet_assistant_usage.sql", "sha256": "7d5fea1dc1bc300eb43f2d95e714c050867296375862ea4cc3479f96aee15bff"}, {"name": "0063_pet_mascot_avatars.sql", "sha256": "6fce9fbaf47489a7f0879127842621b089e7c776ccac5862e40334cb5201fcdc"}, {"name": "0064_sync_pet_assistant_coins_and_subscriptions.sql", "sha256": "bad2550643c61a06a326efcaeebe3f8e6dc101a48fc72a4522137736ef6af9d6"}, {"name": "0065_pet_assistant_energy_wallet.sql", "sha256": "2b033c83f1d38d024e8dc59f18ab835ce02d145e959e2440badd1300bfa57fca"}, {"name": "0066_pet_profile_picture_mode.sql", "sha256": "b0a05166f224908ccd3b94a743af3ca9e23d9756cf015be827020c46dfcfbbb7"}, {"name": "0067_supplier_orders_variant_fallback.sql", "sha256": "1dd23ea71d6c03511f60afd716bafe4858fda092fe8a6c23b9e2757fcba409ed"}, {"name": "0068_backfill_legacy_marketplace_orders.sql", "sha256": "c20bfbbca4daaf76c7802972255b76bfad37ab17baa5e953595a8b755deaef67"}, {"name": "0069_atomic_marketplace_order_items.sql", "sha256": "8a54e1da751a1c6ae1b521069ca4b369db36dd6a93625a6ffa194bbef9ef7db0"}, {"name": "0070_fix_marketplace_order_rpc_order_id.sql", "sha256": "d3fc5b945bce63f231a13475841c139180d676197900a385dfe3e5c808be5755"}, {"name": "0071_fix_marketplace_order_notification_supplier_name.sql", "sha256": "0a122cc2f1875b3ae15965c9f0d0280ae07eb5c88663e26893c0a5b9448fa228"}, {"name": "0072_marketplace_shipments_keep_order_status.sql", "sha256": "d332a6d606edac64ac343c259bb80b49532a6df847a08d50d9ad40342e9ed21d"}, {"name": "0073_undo_marketplace_shipment_delivery.sql", "sha256": "927cd4307dc15ae36959991e41c34ae1a433833a7968487e88101634d51a1d29"}, {"name": "0074_furgo_role_applications_and_supplier_management.sql", "sha256": "9777edbe59298e7c363f315f35bee89c740aa93b8a292fd485768594d8a635ce"}, {"name": "0075_server_authoritative_furgo_coin_checkins.sql", "sha256": "f0b62fcf666a9ea09ce71ca34775f7ae4ec1236cbb24dcee449bc9dc345b4fb1"}, {"name": "0076_furgo_coin_topups.sql", "sha256": "7c418ca78d9ae131f66486b0e554957e568720e48405bf330fb620b452f317d1"}, {"name": "0077_furgo_coin_exchange.sql", "sha256": "caa8a583283d39ae8ebd3f42a7c802c7f641964ac67eccc90359aec46bf682a7"}, {"name": "0078_coin_exchange_voucher_scope.sql", "sha256": "097416392e8a0112734445db728f5f6dee78b0b38e3bdccea4d5f8885ecc3c16"}, {"name": "0079_furgo_coin_checkin_rewards.sql", "sha256": "d49986f1efd94e7a1af9c669c798092cce8339da63811cc422a260e4453c437d"}, {"name": "0080_pet_profile_species.sql", "sha256": "36a72d87021ef962865e1de3ea5f070bea394376a5173fbf8f39b0996891b3fc"}, {"name": "0081_pet_profile_occasion_type.sql", "sha256": "1ece52a6b73062142472428a509adae812484979844eb100c7c5c783d16dd490"}, {"name": "0082_marketplace_store_product_approval.sql", "sha256": "2d20f08983b02a0617c812d8dc5552e52ba4c0e45986ca60b7d9cbb8be1ea80f"}, {"name": "0083_customer_notifications_and_push.sql", "sha256": "47e9c336003dc09ef31dd568cda2305914a2cf0f57e1eab1ad3074b91cebfcf3"}, {"name": "0084_marketplace_store_edit_approval.sql", "sha256": "10f88cd9f87d0eefb6e891f9cbcb2ad15b4c74b4c22b1b27d1a75ba651619d9e"}, {"name": "0085_marketplace_store_stock_edits_live.sql", "sha256": "0ffeefdadbebf02d1285d33c1e3675c18f5d04910fa7042253607217b557c058"}, {"name": "0086_admin_marketplace_product_photo_uploads.sql", "sha256": "6ddd0b48fe6c8bcfee65a4205f17f7395bc1d2c44400a5c327d8b0f8e9b79b6b"}, {"name": "0087_marketplace_received_shipped_order_status.sql", "sha256": "2c733bb6f0850d64bc7099987e69ce2881209f67115877a4d2b3d1c84fab203b"}, {"name": "0088_marketplace_multiple_product_options.sql", "sha256": "60730e7a04bebaa92aebdabf9e8a9bc1901091c049e634b6c1ab559005783f5c"}, {"name": "0089_store_warehouse_inventory.sql", "sha256": "ba98b9ed3f34519eb9df33af6f27c616f61fda88216b379f67bfb04177c2fddc"}, {"name": "0090_warehouse_product_catalog.sql", "sha256": "83afc75450975a34b57e167ec1db1eed596ff056fdfbbdf1bab56eecf2410b71"}, {"name": "0091_store_warehouse_account_isolation.sql", "sha256": "bb177a02ae542ab1ff326772f82c7b5b9877dc6f130ab53962b246214d9ef94a"}, {"name": "0092_delete_zero_stock_warehouse_products.sql", "sha256": "39638a7e9432ada1e669bf3bee5641ced8c396eef61f5decbb3c4aec5caa235d"}, {"name": "0093_marketplace_warehouse_stock_link.sql", "sha256": "610209aca839eaaa87f826888c556c8d032a5ff5839b5f10e2b25281358cc17e"}, {"name": "0094_sync_marketplace_details_from_warehouse.sql", "sha256": "618c196ce22d48b13308ef85f4b1f1a89b4b2602113a9946052efa54d480cffd"}, {"name": "0095_fix_marketplace_stock_reservation_lot_alias.sql", "sha256": "68579add5161a948acee53cb903dde00736bc13195f2b734dcad550641d6d2c3"}, {"name": "0096_warehouse_stock_history_and_adjustments.sql", "sha256": "c759df7232ef2ae086848e687a1c2e102dd337574bb6435bc5628a36004db4c5"}, {"name": "0097_stock_adjustment_reason_cleanup.sql", "sha256": "6be725e7423a322514a886fb36530c3028eafe52eed4670c301aca43838e1ee5"}, {"name": "0098_shared_store_warehouses_and_store_management.sql", "sha256": "a35797038e1951a5902beb05bddab783de8e2d6e2e4365b5fa1e79bc8de32966"}, {"name": "0099_marketplace_store_warehouse_summaries.sql", "sha256": "df3496b9ccfa11271f4e7378004f9328955842fed0c263386b64053dcd92d5ea"}, {"name": "0100_fix_store_rename_legacy_marketplace_rows.sql", "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"}, {"name": "0101_fix_store_rename_stale_warehouse_links.sql", "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"}, {"name": "0102_store_membership_and_empty_warehouses.sql", "sha256": "93377a3fd76d213b21e2532f77afe5b6f5ffee09e96b07a6d55167c7406af2af"}, {"name": "0103_create_empty_marketplace_store.sql", "sha256": "c5a6ae8d1d33cd46e2327e53e6dc6a2eb4a567b77e19adefb47af956f8672717"}, {"name": "0104_fix_store_account_assignment_ambiguity.sql", "sha256": "de64839bd2a7e7b4b3ff2ad4143bc499cc687a9d15935ab83014d7da76fc7ca2"}, {"name": "0105_director_store_portal_access.sql", "sha256": "5ce8286b05ed774148be6982db097d310848d7fb3647926b159ecd49d639cae3"}, {"name": "0106_unify_warehouse_marketplace_product_codes.sql", "sha256": "725b4c641fe61bc16caa577362e09628772723fcfc88d61e942d5d9ae7ded20c"}, {"name": "0107_category_based_product_codes.sql", "sha256": "1ec59d4efe702135e20dfbbdd9cc9e0c4a0f7527133e533d93be7cafd3b5e8fd"}, {"name": "0108_marketplace_order_packing.sql", "sha256": "a4d7ae10ef93cfd19b81acd97927883c841545dbda409e6d37d998a9dbf8a8f9"}, {"name": "0109_reopen_marketplace_order_packing.sql", "sha256": "43f41e4727109d0bf0ea9ec5c1e2f89602c60a885ce7ae569d1ef725739c8b1a"}, {"name": "0110_marketplace_awaiting_courier_pickup.sql", "sha256": "476c32d96799bb0d6e02199d50a162d2662c5e17f87bc28d2f3c32577552bd41"}, {"name": "0111_marketplace_return_shipped_parcel_to_pickup.sql", "sha256": "c8a2fdc8a46cd9f6d805f789dfe19aafd023c80ef71c74c7c49b256db610b820"}, {"name": "0112_remove_retired_store_vouchers.sql", "sha256": "af4c2b4cc9dd3f762a675e1f56e3c44f366d44f26ea58a0f84fd0aa34cfea196"}, {"name": "0113_marketplace_seller_visibility_portal.sql", "sha256": "53cc11965c3d49c7617781d5c42577af678f90b2e60f4f499a15205d87426708"}, {"name": "0114_seller_product_request_review.sql", "sha256": "a2d4d22d9db9f0418226666d84e73792f8a6f7293ad76c2cea9916bf963b2eac"}, {"name": "0115_admin_seller_assignment_business_details.sql", "sha256": "cc2ba685528374134e5f1aeb41303ce34fec10838ecea7260b6ec6855ca4c1dc"}, {"name": "0116_seller_profile_self_service.sql", "sha256": "e52da7ad539a2ae10468c823f8c90852189c57162d1cf278991be189c5f9c2d7"}, {"name": "0117_fix_seller_product_photo_upload_policy.sql", "sha256": "a12fc60818c5121138fa7645aba68790b83e819b3a1bcfc093ed2570eb80c0cd"}, {"name": "0118_seller_product_request_admin_notifications.sql", "sha256": "33f085685f29207cddb63e0a36a773ff9032468cf9e9e4b17d96f54cda3700ea"}, {"name": "0119_admin_delete_seller_access.sql", "sha256": "9eb17a6b8f8b5a83782b812e113ff6a73e4347780c83252952641acff85eae2b"}, {"name": "0120_generated_receipts_store_details_only.sql", "sha256": "03700fc4425c65ebcc7be6ef6a651079b2c9e2295fbebef2d4479595ef3b923e"}, {"name": "0121_seller_portal_store_listing_status.sql", "sha256": "0ba76c97741274eacf05e222a4878c08fa06bb8f7df99a97dd8c493de0a89620"}, {"name": "0122_seller_portal_live_product_metrics.sql", "sha256": "60799429c494bd5e8ee36d76b579bd2549dae13ec375ea94969c3d99919e647d"}, {"name": "0123_seller_portal_marketplace_sales_sync.sql", "sha256": "7344311d613d94356f78627dd52b0fb004b0230b66c45889e69ce4d1de020879"}, {"name": "0124_seller_inventory_batch_details.sql", "sha256": "fd74478424b7bf79a58fc8092f18d4eca7580360b6d65c3470b468828dfa2199"}, {"name": "0125_admin_edit_marketplace_seller_details.sql", "sha256": "2de9398520563f1c1b7b4765245664b71a7c7054d23fff103583cfa0b9d1faff"}, {"name": "0126_seller_payout_fee_configuration.sql", "sha256": "c9540b2b4313182957026d3a13fe5d82d022de9c25e80487cfd1e998183794f3"}, {"name": "0127_seller_portal_fee_breakdown.sql", "sha256": "33a753fd1c4ac2ebd44890b1cb78d1ac76df435cb6b23dc1ae3eb4a87c161370"}, {"name": "0128_admin_warehouse_fee_rules.sql", "sha256": "14ee6208c77d0d9053303976e149347adec4e06ab139a88cd5f7d6e4184b5300"}, {"name": "0129_seller_warehouse_fee_allocations.sql", "sha256": "9d984fb1560bd8a0e837786772facc674b9c41376751812902cb9e3e3c8d0821"}, {"name": "0130_allow_repeated_seller_storage_allocations.sql", "sha256": "a0c4e95945dc7c24c282101260a2b8504a253f906c50df607a5f1ab62d01aa06"}, {"name": "0131_admin_pack_ship_fee_rules.sql", "sha256": "769bcdf26acc1823a2a2c0bd71342a7319b0914ac5e66e8c18ffdc35cc1e6630"}, {"name": "0132_admin_delete_warehouse_fee_rules.sql", "sha256": "9280543bb6f14d4383b042e2970df2d725081f30bdb94d031ffa06df64470034"}, {"name": "0133_admin_marketplace_fee_rule.sql", "sha256": "8d06983f75fb1f926aafd42529f61d77a089c2a47563987d85bf3d4723b974d0"}, {"name": "0134_seller_low_stock_variant_settings.sql", "sha256": "7c969ce905d0d847961d749724ce9ef9882a565f31748c14ef3a9c23ee1a6ff9"}, {"name": "0135_canonical_inventory_product_codes.sql", "sha256": "daf98c0fe68b601dec2340c82749194763b742a0d0de2daf41e0660cc059f03e"}, {"name": "0136_marketplace_order_protection.sql", "sha256": "230e59dbdbd233f50c709beb5c3fa15c447613b861bd472b3640750f45b03c39"}, {"name": "0137_marketplace_checkout_security.sql", "sha256": "34797fc664fcd9d94f12cb348bc0cfece0ab375709810c3aa92f7ee17e967f7d"}, {"name": "0138_warehouse_inventory_security.sql", "sha256": "94ff4e05530fc3f6c35a085e010a41f866383bb9688eaa151d52b805f7e9f380"}, {"name": "0139_version_shared_app_data.sql", "sha256": "7ee3210372cbdc843a703d13385cf58f4202b485d4530e1a7305d97ca53042a3"}, {"name": "0164_unified_pet_health_records.sql", "sha256": "fa3569efb6e4d3c3c2592d4b92593cd5d53eaead7f7c4a28b49d400f915b276b"}, {"name": "0165_help_centre_content.sql", "sha256": "96b7827374b1ae3ab1018a668bd4989103f92a01b921a6aef3e2793caf745462"}, {"name": "0166_support_inbox_upgrade.sql", "sha256": "dfd9fb858107d3cf714c720b7c47a92c3739d179fd70407f9926325eac4e7804"}, {"name": "0167_customer_reply_notifications.sql", "sha256": "6e5895f7d5f43c67cca3981fc08b09c64aa93a7671e830525ffa167132e4c2d6"}, {"name": "0169_customer_registration.sql", "sha256": "713e05e4e1a783876505c256104a2c0c087fc9ebf9852adcf34e797e7e8f3c98"}, {"name": "0170_auth_delivery_limits.sql", "sha256": "168470101e7958d9e8e8d985bb43645ddaad110ff3cb117d183687ad9459eea3"}, {"name": "0171_versioned_policy_acceptance.sql", "sha256": "7654ba8e961ee9c22fc199eeeb9c993b8e865baf968085e426540ade8428c487"}, {"name": "0172_oauth_mailbox_authority.sql", "sha256": "59f501cd674339b27022991e3c11d8f37ef496e0521f684a728b05f4ac130830"}, {"name": "0173_auth_messaging_controls.sql", "sha256": "8890d6c7a75c90aa0435016e064ccef23944e9017be3a7630d749a52d54ca1f1"}, {"name": "0174_auth_messaging_director.sql", "sha256": "8eedda3fae735bad9a64518b03bf970e014dc18bc8f59de3c47e4dcc67bd963f"}, {"name": "0175_harden_pet_health_sync_permissions.sql", "sha256": "04bd9c697b191ecc26da27b6925286ff20eb644ca9e9db1d87d6362ab91a9a88"}, {"name": "20261208141932_unified_pet_health_cutover.sql", "sha256": "36d0f8fce5627b9569bad45a2ed024a6acabb5eefe7dd785887593de58ccabc7"}, {"name": "20261209070034_auth_007_google_password_registration.sql", "sha256": "03dcfbee0799756fdb9981d6871bed6828976ff02da02ea9e40b72247bc079ae"}, {"name": "20261210090000_wp05_notification_security.sql", "sha256": "0b8ef22737fb2e5acd02688d1dd4c17c8684d48ef86d0fd4e1db47417192fc92"}, {"name": "20261210090001_wp05_hybrid_notifications_cleanup.sql", "sha256": "ad099d8e8e062624e406e95b32249c1a46a6ac63d30421656ee550d0a20a1b03"}, {"name": "20261210090002_wp05_order_booking_categories.sql", "sha256": "50a6afa650d174c2cc9f173f2bc9c5e4fd986fd8947824502989189eb06ff136"}, {"name": "20261210090003_wp05_background_push.sql", "sha256": "956eb91dbdef739db936f4efd727b855b088952654c98f3b01922c78e05b6031"}, {"name": "20261210090004_wp05_help_enquiry_notifications.sql", "sha256": "b93119bb7a0b12e25dfd6164e42e6a37e5ece500fac2e1a31341def9471f5cee"}, {"name": "20261210090005_wp05_pet_care_notification_controls.sql", "sha256": "3fd6da7473d632a2f7ae87cf7b97e6de1b3b0a47967b8b68546ad8f829e66c5c"}, {"name": "20261210090006_wp05_weight_checkins.sql", "sha256": "a29f33c4052aaef06776f1ceac41db3444a5ebfb0ad644449420788b9a77260d"}, {"name": "20261210090007_wp05_pet_care_daily_producer.sql", "sha256": "93211bb1cbba34b92bbab09d407fa4fcadbccdf8cf2044de083860bd25463854"}, {"name": "20261210090008_wp05_compact_pet_reminder_rpc.sql", "sha256": "91af158b794676fb2a5ef3fe03a7f892441aeed84c342c86e3152dbfc0d80c58"}, {"name": "20261210090009_wp05_timed_pet_care_schedule.sql", "sha256": "cca8a4d64a94ec112c25c06f71ba8231388cd0aa014d6eab84abf193223ab733"}, {"name": "20261211090010_wp05_shared_campaign_producers.sql", "sha256": "9544ac06f137c3997add60f42bfeb6f8da6b3be218e43975d71eded523bc11f3"}, {"name": "20261215043717_furgo_ai_shared_foundation.sql", "sha256": "443bb4e048cf85652e5ecad908e7b3d694f81398969b721052a88cf2b23e7400"}, {"name": "20261215045943_furgo_ai_financial_foundation.sql", "sha256": "7736e585d1275f25204be03b75841453ffc52d1b95fb250d69c680c2aa6cbe91"}, {"name": "20261215053653_furgo_ai_consent_conversations.sql", "sha256": "110b827cde7cd921802189ab674eef2cd7f0dc1607722a0b4d85e9e65f16be94"}, {"name": "20261215070000_furgo_ai_context_mappings.sql", "sha256": "afe0138f159e78ba553217912255bc1017a731b71f4d4189baaef2374cb5b75d"}, {"name": "20261215070100_furgo_ai_execution.sql", "sha256": "80ec143e47e9957422bcd65a12ab5ee4610580ece4b357a72c7a7fa9c1b3c362"}, {"name": "20261216011415_wp05_ai_safety_nutrition_actions.sql", "sha256": "205d4575153b4fe8f42f351a2cc6e0c377193771694db504d40fd15486aaffe4"}, {"name": "20261216093000_wp051_pet_switch_safety.sql", "sha256": "98ccf0747eb3d3cd79bb4be4c2941ed661b62bae1cc8a46630957499a4c32ffb"}, {"name": "20261216100000_furgo_ai_private_images.sql", "sha256": "61f5ce56bf320542bc967647a2d415bf1564a16e91fe45524c145d90ff71042d"}, {"name": "20261216112348_furgo_ai_pet_image_isolation.sql", "sha256": "fab288fff048965cfdea0da61804b9140fe9c52021e455d7586e788f59274796"}, {"name": "20261216112751_furgo_ai_retirement_message_fencing.sql", "sha256": "95e0d6fc0b261515ac3f7a5ced7685d903c6b6527ffe5b91f2daa0e1d00d8913"}, {"name": "20261217005529_furgo_ai_image_reconciliation_read.sql", "sha256": "5f1202513e450dc6a6404479cd1f955621dd4bed7ecd99b27443ad0619b794d2"}]}
+
+
+INITIAL MIGRATION APPLY: exit 0
+
+
+INITIAL SQL: confirmed FK defect, exit 3
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+NOTICE:  PASS valid permit, duplicate denial, missing evidence, wrong writer/attempt/nonce/token, forgery, idempotence, verified uncertain closure and immutable receipt
+NOTICE:  PASS stale generation/marked attachment fences dispatch
+
+
+
+
+
+
+
+ERROR:  insert or update on table "conversations" violates foreign key constraint "conversations_user_id_fkey"
+DETAIL:  Key (user_id)=(99000000-0000-4000-8000-000000000001) is not present in table "users".
+CONTEXT:  SQL statement "update furgo_ai.conversations set generation=generation+1,cleared_at=clock_timestamp()
+ where service_id='nutritionist' and canonical and user_id=old.user_id
+   and (exists(select from furgo_ai.messages m where m.conversation_id=furgo_ai.conversations.id and m.pet_id=old.id)
+     or exists(select from furgo_ai.requests r where r.conversation_id=furgo_ai.conversations.id and r.selected_pet_id=old.id))"
+PL/pgSQL function furgo_ai.retire_pet_context() line 12 at SQL statement
+SQL statement "DELETE FROM ONLY "public"."pet_profiles" WHERE $1 OPERATOR(pg_catalog.=) "user_id""
+SQL statement "delete from auth.users where id=a.user_id"
+PL/pgSQL function inline_code_block line 5 at SQL statement
+
+
+FOCUSED SQL AFTER REPRODUCIBLE GUARD MIGRATION: exit 0
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+NOTICE:  PASS valid permit, duplicate denial, missing evidence, wrong writer/attempt/nonce/token, forgery, idempotence, verified uncertain closure and immutable receipt
+NOTICE:  PASS stale generation/marked attachment fences dispatch
+
+
+
+
+
+
+
+NOTICE:  PASS durable writer/dispatch/receipt after account/attachment/pet cascades; no resurrection, independent customer wallet protected
+
+
+
+VERIFIED PET DEPENDENCIES: exit 0
+Applied verified existing dependency 0142_version_favorites.sql 0a2de7279edcd7426384d5c6cee52c11d66bc14ddc7124cf44d8fcef394a20ff
+Applied verified existing dependency 0143_prepare_customer_documents.sql fcf31d04dd15baf1267dce014b460f383be66313fb9f1025366f9af15ef316fe
+Applied verified existing dependency 0145_delete_pet_with_care.sql 34940b873695d6a38d4db438250def793eedede39e8d277abaf7c8b0142744c3
+
+
+AFFECTED RETAINED PET ISOLATION REGRESSION: exit 0
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+{"id": "c3790327-ba5c-41ea-871b-bad8365de298", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "8a79eeef-92b2-4b47-b518-48238ae044f9", "pricing_version": null, "selected_pet_id": null}
+{"id": "9487a3d8-bfb1-45e2-8508-fc15bc747bb1", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "8a79eeef-92b2-4b47-b518-48238ae044f9", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000011"}
+{"id": "d0c3047a-875e-4cea-8ea1-8ac1524e0e6d", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "8a79eeef-92b2-4b47-b518-48238ae044f9", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000051.jpg"}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000052.jpg"}
+settled
+settled
+{"id": "99000000-0000-4000-8000-000000000051", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000051.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000052", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000052.jpg", "expires_in": 300}
+{"id": "e510ea54-158b-4de6-8a33-d6c2ea2b9b47", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "fdd848e4-9dbc-44bd-b133-dc9ccf2b0777", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000013"}
+{"id": "ed0b57d7-903b-4c5c-b5da-42be8d52ebde", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "pet_assistant", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "6774e623-67eb-4767-b261-56441447506a", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+{"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000053.jpg"}
+{"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/fdd848e4-9dbc-44bd-b133-dc9ccf2b0777/99000000-0000-4000-8000-000000000054.jpg"}
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/6774e623-67eb-4767-b261-56441447506a/99000000-0000-4000-8000-000000000055.jpg"}
+{"id": "99000000-0000-4000-8000-000000000056", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000056.jpg"}
+{"id": "99000000-0000-4000-8000-000000000057", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000057.jpg"}
+settled
+settled
+settled
+{"id": "99000000-0000-4000-8000-000000000053", "path": "99000000-0000-4000-8000-000000000001/nutritionist/8a79eeef-92b2-4b47-b518-48238ae044f9/99000000-0000-4000-8000-000000000053.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000054", "path": "99000000-0000-4000-8000-000000000002/nutritionist/fdd848e4-9dbc-44bd-b133-dc9ccf2b0777/99000000-0000-4000-8000-000000000054.jpg", "expires_in": 300}
+{"id": "99000000-0000-4000-8000-000000000055", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/6774e623-67eb-4767-b261-56441447506a/99000000-0000-4000-8000-000000000055.jpg", "expires_in": 300}
+t
+
+914c9b85-0a62-4918-b284-3d15c57f39ba
+5c8a0477-3727-4c75-862c-d5454965c85b
+{"id": "ce9ed5a0-5b2f-459b-a105-15a56ba3561f", "state": "created", "created": true, "generation": 1, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "8a79eeef-92b2-4b47-b518-48238ae044f9", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+
+[[{"balance": 100.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "nutritionist"}, {"balance": 55.00000000, "user_id": "99000000-0000-4000-8000-000000000002", "service_id": "nutritionist"}, {"balance": 70.00000000, "user_id": "99000000-0000-4000-8000-000000000001", "service_id": "pet_assistant"}], [], [], []]
+BEFORE|[{"id": "99000000-0000-4000-8000-000000000051", "state": "ready", "request": "9487a3d8-bfb1-45e2-8508-fc15bc747bb1"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "d0c3047a-875e-4cea-8ea1-8ac1524e0e6d"}]
+e46317d2-4887-405e-87ef-90ceb599feec
+
+99000000-0000-4000-8000-000000000011
+AFTER|[{"id": "99000000-0000-4000-8000-000000000051", "state": "deleted", "request": "9487a3d8-bfb1-45e2-8508-fc15bc747bb1"}, {"id": "99000000-0000-4000-8000-000000000052", "state": "ready", "request": "d0c3047a-875e-4cea-8ea1-8ac1524e0e6d"}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+{"id": "f1ebe1dd-af2b-4b5f-af41-e826de66c6ab", "state": "created", "created": true, "generation": 2, "configuration": {"modes": [{"mode": "instant", "enabled": true, "model_id": "gpt-6-luna", "max_input": 4000, "reasoning": "none", "max_output": 400, "min_output": 128, "display_name": "Instant", "max_characters": 1200}, {"mode": "think", "enabled": true, "model_id": "gpt-6.1-terra", "max_input": 4000, "reasoning": "low", "max_output": 800, "min_output": 256, "display_name": "Think", "max_characters": 1200}], "rollout": "all", "service": "nutritionist", "version": 2, "pricing_version": null}, "config_version": 2, "conversation_id": "8a79eeef-92b2-4b47-b518-48238ae044f9", "pricing_version": null, "selected_pet_id": "99000000-0000-4000-8000-000000000012"}
+
+
+
+
+
+
+
+settled
+
+
+
+3
+
+
+PASS WP06A.4S focused SQL isolation
+
+
+SECOND CLEAN INSTALL: 177 migration files, exit 0
+Auth started
+Migrations initialized from 177 worktree files
+{"environment": "furgo-wp068b1-db-repro", "migration_files": [{"name": "0001_accounts_and_pets.sql", "sha256": "41f6025353f0a7ee2bf1bc8e511c8e18538a60bfe6ea1a98fd170aeb592d3dfd"}, {"name": "0002_grooming_bookings.sql", "sha256": "b7d3b0c8242b7fed92856b7a8eaebafa86b93a778ffb39d07368faf54b57169b"}, {"name": "0003_shared_app_data.sql", "sha256": "0a7f89cf6ed873c76163bef3436e2bee058c3c6d9157f11f32bf060e3a4980fc"}, {"name": "0004_profile_contact_sync.sql", "sha256": "be6dfa58a11943922fb937e158074507d5b4cd2b6e2359a7544c277ad6c86adc"}, {"name": "0005_dedicated_service_orders.sql", "sha256": "26d40c87668a71c77e1b3f69dbe27769294829e492cbe933b47a4ce8788b5557"}, {"name": "0006_search_analytics.sql", "sha256": "71a3ec13bf38856a263b4a7b744e9030eca579d59954593acdf6161d50c7f250"}, {"name": "0007_staff_role.sql", "sha256": "e8e7b7b470abab13661512490815bbaf5d47d159ba04f8d5df2634e5b8a02b18"}, {"name": "0008_staff_order_access.sql", "sha256": "a957d45c9a3a0926fbb0aca048050ff7deb0d3bc234ec313cbbdc552dcbf7f24"}, {"name": "0009_admin_levels_and_audit.sql", "sha256": "ecb18977a2d28a907f33d0f249936339f3cca43588dfa37d677eb2c9217ff08f"}, {"name": "0010_manager_permissions.sql", "sha256": "dcd777675fa74a848d5ef8790d01fd30bf04c4bffa8749a87c0aaf12f403f821"}, {"name": "0011_director_peer_removal.sql", "sha256": "b3122c483dcf4a51174e810b191860c7cdabf73de29bc1eb925be0d4667ca330"}, {"name": "0012_director_removal_approvals.sql", "sha256": "c99ac1139bfdc5864fdfe1fc213e585f7bb3b2a64a48377ff131d146d6ed781f"}, {"name": "0013_director_product_service_insights.sql", "sha256": "362fd1d04e2c265b49b91867fc08381cd8f45e780e4a527f36db69ceffc5382f"}, {"name": "0014_director_vote_password_verification.sql", "sha256": "03e09e250b0a8aaa07a54a6f5d628409cf57636f5d8bfcf349043f0be03731e5"}, {"name": "0015_admin_help_enquiries_and_executive_audit.sql", "sha256": "6f33ff944164d38f7421947d5edef15817d2ad59793608be553d61d4c39ffa41"}, {"name": "0016_remove_admin_password_verification.sql", "sha256": "ffcc8b978edc1c21c5b847f53d63be431a25103a8ff55f9e1b3825620a40577d"}, {"name": "0017_staff_checkin_token_access.sql", "sha256": "69d3eac26bab3e21b0a0e3488968a724b2dc0b19e542fe5938daf07693d2f205"}, {"name": "0018_executive_marketplace_catalog_access.sql", "sha256": "aebdc5758a5521e518ea4410c2a8b7e88d43eaa219dc1c3e32c288bafc5b4391"}, {"name": "0019_restore_checkin_code_access.sql", "sha256": "491be3f134b742da7bffa1876879e3acdd49ee17f1dba76882d79dc3056398f0"}, {"name": "0020_grooming_order_lifecycle_statuses.sql", "sha256": "347657b7341bfe4b8c1b177b687d3bdc28d50504305de79411b36f5c87e150f0"}, {"name": "0021_pet_taxi_delivery_lifecycle.sql", "sha256": "4a4b8499511060b7d7714a1ffd5ecfe845fc824046f87431cd4c680c459f4ab0"}, {"name": "0022_manager_director_driver_access.sql", "sha256": "472344b7c62c7a8627c3437998144da138c60326f96c623be3de7f7201ed406f"}, {"name": "0023_pet_taxi_live_location.sql", "sha256": "b5b06272470cc4ea6c911925dedfe3997155877f2d12be16e2d364c8a2b63355"}, {"name": "0024_shared_pet_taxi_settings.sql", "sha256": "5f7769163ffbb72fc3b345a2c3e238c5045994e8c9e69431f08f6b0cf9640230"}, {"name": "0025_service_promotion_banners.sql", "sha256": "1d5a3841c22a64cf218d14579396a149d54450dd1db81b5e1d5c1cf74a3fe257"}, {"name": "0026_outlet_scoped_admin_access.sql", "sha256": "4cfec549b5a3e500693d712d0491546dc86b2860a4c7e3b3e0cacb6fd5ad3c5b"}, {"name": "0027_grooming_no_show_status.sql", "sha256": "7c98668e9faa6746dafb2e3c69368e817467282323683bf8881b8c6c0ceb668d"}, {"name": "0027_outlet_scoped_admin_team_list.sql", "sha256": "d1b9422ff745e7c27fca6dfd6718f64bb93fb63dc07b1c369256087887468b04"}, {"name": "0028_public_service_outlet_directory.sql", "sha256": "523e2336d7ed0c366361fbdebe7f4228c32436a604895cc57de1e06596808b72"}, {"name": "0029_manage_outlet_records.sql", "sha256": "9bc27164cbec06e61550c44f48558bf60c9eb8be441e4735745305e6c018aa7e"}, {"name": "0031_marketplace_supplier_portal.sql", "sha256": "d5cc5faa0af96bb59c90d6e371693349df1694e227b600363d3ba981217c6118"}, {"name": "0032_marketplace_supplier_fulfillment.sql", "sha256": "9d60a1d5d071bd936d2c7788e871e97cb2c6ccf05983c9907edbe1ea7e66907e"}, {"name": "0033_marketplace_supplier_catalog_reviews.sql", "sha256": "8724ef6eaf44b5c82ec680f4a9646e7fad46ca0b1554c7812d0ae93fb780aa62"}, {"name": "0034_supplier_instant_catalog_edits.sql", "sha256": "97d3b84d05da8d4ae34fff84fd34ecb1c47f09fbb01b3a61587a9ae2c8ee2574"}, {"name": "0035_marketplace_item_returns.sql", "sha256": "f89d7ec8d3128f3e05f4cf83acfd55c20de35929cc24a7a839d507c41a269be7"}, {"name": "0035_marketplace_supplier_tracking_edits.sql", "sha256": "b5e7602e6643d502b044b6a90e458cafc0bfcfa8a749feca2e514b5a25c33a1a"}, {"name": "0036_marketplace_cancellation_and_repayment.sql", "sha256": "1124a00f054d54fb2cc62fe37ce6d995e3ea14f381683ebe7f6bede0b7b0fcd0"}, {"name": "0037_service_booking_cancellation.sql", "sha256": "a7d7c4e305db4b8a8f9537a61386449a1b00d1f31f518d15833240b98bcd0bc8"}, {"name": "0038_service_payment_deadlines.sql", "sha256": "a1afe7f91819a3e6df0d20a13caa99c34d1077ba13ecebd024edb3663b171d6f"}, {"name": "0039_clear_marketplace_test_catalog.sql", "sha256": "6979b797f697e92f3c0e01932f29e39dc8b4d7473125e890148d5e749790622a"}, {"name": "0040_marketplace_product_codes.sql", "sha256": "64b11f7873de6932af65f841bb6233813b2aaedafec9a4831827e84d7adef3fa"}, {"name": "0041_marketplace_supplier_photo_limits.sql", "sha256": "6c54476163cabae8c10224137248d961ed83fe773ecdb8b12ff7bfacad991694"}, {"name": "0042_marketplace_portal_notifications.sql", "sha256": "a0679422cb10874d3236c81365a27aadcbb55d7b281e8bee3105fef084adf09a"}, {"name": "0043_supplier_pending_product_requests.sql", "sha256": "acf9490d515d244ac66bad072218d36d5da79bf6db211ff650191ae79c6e347e"}, {"name": "0044_supplier_rejected_product_requests.sql", "sha256": "164a4a01d19aaf036ec696147edab8e2c711e2526967ee82af81cd7d9388a65d"}, {"name": "0045_supplier_profile_editing.sql", "sha256": "f9c9aea27c181aec1e17cc2d9b671c9dbcf74d520365a44dc664455623ee1f9e"}, {"name": "0046_public_marketplace_supplier_profiles.sql", "sha256": "7048c8e4fca2f226aae607cb3ab81987d49399efcab4f2a84ee1cca022ac68fa"}, {"name": "0047_marketplace_admin_product_freeze.sql", "sha256": "6c852c46d5e74729350ed236ff9aca2751494f031320559ff81070d4273ec045"}, {"name": "0048_marketplace_supplier_vouchers.sql", "sha256": "d943c3f882d74d5a23e7fc6288cf75f88d3be19373b3e06e1c645ab13a28bc63"}, {"name": "0049_auto_generate_supplier_voucher_codes.sql", "sha256": "be9679185f466473173942c1cb64cd7bfd3c78bcbd2efd88c23b1c969f8ec672"}, {"name": "0050_supplier_free_shipping_vouchers.sql", "sha256": "d871af06e108fe51962f513c0714bfe9ff10a74fb2f2c1ec45ea0f90c0e8a446"}, {"name": "0051_local_finder_community_directory.sql", "sha256": "3129876eed9d4847bd2f8b67723a555734e7a4c0a82ce1046ac585f47aa4d545"}, {"name": "0052_local_finder_source_attribution.sql", "sha256": "e9893f07edb7765802c6349db8f93d127a36444cd73edeebd2eee2f4c51168cd"}, {"name": "0053_local_finder_admin_review_and_visibility.sql", "sha256": "3e204d76f5c5a37b2e4eb00a782399be47962e1bc300bb3562adfeb6c0e03062"}, {"name": "0054_disable_local_finder_submission_notifications.sql", "sha256": "61d754ef82da2373ded447ec05fbef65465eafe52a46b2ba4db3e3df1e4b6520"}, {"name": "0055_local_finder_google_places_search_limit.sql", "sha256": "011b7f45d351f04ab21110f742892dbd8c93dd2781d726dc4863c2e921b4a719"}, {"name": "0056_local_finder_duplicate_place_check.sql", "sha256": "737c3cf738191d049ed3d01d1fae03a8ee922c50673e36d4bcbcaf73a4f9469b"}, {"name": "0057_local_finder_google_coordinate_retention.sql", "sha256": "dbb812c16ce9f84e1955438f9dc3d68f62bc75c37288f6c3167659b058fabfcd"}, {"name": "0058_local_finder_openstreetmap_coordinates.sql", "sha256": "a20619211179464130fd5a42cf7f6f8553206e6c39f5d33fb0f564e4638b32cc"}, {"name": "0059_local_finder_customer_reviews.sql", "sha256": "c38d757fa624557e1d24843fb36949125a8806790ea1a2e364e9ca399134a73d"}, {"name": "0060_withdraw_rejected_marketplace_edits.sql", "sha256": "4ad667a6a8e8bc100be70fb3de7807f8f868dc352aaebb2837e3e7c45de396c4"}, {"name": "0061_portal_notification_preferences.sql", "sha256": "d1522e79935ae094aa1a2e04040cfc0a6cb1be4bf121756f9f11998c13abd89d"}, {"name": "0062_pet_assistant_usage.sql", "sha256": "7d5fea1dc1bc300eb43f2d95e714c050867296375862ea4cc3479f96aee15bff"}, {"name": "0063_pet_mascot_avatars.sql", "sha256": "6fce9fbaf47489a7f0879127842621b089e7c776ccac5862e40334cb5201fcdc"}, {"name": "0064_sync_pet_assistant_coins_and_subscriptions.sql", "sha256": "bad2550643c61a06a326efcaeebe3f8e6dc101a48fc72a4522137736ef6af9d6"}, {"name": "0065_pet_assistant_energy_wallet.sql", "sha256": "2b033c83f1d38d024e8dc59f18ab835ce02d145e959e2440badd1300bfa57fca"}, {"name": "0066_pet_profile_picture_mode.sql", "sha256": "b0a05166f224908ccd3b94a743af3ca9e23d9756cf015be827020c46dfcfbbb7"}, {"name": "0067_supplier_orders_variant_fallback.sql", "sha256": "1dd23ea71d6c03511f60afd716bafe4858fda092fe8a6c23b9e2757fcba409ed"}, {"name": "0068_backfill_legacy_marketplace_orders.sql", "sha256": "c20bfbbca4daaf76c7802972255b76bfad37ab17baa5e953595a8b755deaef67"}, {"name": "0069_atomic_marketplace_order_items.sql", "sha256": "8a54e1da751a1c6ae1b521069ca4b369db36dd6a93625a6ffa194bbef9ef7db0"}, {"name": "0070_fix_marketplace_order_rpc_order_id.sql", "sha256": "d3fc5b945bce63f231a13475841c139180d676197900a385dfe3e5c808be5755"}, {"name": "0071_fix_marketplace_order_notification_supplier_name.sql", "sha256": "0a122cc2f1875b3ae15965c9f0d0280ae07eb5c88663e26893c0a5b9448fa228"}, {"name": "0072_marketplace_shipments_keep_order_status.sql", "sha256": "d332a6d606edac64ac343c259bb80b49532a6df847a08d50d9ad40342e9ed21d"}, {"name": "0073_undo_marketplace_shipment_delivery.sql", "sha256": "927cd4307dc15ae36959991e41c34ae1a433833a7968487e88101634d51a1d29"}, {"name": "0074_furgo_role_applications_and_supplier_management.sql", "sha256": "9777edbe59298e7c363f315f35bee89c740aa93b8a292fd485768594d8a635ce"}, {"name": "0075_server_authoritative_furgo_coin_checkins.sql", "sha256": "f0b62fcf666a9ea09ce71ca34775f7ae4ec1236cbb24dcee449bc9dc345b4fb1"}, {"name": "0076_furgo_coin_topups.sql", "sha256": "7c418ca78d9ae131f66486b0e554957e568720e48405bf330fb620b452f317d1"}, {"name": "0077_furgo_coin_exchange.sql", "sha256": "caa8a583283d39ae8ebd3f42a7c802c7f641964ac67eccc90359aec46bf682a7"}, {"name": "0078_coin_exchange_voucher_scope.sql", "sha256": "097416392e8a0112734445db728f5f6dee78b0b38e3bdccea4d5f8885ecc3c16"}, {"name": "0079_furgo_coin_checkin_rewards.sql", "sha256": "d49986f1efd94e7a1af9c669c798092cce8339da63811cc422a260e4453c437d"}, {"name": "0080_pet_profile_species.sql", "sha256": "36a72d87021ef962865e1de3ea5f070bea394376a5173fbf8f39b0996891b3fc"}, {"name": "0081_pet_profile_occasion_type.sql", "sha256": "1ece52a6b73062142472428a509adae812484979844eb100c7c5c783d16dd490"}, {"name": "0082_marketplace_store_product_approval.sql", "sha256": "2d20f08983b02a0617c812d8dc5552e52ba4c0e45986ca60b7d9cbb8be1ea80f"}, {"name": "0083_customer_notifications_and_push.sql", "sha256": "47e9c336003dc09ef31dd568cda2305914a2cf0f57e1eab1ad3074b91cebfcf3"}, {"name": "0084_marketplace_store_edit_approval.sql", "sha256": "10f88cd9f87d0eefb6e891f9cbcb2ad15b4c74b4c22b1b27d1a75ba651619d9e"}, {"name": "0085_marketplace_store_stock_edits_live.sql", "sha256": "0ffeefdadbebf02d1285d33c1e3675c18f5d04910fa7042253607217b557c058"}, {"name": "0086_admin_marketplace_product_photo_uploads.sql", "sha256": "6ddd0b48fe6c8bcfee65a4205f17f7395bc1d2c44400a5c327d8b0f8e9b79b6b"}, {"name": "0087_marketplace_received_shipped_order_status.sql", "sha256": "2c733bb6f0850d64bc7099987e69ce2881209f67115877a4d2b3d1c84fab203b"}, {"name": "0088_marketplace_multiple_product_options.sql", "sha256": "60730e7a04bebaa92aebdabf9e8a9bc1901091c049e634b6c1ab559005783f5c"}, {"name": "0089_store_warehouse_inventory.sql", "sha256": "ba98b9ed3f34519eb9df33af6f27c616f61fda88216b379f67bfb04177c2fddc"}, {"name": "0090_warehouse_product_catalog.sql", "sha256": "83afc75450975a34b57e167ec1db1eed596ff056fdfbbdf1bab56eecf2410b71"}, {"name": "0091_store_warehouse_account_isolation.sql", "sha256": "bb177a02ae542ab1ff326772f82c7b5b9877dc6f130ab53962b246214d9ef94a"}, {"name": "0092_delete_zero_stock_warehouse_products.sql", "sha256": "39638a7e9432ada1e669bf3bee5641ced8c396eef61f5decbb3c4aec5caa235d"}, {"name": "0093_marketplace_warehouse_stock_link.sql", "sha256": "610209aca839eaaa87f826888c556c8d032a5ff5839b5f10e2b25281358cc17e"}, {"name": "0094_sync_marketplace_details_from_warehouse.sql", "sha256": "618c196ce22d48b13308ef85f4b1f1a89b4b2602113a9946052efa54d480cffd"}, {"name": "0095_fix_marketplace_stock_reservation_lot_alias.sql", "sha256": "68579add5161a948acee53cb903dde00736bc13195f2b734dcad550641d6d2c3"}, {"name": "0096_warehouse_stock_history_and_adjustments.sql", "sha256": "c759df7232ef2ae086848e687a1c2e102dd337574bb6435bc5628a36004db4c5"}, {"name": "0097_stock_adjustment_reason_cleanup.sql", "sha256": "6be725e7423a322514a886fb36530c3028eafe52eed4670c301aca43838e1ee5"}, {"name": "0098_shared_store_warehouses_and_store_management.sql", "sha256": "a35797038e1951a5902beb05bddab783de8e2d6e2e4365b5fa1e79bc8de32966"}, {"name": "0099_marketplace_store_warehouse_summaries.sql", "sha256": "df3496b9ccfa11271f4e7378004f9328955842fed0c263386b64053dcd92d5ea"}, {"name": "0100_fix_store_rename_legacy_marketplace_rows.sql", "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"}, {"name": "0101_fix_store_rename_stale_warehouse_links.sql", "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"}, {"name": "0102_store_membership_and_empty_warehouses.sql", "sha256": "93377a3fd76d213b21e2532f77afe5b6f5ffee09e96b07a6d55167c7406af2af"}, {"name": "0103_create_empty_marketplace_store.sql", "sha256": "c5a6ae8d1d33cd46e2327e53e6dc6a2eb4a567b77e19adefb47af956f8672717"}, {"name": "0104_fix_store_account_assignment_ambiguity.sql", "sha256": "de64839bd2a7e7b4b3ff2ad4143bc499cc687a9d15935ab83014d7da76fc7ca2"}, {"name": "0105_director_store_portal_access.sql", "sha256": "5ce8286b05ed774148be6982db097d310848d7fb3647926b159ecd49d639cae3"}, {"name": "0106_unify_warehouse_marketplace_product_codes.sql", "sha256": "725b4c641fe61bc16caa577362e09628772723fcfc88d61e942d5d9ae7ded20c"}, {"name": "0107_category_based_product_codes.sql", "sha256": "1ec59d4efe702135e20dfbbdd9cc9e0c4a0f7527133e533d93be7cafd3b5e8fd"}, {"name": "0108_marketplace_order_packing.sql", "sha256": "a4d7ae10ef93cfd19b81acd97927883c841545dbda409e6d37d998a9dbf8a8f9"}, {"name": "0109_reopen_marketplace_order_packing.sql", "sha256": "43f41e4727109d0bf0ea9ec5c1e2f89602c60a885ce7ae569d1ef725739c8b1a"}, {"name": "0110_marketplace_awaiting_courier_pickup.sql", "sha256": "476c32d96799bb0d6e02199d50a162d2662c5e17f87bc28d2f3c32577552bd41"}, {"name": "0111_marketplace_return_shipped_parcel_to_pickup.sql", "sha256": "c8a2fdc8a46cd9f6d805f789dfe19aafd023c80ef71c74c7c49b256db610b820"}, {"name": "0112_remove_retired_store_vouchers.sql", "sha256": "af4c2b4cc9dd3f762a675e1f56e3c44f366d44f26ea58a0f84fd0aa34cfea196"}, {"name": "0113_marketplace_seller_visibility_portal.sql", "sha256": "53cc11965c3d49c7617781d5c42577af678f90b2e60f4f499a15205d87426708"}, {"name": "0114_seller_product_request_review.sql", "sha256": "a2d4d22d9db9f0418226666d84e73792f8a6f7293ad76c2cea9916bf963b2eac"}, {"name": "0115_admin_seller_assignment_business_details.sql", "sha256": "cc2ba685528374134e5f1aeb41303ce34fec10838ecea7260b6ec6855ca4c1dc"}, {"name": "0116_seller_profile_self_service.sql", "sha256": "e52da7ad539a2ae10468c823f8c90852189c57162d1cf278991be189c5f9c2d7"}, {"name": "0117_fix_seller_product_photo_upload_policy.sql", "sha256": "a12fc60818c5121138fa7645aba68790b83e819b3a1bcfc093ed2570eb80c0cd"}, {"name": "0118_seller_product_request_admin_notifications.sql", "sha256": "33f085685f29207cddb63e0a36a773ff9032468cf9e9e4b17d96f54cda3700ea"}, {"name": "0119_admin_delete_seller_access.sql", "sha256": "9eb17a6b8f8b5a83782b812e113ff6a73e4347780c83252952641acff85eae2b"}, {"name": "0120_generated_receipts_store_details_only.sql", "sha256": "03700fc4425c65ebcc7be6ef6a651079b2c9e2295fbebef2d4479595ef3b923e"}, {"name": "0121_seller_portal_store_listing_status.sql", "sha256": "0ba76c97741274eacf05e222a4878c08fa06bb8f7df99a97dd8c493de0a89620"}, {"name": "0122_seller_portal_live_product_metrics.sql", "sha256": "60799429c494bd5e8ee36d76b579bd2549dae13ec375ea94969c3d99919e647d"}, {"name": "0123_seller_portal_marketplace_sales_sync.sql", "sha256": "7344311d613d94356f78627dd52b0fb004b0230b66c45889e69ce4d1de020879"}, {"name": "0124_seller_inventory_batch_details.sql", "sha256": "fd74478424b7bf79a58fc8092f18d4eca7580360b6d65c3470b468828dfa2199"}, {"name": "0125_admin_edit_marketplace_seller_details.sql", "sha256": "2de9398520563f1c1b7b4765245664b71a7c7054d23fff103583cfa0b9d1faff"}, {"name": "0126_seller_payout_fee_configuration.sql", "sha256": "c9540b2b4313182957026d3a13fe5d82d022de9c25e80487cfd1e998183794f3"}, {"name": "0127_seller_portal_fee_breakdown.sql", "sha256": "33a753fd1c4ac2ebd44890b1cb78d1ac76df435cb6b23dc1ae3eb4a87c161370"}, {"name": "0128_admin_warehouse_fee_rules.sql", "sha256": "14ee6208c77d0d9053303976e149347adec4e06ab139a88cd5f7d6e4184b5300"}, {"name": "0129_seller_warehouse_fee_allocations.sql", "sha256": "9d984fb1560bd8a0e837786772facc674b9c41376751812902cb9e3e3c8d0821"}, {"name": "0130_allow_repeated_seller_storage_allocations.sql", "sha256": "a0c4e95945dc7c24c282101260a2b8504a253f906c50df607a5f1ab62d01aa06"}, {"name": "0131_admin_pack_ship_fee_rules.sql", "sha256": "769bcdf26acc1823a2a2c0bd71342a7319b0914ac5e66e8c18ffdc35cc1e6630"}, {"name": "0132_admin_delete_warehouse_fee_rules.sql", "sha256": "9280543bb6f14d4383b042e2970df2d725081f30bdb94d031ffa06df64470034"}, {"name": "0133_admin_marketplace_fee_rule.sql", "sha256": "8d06983f75fb1f926aafd42529f61d77a089c2a47563987d85bf3d4723b974d0"}, {"name": "0134_seller_low_stock_variant_settings.sql", "sha256": "7c969ce905d0d847961d749724ce9ef9882a565f31748c14ef3a9c23ee1a6ff9"}, {"name": "0135_canonical_inventory_product_codes.sql", "sha256": "daf98c0fe68b601dec2340c82749194763b742a0d0de2daf41e0660cc059f03e"}, {"name": "0136_marketplace_order_protection.sql", "sha256": "230e59dbdbd233f50c709beb5c3fa15c447613b861bd472b3640750f45b03c39"}, {"name": "0137_marketplace_checkout_security.sql", "sha256": "34797fc664fcd9d94f12cb348bc0cfece0ab375709810c3aa92f7ee17e967f7d"}, {"name": "0138_warehouse_inventory_security.sql", "sha256": "94ff4e05530fc3f6c35a085e010a41f866383bb9688eaa151d52b805f7e9f380"}, {"name": "0139_version_shared_app_data.sql", "sha256": "7ee3210372cbdc843a703d13385cf58f4202b485d4530e1a7305d97ca53042a3"}, {"name": "0164_unified_pet_health_records.sql", "sha256": "fa3569efb6e4d3c3c2592d4b92593cd5d53eaead7f7c4a28b49d400f915b276b"}, {"name": "0165_help_centre_content.sql", "sha256": "96b7827374b1ae3ab1018a668bd4989103f92a01b921a6aef3e2793caf745462"}, {"name": "0166_support_inbox_upgrade.sql", "sha256": "dfd9fb858107d3cf714c720b7c47a92c3739d179fd70407f9926325eac4e7804"}, {"name": "0167_customer_reply_notifications.sql", "sha256": "6e5895f7d5f43c67cca3981fc08b09c64aa93a7671e830525ffa167132e4c2d6"}, {"name": "0169_customer_registration.sql", "sha256": "713e05e4e1a783876505c256104a2c0c087fc9ebf9852adcf34e797e7e8f3c98"}, {"name": "0170_auth_delivery_limits.sql", "sha256": "168470101e7958d9e8e8d985bb43645ddaad110ff3cb117d183687ad9459eea3"}, {"name": "0171_versioned_policy_acceptance.sql", "sha256": "7654ba8e961ee9c22fc199eeeb9c993b8e865baf968085e426540ade8428c487"}, {"name": "0172_oauth_mailbox_authority.sql", "sha256": "59f501cd674339b27022991e3c11d8f37ef496e0521f684a728b05f4ac130830"}, {"name": "0173_auth_messaging_controls.sql", "sha256": "8890d6c7a75c90aa0435016e064ccef23944e9017be3a7630d749a52d54ca1f1"}, {"name": "0174_auth_messaging_director.sql", "sha256": "8eedda3fae735bad9a64518b03bf970e014dc18bc8f59de3c47e4dcc67bd963f"}, {"name": "0175_harden_pet_health_sync_permissions.sql", "sha256": "04bd9c697b191ecc26da27b6925286ff20eb644ca9e9db1d87d6362ab91a9a88"}, {"name": "20261208141932_unified_pet_health_cutover.sql", "sha256": "36d0f8fce5627b9569bad45a2ed024a6acabb5eefe7dd785887593de58ccabc7"}, {"name": "20261209070034_auth_007_google_password_registration.sql", "sha256": "03dcfbee0799756fdb9981d6871bed6828976ff02da02ea9e40b72247bc079ae"}, {"name": "20261210090000_wp05_notification_security.sql", "sha256": "0b8ef22737fb2e5acd02688d1dd4c17c8684d48ef86d0fd4e1db47417192fc92"}, {"name": "20261210090001_wp05_hybrid_notifications_cleanup.sql", "sha256": "ad099d8e8e062624e406e95b32249c1a46a6ac63d30421656ee550d0a20a1b03"}, {"name": "20261210090002_wp05_order_booking_categories.sql", "sha256": "50a6afa650d174c2cc9f173f2bc9c5e4fd986fd8947824502989189eb06ff136"}, {"name": "20261210090003_wp05_background_push.sql", "sha256": "956eb91dbdef739db936f4efd727b855b088952654c98f3b01922c78e05b6031"}, {"name": "20261210090004_wp05_help_enquiry_notifications.sql", "sha256": "b93119bb7a0b12e25dfd6164e42e6a37e5ece500fac2e1a31341def9471f5cee"}, {"name": "20261210090005_wp05_pet_care_notification_controls.sql", "sha256": "3fd6da7473d632a2f7ae87cf7b97e6de1b3b0a47967b8b68546ad8f829e66c5c"}, {"name": "20261210090006_wp05_weight_checkins.sql", "sha256": "a29f33c4052aaef06776f1ceac41db3444a5ebfb0ad644449420788b9a77260d"}, {"name": "20261210090007_wp05_pet_care_daily_producer.sql", "sha256": "93211bb1cbba34b92bbab09d407fa4fcadbccdf8cf2044de083860bd25463854"}, {"name": "20261210090008_wp05_compact_pet_reminder_rpc.sql", "sha256": "91af158b794676fb2a5ef3fe03a7f892441aeed84c342c86e3152dbfc0d80c58"}, {"name": "20261210090009_wp05_timed_pet_care_schedule.sql", "sha256": "cca8a4d64a94ec112c25c06f71ba8231388cd0aa014d6eab84abf193223ab733"}, {"name": "20261211090010_wp05_shared_campaign_producers.sql", "sha256": "9544ac06f137c3997add60f42bfeb6f8da6b3be218e43975d71eded523bc11f3"}, {"name": "20261215043717_furgo_ai_shared_foundation.sql", "sha256": "443bb4e048cf85652e5ecad908e7b3d694f81398969b721052a88cf2b23e7400"}, {"name": "20261215045943_furgo_ai_financial_foundation.sql", "sha256": "7736e585d1275f25204be03b75841453ffc52d1b95fb250d69c680c2aa6cbe91"}, {"name": "20261215053653_furgo_ai_consent_conversations.sql", "sha256": "110b827cde7cd921802189ab674eef2cd7f0dc1607722a0b4d85e9e65f16be94"}, {"name": "20261215070000_furgo_ai_context_mappings.sql", "sha256": "afe0138f159e78ba553217912255bc1017a731b71f4d4189baaef2374cb5b75d"}, {"name": "20261215070100_furgo_ai_execution.sql", "sha256": "80ec143e47e9957422bcd65a12ab5ee4610580ece4b357a72c7a7fa9c1b3c362"}, {"name": "20261216011415_wp05_ai_safety_nutrition_actions.sql", "sha256": "205d4575153b4fe8f42f351a2cc6e0c377193771694db504d40fd15486aaffe4"}, {"name": "20261216093000_wp051_pet_switch_safety.sql", "sha256": "98ccf0747eb3d3cd79bb4be4c2941ed661b62bae1cc8a46630957499a4c32ffb"}, {"name": "20261216100000_furgo_ai_private_images.sql", "sha256": "61f5ce56bf320542bc967647a2d415bf1564a16e91fe45524c145d90ff71042d"}, {"name": "20261216112348_furgo_ai_pet_image_isolation.sql", "sha256": "fab288fff048965cfdea0da61804b9140fe9c52021e455d7586e788f59274796"}, {"name": "20261216112751_furgo_ai_retirement_message_fencing.sql", "sha256": "95e0d6fc0b261515ac3f7a5ced7685d903c6b6527ffe5b91f2daa0e1d00d8913"}, {"name": "20261217005529_furgo_ai_image_reconciliation_read.sql", "sha256": "5f1202513e450dc6a6404479cd1f955621dd4bed7ecd99b27443ad0619b794d2"}, {"name": "20261217080000_furgo_ai_image_writer_provenance.sql", "sha256": "789746fd742a469d56f66bfc6ef60b6efd333e4ee879498113173b77c8afe709"}, {"name": "20261217080100_furgo_ai_account_cascade_retirement_guard.sql", "sha256": "9b1876cacdbffadf05b3ac95a9016e31b43c01a2adf79216fbdaf4eb9d01efb9"}]}
+
+
+FOCUSED SQL ON SECOND CLEAN INSTALL: exit 0
+
+
+1
+1
+
+
+
+2
+2
+
+{"valid": true}
+{"valid": true}
+
+{"valid": true}
+NOTICE:  PASS valid permit, duplicate denial, missing evidence, wrong writer/attempt/nonce/token, forgery, idempotence, verified uncertain closure and immutable receipt
+NOTICE:  PASS stale generation/marked attachment fences dispatch
+
+
+
+
+
+
+
+NOTICE:  PASS durable writer/dispatch/receipt after account/attachment/pet cascades; no resurrection, independent customer wallet protected
+
+
+
+APPLICATION BATCH: 16 passed, exit 0
+✔ preflight uses user RPC and actor is fixed (2.74975ms)
+✔ server operations use fixed RPC names and verified user (0.237708ms)
+✔ binding and provider RPCs use verified actor and exact target (0.321958ms)
+✔ binding errors are sanitized and legacy provider action denied (0.080708ms)
+✔ signing requires server authorized 300 second contract (1.392208ms)
+✔ delete obtains claim before storage and ack (0.169041ms)
+✔ permit precedes one request; complete exact response produces bound verifier signature (45.096917ms)
+✔ duplicate and concurrent consumption never causes a second fetch (0.586083ms)
+✔ network errors, generic failures and malformed or wrong-object successes issue no receipts or retries (1.505792ms)
+✔ wrong attempt, hash, path and nonce grants cannot dispatch HTTP (0.434083ms)
+✔ payload is snapshotted before asynchronous authorization (0.368625ms)
+✔ receipt persistence failure never redispatches and missing verifier configuration fails closed (0.46475ms)
+✔ server adapter sends private paths and five-minute signed URL request (43.924458ms)
+✔ delete failures and existence errors fail closed (0.372458ms)
+✔ recognizes the Storage NoSuchKey response without masking other errors (0.223541ms)
+✔ absence checks reject authorization, network, and ambiguous responses (0.496292ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248.811417
+
+
+INITIAL HTTP TRANSPORT TAG ERROR: no image pull performed
+Traceback (most recent call last):
+  File "/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/furgo_wp06a8b1_qa.py", line 24, in <module>
+    if r.returncode:raise RuntimeError(r.stderr)
+RuntimeError: docker: Error response from daemon: No such image: postgrest/postgrest:v16.6
+
+Run 'docker run --help' for more information
+
+
+
+CACHED HTTP TRANSPORT START: exit 0
+Isolated local HTTP RPC transport started
+
+
+INITIAL CONNECTED: successful one-winner concurrency; incorrect expected HTTP mapping, exit 1
+BASELINE {"users":0,"consent":{"nutritionist":"","pet_assistant":""},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":1}}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_prepare"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_dispatch"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_terminal_receipt"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_prepare"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_dispatch"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_terminal_receipt"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_prepare"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_writer_dispatch"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"permission denied for function furgo_ai_image_terminal_receipt"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_register 200 {"id": "1a1aab7f-7d40-476e-8046-6947b4fb283f", "path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 403 {"code":"42501","details":null,"hint":null,"message":"Writer unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 500 {"code":"55000","details":null,"hint":null,"message":"Verified terminal evidence required"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 200 {"path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg", "bytes": 22, "nonce": "12202c28-4eab-449a-a459-2db40b4db2dc", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "2151b8e1-8cb4-4987-ad64-e412a3ad3878", "attempt": "1a1aab7f-7d40-476e-8046-6947b4fb283f"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 200 {"path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg", "bytes": 22, "nonce": "12202c28-4eab-449a-a459-2db40b4db2dc", "token": "5d64b3b4-e10a-4aa7-83da-853e8bc61f29", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "2151b8e1-8cb4-4987-ad64-e412a3ad3878", "attempt": "1a1aab7f-7d40-476e-8046-6947b4fb283f"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 500 {"code":"55000","details":null,"hint":null,"message":"Dispatch already consumed or fenced"}
+TEST ERROR AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    200,
++   500
+-   400
+  ]
+
+    at file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a8b1_connected.mjs:62:9
+FINAL QA STATE {"cleanup": null, "objects": 0, "writers": 1, "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 22}, "receipts": 0, "rollouts": {"nutritionist": "disabled", "pet_assistant": "disabled"}, "dispatches": 1}
+
+
+FIRST CONTINUATION: actual success receipt/settlement; one-hour fixture finalization correctly denied, exit 1
+BASELINE {"users":0,"consent":{"nutritionist":"","pet_assistant":""},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":1}}
+RESUMED exact pre-Storage checkpoint; no permit reissue, no settlement assertion
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 500 {"code":"55000","details":null,"hint":null,"message":"Verified terminal evidence required"}
+DURABLE CONSUMED PERMIT BEFORE REAL STORAGE HTTP 99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg
+HTTP POST /storage/v1/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg","Id":"d4964971-7f5f-4e91-a710-a2f8d4871084","version":"590243ed-4c30-440c-b774-f7f5961a4953"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 200 "settled"
+HTTP POST /rest/v1/rpc/furgo_ai_image_authorize 403 {"code":"42501","details":null,"hint":null,"message":"Upload expired"}
+TEST ERROR Error: image_unavailable
+    at call (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-authority.ts:8:164)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Object.authorize (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-authority.ts:14:144)
+    at async file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo_wp06a8b1_connected.mjs:85:153
+FINAL QA STATE {"cleanup": null, "objects": 1, "writers": 1, "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 22}, "receipts": 1, "rollouts": {"nutritionist": "disabled", "pet_assistant": "disabled"}, "dispatches": 1}
+
+
+FINAL CHECKPOINT CONTINUATION: all remaining connected assertions passed, exit 0
+BASELINE {"users":0,"consent":{"nutritionist":"","pet_assistant":""},"capacity":{"singleton":true,"limit_bytes":0,"reserved_bytes":0},"services":{"nutritionist":1,"pet_assistant":1}}
+RESUMED existing verified terminal receipt; no repeat Storage write
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 403 {"code":"42501","details":null,"hint":null,"message":"Writer unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 403 {"code":"42501","details":null,"hint":null,"message":"Receipt unavailable"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 500 {"code":"55000","details":null,"hint":null,"message":"Conflicting receipt"}
+PASS actual HTTP duplicate receipt idempotent; forged, stale, wrong writer/attempt/verifier/token and conflicting signed receipt denied
+HTTP POST /rest/v1/rpc/furgo_ai_image_preflight 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_register 200 {"id": "2fcf0d45-30a0-4263-a178-93c4cab44377", "path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 200 {"path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "bytes": 22, "nonce": "33d6a9c5-cafe-4906-a13d-6aa90fb7dc6a", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "d1465ece-cd3d-4c86-98ef-350d810a49c7", "attempt": "2fcf0d45-30a0-4263-a178-93c4cab44377"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 200 {"path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "bytes": 22, "nonce": "33d6a9c5-cafe-4906-a13d-6aa90fb7dc6a", "token": "3bd49193-5b11-4667-b775-64b8a5d70551", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "d1465ece-cd3d-4c86-98ef-350d810a49c7", "attempt": "2fcf0d45-30a0-4263-a178-93c4cab44377"}
+DURABLE CONSUMED PERMIT BEFORE REAL STORAGE HTTP 99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg
+HTTP POST /storage/v1/object/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg","Id":"e1883eee-fd2d-445f-9685-f73571fe34be","version":"c6250ac5-5573-4d54-8c99-f2a0689a86ee"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 200 "settled"
+HTTP POST /rest/v1/rpc/furgo_ai_image_authorize 200 {"id": "2fcf0d45-30a0-4263-a178-93c4cab44377", "path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "expires_in": 300}
+PASS full uploadPrivateImage processing/register/permit/receipt/settlement/finalization pipeline
+HTTP POST /rest/v1/rpc/furgo_ai_image_register 200 {"id": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb", "path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_prepare 200 {"path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg", "bytes": 22, "nonce": "93b89f78-1238-4851-8bb8-c2696fdeae10", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "e8dcdb81-3daa-46fc-8abb-a95dfb2423ec", "attempt": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_writer_dispatch 200 {"path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg", "bytes": 22, "nonce": "93b89f78-1238-4851-8bb8-c2696fdeae10", "token": "1fec05fb-a2f6-4c6d-8035-e2f86daf7f4d", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "writer": "e8dcdb81-3daa-46fc-8abb-a95dfb2423ec", "attempt": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb"}
+DURABLE CONSUMED PERMIT BEFORE REAL STORAGE HTTP 99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg
+ACTUAL ACCOUNT CASCADE 99000000-0000-4000-8000-000000000001
+POST CASCADE DURABLE WRITERS [{"id": "2151b8e1-8cb4-4987-ad64-e412a3ad3878", "bytes": 22, "nonce": "12202c28-4eab-449a-a459-2db40b4db2dc", "pet_id": "99000000-0000-4000-8000-000000000011", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "user_id": "99000000-0000-4000-8000-000000000001", "issued_at": "2026-12-17T08:05:34.494602+00:00", "request_id": "1c225ab3-3447-4297-bf54-f7ef7f64958b", "service_id": "nutritionist", "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg", "attachment_id": "1a1aab7f-7d40-476e-8046-6947b4fb283f", "conversation_id": "a0cd6510-1fde-460f-9e0b-bd4829041d06", "conversation_generation": 1}, {"id": "e8dcdb81-3daa-46fc-8abb-a95dfb2423ec", "bytes": 22, "nonce": "93b89f78-1238-4851-8bb8-c2696fdeae10", "pet_id": "99000000-0000-4000-8000-000000000011", "sha256": "d20f6ffd523b78a86cd2f916fa34af5d1918d75f7b142237c752ad6b254213ab", "user_id": "99000000-0000-4000-8000-000000000001", "issued_at": "2026-12-17T10:13:17.127731+00:00", "request_id": "54e6154c-3f20-482d-9057-f10022a52b7b", "service_id": "pet_assistant", "object_path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg", "attachment_id": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb", "conversation_id": "0123c4b0-6001-4791-8a5b-dead34e25cae", "conversation_generation": 1}]
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 200 "uncertain"
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 500 {"code":"55000","details":null,"hint":null,"message":"Verified terminal evidence required"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_claim 500 {"code":"55000","details":null,"hint":null,"message":"Upload outcome unresolved"}
+PASS unresolved dispatched writer cannot settle or claim cleanup after account cascade
+HTTP POST /storage/v1/object/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg 200 {"Key":"furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg","Id":"39ad9384-fc67-4f01-ae40-3c93d98f4f29","version":"53825712-e021-43d9-911f-c5f597006a50"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_terminal_receipt 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_upload_outcome 200 "settled"
+HTTP POST /rest/v1/rpc/furgo_ai_image_authorize 403 {"code":"42501","details":null,"hint":null,"message":"Image unavailable"}
+HTTP DELETE /storage/v1/object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"590243ed-4c30-440c-b774-f7f5961a4953","id":"d4964971-7f5f-4e91-a710-a2f8d4871084","updated_at":"2026-12-17T10:11:06.529Z","created_at":"2026-12-17T10:11:06.529Z","last_accessed_at":"2026-12-17T10:11:06.529Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-17T10:11:06.514Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+HTTP GET /storage/v1/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+CONFIRMED CLEANUP EXACTLY ONCE 1a1aab7f-7d40-476e-8046-6947b4fb283f 66 44
+HTTP DELETE /storage/v1/object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"53825712-e021-43d9-911f-c5f597006a50","id":"39ad9384-fc67-4f01-ae40-3c93d98f4f29","updated_at":"2026-12-17T10:13:40.061Z","created_at":"2026-12-17T10:13:40.061Z","last_accessed_at":"2026-12-17T10:13:40.061Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-17T10:13:40.059Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+HTTP GET /storage/v1/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+CONFIRMED CLEANUP EXACTLY ONCE 77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb 44 22
+HTTP GET /storage/v1/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg 200 {"id":"e1883eee-fd2d-445f-9685-f73571fe34be","name":"99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg","version":"c6250ac5-5573-4d54-8c99-f2a0689a86ee","bucket_id":"furgo-ai-images","size":22,"content_type":"image/jpeg","cache_control":"no-cache","content_encoding":null,"etag":"\"57da6f2e0f139e118c7930ae76570491\"","metadata":{},"last_modified":"2026-12-17T10:13:13.254Z","created_at":"2026-12-17T10:13:13.254Z","archived_at":null,"is_delete_marker":false,"is_versioned":false}
+HTTP POST /rest/v1/rpc/furgo_ai_image_authorize 200 {"id": "2fcf0d45-30a0-4263-a178-93c4cab44377", "path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "expires_in": 300}
+HTTP POST /storage/v1/object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg 200 [signed response redacted]
+HTTP GET /storage/v1/object/sign/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg 200 [signed response redacted]
+PASS durable actual Storage receipts after account/attachment/pet cascades; no resurrection; signed isolation retrieval; financial and execution snapshots
+HTTP POST /rest/v1/rpc/furgo_ai_image_authorize 200 {"id": "2fcf0d45-30a0-4263-a178-93c4cab44377", "path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "delete": true}
+HTTP DELETE /storage/v1/object/furgo-ai-images 200 [{"name":"99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg","bucket_id":"furgo-ai-images","owner":"","owner_id":"","version":"c6250ac5-5573-4d54-8c99-f2a0689a86ee","id":"e1883eee-fd2d-445f-9685-f73571fe34be","updated_at":"2026-12-17T10:13:13.254Z","created_at":"2026-12-17T10:13:13.254Z","last_accessed_at":"2026-12-17T10:13:13.254Z","metadata":{"eTag":"\"57da6f2e0f139e118c7930ae76570491\"","size":22,"mimetype":"image/jpeg","cacheControl":"no-cache","lastModified":"2026-12-17T10:13:13.251Z","contentLength":22,"httpStatusCode":200},"user_metadata":{},"archived_at":null,"is_delete_marker":false,"is_versioned":false}]
+HTTP GET /storage/v1/object/info/furgo-ai-images/99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg 400 {"statusCode":"404","error":"not_found","message":"Object not found","code":"NoSuchKey"}
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+HTTP POST /rest/v1/rpc/furgo_ai_image_cleanup_ack 200 true
+CONFIRMED CLEANUP EXACTLY ONCE 2fcf0d45-30a0-4263-a178-93c4cab44377 22 0
+PASS exactly three Storage writes, three unique consumed permits, three authenticated terminal receipts
+FINAL QA STATE {"cleanup": [{"queued_at": "2026-12-17T10:13:26.827692+00:00", "claim_token": "ad2eba05-e9d2-4467-aab3-218adbbbc3e6", "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/a0cd6510-1fde-460f-9e0b-bd4829041d06/1a1aab7f-7d40-476e-8046-6947b4fb283f.jpg", "confirmed_at": "2026-12-17T10:13:56.625231+00:00", "attachment_id": "1a1aab7f-7d40-476e-8046-6947b4fb283f", "reserved_bytes": 22, "claim_generation": 1}, {"queued_at": "2026-12-17T10:13:26.827864+00:00", "claim_token": "a31af244-6422-41fd-8bd8-af26cb255d88", "object_path": "99000000-0000-4000-8000-000000000001/pet_assistant/0123c4b0-6001-4791-8a5b-dead34e25cae/77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb.jpg", "confirmed_at": "2026-12-17T10:14:09.781224+00:00", "attachment_id": "77a4a2a5-4dc3-4e36-8ef5-ca1b5fe676fb", "reserved_bytes": 22, "claim_generation": 2}, {"queued_at": "2026-12-17T10:14:23.449593+00:00", "claim_token": "60116c56-4fd3-424f-8c6c-90e16638a0a0", "object_path": "99000000-0000-4000-8000-000000000002/nutritionist/9aa05b2d-52d4-4a25-b8f8-daefba764bf7/2fcf0d45-30a0-4263-a178-93c4cab44377.jpg", "confirmed_at": "2026-12-17T10:14:30.140367+00:00", "attachment_id": "2fcf0d45-30a0-4263-a178-93c4cab44377", "reserved_bytes": 22, "claim_generation": 1}], "objects": 0, "writers": 3, "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 0}, "receipts": 3, "rollouts": {"nutritionist": "disabled", "pet_assistant": "disabled"}, "dispatches": 3}
+
+
+LEGACY PROVENANCE-0 UNCERTAIN PROTECTION: exit 0; rolled back
+
+
+NOTICE:  PASS legacy provenance=0 uncertain attempt and reservation remain unchanged; service assertion and cleanup claim denied
+
+
+ADDITIONAL LOST-RESPONSE ORCHESTRATION: 2 passed, exit 0
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=false (6.786542ms)
+✔ lost response remains uncertain without finalize or retry; outcome persistence failure=true (0.113583ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.134458
+
+
+FINAL STRICT TYPESCRIPT: tsc -p supabase/tests/furgo_wp06a8b1_tsconfig.json, exit 0
+
+
+ORIGINAL RETAINED EVIDENCE BEFORE
+{"objects": [{"id": "1f4d6a36-c572-4600-be33-a1ba801b762a", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "owner": null, "version": "605b4f2b-25aa-4dac-9724-0b5c46f333e5", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:40:16.852Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:40:16.8551+00:00", "updated_at": "2026-12-17T07:40:16.8551+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:40:16.8551+00:00"}, {"id": "eca2e0d4-560c-41f0-b7db-6114e35dd1f3", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "owner": null, "version": "6e702fd8-84d0-4f83-a6d8-2664d4e56801", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:39:38.500Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:39:38.510998+00:00", "updated_at": "2026-12-17T07:39:38.510998+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "fea814dd-a891-408f-8efe-202ecfa56cce.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:39:38.510998+00:00"}], "attempts": [{"state": "uncertain", "created_at": "2026-12-17T07:40:13.222746+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "attachment_id": "4aa2b506-9474-45ca-b5c2-2282a70f6fa3", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:38:56.85487+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/859f11a1-02ac-46ae-86ac-d7a966410306.jpg", "attachment_id": "859f11a1-02ac-46ae-86ac-d7a966410306", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:39:35.101685+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "attachment_id": "fea814dd-a891-408f-8efe-202ecfa56cce", "outcome_generation": 1}], "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 1048620}}
+
+
+ORIGINAL RETAINED EVIDENCE AT RESUME
+{"objects": [{"id": "1f4d6a36-c572-4600-be33-a1ba801b762a", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "owner": null, "version": "605b4f2b-25aa-4dac-9724-0b5c46f333e5", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:40:16.852Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:40:16.8551+00:00", "updated_at": "2026-12-17T07:40:16.8551+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:40:16.8551+00:00"}, {"id": "eca2e0d4-560c-41f0-b7db-6114e35dd1f3", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "owner": null, "version": "6e702fd8-84d0-4f83-a6d8-2664d4e56801", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:39:38.500Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:39:38.510998+00:00", "updated_at": "2026-12-17T07:39:38.510998+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "fea814dd-a891-408f-8efe-202ecfa56cce.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:39:38.510998+00:00"}], "attempts": [{"state": "uncertain", "created_at": "2026-12-17T07:40:13.222746+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "attachment_id": "4aa2b506-9474-45ca-b5c2-2282a70f6fa3", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:38:56.85487+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/859f11a1-02ac-46ae-86ac-d7a966410306.jpg", "attachment_id": "859f11a1-02ac-46ae-86ac-d7a966410306", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:39:35.101685+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "attachment_id": "fea814dd-a891-408f-8efe-202ecfa56cce", "outcome_generation": 1}], "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 1048620}}
+
+
+ORIGINAL RETAINED EVIDENCE AFTER
+{"objects": [{"id": "1f4d6a36-c572-4600-be33-a1ba801b762a", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "owner": null, "version": "605b4f2b-25aa-4dac-9724-0b5c46f333e5", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:40:16.852Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:40:16.8551+00:00", "updated_at": "2026-12-17T07:40:16.8551+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:40:16.8551+00:00"}, {"id": "eca2e0d4-560c-41f0-b7db-6114e35dd1f3", "name": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "owner": null, "version": "6e702fd8-84d0-4f83-a6d8-2664d4e56801", "metadata": {"eTag": "\"57da6f2e0f139e118c7930ae76570491\"", "size": 22, "mimetype": "image/jpeg", "cacheControl": "no-cache", "lastModified": "2026-12-17T07:39:38.500Z", "contentLength": 22, "httpStatusCode": 200}, "owner_id": null, "bucket_id": "furgo-ai-images", "created_at": "2026-12-17T07:39:38.510998+00:00", "updated_at": "2026-12-17T07:39:38.510998+00:00", "archived_at": null, "path_tokens": ["99000000-0000-4000-8000-000000000001", "nutritionist", "fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2", "fea814dd-a891-408f-8efe-202ecfa56cce.jpg"], "is_versioned": false, "user_metadata": {}, "is_delete_marker": false, "last_accessed_at": "2026-12-17T07:39:38.510998+00:00"}], "attempts": [{"state": "uncertain", "created_at": "2026-12-17T07:40:13.222746+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/4aa2b506-9474-45ca-b5c2-2282a70f6fa3.jpg", "attachment_id": "4aa2b506-9474-45ca-b5c2-2282a70f6fa3", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:38:56.85487+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/859f11a1-02ac-46ae-86ac-d7a966410306.jpg", "attachment_id": "859f11a1-02ac-46ae-86ac-d7a966410306", "outcome_generation": 1}, {"state": "uncertain", "created_at": "2026-12-17T07:39:35.101685+00:00", "settled_at": null, "object_path": "99000000-0000-4000-8000-000000000001/nutritionist/fddd4e8b-6c1b-4071-80bb-e94b4e45bcf2/fea814dd-a891-408f-8efe-202ecfa56cce.jpg", "attachment_id": "fea814dd-a891-408f-8efe-202ecfa56cce", "outcome_generation": 1}], "capacity": {"singleton": true, "limit_bytes": 0, "reserved_bytes": 1048620}}
+
+
+FINAL ISOLATED ENVIRONMENTS
+{
+  "furgo-wp068b1-db": {
+    "objects": 0,
+    "writers": 3,
+    "capacity": {
+      "singleton": true,
+      "limit_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "receipts": 3,
+    "rollouts": {
+      "nutritionist": "disabled",
+      "pet_assistant": "disabled"
+    },
+    "dispatches": 3,
+    "attachments": 0,
+    "attempt_states": {
+      "settled": 3
+    },
+    "synthetic_users": 0,
+    "financial_guards": 4,
+    "unconfirmed_cleanup": 0
+  },
+  "furgo-wp068b1-db-repro": {
+    "objects": 0,
+    "writers": 0,
+    "capacity": {
+      "singleton": true,
+      "limit_bytes": 0,
+      "reserved_bytes": 0
+    },
+    "receipts": 0,
+    "rollouts": {
+      "nutritionist": "disabled",
+      "pet_assistant": "disabled"
+    },
+    "dispatches": 0,
+    "attachments": 0,
+    "attempt_states": null,
+    "synthetic_users": 0,
+    "financial_guards": 4,
+    "unconfirmed_cleanup": 0
+  }
+}
+
+CONFIRMED BUFFER ALIASING REGRESSION: isolated new test failed before fix, exit 1
+✖ Buffer payload is copied before hashing and asynchronous dispatch authorization (8.13575ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.535708
+
+✖ failing tests:
+
+test at supabase/tests/furgo-ai-image-writer.test.mjs:13:1
+✖ Buffer payload is copied before hashing and asynchronous dispatch authorization (8.13575ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   9,
+  +   9,
+  +   9
+  -   1,
+  -   2,
+  -   3
+    ]
+  
+      at fetcher (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo-ai-image-writer.test.mjs:6:559)
+      at Object.write (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/functions/_shared/furgo-ai-image-writer.ts:27:24)
+      at async TestContext.<anonymous> (file:///Users/CKdesign/.codex/worktrees/furgo-ai/Furgo%20Web%20App/supabase/tests/furgo-ai-image-writer.test.mjs:13:251)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 9, 9, 9 ],
+    expected: [ 1, 2, 3 ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+
+AFFECTED WRITER SUITE AFTER UNCONDITIONAL COPY: 7 passed, exit 0
+✔ permit precedes one request; complete exact response produces bound verifier signature (35.311542ms)
+✔ duplicate and concurrent consumption never causes a second fetch (0.691ms)
+✔ network errors, generic failures and malformed or wrong-object successes issue no receipts or retries (1.083125ms)
+✔ wrong attempt, hash, path and nonce grants cannot dispatch HTTP (0.375958ms)
+✔ payload is snapshotted before asynchronous authorization (0.387583ms)
+✔ receipt persistence failure never redispatches and missing verifier configuration fails closed (0.538292ms)
+✔ Buffer payload is copied before hashing and asynchronous dispatch authorization (0.682333ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.995958
+
+
+FINAL STRICT TYPESCRIPT AFTER BYTE COPY CORRECTION: exit 0

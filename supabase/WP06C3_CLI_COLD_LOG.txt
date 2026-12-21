@@ -1,0 +1,19 @@
+Setting up Edge Functions runtime...
+Warning: failed to reload Kong: Error response from daemon: No such container: supabase_kong_furgo-wp06c3-cli
+2026-12-18T10:56:24.838185126Z Serving functions on http://127.0.0.1:55471/functions/v1/<function-name>
+2026-12-18T10:56:24.838262459Z  - http://127.0.0.1:55471/functions/v1/furgo-ai-image
+2026-12-18T10:56:24.838270793Z  - http://127.0.0.1:55471/functions/v1/packaging-acceptance
+2026-12-18T10:56:24.838271876Z Using supabase-edge-runtime-1.80.0 (compatible with Deno v2.1.4)
+2026-12-18T10:57:00.903503462Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:01.356684379Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:01.707465421Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:02.170066921Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:02.280007713Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:02.875615213Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:03.262606005Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:03.648657922Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:03.760618880Z serving the request with supabase/functions/packaging-acceptance
+2026-12-18T10:57:03.881660880Z serving the request with supabase/functions/packaging-acceptance
+Stopped serving supabase/functions
+A new version of Supabase CLI is available: v3.7.0 (currently installed v3.5.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

@@ -1,0 +1,20 @@
+{
+  "branch": "codex/furgo-ai-integration",
+  "head": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "prior_files_checked": 438,
+  "prior_files_changed": [],
+  "migrations": 179,
+  "focused_tests": {
+    "passed": 16,
+    "failed": 0
+  },
+  "all_unit_tests": {
+    "passed": 79,
+    "failed": 1,
+    "existing_failure": "foundation fixture omits selected_pet_id; receipt rejects undefined"
+  },
+  "strict_typescript_new_module_exit": 0,
+  "strict_typescript_wp06a9_exit": 0,
+  "quarantines": "No database or storage operations performed; existing A/B2/C/A9 evidence preserved; no fresh lifecycle snapshot claimed",
+  "production_images": false
+}

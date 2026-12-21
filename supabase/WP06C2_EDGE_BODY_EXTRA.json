@@ -1,0 +1,151 @@
+{
+  "progressive": {
+    "transportError": "ENOENT: no such file or directory, open '/qa/fixtures/progressive.jpg'",
+    "elapsedMs": 1.5881669999999986
+  },
+  "missing_length_at_limit": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 1,
+      "wasCold": true,
+      "initMs": 137.52637499999992,
+      "inputBytes": 10485760,
+      "inputWidth": 64,
+      "inputHeight": 48,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "sha256": "fe51ec8aefd871b9a69e91edfd9577f3643a463e78b3fa9add8e61962575f543",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "declaredLength": null,
+        "bodyMs": 952.097208,
+        "validationMs": 0.41412500000001273,
+        "decodeMs": 23.65320799999995,
+        "autoOrientMs": 0.26887499999998,
+        "stripMs": 0.10029099999997015,
+        "writeMs": 7.218916999999919,
+        "processingMs": 31.63408299999992,
+        "hashMs": 0.29683399999998983,
+        "transferMs": 0.9507920000000922
+      },
+      "totalMs": 1123.206833,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 24510464
+      }
+    },
+    "elapsedMs": 1226.153083
+  },
+  "missing_length_over_limit": {
+    "status": 400,
+    "data": {
+      "ok": false,
+      "error": "image_too_large",
+      "decoderCalls": 0,
+      "initialized": false,
+      "stages": {
+        "declaredLength": null
+      },
+      "wasm": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      }
+    },
+    "elapsedMs": 1044.069042
+  },
+  "progressive_retest": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 1,
+      "wasCold": true,
+      "initMs": 141.49075,
+      "inputBytes": 684,
+      "inputWidth": 64,
+      "inputHeight": 48,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "sha256": "c76ee95ee70c9b5bb4fb828580a0ab692454560716395d4ea53aeed4c40c113a",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "declaredLength": "684",
+        "bodyMs": 0.9053749999999994,
+        "validationMs": 0.18095799999999684,
+        "decodeMs": 33.986917000000005,
+        "autoOrientMs": 0.2179580000000101,
+        "stripMs": 0.08391600000001631,
+        "writeMs": 6.169167000000016,
+        "processingMs": 40.824708000000015,
+        "hashMs": 0.539999999999992,
+        "transferMs": 0.8788749999999936
+      },
+      "totalMs": 185.072542,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    "elapsedMs": 284.762042
+  },
+  "initial_progressive_fixture_issue": "read-only image.interlace; fixed generator to use image.settings.interlace; production assertions unchanged",
+  "valid_decimal_leading_zero_length": {
+    "status": 200,
+    "data": {
+      "ok": true,
+      "sequence": 1,
+      "wasCold": true,
+      "initMs": 135.952792,
+      "inputBytes": 156,
+      "inputWidth": 64,
+      "inputHeight": 48,
+      "outputBytes": 312,
+      "width": 64,
+      "height": 48,
+      "sha256": "fe51ec8aefd871b9a69e91edfd9577f3643a463e78b3fa9add8e61962575f543",
+      "disposed": true,
+      "decoderCalls": 1,
+      "stages": {
+        "declaredLength": "156",
+        "bodyMs": 1.0296670000000034,
+        "validationMs": 0.17445800000000133,
+        "decodeMs": 11.972750000000019,
+        "autoOrientMs": 0.23416599999998766,
+        "stripMs": 0.09658300000000963,
+        "writeMs": 6.549207999999993,
+        "processingMs": 19.219791999999984,
+        "hashMs": 0.5964579999999842,
+        "transferMs": 0.90625
+      },
+      "totalMs": 158.085209,
+      "wasmBefore": {
+        "observedInstantiationCalls": 0,
+        "instances": 0,
+        "linearBytes": 0
+      },
+      "wasmAfter": {
+        "observedInstantiationCalls": 1,
+        "instances": 1,
+        "linearBytes": 16777216
+      }
+    },
+    "elapsedMs": 258.108833
+  }
+}

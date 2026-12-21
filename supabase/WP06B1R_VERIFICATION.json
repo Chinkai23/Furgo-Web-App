@@ -1,0 +1,25 @@
+{
+  "baseline_head": "bbf60ab663b63885a9e60e0fe397ff7015e71854",
+  "isolated_baseline_tests": {
+    "pass": 2,
+    "fail": 1,
+    "error": "invalid_receipt",
+    "files_equal_committed_HEAD": true
+  },
+  "current_tests": {
+    "pass": 80,
+    "fail": 0
+  },
+  "strict_typescript_modules_exit": 0,
+  "strict_typescript_wp06a9_exit": 0,
+  "prior_files_checked": 444,
+  "changed_prior_files": [
+    "supabase/tests/furgo-ai-foundation.test.mjs"
+  ],
+  "migrations": 179,
+  "prior_migration_hashes_preserved": true,
+  "production_images_enabled": false,
+  "live_api_calls": 0,
+  "database_storage_operations": 0,
+  "sources_review_date": "2026-12-18"
+}

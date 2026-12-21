@@ -1,0 +1,89 @@
+{
+  "tusServer": "2.4.7",
+  "files": [
+    {
+      "path": "src/storage/uploader.ts",
+      "compiledSha256": "e44b30ed764e3126e533d3f7e6b9bee4472e17dabd29ae6855aeeeb3a4cc9e39",
+      "sourceSha256": "c90890887b02ff9b0621e9bc17de364a9bcf13e918b2644dd664f6f3e83fe1b1",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/storage/uploader.ts",
+      "officialSha256": "c90890887b02ff9b0621e9bc17de364a9bcf13e918b2644dd664f6f3e83fe1b1",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/http/routes/object/createObject.ts",
+      "compiledSha256": "cf3f21f1f3493bee1dc2a4e05c6ce12ea9d3b381bd94b15cd8e57fa5ddf48f17",
+      "sourceSha256": "f3176f6fde578b65a6ce3171e38ae95e7636a2d08f3220bb82c845b571c7c395",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/http/routes/object/createObject.ts",
+      "officialSha256": "f3176f6fde578b65a6ce3171e38ae95e7636a2d08f3220bb82c845b571c7c395",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/http/plugins/signals.ts",
+      "compiledSha256": "260916cb1b3f72e8c2e168d02ef18649ee770ddf3b9ca749848bf03009a411c5",
+      "sourceSha256": "5dc2b0263ff0dc98e7a6d75e820b0ecf4e35ffd56f6c8feffd9945fe2e994dd3",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/http/plugins/signals.ts",
+      "officialSha256": "5dc2b0263ff0dc98e7a6d75e820b0ecf4e35ffd56f6c8feffd9945fe2e994dd3",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/storage/backend/file.ts",
+      "compiledSha256": "5420f3c91582c9ab62425872ecd7f12cf5100282c54c6a26fcf4742ef7f77991",
+      "sourceSha256": "e6f8338ced4ff9469b901c5ac112c90935ae80310fcf207a23d4131b649d465f",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/storage/backend/file.ts",
+      "officialSha256": "e6f8338ced4ff9469b901c5ac112c90935ae80310fcf207a23d4131b649d465f",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/storage/database/pg.ts",
+      "compiledSha256": "7d476b01422e7b5e430fc60d6e91babfe58fc0704617bccec7bce1993d443f30",
+      "sourceSha256": "f5956aa791844b2b67d6b98a76f879826f97682d307c26419041a30dd5fb1843",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/storage/database/pg.ts",
+      "officialSha256": "f5956aa791844b2b67d6b98a76f879826f97682d307c26419041a30dd5fb1843",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/storage/protocols/tus/postgres-locker.ts",
+      "compiledSha256": "4151fe87ec247567e0111775e6240c1d5142110f0a9101d6b0d429e92c17cd97",
+      "sourceSha256": "53d8f70e33a18d9153688d53c745f70fa3b7b96410e00e349aaab3791c4f76d4",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/storage/protocols/tus/postgres-locker.ts",
+      "officialSha256": "53d8f70e33a18d9153688d53c745f70fa3b7b96410e00e349aaab3791c4f76d4",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/storage/protocols/tus/file-store.ts",
+      "compiledSha256": "cbb04175043a9534eae85be93dc0fd2e18322e9786a237a8f1e8dcd697d579e1",
+      "sourceSha256": "d9dee357d7594fa165fc549f05f3c2f95a4a69769f7dec602dcab4fa056236ad",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/storage/protocols/tus/file-store.ts",
+      "officialSha256": "d9dee357d7594fa165fc549f05f3c2f95a4a69769f7dec602dcab4fa056236ad",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/http/routes/tus/index.ts",
+      "sourceSha256": "44eccbae466481e7d7bfbb2fc0b3bb1358adc508385a62d04bce598e04e4615f",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/http/routes/tus/index.ts",
+      "officialSha256": "44eccbae466481e7d7bfbb2fc0b3bb1358adc508385a62d04bce598e04e4615f",
+      "matchesImageSource": true
+    },
+    {
+      "path": "src/http/routes/tus/lifecycle.ts",
+      "sourceSha256": "a98d8f674e8363beec5ffa9fb4f21bf2f88ec3224d3b73c183b4846f39fa9fc7",
+      "officialUrl": "https://raw.githubusercontent.com/supabase/storage/v1.103.0/src/http/routes/tus/lifecycle.ts",
+      "officialSha256": "a98d8f674e8363beec5ffa9fb4f21bf2f88ec3224d3b73c183b4846f39fa9fc7",
+      "matchesImageSource": true
+    }
+  ],
+  "packageManifestVersion": "1.11.2",
+  "imageTag": "public.ecr.aws/supabase/storage-api:v1.103.0",
+  "imageDigest": "sha256:d41d83a851da27a16ad6e6910a96a4d448171e5db84070eb1edb721d3ae4921a",
+  "backend": "file",
+  "dependencyFiles": [
+    {
+      "path": "@tus/server@2.4.7/dist/handlers/DeleteHandler.js",
+      "sha256": "608846b176642f8d194ecbe95d93114d143ee422dd8c8f2bbf31094f909bb204"
+    },
+    {
+      "path": "@tus/server@2.4.7/dist/handlers/PatchHandler.js",
+      "sha256": "afbecc2fa34282ab09151a8a167c4f04c108a2caee2ae6b0487516255421a9db"
+    }
+  ]
+}

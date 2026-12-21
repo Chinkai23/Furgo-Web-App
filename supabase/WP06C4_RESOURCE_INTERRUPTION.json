@@ -1,0 +1,16 @@
+{
+  "obligations": [
+    {
+      "state": "pending",
+      "objects": 0,
+      "request": "894634f3-f8e0-4bf1-9545-cc339bb81b6a",
+      "writers": 0,
+      "attachment": "a26de9a0-2364-4da0-8dae-38bc168df3b3",
+      "attemptState": "in_flight",
+      "reservedBytes": 372
+    }
+  ],
+  "snapshotSha256": "5221e4fc2394d0a6f98b81e5c9be2ce8822186fcae4ae938c85a41ffe6ec3482",
+  "disposition": "Retain unresolved; no forced settlement, retry of original attachment, release, or deletion",
+  "cause": "Actual local worker CPU cancellation before writer issuance; original transport request timed out"
+}
