@@ -1,0 +1,106 @@
+{
+  "wallets": [
+    {
+      "customer": "Director",
+      "service": "pet_assistant",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "B",
+      "service": "pet_assistant",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "Director",
+      "service": "nutritionist",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "B",
+      "service": "nutritionist",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "C",
+      "service": "nutritionist",
+      "opening": "0",
+      "credits": "100.00000000",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "100.00000000"
+    },
+    {
+      "customer": "C",
+      "service": "pet_assistant",
+      "opening": "0",
+      "credits": "200.00000000",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "200.00000000"
+    },
+    {
+      "customer": "A",
+      "service": "pet_assistant",
+      "opening": "1000",
+      "credits": "0",
+      "charged": "20.98125000",
+      "unsettledHold": "26.70806250",
+      "closing": "952.31068750"
+    },
+    {
+      "customer": "A",
+      "service": "nutritionist",
+      "opening": "1000",
+      "credits": "0",
+      "charged": "49.61250000",
+      "unsettledHold": "0",
+      "closing": "950.38750000"
+    }
+  ],
+  "settlementEntries": 13,
+  "executionStates": {
+    "released": 3,
+    "settled": 10,
+    "unknown": 1
+  },
+  "executionCount": 14,
+  "terminalEntryReserved": "316.60453125",
+  "terminalEntryCharged": "70.59375000",
+  "terminalEntryReleased": "246.01078125",
+  "coins": {
+    "opening": 24,
+    "exchangeDebits": 1,
+    "closing": 23,
+    "exchanges": 1,
+    "exchangeEnergy": 100
+  },
+  "dailyRewardEnergy": 200,
+  "unknownRequest": {
+    "id": "5b29dc1d-8d16-410b-9f7f-32705d3f1839",
+    "reserved": "26.70806250",
+    "stopAccepted": true,
+    "outcome": "unknown",
+    "releaseForced": false
+  },
+  "duplicateSettlementEntries": 0,
+  "negativeWallets": 0,
+  "providerHTTPCalls": 0,
+  "countingHTTPCalls": 0,
+  "scope": "Includes every local smoke and browser execution; exact decimal arithmetic. Unknown hold is not a settled charge."
+}

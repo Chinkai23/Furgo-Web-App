@@ -1,0 +1,29 @@
+{
+  "strictQaTypeScript": "PASS",
+  "customerModuleSyntax": "PASS",
+  "qaRunnerSyntax": "PASS",
+  "gitDiffCheck": "PASS",
+  "newMigrations": 0,
+  "applicationImageCapabilities": [
+    {
+      "model": "gpt-6-luna",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    }
+  ],
+  "sqlImageEligibility": false,
+  "actualProviderHTTPCalls": 0
+}

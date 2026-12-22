@@ -1,0 +1,5 @@
+Auth started
+Migrations initialized from 183 worktree files
+Dedicated WP071R database, Auth and PostgREST ready
+Synthetic local fixtures seeded; no provider transport
+Fresh WP073 Auth/PostgREST/database and actual private Storage started

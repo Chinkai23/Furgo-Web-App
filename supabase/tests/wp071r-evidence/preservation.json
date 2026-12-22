@@ -1,0 +1,21 @@
+{
+  "verdict": "preserved",
+  "priorMigrationHashesMatched": 181,
+  "currentMigrationCount": 182,
+  "incrementalExistingFilesChanged": [
+    "styles.css",
+    "js/furgo-ai-interface.js"
+  ],
+  "allOtherBaselineFilesUnchanged": true,
+  "retainedContainersCompared": 123,
+  "retainedContainerIdentityStateAndMountsUnchanged": true,
+  "newQAContainers": "furgo-wp071r-db, furgo-wp071r-auth, furgo-wp071r-rest; all stopped after evidence",
+  "productionApplicationImageGate": "both configured models return eligible=false; source unchanged",
+  "productionSQLImageGate": "both configured models return false in isolated QA; migration definition unchanged",
+  "hostedOperations": 0,
+  "providerRequests": 0,
+  "gitHead": "73762b95d179171987c38561c3742a4e9a469302",
+  "stagedFiles": [],
+  "newMigration": "supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+  "newMigrationSha256": "3fdef27359d917bf03bc60f0c7b5b3dc0e446ce6638954f44e18a1a711355d34"
+}

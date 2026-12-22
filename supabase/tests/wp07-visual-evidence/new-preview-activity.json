@@ -1,0 +1,17 @@
+{
+  "unknown": 0,
+  "writers": 1,
+  "receipts": 1,
+  "sqlGates": [
+    false,
+    false
+  ],
+  "executions": [
+    {
+      "mode": null,
+      "state": "settled",
+      "charged": "11.00250000",
+      "reserved": "26.93250000"
+    }
+  ]
+}

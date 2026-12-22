@@ -1,0 +1,200 @@
+{
+  "scope": "Targeted pet-action layout correction; accepted browser results retained on resume",
+  "productFiles": [
+    "js/furgo-ai-chat.js",
+    "styles.css"
+  ],
+  "newMigrations": 0,
+  "backendFilesChanged": 0,
+  "changedFileCount": 31,
+  "paths": [
+    "js/furgo-ai-chat.js",
+    "styles.css",
+    "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+    "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+    "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+    "supabase/WP07_FINAL_VERIFICATION.json",
+    "supabase/WP07_NUTRITIONIST_PET_LAYOUT_REPORT.md",
+    "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+    "supabase/WP07_PET_LAYOUT_CHANGED_FILES.json",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/chrome-results.json",
+    "supabase/tests/wp07-pet-layout-evidence/owner-refreshed-mobile.png",
+    "supabase/tests/wp07-pet-layout-evidence/preservation.json",
+    "supabase/tests/wp07-pet-layout-evidence/preview-results.json",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-1440.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-390.png",
+    "supabase/tests/wp07-pet-layout-evidence/webkit-results.json",
+    "supabase/tests/wp07-review/README.md",
+    "supabase/tests/wp07-review/pet-layout-actors.sql",
+    "supabase/tests/wp07-review/pet-layout-preview.cjs",
+    "supabase/tests/wp07-review/pet-layout.cjs",
+    "supabase/tests/wp07-review/preview.py"
+  ],
+  "files": [
+    {
+      "path": "js/furgo-ai-chat.js",
+      "bytes": 35649,
+      "sha256": "e41af89199ffe0e87384e35925d18d09447e0ed3ecbd237fffe5100f227c805f"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 743739,
+      "sha256": "584fd067dabab7c109d9a21e1aa141e0c1fc3e0a6ebb95435c4cdd921910ec53"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+      "sha256": null,
+      "reason": "self/inventory-reference hash omitted"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+      "bytes": 34169,
+      "sha256": "5cf6e2c05cc34ad353c72fed35864cd1abd0d9f0086e0b6964b63c7ba92a5034"
+    },
+    {
+      "path": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "bytes": 22352,
+      "sha256": "a5f27f768f1cd1c38c998ccad25bb3ebfc1a2222871278ed0771ba0151feb88a"
+    },
+    {
+      "path": "supabase/WP07_FINAL_VERIFICATION.json",
+      "bytes": 5478,
+      "sha256": "701d14f4ea08bbd0979ed738b97d753dde9c1170620f0391cf8226f64199da96"
+    },
+    {
+      "path": "supabase/WP07_NUTRITIONIST_PET_LAYOUT_REPORT.md",
+      "bytes": 3960,
+      "sha256": "b0fbc7b55b0de46312f03df817495665792e5cb3f2c51a251b5f4847f1a7f4fc"
+    },
+    {
+      "path": "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+      "bytes": 7504,
+      "sha256": "f4b71fb8d55c2a0c2c8a72de6fcee43fece59b443323d76d776f8fd8702610a9"
+    },
+    {
+      "path": "supabase/WP07_PET_LAYOUT_CHANGED_FILES.json",
+      "sha256": null,
+      "reason": "self/inventory-reference hash omitted"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-1440.png",
+      "bytes": 152419,
+      "sha256": "d6fbab35d795c8619d3f56a1039e6b4dad7b67a904bfadd594c0a8b782783473"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-390.png",
+      "bytes": 88161,
+      "sha256": "97bf5684785ab3ec3e13f4bd363aeb51633ddf45f1a516cf82e8191e995d085f"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-1440.png",
+      "bytes": 155869,
+      "sha256": "ed625d345f0ddc58d26b2ca66ada32234f16801dec7b2918961907ecd7ae43c9"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-390.png",
+      "bytes": 89332,
+      "sha256": "3548c389fe0d78d847b5f38d03f590123e9d4187a66f6fcab3939df8460cb433"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-1440.png",
+      "bytes": 138160,
+      "sha256": "b648a4aa159bc251af4f27311a6fe721dcd83faf1a823d996afa18b30baf955c"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-390.png",
+      "bytes": 89361,
+      "sha256": "e40a61308947c0567bcbe73a1329faefc7c37a232b2cb470105645ba1fb8f431"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-results.json",
+      "bytes": 2049,
+      "sha256": "f10ae2ee7549ea69903944d315e8513529c1cf40bace78e1eb51126c3271f28b"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/owner-refreshed-mobile.png",
+      "bytes": 91045,
+      "sha256": "94c86642a324fd75a843d98e09ab18ad25c60d9f8b198464974217147f03515f"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/preservation.json",
+      "bytes": 1244,
+      "sha256": "5c09fcd19861059ee53154910ec9ef0e58adf14e107d62bdb209516d395442e5"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/preview-results.json",
+      "bytes": 301,
+      "sha256": "313afe6b68ca9ed4c447e0bebc797aa68c74f32e2bec46516aa27ee32899c8ac"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-1440.png",
+      "bytes": 283332,
+      "sha256": "e24739371a584ce9afe4f551fdfcf1150c584d4e682e6972365ca2756931a3f6"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-390.png",
+      "bytes": 129059,
+      "sha256": "f0d6d9d4ca998862c14ada4d3a30c408d62f5328eaec52f4ea1222db3a68a165"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-1440.png",
+      "bytes": 291383,
+      "sha256": "60e1e6db36cd59ee9bce35e1b6fbab4871120e646acc68c07d1fc3f8f8dd41b7"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-390.png",
+      "bytes": 130867,
+      "sha256": "e7030ac20db47b8f41ca5d3c3c36bedd27f6f5626f2937296289de7834fcbe06"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-1440.png",
+      "bytes": 260771,
+      "sha256": "0c16b05ef29b218dbf71ba0e8caa8c4927d86aa82298d16ff6fe5503ae21f1a2"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-390.png",
+      "bytes": 123614,
+      "sha256": "4802d6c9e329322988ba0505b954cd8774953e9903eea70ffb6b8a4e746c84ab"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-results.json",
+      "bytes": 2049,
+      "sha256": "f10ae2ee7549ea69903944d315e8513529c1cf40bace78e1eb51126c3271f28b"
+    },
+    {
+      "path": "supabase/tests/wp07-review/README.md",
+      "bytes": 6367,
+      "sha256": "e91afade3d8db88b442fd8e7f37a7ba883c5eb8b92d6413331b4d34ada23abe0"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout-actors.sql",
+      "bytes": 3854,
+      "sha256": "3d97e8e34e154ef6f6f18a504720f39d6f442169eadf226073eb1a326f017100"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout-preview.cjs",
+      "bytes": 2262,
+      "sha256": "6454788c781a7532b131eb57c11a175d2d6ba43a1b917996aaa4faa0f3140e74"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout.cjs",
+      "bytes": 9487,
+      "sha256": "26c469c7d1e0236ce1bc0c51bbf676cf4d35867b12398b85eb8d74985fc16de2"
+    },
+    {
+      "path": "supabase/tests/wp07-review/preview.py",
+      "bytes": 6681,
+      "sha256": "9abcc72afc4a4273f04d67649c363a39df00c5e049b216c37732f7cae7d2771e"
+    }
+  ]
+}

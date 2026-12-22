@@ -1,0 +1,99 @@
+
+NOTICE:  PASS welcome before explicit consent
+
+NOTICE:  PASS claim needs current consent
+
+NOTICE:  PASS existing MYT server day
+
+
+{"valid": true}
+{"valid": true}
+NOTICE:  PASS eligible after consent
+
+e4d21439-efca-4182-8afa-d516f2b44bc9
+{"claim": "4669484a-a212-409d-a676-2678826293c2", "energy": "112.99999999", "replayed": false, "transaction": "ab746ca6-bf93-4727-8c8d-304f6b8a962c"}
+NOTICE:  PASS same reward operation replay
+
+
+
+NOTICE:  PASS reload eligibility hides already claimed welcome/daily
+NOTICE:  PASS independent daily reward
+
+{"claim": "a3724462-ec7b-43cf-9558-b9ee7b7e3142", "energy": "140.12345678", "replayed": false, "transaction": "eb2e646f-3e0b-4b66-a721-e35c1f231a37"}
+{"default_mode": "think"}
+{"default_mode": "instant"}
+NOTICE:  PASS independent saved defaults
+
+
+
+NOTICE:  PASS customer projection omits internal config
+
+NOTICE:  PASS no fabricated historical estimates
+
+aea274e9-1650-494c-8310-07c3bd3dccee
+NOTICE:  PASS concurrent fresh prepares retain original identity and amount
+
+NOTICE:  PASS amount immutable
+
+
+
+NOTICE:  PASS foreign operation undiscoverable
+
+NOTICE:  PASS foreign preferences isolated
+
+
+
+
+
+NOTICE:  PASS existing atomic settlement
+
+NOTICE:  PASS identical submit idempotent
+
+NOTICE:  PASS lost response recoverable from ledger
+
+{"valid": false}
+NOTICE:  PASS historical settlement recoverable after withdrawal
+
+
+
+
+{"valid": true}
+812e3891-08f5-4e59-8764-2fdf81064cde
+{"state": "settled", "reason": null, "result": {"coins": "7", "energy": "340.12345678"}, "wallet": {"coins": "7", "energy": "340.12345678"}, "operation": "812e3891-08f5-4e59-8764-2fdf81064cde", "coins_requested": "2"}
+
+51375f30-6aec-4936-9aeb-ee19fb59b39b
+NOTICE:  PASS insufficient Coins is a definitive no-debit rejection
+
+
+0a345cf4-fc2e-42bc-b60c-90fa5dc417f9
+{"valid": false}
+NOTICE:  PASS withdrawal fences a prepared exchange
+
+
+NOTICE:  PASS withdrawal blocks generation
+
+NOTICE:  PASS Coin reconciliation 10 - 1 - 2 = 7
+
+
+NOTICE:  PASS Pet Energy reconciliation 12.99999999 + 100 + 100
+NOTICE:  PASS Nutrition Energy reconciliation 40.12345678 + 100 + 200
+
+
+NOTICE:  PASS exactly two rewards and two exchanges; no failed debit
+
+NOTICE:  PASS foreign Coin balance unchanged
+NOTICE:  PASS private tables have no browser grants
+
+NOTICE:  PASS anonymous/private helper ACLs
+
+
+4
+
+NOTICE:  PASS disabled rollout exposes no options
+
+NOTICE:  PASS disabled rollout preserves default without substitution
+
+
+{"valid": true}
+NOTICE:  PASS configured reset minute uses existing server day boundary
+

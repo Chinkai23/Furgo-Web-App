@@ -1,0 +1,16 @@
+{
+  "independentDurablePreferences": true,
+  "popoverSetAsDefaultPersistsAcrossReload": true,
+  "successfulResponseLost": true,
+  "refreshRecoveryAuthoritative": true,
+  "sameOperationReplaySettled": true,
+  "submitCallsBeforeRefresh": 1,
+  "noFreshAutomaticExchange": true,
+  "coins34Minus2Minus2Minus1": 29,
+  "petEnergy150Plus100Plus200Plus100": "550.00000000",
+  "nutritionEnergy150Plus100Plus200": "450.00000000",
+  "exchangeRows": 3,
+  "stepperBoundedAt29AuthoritativeCoins": true,
+  "minimumOneDisabled": true,
+  "providerCalls": 0
+}

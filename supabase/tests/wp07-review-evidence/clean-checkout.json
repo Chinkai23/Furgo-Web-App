@@ -1,0 +1,25 @@
+{
+  "method": "git archive unchanged HEAD plus exact proposed-path overlay; no Git index, staging or commit",
+  "startingCommit": "73762b95d179171987c38561c3742a4e9a469302",
+  "migrationCount": 183,
+  "fromEmptyLocalDatabase": true,
+  "filenameOrder": true,
+  "relativeImportsResolved": 33,
+  "cleanTreeDependencyCaches": false,
+  "toolingOutsideTree": true,
+  "offlineLockedBootstrap": true,
+  "node": "v26.14.0",
+  "typescript": "6.0.3",
+  "supabaseJs": "2.120.1",
+  "playwrightCore": "1.62.1",
+  "providerHTTPCalls": 0,
+  "financialSubmissions": 0,
+  "productionImageControlsEnabled": false,
+  "checks": {
+    "strictTypeScript": "PASS",
+    "vendoredWasmSixFiles": "PASS",
+    "browser": "PASS",
+    "customerCatalogAcl": "PASS"
+  },
+  "scope": "Local SQL batch compatibility. Hosted/CLI migration-history reconciliation remains WP09 09-06. No exhaustive accepted suites repeated."
+}

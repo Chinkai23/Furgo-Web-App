@@ -1,0 +1,427 @@
+{
+  "comparison": "Pre-WP07.2 baseline, preserving earlier uncommitted WP07.1/R work",
+  "manifestSelf": "supabase/WP072_CHANGED_FILES.json (self hash intentionally excluded)",
+  "fileCount": 60,
+  "files": [
+    {
+      "file": "js/furgo-ai-chat.js",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "f9cb810767355d3c04bbd1daabd43621c82f49c24fb21262f6e47e1823778b5c",
+      "bytes": 30531
+    },
+    {
+      "file": "js/furgo-ai-client.js",
+      "status": "modified",
+      "beforeSha256": "d4e2cb9dd23e67c0a1003b7c064974c84f6cffa88b99f4dc75783b716b1324d6",
+      "sha256": "733160a962ca05506eb7f715e180b9b8b4eaf2055936d730d883c9722a7215fd",
+      "bytes": 4927
+    },
+    {
+      "file": "js/furgo-ai-interface.js",
+      "status": "modified",
+      "beforeSha256": "7fa9f5d768ce985e8fd5238e66927e2f1e8b2fdd264f38809087ba0bbc9b1441",
+      "sha256": "a21d3ac9c0e913dc7c60c12996fa17c156562ed2133dbbf2abd91e1990625456",
+      "bytes": 24362
+    },
+    {
+      "file": "js/pages/ai-nutritionist.js",
+      "status": "modified",
+      "beforeSha256": "5887d98cd8dd7dafea1be966aac87e004ef3ae22d8995591141084fe89e84718",
+      "sha256": "748aa1a5cea218129fce0c130133edec77ef11fa5eef4987b6438552315b872b",
+      "bytes": 4259
+    },
+    {
+      "file": "js/pages/pet-assistant.js",
+      "status": "modified",
+      "beforeSha256": "9b54073cbe2a848f3cc443cc90640e5af6e2dd215f60182c711ef558dbc7061b",
+      "sha256": "b94d46abc0eaa30aa45e713dc04beb8747b0b7e5b6ce466b9792accb5044a1dc",
+      "bytes": 9796
+    },
+    {
+      "file": "styles.css",
+      "status": "modified",
+      "beforeSha256": "c6739ec180a19c37b3dccf0fd3c00b990aa58f781329fcb1c7d180b680315e25",
+      "sha256": "3770507f1178af2bb9be17695b33f629653dd875bdc7d09fd1220bdae6dfb367",
+      "bytes": 728080
+    },
+    {
+      "file": "supabase/WP072_CUSTOMER_CHAT_REPORT.md",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "1a3d9762d1b0d1c866b52b7fbb2fbdabcb7b3db329730c29e4534bca2ca059d2",
+      "bytes": 14732
+    },
+    {
+      "file": "supabase/functions/_shared/furgo-ai-actions.ts",
+      "status": "modified",
+      "beforeSha256": "af73c04ab29416410539900ed97c729ac897bf003da2ad927aec79fb1e353f97",
+      "sha256": "f205e18ef0ceb53009bb44d5f3ee5d85293cbb36991f7db2dc53ef4f9f140550",
+      "bytes": 3598
+    },
+    {
+      "file": "supabase/functions/_shared/furgo-ai-handler.ts",
+      "status": "modified",
+      "beforeSha256": "18efd719e1b86155de71a2dd92acfa56fda99e8c848449c18223f03860b4d7ed",
+      "sha256": "bf718d168b772a3aea035af5b9d0c101d13f313d0295571dcf806871e953484f",
+      "bytes": 16944
+    },
+    {
+      "file": "supabase/functions/furgo-ai-image/index.ts",
+      "status": "modified",
+      "beforeSha256": "5f4ee9b5e8ce1ba9b16b6d6e8f697253b1e160d4f86759e12c7aee24e2fd923e",
+      "sha256": "02f2bbc5d29252aedcd760c441d616167905a10fff8cbbe54dfcecddd4e9ff4b",
+      "bytes": 3833
+    },
+    {
+      "file": "supabase/migrations/20261221093000_furgo_ai_chat_interface.sql",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "ba198fab8cdd29a611e643b39c3985816dd442b8421eab14e9fbd74a9e489435",
+      "bytes": 5665
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/browser-final.log",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "997887d68d1eb9ad881337924eea3c18fa66e1552ce0180bde21443aa998d89f",
+      "bytes": 448
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/browser-results.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "8bcc09acc2ad441ec64c190923f717bc6e6ddd7ea5022d29190e6fc88bb38dcd",
+      "bytes": 1144
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/browser-stop-attempts.log",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c3d6ed893b1bb55770c8271bcdba939cb9ea3eb094beadef2011783ef2678423",
+      "bytes": 1724
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/clean-install-initial.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c3556957f753c5520f6f52358c6d8b046efe540e1f1a1f10c33397e8840e633f",
+      "bytes": 390
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/clean-install.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "fa818c4c5b0b2ad76715c9eb4f3960e7baca8d4406ea2c398145d927ff1fb32f",
+      "bytes": 343
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/contracts.log",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c764d839fdb325d88cd2c10ff60cd8bdc3c637c9005f4f463d496584636eabfe",
+      "bytes": 956
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-clear-and-lost-response.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c03b6b41c2a8a92fae262f4cc7dce95a4b09b74bb09bd728372cbc85c440f893",
+      "bytes": 94168
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-continuation-device.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "b1e9a19afe5387a602516f9d6cccbdf3a2077928b19ef2d0edfacaac64098c5f",
+      "bytes": 91314
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-images-wasm-storage.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "5c51ba1fe465909f0ca9ec238da7bf6adbb360423026d637bf3b4852763957e1",
+      "bytes": 90399
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-nutrition-image-continuation.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "b4883c21ad79843f06723aec184b99693f07e6030c7f95abffe2c7e79982e297",
+      "bytes": 96157
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-recovery-upload-failure-pet-switch.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "882d548a0df3abd5be00bd33fc8aedad147cba8ee77bc9e9aa9dc2620c708eca",
+      "bytes": 87688
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-stop-and-responsive.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "38c90e6e900fc73654f744e342242fc91f20794f330612490c2829a86f9c2c1f",
+      "bytes": 86211
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/failure-text-copy-input-actions.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "b48df20d771dc416ec4dcf788acfc94a990d17f840c2990a5b01ed1a84a100d7",
+      "bytes": 85529
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/financial-reconciliation.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "111fcd8f124e176bb45f38114f1e63df6b39add682d641bde6ce4e8ad2907ead",
+      "bytes": 2008
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/history-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "8578eddc59a5b99d3b76f5dcb8d3a6014c753cb73ad7947ed2ebb17dc82eb7b1",
+      "bytes": 87064
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/image-response-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "74db5eeee87921e45b6f5cbb4b1fc3a092fe6a41d0477984d4df863307eb3d94",
+      "bytes": 81995
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/nutrition-image-continuation-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "f1d52f12cab64f647b04817d794242cfd5a92d685263f7bbf6c5596709ba4003",
+      "bytes": 100612
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/nutrition-pet-selection-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "5003fb39c52f65d09bcc9fa9ae23fe78eb5b1b38e2423bcd13353e9fb83d3d15",
+      "bytes": 109531
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/nutritionist-1440.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "a7cfc16846afd6d05329880ed45422021d362828566997f81dbaafdef94ecb66",
+      "bytes": 183265
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/nutritionist-390.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "495fd9e7fde9b0adc713fb6414dbce2059ffb61fa72b4936929bb73b9247aff6",
+      "bytes": 99748
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/nutritionist-768.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "b87c4fafbee0584565c54cb811b57bb507d9c599b41397c7928ba7560dffb3fb",
+      "bytes": 154507
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/pet_assistant-1440.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "0a7025d0d78618f06dd3340aece75df7445f123a64ff3ac03b5e4c6bb20c2e13",
+      "bytes": 137727
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/pet_assistant-390.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "470865df76fdebf18cc9a7ad414f719ba01fc06989934cd6f8a32e67e13a2a81",
+      "bytes": 89169
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/pet_assistant-768.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "8db63331de64a7bd34d6db97bd35f244c17fd3db951d704e665c5f86ee57e301",
+      "bytes": 122034
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/prepared-images-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "abee7884d7b783c476b681fedc915f0805c326dea5a79ffebfbbd455af32b6b1",
+      "bytes": 88680
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/preservation.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "cd03ddf6cec18f19f7c3175add6b0037204a0263e6636820537e1016931938e0",
+      "bytes": 32773
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/qa-worker-recycles.jsonl",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "6279eb81fcc2d48a63899ce586aed6629884373178dea3c800ea5b3f31b3fbe9",
+      "bytes": 285
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/reconcile.log",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "aef7aacb7d85a1d0244a29547f7e5af2407782607ae530ea8eff68be98dcd578",
+      "bytes": 218
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/static-checks.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "7000c84a93944f05eacb31cee67992e9929c3f09dfb62360ad0e2630f113c293",
+      "bytes": 937
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/storage-reconciliation.json",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "590d3cb313c9c8383e6b290b808c94de9f445077fe1c13d15f60927629a25fd7",
+      "bytes": 1209
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/upload-failure-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "cc573852d62c67be93e8d69b27e673232028b4618739422b6d47138685565afe",
+      "bytes": 88729
+    },
+    {
+      "file": "supabase/tests/wp072-evidence/upload-progress-mobile.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c843edc108d7864c81597d64e6e6137115ff76053ff156900e5e4851a8e7d269",
+      "bytes": 87073
+    },
+    {
+      "file": "supabase/tests/wp072/README.md",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "ad64adf85010df23fc081fb9c37242c003521724498fda61df42f496af69c71a",
+      "bytes": 2726
+    },
+    {
+      "file": "supabase/tests/wp072/bridge.cjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c4e040c5608a3523b48825d81f2af58aabde18d322296a9969c2df193f0edd9a",
+      "bytes": 629
+    },
+    {
+      "file": "supabase/tests/wp072/browser.cjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "a06ba1e985753266e6e00a3e0d5d33527af1d3e23f86a1df32948bfca9f69386",
+      "bytes": 23146
+    },
+    {
+      "file": "supabase/tests/wp072/contracts.sql",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "604d582b3f0b6cc03e063f23776f1b0e0787eb267836e3c9adfc1ee7d66d4e7e",
+      "bytes": 5327
+    },
+    {
+      "file": "supabase/tests/wp072/edge.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "dba6ce0aeba10da823b22ebc6f029da709c1c4719d11925a8f3e3d4a13970338",
+      "bytes": 7076
+    },
+    {
+      "file": "supabase/tests/wp072/financial.py",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "c9297d0f50696f63eba71d96b827ef7e7c766e502ddf68eda600388c38eadb51",
+      "bytes": 2786
+    },
+    {
+      "file": "supabase/tests/wp072/fixtures/small.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "3e47de2544f36eb651443db059c18ffe609e371add9af1eba18a676387755d6e",
+      "bytes": 203
+    },
+    {
+      "file": "supabase/tests/wp072/fixtures/transparent.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "2d1249da4b903155b20ddcf6ab96785d78b3799dffc8157aa618bb2ed9c845be",
+      "bytes": 935
+    },
+    {
+      "file": "supabase/tests/wp072/fixtures/wide.png",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "7d22389a5e8f7767079653795e5047cdad8325dff0223f6ffd6c97dd812d4c9c",
+      "bytes": 6446
+    },
+    {
+      "file": "supabase/tests/wp072/gateway.cjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "ac43682753a8bfb913fc74fecfa383e749b0d53c59fda9e5c4b0c5e657e777b6",
+      "bytes": 612
+    },
+    {
+      "file": "supabase/tests/wp072/main.mjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "8ed398c8a18ac6122c231985d7d200d006a516829be86b99bafc7d094c043d1f",
+      "bytes": 830
+    },
+    {
+      "file": "supabase/tests/wp072/reconcile.cjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "05f728c47f0da75b4954a93be0f7af3dc46729e2d26b1bdfc1c898f81fbce708",
+      "bytes": 4305
+    },
+    {
+      "file": "supabase/tests/wp072/runtime.d.ts",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "e7ed4e4116702f248fc4ee6c4d6e517a5ae24c735072cb071c6352ac3d82b201",
+      "bytes": 70
+    },
+    {
+      "file": "supabase/tests/wp072/runtime.py",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "7013d3739193d2021bf8f806175b557ac6d3f9cbe9ea90c8c6c323f2ccbbdc7b",
+      "bytes": 3092
+    },
+    {
+      "file": "supabase/tests/wp072/seed-history.py",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "40a00c043fb17fd464ee4fc40c59b66700c524b4ab466b402d22eaea835fa112",
+      "bytes": 973
+    },
+    {
+      "file": "supabase/tests/wp072/server.cjs",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "e19982b00362667113d4defe495258a3d8efdd8e4170ff81ceb69aa3d4265bf6",
+      "bytes": 6683
+    },
+    {
+      "file": "supabase/tests/wp072/setup.py",
+      "status": "added",
+      "beforeSha256": null,
+      "sha256": "f14a9302788c2343bd1e030a8b456ea59b451a99c567fcf686d757b8de8ec6ef",
+      "bytes": 3623
+    }
+  ]
+}

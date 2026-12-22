@@ -1,10 +1,12 @@
+import {imageCapability} from './furgo-ai-image-tokens.ts';
+import {MODELS} from './furgo-ai-provider.ts';
 import { beginAiRequest, validateEnvelope, requestFingerprint, type AiService, type UserClient } from "./furgo-ai-foundation.ts";
 import { boundedPrompt, responsesProvider } from "./furgo-ai-provider.ts";
 import { executeRequest, quickReply } from "./furgo-ai-engine.ts";
 import { executionStore } from "./furgo-ai-execution-store.ts";
 import { detectLocalEmergency, isUnsafeMedicalRequest, sharedSafetyInstructions, unsafeMedicalReply, safetyFilteredProvider } from "./furgo-ai-safety.ts";
 import { calculateNutritionEstimate, isNutritionEstimateRequest, nutritionRequestNeedsPet } from "./furgo-ai-nutrition.ts";
-import { smartActions } from "./furgo-ai-actions.ts";
+import { smartActions, resolveSmartAction } from "./furgo-ai-actions.ts";
 
 type Env = (name: string) => string | undefined;
 const headers = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization,apikey,content-type,x-client-info",
@@ -28,14 +30,18 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
   let body: any;
   try { const raw=await readBoundedBody(req); if(raw===null)return json(413,{error:"invalid_request"}); body=JSON.parse(raw); }
   catch { return json(400,{error:"invalid_request"}); }
+  // Public emergency navigation is free; routes are reconstructed from the registry.
+  if(body?.action==='resolve_action' && body.actionId==='local_finder_pet_clinic')
+    return json(200,resolveSmartAction(body.actionId,null));
   // Image-aware reservation is not accepted until WP06B.3. Never silently discard selections.
   if (body && (Object.hasOwn(body,"imageIds") || Object.hasOwn(body,"images") || Object.hasOwn(body,"attachments")))
     return json(503,{error:"image_execution_unavailable"});
   const emergency=typeof body?.message==="string"&&Array.from(body.message).length<=1200
     ? detectLocalEmergency(body.message) : null;
   if(emergency)return json(200,{local:true,reply:emergency.reply,metadata:{safety:{kind:"possible_emergency",local:true,guaranteed:false,disclaimer:emergency.disclaimer},actions:smartActions("vet clinic emergency",null)}});
+  if(body?.action==='emergency_check')return json(200,{local:true,reply:'Automated detection can miss emergencies. This is not a diagnosis. Contact a veterinarian directly for urgent concerns.',metadata:{safety:{local:true,disclaimer:'Automated detection can miss emergencies. This is not a diagnosis.'},actions:smartActions('vet clinic emergency',null)}});
   // Explicit server deployment gate in addition to database rollout and consent.
-  if (env("FURGO_AI_EXECUTION_ENABLED")!=="true") return json(503,{error:"service_unavailable"});
+  if (env("FURGO_AI_EXECUTION_ENABLED")!=="true" && body?.action!=="resolve_action") return json(503,{error:"service_unavailable"});
   const url=env("SUPABASE_URL"), anon=env("SUPABASE_ANON_KEY"), secret=env("SUPABASE_SERVICE_ROLE_KEY");
   const auth=req.headers.get("authorization") ?? "";
   if (!url || !anon || !secret || !/^Bearer [^\s]+$/i.test(auth)) return json(401,{error:"unauthorized"});
@@ -60,6 +66,27 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     const identity=await userClient.auth.getUser();
     if (identity.error || !identity.data.user) return json(401,{error:"unauthorized"});
     const user=identity.data.user.id;
+    if(body?.action==='resolve_action') {
+      const access=await userClient.rpc('furgo_ai_customer_status',{p_service:service});
+      if(access.error)return json(403,{error:'action_unavailable'});
+      const pet=typeof body.petId==='string'?body.petId:null;
+      const resolved=resolveSmartAction(String(body.actionId||''),pet);
+      if(!resolved)return json(400,{error:'action_unavailable'});
+      if(resolved.requiresPet){const owned=await userClient.rpc('furgo_ai_my_pets',{});
+        if(owned.error||!Array.isArray(owned.data)||!owned.data.some((p:any)=>p.id===pet))return json(403,{error:'action_unavailable'});}
+      return json(200,resolved);
+    }
+    if(body?.action==='prepare_images') {
+      // Customer preparation cannot open either production image eligibility gate.
+      const validated=validateEnvelope(body);
+      if(!imageCapability(MODELS[validated.mode].model).eligible)return json(503,{error:'image_execution_unavailable'});
+      const capability=await userClient.rpc('furgo_ai_chat_state',{p_service:service,p_pet:body.petId??null});
+      if(capability.error||!(capability.data as any)?.images_available)return json(503,{error:'image_execution_unavailable'});
+      const prepared=validateEnvelope(body);
+      if(prepared.service!==service)return json(400,{error:'invalid_request'});
+      const receipt=await beginAiRequest(prepared,userClient,server);
+      return json(200,{id:receipt.id,conversationId:receipt.conversation_id,petId:receipt.selected_pet_id});
+    }
     if (body?.action==="pending") {
       const result=await userClient.rpc("furgo_ai_pending_requests",{p_service:service,
         p_conversation:body.conversationId,p_pet:body.petId ?? null});
@@ -162,8 +189,10 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
         const task=(async()=>{
           try {
             send({type:"request",id:receipt.id,conversationId:receipt.conversation_id});
-            send({type:"metadata",metadata:{safety:{readOnly:true,medicalScope:"education_only",emergencyDetection:"not_guaranteed"},actions:smartActions(input.message,petId||null)}});
+            const metadata={safety:{readOnly:true,medicalScope:"education_only",emergencyDetection:"not_guaranteed"},actions:smartActions(input.message,petId||null)};
+            send({type:"metadata",metadata});
             const state=await executeRequest(receipt.id,prompt,store,provider,text=>send({type:"text",text}));
+            await server.rpc("furgo_ai_store_response_metadata",{p_request:receipt.id,p_metadata:metadata});
             send({type:"state",state});
           } catch { send({type:"error",error:"request_unavailable"}); }
           finally { if (connected) { try { controller.close(); } catch { /* disconnected */ } } }

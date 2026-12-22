@@ -1,0 +1,13 @@
+PASS pet_assistant welcome, explicit versioned consent, one reward and duplicate-click protection
+PASS nutritionist welcome, explicit versioned consent, one reward and duplicate-click protection
+PASS independent wallets and consents
+PASS Coin exchange uses authoritative settlement and replays lost response without double debit
+PASS server duplicate daily denial and authoritative remount state
+PASS authorized history viewing and Clear Chat remain available after withdrawal
+PASS independent withdrawal restrictions, retained balance and independent re-consent
+PASS insufficient Coins visible without submitting an exchange
+PASS stale consent version fails closed
+PASS wallet error uses unavailable balance, never a fabricated zero
+PASS loading state
+PASS 390 / 768 / 1440 layouts, original assets, Pet Assistant switcher and no Nutritionist switcher
+PASS full decimal precision retained for flooring and forced generation submission blocked

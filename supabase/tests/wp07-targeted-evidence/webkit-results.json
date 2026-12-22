@@ -1,0 +1,201 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "acceptedEnterImeAttachmentAndDuplicateChecksReused": true,
+      "actualSettledMockExecutionAlreadyPresent": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 320,
+      "singleLine": {
+        "font": 8.359324,
+        "lines": 1,
+        "width": 256.9990234375,
+        "available": 258,
+        "height": 11.4188232421875,
+        "elementHeight": 12.515625,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "singleLine": {
+        "font": 10.63609,
+        "lines": 1,
+        "width": 326.9959716796875,
+        "available": 328,
+        "height": 14.52886962890625,
+        "elementHeight": 15.9375,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "singleLine": {
+        "font": 10.999834,
+        "lines": 1,
+        "width": 338.178955078125,
+        "available": 678,
+        "height": 15.0257568359375,
+        "elementHeight": 16.46875,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "singleLine": {
+        "font": 10.999834,
+        "lines": 1,
+        "width": 338.178955078125,
+        "available": 778,
+        "height": 15.0257568359375,
+        "elementHeight": 16.46875,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "acceptedEnterImeAttachmentAndDuplicateChecksReused": true,
+      "actualSettledMockExecutionAlreadyPresent": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 320,
+      "singleLine": {
+        "font": 8.359324,
+        "lines": 1,
+        "width": 256.9990234375,
+        "available": 258,
+        "height": 11.4188232421875,
+        "elementHeight": 12.515625,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "singleLine": {
+        "font": 10.63609,
+        "lines": 1,
+        "width": 326.9959716796875,
+        "available": 328,
+        "height": 14.52886962890625,
+        "elementHeight": 15.9375,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "singleLine": {
+        "font": 10.999834,
+        "lines": 1,
+        "width": 338.178955078125,
+        "available": 678,
+        "height": 15.0257568359375,
+        "elementHeight": 16.46875,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "singleLine": {
+        "font": 10.999834,
+        "lines": 1,
+        "width": 338.178955078125,
+        "available": 778,
+        "height": 15.0257568359375,
+        "elementHeight": 16.46875,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "zeroEnergyAndNoConsentUrgentEnabled": true,
+      "popupNoBackendCall": true,
+      "footerClinicActualRegistryAndPortalRoute": true,
+      "popupClinicSameActualRoute": true,
+      "zeroEnergyDeductionsOrReservations": true
+    },
+    {
+      "service": "nutritionist",
+      "zeroEnergyAndNoConsentUrgentEnabled": true,
+      "popupNoBackendCall": true,
+      "footerClinicActualRegistryAndPortalRoute": true,
+      "popupClinicSameActualRoute": true,
+      "zeroEnergyDeductionsOrReservations": true
+    }
+  ],
+  "pageErrors": [],
+  "zeroEnergyHelp": {
+    "before": {
+      "coins": 7,
+      "energy": [
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "nutritionist"
+        },
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "pet_assistant"
+        }
+      ],
+      "ledger": 0,
+      "executions": 0
+    },
+    "after": {
+      "coins": 7,
+      "energy": [
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "nutritionist"
+        },
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "pet_assistant"
+        }
+      ],
+      "ledger": 0,
+      "executions": 0
+    },
+    "edgeCalls": 4,
+    "allHelpCallsRegistryResolutionOnly": true,
+    "providerCalls": 0
+  },
+  "actualEnterMockExecutions": 2,
+  "actualProviderHTTPCalls": 0,
+  "externalRequestsBlocked": true
+}

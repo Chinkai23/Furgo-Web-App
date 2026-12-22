@@ -1,0 +1,17 @@
+{
+  "productFilesChanged": [
+    "js/furgo-ai-chat.js",
+    "styles.css"
+  ],
+  "previewHelperChanged": "supabase/tests/wp07-review/preview.py",
+  "modelInterfaceAndEnergyCardAndSettingsUnchanged": true,
+  "backendSourceAndAcceptedEvidenceUnchanged": true,
+  "migrationCount": 183,
+  "allMigrationHashesUnchanged": true,
+  "retainedContainerCount": 154,
+  "allContainerIdsStatesStartsMountsUnchanged": true,
+  "originalMainWorkspaceUnchanged": true,
+  "stagedFiles": 0,
+  "productionActivation": "Disabled; no eligibility/rollout source change",
+  "previewServer": "Only the already running loopback Node preview restarted after inspection; no containers restarted"
+}

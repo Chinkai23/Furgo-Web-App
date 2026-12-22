@@ -1,0 +1,17 @@
+{
+  "scope": "Read-only diagnosis of pre-existing Nutritionist request without a selected pet. No backend changes.",
+  "results": {
+    "omitted": {
+      "httpStatus": 404,
+      "code": "PGRST202",
+      "clarificationRequired": null
+    },
+    "explicitNull": {
+      "httpStatus": 200,
+      "code": null,
+      "clarificationRequired": true
+    }
+  },
+  "financialChanges": 0,
+  "source": "furgo-ai-handler.ts passes p_pet:undefined, omitted from required RPC argument; SQL contract permits explicit null"
+}

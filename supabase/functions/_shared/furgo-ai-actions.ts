@@ -1,4 +1,4 @@
-const registry = {
+export const registry = {
   pet_profile_edit: { label: "Edit Pet Profile", page: "pet-profile-edit" },
   special_care_notes: { label: "Review Special Care Notes", page: "pet-profile" },
   health_records: { label: "Open Health Records", page: "pet-vaccination" },
@@ -38,3 +38,15 @@ export function smartActions(message: string, petId: string | null): SmartAction
   return actions;
 }
 export const actionIds = Object.keys(registry) as ActionId[];
+
+// Resolve only registry IDs, rebuilding the route instead of trusting supplied URLs.
+export function resolveSmartAction(id: string, petId: string | null): SmartAction | null {
+ if (!Object.hasOwn(registry,id)) return null;
+ const key=id as ActionId, item=registry[key];
+ const requiresPet=!( ["local_finder_pet_clinic","help","support"] as ActionId[]).includes(key);
+ if(requiresPet&&!petId)return null;
+ const query=petId?`?id=${encodeURIComponent(petId)}`:"";
+ const route=["grooming","hotel","daycare"].includes(key)?`${item.page}${petId?`?pet=${encodeURIComponent(petId)}`:""}`:
+  key==="local_finder_pet_clinic"?"local-finder-list?category=clinic":`${item.page}${query}`;
+ return {id:key,label:item.label,href:`#${route}`,requiresPet};
+}

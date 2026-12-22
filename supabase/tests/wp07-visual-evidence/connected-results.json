@@ -1,0 +1,20 @@
+{
+  "checks": [
+    {
+      "service": "nutritionist",
+      "gearPopup": true,
+      "defaultSaveAndRestore": true,
+      "unsupportedFormatError": true,
+      "actualImagePreparation": true,
+      "preparationEnergyUnchanged": true,
+      "oneActualMockGeneration": true,
+      "historicalImageRetrieved": true,
+      "completedCopyAttached": true,
+      "stopUiHandlerMockAcknowledged": true,
+      "noBackendStopReservationCreated": true
+    }
+  ],
+  "pageErrors": [],
+  "actualProviderHTTPCalls": 0,
+  "stopScope": "UI lifecycle/RPC acknowledgement mocked to avoid creating new unresolved holds; actual Stop backend acceptance reused unchanged"
+}

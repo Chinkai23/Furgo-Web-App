@@ -1,0 +1,38 @@
+{
+  "records": [
+    {
+      "phase": "wp072",
+      "request": "bdcb36c0-5a77-454c-91e4-e6244e7cfe69",
+      "state": "unknown",
+      "reserved": "33.06318750",
+      "stopRecorded": true,
+      "usage": null,
+      "terminalLedgerEntry": false,
+      "forcedRefund": false,
+      "redispatch": false,
+      "classification": "Expected fail-closed Stop before trusted capture; no scheduler installed or authorized recovery invoked for this retained row",
+      "source": "Retained accepted private reconciliation snapshot; original container not started",
+      "snapshotSha256": "033da94aee8b6ac366839b3f1d1e5fbc16a0f90b4fe329b7b434fa8528ca7b36",
+      "walletArithmeticVerified": true,
+      "terminalEntryIdentitiesUnique": true
+    },
+    {
+      "phase": "wp073",
+      "request": "5b29dc1d-8d16-410b-9f7f-32705d3f1839",
+      "state": "unknown",
+      "reserved": "26.70806250",
+      "stopRecorded": true,
+      "usage": null,
+      "terminalLedgerEntry": false,
+      "forcedRefund": false,
+      "redispatch": false,
+      "classification": "Expected fail-closed Stop before trusted capture; no scheduler installed or authorized recovery invoked for this retained row",
+      "source": "Retained accepted private reconciliation snapshot; original container not started",
+      "snapshotSha256": "cc6425296b086f7056e24261d52788701f9cdc6b0ca86410ae723241a18fc5f1",
+      "walletArithmeticVerified": true,
+      "terminalEntryIdentitiesUnique": true
+    }
+  ],
+  "scope": "Two separate QA databases; do not aggregate into a customer wallet",
+  "operationsPerformed": "read-only snapshot review and exact decimal recomputation"
+}

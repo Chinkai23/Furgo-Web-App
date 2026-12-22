@@ -1,0 +1,13 @@
+{
+  "petAssistantOwnedPetSwitch": true,
+  "headerGearAfterSwitch": true,
+  "backRouteUpdated": true,
+  "noGreetingCopy": true,
+  "nutritionConversationalPetSwitch": true,
+  "noPermanentNutritionSwitcher": true,
+  "headerConsentWithdrawalAndExplicitRegrant": true,
+  "withdrawnUploadDisabled": true,
+  "unsentDraftPreserved": true,
+  "pageErrors": [],
+  "generationCalls": 0
+}

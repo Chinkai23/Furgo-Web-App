@@ -1,122 +1,41 @@
 import { captureCloudSession } from './app-data-sync.js';
 
-// Private chat transport. Persist only request identifiers, scoped to the signed-in user.
 export function createAiClient(supabase, service) {
   const endpoint = service === 'pet_assistant' ? 'pet-assistant-chat' : 'ai-nutritionist-chat';
-  const call = async body => {
-    const { data, error } = await supabase.functions.invoke(endpoint, { body });
-    if (error) throw new Error('AI service is unavailable right now.');
-    return data;
-  };
-  const identity = async () => {
-    const { data } = await supabase.auth.getUser();
-    if (!data?.user?.id) throw new Error('Please sign in again.');
-    return data.user.id;
-  };
-  const key = async pet => 'furgo-ai-pending:' + await identity() + ':' + service + ':' + (pet || 'none');
+  const owner = async () => { const {data,error}=await supabase.auth.getUser(); if(error||!data?.user?.id)throw new Error('Please sign in again.'); return data.user.id; };
+  const isOwner = async id => {const {data}=await supabase.auth.getSession();return Boolean(id&&data?.session?.user?.id===id);};
+  const invoke = async body => {const {data,error}=await supabase.functions.invoke(endpoint,{body});if(error||data?.error)throw new Error('AI service is unavailable. Check the saved response before trying again.');return data;};
+  async function guarded(body){const session=captureCloudSession(),id=await owner();const data=await invoke(body);if(!session()||!await isOwner(id))throw new Error('The sign-in session changed.');return data;}
+  async function control(name,requestId,conversationId,petId){const session=captureCloudSession(),id=await owner();const {data,error}=await supabase.rpc(name,{p_request:requestId,p_service:service,p_conversation:conversationId,p_pet:petId??null});if(error||!session()||!await isOwner(id))throw new Error('Saved response unavailable or no longer authorized.');return data;}
+  function remember(id,pet,ref){try{sessionStorage.setItem(`furgo-ai-pending:${id}:${service}:${pet||'none'}`,JSON.stringify(ref));}catch{/* Server discovery is authoritative. */}}
   return {
-    owner:identity,
-    async isOwner(owner) {
-      const {data}=await supabase.auth.getSession();
-      return Boolean(owner && data?.session?.user?.id===owner);
-    },
-    async send({petId, mode='instant', message, clientRequestId=crypto.randomUUID(), parentId, action}, onEvent) {
-      const sessionCurrent=captureCloudSession();
-      const owner=await identity();
-      const current=async()=>{
-        const {data}=await supabase.auth.getSession();
-        return sessionCurrent() && data?.session?.user?.id===owner;
-      };
-      const data = await call({service, petId, mode, message, clientRequestId, parentId, action});
-      if (!await current()) throw new Error('The sign-in session changed.');
-      if (!(data instanceof Response)) {
-        if (data?.reply) onEvent?.({type:'text',text:data.reply});
-        if (data?.metadata) onEvent?.({type:'metadata',metadata:data.metadata});
-        return data;
+    owner,isOwner,
+    emergency:message=>guarded({action:'emergency_check',message}),
+    prepare:input=>guarded({...input,service,continuationAction:input.action,action:'prepare_images'}),
+    resolveAction:(actionId,petId)=>guarded({action:'resolve_action',actionId,petId}),
+    async send({petId,mode='instant',message,clientRequestId=crypto.randomUUID(),parentId,action,imageIds,preparedRequestId,preparedConversationId},onEvent){
+      const session=captureCloudSession(),id=await owner();const valid=async()=>session()&&await isOwner(id);
+      const data=await invoke({service,petId,mode,message,clientRequestId,parentId,action,...(imageIds?.length?{imageIds,preparedRequestId,preparedConversationId}:{})});
+      if(!await valid())throw new Error('The sign-in session changed.');
+      const emit=async event=>{if(!await valid())throw new Error('The sign-in session changed.');if(event.type==='request')remember(id,petId,{requestId:event.id,conversationId:event.conversationId,petId});await onEvent?.(event);};
+      if(!(data instanceof Response)){
+        if(data?.request_id)await emit({type:'request',id:data.request_id,conversationId:data.conversation_id});
+        if(data?.metadata)await emit({type:'metadata',metadata:data.metadata});
+        if(data?.reply)await emit({type:'text',text:data.reply});return data;
       }
-      if (!data.body) throw new Error('Response unavailable.');
-      const reader=data.body.getReader(), decoder=new TextDecoder();
-      let pending='';
-      try {
-        for (;;) {
-          const {value,done}=await reader.read();
-          pending+=decoder.decode(value,{stream:!done}).replace(/\r\n/g,'\n');
-          let end;
-          while ((end=pending.indexOf('\n\n'))>=0) {
-            const frame=pending.slice(0,end); pending=pending.slice(end+2);
-            const line=frame.split('\n').find(x=>x.startsWith('data:'));
-            if (!line) continue;
-            const event=JSON.parse(line.slice(5));
-            if (!await current()) { await reader.cancel(); throw new Error('The sign-in session changed.'); }
-            if (event.type==='request') {
-              sessionStorage.setItem('furgo-ai-pending:' + owner + ':' + service + ':' + (petId || 'none'),JSON.stringify({requestId:event.id,conversationId:event.conversationId}));
-            }
-            onEvent?.(event);
-            if (event.type==='state' || event.type==='error') {
-              // Settlement or a terminal error has been delivered. Do not wait for
-              // an intermediary to close its keep-alive connection.
-              void reader.cancel().catch(()=>{});
-              return;
-            }
-          }
-          if (done) break;
-        }
-      } finally { reader.releaseLock(); }
+      if(!data.body)throw new Error('Response unavailable.');
+      const reader=data.body.getReader(),decoder=new TextDecoder();let pending='';
+      try{for(;;){const {value,done}=await reader.read();pending+=decoder.decode(value,{stream:!done});if(pending.length>65536)throw new Error('Response frame unavailable.');let match;
+        while((match=/\r?\n\r?\n/.exec(pending))){const frame=pending.slice(0,match.index);pending=pending.slice(match.index+match[0].length);const lines=frame.split(/\r?\n/).filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trimStart());if(!lines.length)continue;const event=JSON.parse(lines.join('\n'));await emit(event);if(event.type==='state'||event.type==='error'){await reader.cancel().catch(()=>{});return event;}}
+        if(done)break;}
+        throw new Error('Connection interrupted. Check the saved response; no new request has been sent.');
+      }finally{reader.releaseLock();}
     },
-    status: (requestId, conversationId, petId) => call({action:'status',requestId,conversationId,petId}),
-    stop: (requestId, conversationId, petId) => call({action:'stop',requestId,conversationId,petId}),
-    pending: (conversationId, petId) => call({action:'pending',conversationId,petId}),
-    async saved(petId) { try { return JSON.parse(sessionStorage.getItem(await key(petId)) || 'null'); } catch { return null; } },
-    async forget(petId) { sessionStorage.removeItem(await key(petId)); }
+    status:(requestId,conversationId,petId)=>control('furgo_ai_request_status',requestId,conversationId,petId),
+    stop:(requestId,conversationId,petId)=>control('furgo_ai_stop_request',requestId,conversationId,petId),
+    pending:(conversationId,petId)=>guarded({action:'pending',conversationId,petId}),
+    async image(operation,id,file,requestId){const session=captureCloudSession(),identity=await owner();const {data,error}=await supabase.functions.invoke('furgo-ai-image',{method:'POST',headers:{'x-furgo-operation':operation,'x-furgo-image-id':id,...(requestId?{'x-furgo-request-id':requestId}:{})},...(file?{body:file}:{})});if(!session()||!await isOwner(identity))throw new Error('The sign-in session changed.');if(error||!data||data.error)throw new Error('Image unavailable. An interrupted upload may still require server cleanup.');return data;},
+    async saved(petId){try{return JSON.parse(sessionStorage.getItem(`furgo-ai-pending:${await owner()}:${service}:${petId||'none'}`)||'null');}catch{return null;}},
+    async forget(petId){sessionStorage.removeItem(`furgo-ai-pending:${await owner()}:${service}:${petId||'none'}`);}
   };
-}
-
-// Minimal lifecycle controls. Checkpoint text replaces the current preview on reconnect.
-export function attachAiLifecycle({form, client, getPet, getMode, onText, onStatus, onComplete}) {
-  if (!form) return;
-  const stop=document.createElement('button'), resume=document.createElement('button');
-  stop.className=resume.className='furgo-ai-lifecycle-button';
-  stop.type=resume.type='button'; stop.textContent='Stop Response'; resume.textContent='Continue Response';
-  stop.hidden=resume.hidden=true; form.append(stop,resume);
-  let current=null, generation=0;
-  async function inspect(ref) {
-    if (!ref) return;
-    const pet=getPet(), n=++generation;
-    const sessionCurrent=captureCloudSession();
-    try {
-      const owner=await client.owner();
-      const state=await client.status(ref.requestId,ref.conversationId,pet);
-      if (!await client.isOwner(owner) || !sessionCurrent() || n!==generation || pet!==getPet()) return;
-      current={...ref,state};
-      stop.hidden=!['dispatched','unknown'].includes(state.state);
-      resume.hidden=!(state.state==='paused' || state.outcome==='limit');
-      if (state.response || state.partial) onText(state.response || state.partial, true);
-      if (state.state==='paused') onStatus('Additional Energy needed: '+state.additional_energy);
-    } catch { /* expired session or conversation */ }
-  }
-  form.addEventListener('furgo-ai-request', e=>{ current=e.detail; stop.hidden=false; });
-  stop.addEventListener('click',async()=>{
-    if (!current) return;
-    try { await client.stop(current.requestId,current.conversationId,getPet()); await inspect(current); }
-    catch { onStatus('Could not stop this response.'); }
-  });
-  resume.addEventListener('click',async()=>{
-    if (!current?.state?.message) return;
-    const ref=current, petId=getPet();
-    resume.disabled=true;
-    try {
-      await client.send({petId,mode:ref.state.mode,message:ref.state.message,parentId:ref.requestId,
-        action:ref.state.state==='paused'?'continue_paused':undefined},e=>{
-        if (getPet()!==petId) return;
-        if (e.type==='request') form.dispatchEvent(new CustomEvent('furgo-ai-request',{detail:{requestId:e.id,conversationId:e.conversationId}}));
-        if (e.type==='text') onText(e.text,false);
-      });
-      await inspect(current);
-      await onComplete?.();
-    } catch { onStatus('Could not continue this response.'); }
-    finally { resume.disabled=false; }
-  });
-  async function reconnect() { generation++; current=null; stop.hidden=resume.hidden=true; await inspect(await client.saved(getPet())); }
-  void reconnect();
-  return {reconnect,inspect};
 }

@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "ownerLoginUi": true,
+  "popups": true,
+  "imageLocalPreviewAndRemoval": true,
+  "welcomeUnchecked": true,
+  "unicode": {
+    "attemptedCodePoints": 700,
+    "nativeMaxLength": -1,
+    "acceptedCodeUnits": 1400,
+    "acceptedCodePoints": 700,
+    "counter": "700/1200"
+  },
+  "pageErrors": [],
+  "financialSubmissions": 0,
+  "providerCalls": 0
+}

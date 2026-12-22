@@ -1,0 +1,16 @@
+{
+  "changedProductFiles": [
+    "js/furgo-ai-chat.js",
+    "js/furgo-ai-interface.js",
+    "styles.css"
+  ],
+  "previousEvidenceAndBackendUnchanged": true,
+  "migrations": 183,
+  "allMigrationHashesUnchanged": true,
+  "containers": 154,
+  "allContainerStatesStartsAndMountsUnchanged": true,
+  "originalMainWorkspaceUnchanged": true,
+  "stagedFiles": 0,
+  "retainedReservations": "Unchanged: retained containers never started or written; no release, settlement or redispatch",
+  "productionActivation": "Disabled; backend and committed gates unchanged"
+}

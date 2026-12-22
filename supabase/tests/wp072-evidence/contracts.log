@@ -1,0 +1,38 @@
+
+{"valid": true}
+89951720-2385-48ba-8812-5919524c8bb7
+NOTICE:  PASS history returns exactly 20 chronological messages
+
+142
+
+NOTICE:  PASS cursor fetches older messages without overlap
+
+NOTICE:  PASS stored response metadata survives owner reload
+
+NOTICE:  PASS lookup recovers exact existing client identity
+
+NOTICE:  PASS production image projection stays false
+
+
+
+
+NOTICE:  PASS foreign customer cannot discover another request identity
+
+{"valid": false}
+NOTICE:  PASS authorized history remains after consent withdrawal
+
+NOTICE:  PASS withdrawal denies generation recovery affordances
+
+2
+NOTICE:  PASS clear remains authorized after withdrawal
+
+
+NOTICE:  PASS late metadata cannot restore a cleared generation
+
+NOTICE:  PASS discovery permits existing consent authorization locks in PostgREST
+
+NOTICE:  PASS anonymous discovery is denied
+
+NOTICE:  PASS metadata writing remains server-only
+NOTICE:  PASS both SQL image eligibility checks stay disabled
+

@@ -1,0 +1,13 @@
+# WP07.2 focused local QA
+
+This suite is restricted to the `furgo-wp072-*` containers and loopback port 18772. It reuses the accepted isolated WP07.1R setup, WP06 C5 service-only mock wrappers, actual private Storage, pinned ImageMagick WASM and the production execution engine. No provider HTTP transport is installed in the mock factory. Production SQL and application image eligibility remain false.
+
+The completed environment is stopped and retained. Do not rerun setup or seed scripts against an existing environment. Inspect container state, settled writer receipts and execution state before any restart. One Stop result remains unknown with a retained Energy reservation; never release it from UI or infer completion from a stopped process.
+
+Fresh isolated reproduction requires the already accepted local baseline dump, cached Docker images and dependencies. `setup.py` creates uniquely named QA services and applies migrations; `runtime.py` installs QA-only wrappers and starts bounded user workers. `seed-history.py` seeds 36 zero-charge local messages. Run `server.cjs`, then `browser.cjs` with `FURGO_PLAYWRIGHT_PATH` pointing to the installed playwright-core. The browser runner resumes from its evidence checkpoint and `WP072_ONLY` selects an unfinished group. Archive results before creating a genuinely fresh run. Never rewrite accepted evidence to simulate a clean run.
+
+`contracts.sql` runs transactionally and rolls back its synthetic fixture. `reconcile.cjs` uses owner-authorized image deletion and the existing claim → actual Storage DELETE → generation/token ACK flow. `financial.py` verifies exact-decimal reconciliation for all executions, including transport smoke attempts, from the local private snapshot produced by reconciliation. Credentials and raw private paths stay under mode-600 `/tmp/furgo-wp072` files, outside evidence.
+
+The loopback fixture enables image UI only for `images=1` after verifying the actual customer RPC returns `images_available=false`. Mock image dispatch uses C5 QA wrappers; it does not open production gates. The runtime retains the accepted 256 MiB/2 s user-worker and 512 MiB parent limits. After successful upload the fixture verifies writer/receipt closure and no active execution before recycling its own Edge parent; successful acknowledgment is withheld until this finishes. This is a bounded acceptance harness, not a production resource qualification or production retry mechanism.
+
+Screenshots reflect actual connected Chrome runs. Superseded harness failures are preserved separately; the authoritative passed-group checkpoint is `../wp072-evidence/browser-results.json`. There are no hardware keyboard, live provider or production deployment claims.

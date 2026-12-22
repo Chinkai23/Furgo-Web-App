@@ -1,0 +1,86 @@
+{
+  "checks": [
+    {
+      "width": 390,
+      "bubbleWidth": 224.953125,
+      "widthBeforeOpening": 224.953125,
+      "replyContentWidth": 224.953125,
+      "avatarLeft": true,
+      "copyAndOwnedChoicesBelowReply": true,
+      "ownedPets": [
+        "Luna",
+        "Synthetic",
+        "Willow the Patient Senior Cat"
+      ],
+      "oneChoiceRow": true,
+      "noUserOrDuplicatePetActions": true,
+      "noOverflow": true
+    },
+    {
+      "width": 1440,
+      "bubbleWidth": 620.953125,
+      "widthBeforeOpening": 620.953125,
+      "replyContentWidth": 620.953125,
+      "avatarLeft": true,
+      "copyAndOwnedChoicesBelowReply": true,
+      "ownedPets": [
+        "Luna",
+        "Synthetic",
+        "Willow the Patient Senior Cat"
+      ],
+      "oneChoiceRow": true,
+      "noUserOrDuplicatePetActions": true,
+      "noOverflow": true
+    },
+    {
+      "width": 390,
+      "scrollAreaAboveComposer": true,
+      "lastPetActionFullyReachable": true
+    },
+    {
+      "width": 1440,
+      "scrollAreaAboveComposer": true,
+      "lastPetActionFullyReachable": true
+    },
+    {
+      "selectedSyntheticPersistedAcrossRefresh": true,
+      "nextRequestsKeepConfirmedSyntheticThenLunaContext": true,
+      "historicalMessagesUnchangedBySelection": true,
+      "oneActionOnLatestAssistantOnly": true
+    },
+    {
+      "width": 390,
+      "sharedSmartActionsBelowReply": true,
+      "petAssistantSelectionUnchanged": true
+    },
+    {
+      "width": 1440,
+      "sharedSmartActionsBelowReply": true,
+      "petAssistantSelectionUnchanged": true
+    }
+  ],
+  "pageErrors": [],
+  "before": {
+    "coins": 7,
+    "energy": [
+      "1000.00000000",
+      "1000.00000000"
+    ],
+    "ledger": 0,
+    "messages": 0,
+    "executions": 0
+  },
+  "after": {
+    "coins": 7,
+    "energy": [
+      "1000.00000000",
+      "1000.00000000"
+    ],
+    "ledger": 0,
+    "messages": 6,
+    "executions": 0
+  },
+  "actualProviderCalls": 0,
+  "financialChanges": 0,
+  "scope": "Actual owned-pet RPC, confirmation, persisted chat and free local replies only"
+}

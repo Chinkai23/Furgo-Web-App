@@ -1,0 +1,39 @@
+{
+  "run": "wp072-1797830793694",
+  "passed": [
+    "text-copy-input-actions",
+    "pagination-scroll",
+    "continuation-device",
+    "nutrition-pet-clarification",
+    "clear-and-lost-response",
+    "images-wasm-storage",
+    "withdrawal-historical-emergency",
+    "paused-reward-and-isolation",
+    "nutrition-image-continuation",
+    "safety-production-gates",
+    "session-isolation",
+    "stop-and-responsive",
+    "recovery-upload-failure-pet-switch"
+  ],
+  "errors": [],
+  "observations": [
+    "Initial text/Copy/input/duplicate/action assertions passed. The last wait used an incorrect URL glob; actual navigation in the trace matches the approved grooming route. Matcher corrected without repeating generation."
+  ],
+  "imageIds": [
+    "893fe133-4c12-4932-bb1b-fd9c55cf016c",
+    "40bc1603-2cc5-4ef4-bd64-20b73f8b12ed"
+  ],
+  "stop": {
+    "state": "unknown",
+    "outcome": null,
+    "reserved": "33.06318750"
+  },
+  "final": true,
+  "recovery": {
+    "refreshUnknownHoldPreserved": true,
+    "noAutomaticDispatch": true,
+    "petConversationSwitched": true,
+    "invalidUploadNoCharge": true,
+    "deletedImageDenied": true
+  }
+}

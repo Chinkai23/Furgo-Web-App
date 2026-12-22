@@ -1,0 +1,20 @@
+REUSED welcome-rewards-exchange-defaults
+REUSED responsive-dialogs-focus
+REUSED connected-chat-images
+REUSED continuation-withdrawal-clear-isolation
+REUSED stop-pending-refresh
+RUN withdrawal-state-consistency
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+false !== true
+
+    at /Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:58:299
+    at async step (/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:22:184)
+    at async /Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:58:1 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

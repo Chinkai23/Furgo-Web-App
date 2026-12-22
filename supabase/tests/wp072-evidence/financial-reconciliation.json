@@ -1,0 +1,83 @@
+{
+  "wallets": [
+    {
+      "customer": "Director",
+      "service": "pet_assistant",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "A",
+      "service": "pet_assistant",
+      "opening": "1000",
+      "credits": "0",
+      "charged": "112.83750000",
+      "unsettledHold": "33.06318750",
+      "closing": "854.09931250"
+    },
+    {
+      "customer": "Director",
+      "service": "nutritionist",
+      "opening": "0",
+      "credits": "0",
+      "charged": "0",
+      "unsettledHold": "0",
+      "closing": "0E-8"
+    },
+    {
+      "customer": "A",
+      "service": "nutritionist",
+      "opening": "1000",
+      "credits": "0",
+      "charged": "14.17500000",
+      "unsettledHold": "0",
+      "closing": "985.82500000"
+    },
+    {
+      "customer": "B",
+      "service": "pet_assistant",
+      "opening": "0",
+      "credits": "100.00000000",
+      "charged": "5.90625000",
+      "unsettledHold": "0",
+      "closing": "94.09375000"
+    },
+    {
+      "customer": "B",
+      "service": "nutritionist",
+      "opening": "0",
+      "credits": "100.00000000",
+      "charged": "11.00250000",
+      "unsettledHold": "0",
+      "closing": "88.99750000"
+    }
+  ],
+  "settledEntries": 22,
+  "executionCount": 25,
+  "settledReserved": "592.91780625",
+  "settledCharged": "143.92125000",
+  "settledReleased": "448.99655625",
+  "coins": {
+    "opening": 17,
+    "exchangeDebits": 1,
+    "closing": 16,
+    "exchanges": 1,
+    "exchangeEnergy": 100
+  },
+  "dailyRewardEnergy": 100,
+  "unknownRequest": {
+    "id": "bdcb36c0-5a77-454c-91e4-e6244e7cfe69",
+    "reserved": "33.06318750",
+    "stopAccepted": true,
+    "outcome": "unknown",
+    "releaseForced": false
+  },
+  "duplicateSettlementEntries": 0,
+  "negativeWallets": 0,
+  "providerHTTPCalls": 0,
+  "countingHTTPCalls": 0,
+  "scope": "Includes every local smoke and browser execution; exact decimal arithmetic. Unknown hold is not a settled charge."
+}

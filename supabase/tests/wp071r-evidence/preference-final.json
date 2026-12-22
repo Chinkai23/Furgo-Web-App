@@ -1,0 +1,6 @@
+{
+  "passed": [
+    "Final preference selector freezes its submitted value while saving and restores the durable default after reload"
+  ],
+  "providerRequests": 0
+}

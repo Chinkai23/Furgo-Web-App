@@ -1,0 +1,31 @@
+{
+  "verdict": "PASS \u2014 local WP07.1R customer contract acceptance; WP07.2 not begun",
+  "sqlNamedAssertionsPassed": 38,
+  "expectedSqlstateDenialsPassed": 15,
+  "reusedBrowserGroupsPassed": 13,
+  "connectedBrowserGroupsPassed": 12,
+  "finalConnectedPreferenceCheckPassed": 1,
+  "connectedBrowserErrors": 0,
+  "providerRequests": 0,
+  "previousMigrationHashesPreserved": 181,
+  "migrationCount": 182,
+  "financialReconciliation": {
+    "coin_debit": "10",
+    "closing_coins": "7",
+    "opening_coins": "17",
+    "reward_energy": "200.00000000",
+    "closing_energy": "1253.12345677",
+    "coin_exchanges": 3,
+    "financial_rows": 5,
+    "opening_energy": "53.12345677",
+    "exchange_energy": "1000.00000000",
+    "db_image_eligibility": [
+      false,
+      false
+    ],
+    "unacknowledged_operations": 0,
+    "matching_shared_coin_entries": 3
+  },
+  "historicalUsageEstimates": "unavailable; approved disclaimer displayed; exact WP08 dependency documented",
+  "remainingProductionGates": "all existing WP06/WP09 resource, JWT, image, legal and activation gates unchanged"
+}

@@ -1,0 +1,47 @@
+{
+  "cases": [
+    {
+      "kind": "late-usage",
+      "request": "6e1e4d9f-bcbc-4105-8cd6-33032ddf858f",
+      "automaticReadOnlyRecovery": true,
+      "earlyRelease": false,
+      "duplicateSettlement": false,
+      "entry": {
+        "charged": 7.0875,
+        "outcome": "cancelled",
+        "user_id": "93000000-0000-4000-8000-000000000001",
+        "released": 14.175,
+        "reserved": 21.2625,
+        "actual_myr": 0.0004725,
+        "created_at": "2026-12-21T07:02:58.252207+00:00",
+        "request_id": "6e1e4d9f-bcbc-4105-8cd6-33032ddf858f",
+        "service_id": "nutritionist"
+      }
+    },
+    {
+      "kind": "final-release",
+      "request": "2d206c57-3e00-47af-99d0-5eeff2c68910",
+      "automaticReadOnlyRecovery": true,
+      "earlyRelease": false,
+      "duplicateSettlement": false,
+      "entry": {
+        "charged": 0,
+        "outcome": "unknown",
+        "user_id": "93000000-0000-4000-8000-000000000001",
+        "released": 21.2625,
+        "reserved": 21.2625,
+        "actual_myr": null,
+        "created_at": "2026-12-21T07:03:19.819386+00:00",
+        "request_id": "2d206c57-3e00-47af-99d0-5eeff2c68910",
+        "service_id": "nutritionist"
+      }
+    }
+  ],
+  "customerRefundAndSettlementDenied": true,
+  "pageErrors": [],
+  "redispatches": 0,
+  "negativeWallets": 0,
+  "schedulerInstalled": false,
+  "retainedWp072Touched": false,
+  "scope": "WP073 disposable fixtures only. Synthetic age applies only to final-release fixture; trusted usage is deterministic QA receipt, not inferred from worker termination."
+}

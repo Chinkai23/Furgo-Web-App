@@ -1,0 +1,3 @@
+Auth started
+Migrations initialized from 182 worktree files
+Dedicated WP071R database, Auth and PostgREST ready

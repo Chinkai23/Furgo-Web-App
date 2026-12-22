@@ -1,0 +1,158 @@
+{
+  "verdict": "Local WP07 acceptance and owner visual acceptance PASSED; independent local commit authorized; documented technical limitations retained",
+  "applicationChangesDuringReview": 0,
+  "newMigrations": 0,
+  "findings": [
+    {
+      "id": "R-01",
+      "severity": "minor UI/disclosure requirement",
+      "requirement": "WP06 gate 07-02",
+      "status": "closed by owner-approved wording correction",
+      "location": "js/furgo-ai-chat.js:51",
+      "summary": "Exact approved counting/limits/rejection guidance restored in the existing image help paragraph on both services"
+    },
+    {
+      "id": "T-01",
+      "severity": "pre-existing functional backend limitation",
+      "status": "reported; outside authorized UI corrections",
+      "summary": "General Nutritionist request with no selected pet omits required p_pet context RPC argument; 404/PGRST202 vs explicit null 200 clarification_required; zero execution or charge",
+      "evidence": "supabase/tests/wp07-targeted-evidence/nutritionist-existing-limitation.json"
+    }
+  ],
+  "newBlockingLocalFinancialAuthorizationPrivacyIsolationOrDuplicateExecutionDefects": 0,
+  "retainedHoldsClassification": "Expected fail-closed Stop before trusted capture; automatic operational recovery remains WP08/WP09 dependency",
+  "preservedReservations": [
+    "33.06318750",
+    "26.70806250"
+  ],
+  "cleanTree": {
+    "sqlMigrations": 183,
+    "browser": "PASS",
+    "strictTypeScript": "PASS",
+    "vendoredWasm": "PASS",
+    "newCustomerRpcAclChecks": 7,
+    "privateTableAclChecks": 2,
+    "metadataServiceOnly": true,
+    "ledgerRows": 0,
+    "executions": 0,
+    "imageWriters": 0,
+    "relativeImportsResolved": 33,
+    "dependencyCachesCopiedIntoSource": false,
+    "offlineLockedToolBootstrap": true
+  },
+  "acceptedEvidenceReused": {
+    "wp071r": "38 named SQL / 15 denial; 13 UI groups; 12 connected groups",
+    "wp072": "13 browser groups / 14 named SQL checks",
+    "wp073": "9 Chrome + 5 WebKit groups / 12 routes / disposable recovery"
+  },
+  "visualOwnerApproval": "PASSED for both Pet Assistant and AI Nutritionist by explicit owner instruction",
+  "localCommitReadiness": "Explicitly authorized independent WP07 local commit; exact inventory and staged-integrity verification required",
+  "wp08Readiness": "Ready for separately authorized WP08 development with retained dependencies and open T-01; WP08 not begun",
+  "productionActivation": "DISABLED; all WP09 09-01..09-15 open",
+  "reviewPreview": "Running fresh isolated mock preview at http://127.0.0.1:18775/owner; former disposable test fixture stopped with its Stop reservation preserved",
+  "scope": "No hosted operations, live provider calls, paid resources, staging, commits, merges, pushes or WP08 implementation",
+  "r01CorrectionApplicationFiles": [
+    "js/furgo-ai-chat.js"
+  ],
+  "r01FocusedVerification": "Full approved wording remains intact inside Add Images popup on both services; no standalone upload button or long image help in the main transcript",
+  "ownerVisualCorrectionFiles": [
+    "js/furgo-ai-chat.js",
+    "js/furgo-ai-interface.js",
+    "js/pages/pet-assistant.js",
+    "js/pages/ai-nutritionist.js",
+    "styles.css"
+  ],
+  "ownerVisualCorrectionScope": "Measured ring text fitting; approved pre-WP07 compact card geometry; header Settings gear; Add Images popup; plus/input/model/send composer; no greeting/blank-response Copy",
+  "approvedReferenceRestoration": {
+    "verdict": "Focused local PASS; renewed owner visual acceptance pending",
+    "productFilesChanged": 3,
+    "newMigrations": 0,
+    "coreChecksPerEngine": 52,
+    "finalCaptureChecksPerEngine": 12,
+    "engines": [
+      "Chrome",
+      "WebKit"
+    ],
+    "viewports": [
+      390,
+      768,
+      1440
+    ],
+    "keyboardViewport": "390x540 simulation; physical device qualification not claimed",
+    "financialReconciliation": "PASS: 4 rewards, 5 exchanges, 9 Coins/900 Energy, no duplicates",
+    "lostResponseAndSameOperationReplay": "PASS",
+    "backendAndPreviousEvidenceUnchanged": true,
+    "all183MigrationHashesUnchanged": true,
+    "all154ContainerStatesStartsMountsUnchanged": true,
+    "report": "supabase/WP07_APPROVED_DESIGN_RESTORATION.md"
+  },
+  "finalTargetedUI": {
+    "productFilesChanged": 2,
+    "newMigrations": 0,
+    "engines": [
+      "Chrome",
+      "WebKit"
+    ],
+    "widths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "recordsPerEngine": 12,
+    "pageErrors": [],
+    "urgentHelpZeroEnergyAndNoConsent": "PASS; no backend request from popup, registry-only clinic navigation, no wallet/execution change",
+    "enterAndIME": "PASS through existing handler; accepted initial checks reused after visual-only reruns",
+    "actualMockExecutions": 4,
+    "actualProviderHTTPCalls": 0,
+    "chargedEnergyTotal": "25.98750000",
+    "newUnresolvedHolds": 0,
+    "backendSourcesUnchanged": true,
+    "report": "supabase/WP07_FINAL_TARGETED_UI_REPORT.md"
+  },
+  "nutritionistPetLayoutCorrection": {
+    "verdict": "Chrome/WebKit PASS; owner acceptance pending",
+    "productFilesChanged": 2,
+    "newMigrations": 0,
+    "recordsPerEngine": 7,
+    "widths": [
+      390,
+      1440
+    ],
+    "replyWidthsUnchanged": [
+      224.953125,
+      620.953125
+    ],
+    "pageErrors": [],
+    "acceptedTestsReusedOnResume": true,
+    "multiPetOwnerFormLogin": "PASS",
+    "providerCalls": 0,
+    "financialChanges": 0,
+    "backendUnchanged": true,
+    "report": "supabase/WP07_NUTRITIONIST_PET_LAYOUT_REPORT.md"
+  },
+  "localCommitAuthorization": {
+    "scope": "Independent WP07 local commit only",
+    "ownerVisualAcceptance": "Passed for both services",
+    "message": "Complete WP07 Furgo AI customer interfaces and approved UI UX",
+    "hostedOperations": false,
+    "pushAuthorized": false,
+    "wp08Authorized": false,
+    "approvedInventoryFiles": 558,
+    "migrationCount": 183,
+    "committedWP06MigrationsUnchanged": 181,
+    "credentialScanFindings": 0,
+    "technicalLimitations": "T-01 remains documented and unchanged; no backend fix or implicit closure",
+    "featuresConfirmed": [
+      "restored orange/green Energy Cards",
+      "compact inline top-up and durable recovery",
+      "dark AI Settings",
+      "custom dark Instant/Think model popover",
+      "Enter/Shift+Enter and IME protection",
+      "approved contrast-qualified chat bubble colors",
+      "single-line bottom disclaimer",
+      "free local Urgent Help and actual Pet Clinic routing",
+      "Nutritionist reply/pet-action layout and duplicate-control correction"
+    ]
+  }
+}

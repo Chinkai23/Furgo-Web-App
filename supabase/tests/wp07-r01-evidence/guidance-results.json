@@ -1,0 +1,50 @@
+{
+  "guidance": "Images are checked and counted before generating a response. If a request exceeds the allowed limits, it may be rejected before an AI response is generated.",
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "exactGuidance": true,
+      "existingHelpArea": true,
+      "noHorizontalOverflow": true,
+      "noComposerOverlap": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "exactGuidance": true,
+      "existingHelpArea": true,
+      "noHorizontalOverflow": true,
+      "noComposerOverlap": true
+    },
+    {
+      "service": "pet_assistant",
+      "productionUnavailableUnchanged": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "exactGuidance": true,
+      "existingHelpArea": true,
+      "noHorizontalOverflow": true,
+      "noComposerOverlap": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "exactGuidance": true,
+      "existingHelpArea": true,
+      "noHorizontalOverflow": true,
+      "noComposerOverlap": true
+    },
+    {
+      "service": "nutritionist",
+      "productionUnavailableUnchanged": true
+    }
+  ],
+  "pageErrors": [],
+  "financialSubmissions": 0,
+  "imageUploads": 0,
+  "providerCalls": 0,
+  "externalNetworkBlocked": true
+}

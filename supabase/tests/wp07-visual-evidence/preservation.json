@@ -1,0 +1,39 @@
+{
+  "productFilesChanged": [
+    "js/furgo-ai-chat.js",
+    "js/furgo-ai-interface.js",
+    "js/pages/pet-assistant.js",
+    "js/pages/ai-nutritionist.js",
+    "styles.css"
+  ],
+  "backendTokenAndFinancialSourceUnchanged": true,
+  "migrationHashesPreserved": 183,
+  "protectedEnvironmentsStateAndMountsUnchanged": 140,
+  "all147PriorEnvironmentMountsPreserved": true,
+  "formerPreviewStoppedWithoutDeletion": true,
+  "formerPreviewNewVisualStopHold": "23.75493750",
+  "newHoldForceReleased": false,
+  "originalHoldsPreserved": [
+    "33.06318750",
+    "26.70806250"
+  ],
+  "acceptedPhaseEvidenceUnchanged": true,
+  "originalMainUnchanged": true,
+  "stagedFiles": 0,
+  "commitsMergesPushes": 0,
+  "productionActivation": false,
+  "liveProviderCalls": 0,
+  "newOwnerPreview": "http://127.0.0.1:18775/owner",
+  "freshOwnerPreviewUnknownExecutions": 0,
+  "freshPreviewServicesRunning": [
+    "furgo-wp07reviewvisual-db",
+    "furgo-wp07reviewvisual-auth",
+    "furgo-wp07reviewvisual-rest",
+    "furgo-wp07reviewvisual-storage",
+    "furgo-wp07reviewvisual-qa-rest",
+    "furgo-wp07reviewvisual-gateway",
+    "furgo-wp07reviewvisual-edge"
+  ],
+  "head": "73762b95d179171987c38561c3742a4e9a469302",
+  "branch": "codex/furgo-ai-integration"
+}

@@ -1,0 +1,39 @@
+{
+  "strictTypeScript": "PASS",
+  "browserModuleSyntax": "PASS",
+  "gitDiffCheck": "PASS",
+  "exactOriginCORS": [
+    {
+      "origin": "http://127.0.0.1:18772",
+      "status": 204,
+      "allowOrigin": "http://127.0.0.1:18772"
+    },
+    {
+      "origin": "https://unapproved.example",
+      "status": 403,
+      "allowOrigin": null
+    }
+  ],
+  "applicationImageCapabilities": [
+    {
+      "model": "gpt-6-luna",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "imageInput": "verified",
+      "accounting": "unverified",
+      "eligible": false,
+      "detail": null,
+      "maxProviderDimension": null,
+      "reason": "exact_model_token_rules_unverified"
+    }
+  ],
+  "sqlImageCapabilities": false,
+  "providerHTTPCalls": 0
+}

@@ -1,0 +1,26 @@
+{
+  "passed": [
+    "real isolated Auth login",
+    "authoritative welcome/daily eligibility, unchecked consent, duplicate click and refresh",
+    "independent durable defaults and claim state across fresh device context and relogin",
+    "successful lost response and refresh recover exact ledger result; repeated identity settles once",
+    "refresh during preparation reconnects to durable identity; only explicit same-operation retry debits",
+    "cross-customer result/preference isolation through real JWT sessions",
+    "insufficient Coins in UI and server settlement; no failed debit",
+    "withdrawn consent blocks prepared exchanges and generation, recovery remains owner-readable",
+    "disabled saved mode/rollout do not silently substitute or erase independent defaults",
+    "customer/recovery unavailable states fail closed without false balances or fresh exchange",
+    "connected 390/768/1440 pages preserve existing assets and responsive layout",
+    "financial reconciliation: A 10−3=7 Coins/+500 Energy, B 7−7=0/+700; zero provider traffic"
+  ],
+  "errors": [],
+  "providerRequests": 0,
+  "reconciliation": {
+    "aCoins": "7",
+    "pet": "212.99999999",
+    "nutrition": "340.12345678",
+    "aRows": 4,
+    "aExchanges": 2,
+    "bCoins": "0"
+  }
+}

@@ -6,9 +6,16 @@ import { uploadPrivateImage,signPrivateImage,deletePrivateImage } from '../_shar
 import { inspectImage,type MagickApi } from '../_shared/furgo-ai-image-processing.ts';
 import { readImageBody,withImageUploadSlot } from '../_shared/furgo-ai-image-body.ts';
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function json(status:number,data:unknown){return Response.json(data,{status,headers:{'Cache-Control':'no-store'}})}
+
 
 Deno.serve(async(req:Request)=>{
+ // Cross-origin customer access requires an explicitly configured exact origin.
+ const origin=req.headers.get('origin'),approved=Deno.env.get('FURGO_AI_CUSTOMER_ORIGIN');
+ const permitted=Boolean(origin&&approved&&origin===approved);
+ const cors:Record<string,string>=permitted?{'Access-Control-Allow-Origin':origin!,'Vary':'Origin','Access-Control-Allow-Methods':'POST,OPTIONS','Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info,x-furgo-operation,x-furgo-image-id,x-furgo-request-id'}:{};
+ const json=(status:number,data:unknown)=>Response.json(data,{status,headers:{...cors,'Cache-Control':'no-store'}});
+ if(req.method==='OPTIONS')return new Response(null,{status:permitted?204:403,headers:cors});
+
  if(req.method!=='POST')return json(405,{error:'method_not_allowed'});
  const operation=req.headers.get('x-furgo-operation');const id=req.headers.get('x-furgo-image-id');const requestId=req.headers.get('x-furgo-request-id');
  if(!id||!uuid.test(id)||!['upload','view','delete'].includes(operation||'')||(operation==='upload'&&(!requestId||!uuid.test(requestId))))return json(400,{error:'invalid_request'});

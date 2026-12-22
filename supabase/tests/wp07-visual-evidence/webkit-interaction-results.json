@@ -1,0 +1,468 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "cardHeight": 131.515625,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "cardHeight": 161.265625,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "cardHeight": 205,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "cardHeight": 131.515625,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "cardHeight": 161.265625,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "cardHeight": 205,
+      "settingsGear": true,
+      "noDuplicateSettings": true,
+      "imagePopupAndFileChooser": true,
+      "exactR01": true,
+      "modelOrderAndChoice": true,
+      "noEmptyCopy": true,
+      "multiline": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 24.076632
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 19.670422
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 13.556349
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 9.434341
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 3.144358
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 29.66197
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 24.233841
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 16.70154
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 11.623131
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 3.873966
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 36.543205
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 29.855507
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 20.576052
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 14.318851
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 4.772618
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 34.719471
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 24.076632
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 19.670422
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 13.556349
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 9.434341
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 3.144358
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 42.77935
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 29.66197
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 24.233841
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 16.70154
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 11.623131
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 3.873966
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "0",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "9",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "99",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "999",
+      "ringClearance": true,
+      "font": 47.999268
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1000",
+      "ringClearance": true,
+      "font": 36.543205
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "12345",
+      "ringClearance": true,
+      "font": 29.855507
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1234567",
+      "ringClearance": true,
+      "font": 20.576052
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "font": 14.318851
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "font": 4.772618
+    },
+    {
+      "service": "pet_assistant",
+      "keyboard": true,
+      "unavailableUploadDisabled": true
+    },
+    {
+      "service": "nutritionist",
+      "keyboard": true,
+      "unavailableUploadDisabled": true
+    }
+  ],
+  "pageErrors": [],
+  "ringBalancesAreResponseOnlyVisualFixtures": true,
+  "financialBalanceMutations": 0,
+  "generationCalls": 0
+}

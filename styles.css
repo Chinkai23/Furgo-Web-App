@@ -7156,7 +7156,7 @@ main.splash-screen { background-color: #FE7801 !important; }
 .seller-fee-stock-list > div span { min-width: 0; overflow-wrap: anywhere; color: #d0d0d0; }
 .seller-fee-stock-list > div strong { flex: 0 0 auto; color: #f7f7f7; }
 .seller-fee-included-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; padding: 0; list-style: none; color: #dedede; }
-.seller-fee-included-list li::before { content: '✓'; margin-right: 8px; color: #36c978; font-weight: 700; }
+.seller-fee-included-list li::before { content: '\2713'; margin-right: 8px; color: #36c978; font-weight: 700; }
 .seller-fee-history-table-wrap { max-height: 280px; overflow: auto; border: 1px solid #343434; border-radius: 10px; background: #171717; }
 .seller-fee-history-table-wrap table { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .seller-fee-history-table-wrap th, .seller-fee-history-table-wrap td { padding: 10px; border-bottom: 1px solid #343434; text-align: left; vertical-align: top; }
@@ -8791,3 +8791,239 @@ body.seller-allocation-modal-open { overflow: hidden; }
 /* Keep lifecycle actions available while the composer is empty. */
 .pet-assistant-composer button.furgo-ai-lifecycle-button:not([hidden]) { display: grid; }
 .pet-assistant-composer button.furgo-ai-lifecycle-button[hidden] { display: none; }
+
+/* WP07.1: shared customer AI controls; existing Energy artwork stays authoritative. */
+.furgo-ai-reward { display: block; margin: 14px auto 0; padding: 6px 10px; border: 1px solid currentColor; border-radius: 20px; color: inherit; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+.furgo-ai-reward[hidden] { display: none; }
+.furgo-ai-settings { padding: 8px 12px; border: 1px solid #eadfd7; border-radius: 20px; background: #fff; color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.pet-assistant-chat-header { flex-wrap: wrap; gap: 10px; }
+.pet-assistant-composer select { max-width: 140px; border: 1px solid #eadfd7; border-radius: 12px; background: #fff; padding: 8px; }
+.furgo-ai-dialog { width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; color: var(--ink); box-shadow: 0 22px 70px #241b1440; }
+.furgo-ai-dialog::backdrop { background: #241b1466; }
+.furgo-ai-dialog-body { position: relative; display: grid; gap: 14px; padding: 30px 24px; }
+.furgo-ai-dialog h2, .furgo-ai-dialog h3, .furgo-ai-dialog p { margin: 0; }
+.furgo-ai-dialog h2 { padding-right: 16px; font-size: 25px; line-height: 1.25; }
+.furgo-ai-dialog p { font-size: 14px; line-height: 1.6; }
+.furgo-ai-eyebrow { color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .14em; }
+.furgo-ai-dialog.is-nutritionist .furgo-ai-eyebrow { color: #16834a; }
+.furgo-ai-dialog-close { position: absolute; right: 12px; top: 10px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f7f3ee; font-size: 24px; cursor: pointer; }
+.furgo-ai-available-coins { display: grid; justify-items: center; padding: 15px; border-radius: 18px; background: #fff6ed; }
+.furgo-ai-available-coins img { width: 46px; height: 46px; object-fit: contain; }
+.furgo-ai-available-coins strong { font-size: 34px; }
+.furgo-ai-stepper { display: flex; align-items: center; justify-content: center; gap: 26px; }
+.furgo-ai-stepper button { width: 44px; height: 44px; border: 1px solid #eadfd7; border-radius: 50%; color: var(--orange); background: #fff6ed; font-size: 24px; cursor: pointer; }
+.furgo-ai-stepper output { min-width: 45px; text-align: center; font-size: 28px; font-weight: 700; }
+.furgo-ai-consent { display: flex; gap: 10px; align-items: start; font-size: 14px; }
+.furgo-ai-consent input { margin-top: 4px; min-width: 20px; min-height: 20px; accent-color: var(--orange); }
+.furgo-ai-disclosure { white-space: pre-wrap; overflow-wrap: anywhere; }
+.furgo-ai-dialog-status { color: #755336; }
+.furgo-ai-dialog button:disabled, .furgo-ai-reward:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 480px) { .furgo-ai-dialog-body { padding: 28px 18px 20px; } .pet-assistant-composer select { max-width: 100px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .pet-assistant-energy-ring-progress { transition: none; } }
+/* Keep added reward/status controls within the existing two-column Energy Card. */
+.pet-assistant-page .pet-assistant-energy-banner { height: auto; min-height: 210px; grid-template-columns: minmax(100px, .3fr) minmax(0, 1fr); grid-template-rows: auto; gap: 18px; padding: 20px 26px; }
+.pet-assistant-page .pet-assistant-energy-right-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; position: static; transform: none; width: 100%; min-width: 0; grid-column: 2; grid-row: 1; }
+.pet-assistant-page .pet-assistant-energy-title { position: static; transform: none; width: 100%; margin: 0; white-space: normal; font-size: 20px; }
+.pet-assistant-page .pet-assistant-energy-main { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px; width: 100%; padding: 0; left: 0; transform: none; zoom: 1; }
+.pet-assistant-page .pet-assistant-energy-banner button.button-primary.pet-assistant-energy-feed { position: static; scale: 1; margin: 0; min-height: 36px !important; padding: 6px 18px !important; font-size: 14px !important; }
+.pet-assistant-page .furgo-ai-reward { margin: 0; }
+.pet-assistant-page .pet-assistant-energy-rate { margin: 0; transform: none; font-size: 12px; }
+.pet-assistant-page .pet-assistant-energy-coins { margin: 0; font-size: 14px; }
+.pet-assistant-page .pet-assistant-energy-status { font-size: 11px; line-height: 1.5; }
+.pet-assistant-page .pet-assistant-energy-meter { grid-column: 1; grid-row: 1; width: 100%; max-width: 160px; height: auto; align-self: center; justify-self: center; }
+@media (max-width: 560px) {
+  .pet-assistant-page .pet-assistant-energy-banner { grid-template-columns: minmax(85px, .43fr) minmax(0, 1fr); gap: 14px; padding: 20px 16px; }
+  .pet-assistant-page .pet-assistant-energy-title { font-size: 16px; }
+  .pet-assistant-page .pet-assistant-energy-coins { font-size: 12px; }
+}
+
+.pet-assistant-page .pet-assistant-energy-coins { top: 0; transform: none; }
+.pet-assistant-composer button:disabled { cursor: not-allowed; }
+
+.furgo-ai-recovery { padding: 6px 10px; border: 1px solid currentColor; border-radius: 20px; color: inherit; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+.furgo-ai-recovery[hidden] { display: none; }
+/* WP07.2 conversation controls reuse the approved AI page and bubble treatment. */
+[data-ai-message-list] { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.furgo-ai-message-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.furgo-ai-copy { align-self: flex-start; margin-top: 6px; padding: 5px 9px; border: 0; border-radius: 10px; color: #77685e; background: transparent; cursor: pointer; font: inherit; font-size: 11px; }
+.furgo-ai-copy:hover { background: #fff5ed; }
+.furgo-ai-smart-actions, .furgo-ai-pet-choices, .furgo-ai-request-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; width: 100%; }
+.furgo-ai-text-button { padding: 8px 10px; min-height: 36px; border: 1px solid #eadfd7; border-radius: 16px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; font-size: 12px; }
+.furgo-ai-text-button[hidden], [data-ai-older][hidden], [data-ai-new][hidden] { display: none; }
+.furgo-ai-composer-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.furgo-ai-composer-tools input[type=file] { width: 1px; height: 1px; opacity: 0; position: absolute; }
+.furgo-ai-composer-tools label:has(input:disabled) { opacity: .5; cursor: not-allowed; }
+.furgo-ai-composer-tools [data-ai-input-count] { font-size: 11px; color: #77685e; }
+.furgo-ai-attachments { display: flex; flex-wrap: wrap; gap: 10px; }
+.furgo-ai-attachment { display: grid; gap: 5px; width: min(150px, 100%); padding: 8px; border: 1px solid #eadfd7; border-radius: 14px; background: white; font-size: 11px; overflow-wrap: anywhere; }
+.furgo-ai-attachment img { width: 100%; height: 90px; object-fit: contain; border-radius: 8px; }
+.furgo-ai-attachment progress { width: 100%; }
+.furgo-ai-chat-notice, .furgo-ai-safety { font-size: 11px; line-height: 1.5; color: #77685e; margin: 0; }
+.furgo-ai-chat-notice .furgo-ai-text-button { border: 0; color: var(--orange); background: transparent; font-size: 11px; padding: 3px 5px; }
+.furgo-ai-recovery-card { width: 100%; border: 1px solid #eadfd7; border-radius: 14px; padding: 12px; background: #fffaf6; }
+.furgo-ai-recovery-card p { margin: 0 0 8px; font-size: 12px; }
+.furgo-ai-history-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.furgo-ai-history-images img { max-width: 220px; max-height: 220px; width: 100%; object-fit: contain; }
+.furgo-ai-image-view { padding: 10px; border: 1px solid #eadfd7; border-radius: 10px; background: white; cursor: pointer; }
+[data-chat-message] { animation: furgo-ai-reveal .18s ease-out; }
+[data-chat-message=streaming] { animation: none; }
+.pet-assistant-composer textarea { line-height: 22px; max-height: 130px; resize: none; }
+.pet-assistant-composer { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+@keyframes furgo-ai-reveal { from { opacity: .5; transform: translateY(2px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { [data-chat-message] { animation: none; } }
+@media (max-width: 560px) { .pet-assistant-chat { min-height: 440px; } .furgo-ai-history-images img { max-width: 170px; } }
+/* Keep wrapped header controls outside the independently scrolling transcript. */
+.pet-assistant-chat-header { flex: 0 0 auto; }
+.pet-assistant-messages { flex: 1 1 0; min-height: 0; }
+.pet-assistant-messages > * { flex-shrink: 0; }
+.furgo-ai-composer-tools, .furgo-ai-chat-notice, .furgo-ai-attachments { flex-shrink: 0; }
+.furgo-ai-attachments { max-height: 170px; overflow: auto; }
+.furgo-ai-attachments:empty { display: none; }
+@media (max-height: 700px) {
+  .pet-assistant-page:has(textarea:focus) .pet-assistant-energy-layout { display: none; }
+  .pet-assistant-page:has(textarea:focus) [data-ai-image-guidance] { display: none; }
+  .pet-assistant-page:has(textarea:focus) .pet-assistant-chat { min-height: 0; }
+}
+/* WP07.3: use the existing Furgo select treatment inside AI Settings. */
+.furgo-ai-dialog label:has(select) { display: grid; gap: 8px; }
+.furgo-ai-dialog select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid #eadfd7; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; }
+/* Owner-approved WP07 visual restoration: pre-WP07 two-column card geometry,
+   with current reward/recovery controls and accounting kept intact. */
+.pet-assistant-page .pet-assistant-energy-banner { min-height: 0; height: auto; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); grid-template-rows: auto; gap: 10px; padding: 10px; border-radius: 20px; }
+.pet-assistant-page .pet-assistant-energy-right-content { position: static; transform: none; width: 100%; gap: 6px; }
+.pet-assistant-page .pet-assistant-energy-meter { width: 100%; max-width: 120px; height: auto; aspect-ratio: 1; justify-self: start; }
+.pet-assistant-page .pet-assistant-energy-title { position: static; margin: 0; transform: none; font-size: clamp(14px,3.64vw,18px); line-height: 1.15; }
+.pet-assistant-page .pet-assistant-energy-main { display: flex; flex-flow: row wrap; align-items: center; justify-content: flex-start; gap: 5px 6px; }
+.pet-assistant-page .pet-assistant-energy-banner button.button-primary.pet-assistant-energy-feed { min-height: 32px !important; padding: 5px 12px !important; font-size: 13px !important; }
+.pet-assistant-page .furgo-ai-reward, .pet-assistant-page .furgo-ai-recovery { margin: 0; padding: 5px 7px; font-size: 10px; line-height: 1.2; }
+.pet-assistant-page .pet-assistant-energy-rate, .pet-assistant-page .pet-assistant-energy-coins, .pet-assistant-page .pet-assistant-energy-status { flex: 1 0 100%; top: 0; margin: 0; transform: none; line-height: 1.2; }
+.pet-assistant-page .pet-assistant-energy-rate { text-align: left; font-size: 11px; }
+.pet-assistant-page .pet-assistant-energy-coins { white-space: normal; font-size: 12px; }
+.pet-assistant-energy-meter-copy { gap: 3px; }
+.pet-assistant-energy-meter-copy > strong, .pet-assistant-energy-meter-copy > span { flex: none; max-width: none; white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.05; }
+.pet-assistant-header button.furgo-ai-settings { padding: 0; border: 0; background: transparent; }
+.pet-assistant-chat { min-height: 0; }
+.pet-assistant-chat-header { min-height: 32px; }
+.pet-assistant-message.is-assistant { align-items: flex-start; }
+.pet-assistant-message-content { display: flex; flex-direction: column; align-items: flex-start; }
+.furgo-ai-composer-tools[hidden] { display: none; }
+.furgo-ai-composer-tools { min-height: 0; }
+.pet-assistant-composer { align-items: flex-end; gap: 5px; padding: 6px; border-radius: 24px; }
+.pet-assistant-composer textarea { flex: 1 1 0; min-width: 0; padding: 9px 2px; font-size: 14px; }
+.pet-assistant-composer button.furgo-ai-add-images { display: grid; flex: 0 0 32px; width: 32px; height: 38px; border: 0; color: var(--ink); background: transparent; font: 400 28px/1 'Avenir Next',sans-serif; }
+.pet-assistant-composer button[type=submit] { display: grid; flex: 0 0 34px; width: 34px; height: 36px; font-size: 17px; }
+.furgo-ai-mode-choice { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 38px; max-width: 106px; }
+.furgo-ai-mode-choice::after { content: ''; position: absolute; right: 4px; top: 16px; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
+.pet-assistant-composer .furgo-ai-mode-choice select { appearance: none; -webkit-appearance: none; width: auto; max-width: 106px; padding: 8px 17px 8px 5px; border: 0; outline: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); font: inherit; font-size: 12px; }
+.furgo-ai-mode-choice:focus-within { outline: 2px solid #fe780177; outline-offset: 2px; border-radius: 8px; }
+.furgo-ai-image-limits { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+@media (min-width:561px) {
+ .pet-assistant-page .pet-assistant-energy-banner { height: clamp(155px,21vw,205px); padding: 8px 25px; grid-template-columns: clamp(125px,18vw,170px) minmax(0,1fr); gap: 15px; border-radius: 30px; }
+ .pet-assistant-page .pet-assistant-energy-meter { max-width: 170px; }
+ .pet-assistant-page .pet-assistant-energy-title { font-size: clamp(22px,3vw,30px); }
+ .pet-assistant-page .pet-assistant-energy-right-content { gap: 10px; }
+ .pet-assistant-page .pet-assistant-energy-rate { font-size: 13px; }
+ .pet-assistant-page .pet-assistant-energy-coins { font-size: 15px; }
+ .pet-assistant-composer .furgo-ai-mode-choice select { font-size: 14px; }
+}
+.furgo-ai-request-controls:empty { display: none; }
+.furgo-ai-reward:focus-visible, .furgo-ai-recovery:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pet-assistant-composer .furgo-ai-mode-choice select { background: none !important; border: 0 !important; box-shadow: none !important; outline: 0; }
+@media (min-width:561px) { .pet-assistant-page .pet-assistant-energy-banner button.button-primary.pet-assistant-energy-feed { min-height: 40px !important; padding: 6px 24px !important; font-size: 18px !important; } }
+@media (max-width:560px) { .pet-assistant-page .pet-assistant-energy-title { font-size: calc(clamp(9px,3.64vw,14.69px) + 3pt); } }
+
+/* Approved owner references A/B: one cream action bar, independent service color. */
+.pet-assistant-page { --furgo-ai-card-accent: #ce5700; }
+.pet-assistant-page.ai-nutritionist-page { --furgo-ai-card-accent: #208653; }
+.pet-assistant-page .pet-assistant-energy-main { flex-flow: column nowrap; align-items: stretch; gap: 7px; }
+.pet-assistant-page .pet-assistant-energy-main > * { flex: 0 0 auto; }
+.pet-assistant-page .pet-assistant-energy-rate { white-space: normal; }
+.pet-assistant-page .pet-assistant-energy-coins > span { white-space: normal; overflow: visible; font-weight: 600; }
+.furgo-ai-energy-actions { width: 100%; min-width: 0; }
+.furgo-ai-inline-energy { display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: #fff9ed; color: var(--furgo-ai-card-accent); animation: furgo-ai-reveal .2s ease-out; }
+.furgo-ai-inline-energy[hidden], .furgo-ai-default-panel[hidden] { display: none; }
+.pet-assistant-page .furgo-ai-reward { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 40px; padding: 7px 6px; border: 0; border-radius: 999px; background: #fff9ed; color: var(--furgo-ai-card-accent); font-size: 12px; font-weight: 600; }
+.pet-assistant-page .furgo-ai-reward[hidden] { display: none; }
+.furgo-ai-inline-energy > button:not(.pet-assistant-energy-feed) { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--furgo-ai-card-accent); color: white; font: 400 22px/1 inherit; cursor: pointer; }
+.furgo-ai-inline-energy > button:disabled { opacity: .4; cursor: not-allowed; }
+.pet-assistant-page .pet-assistant-energy-banner .furgo-ai-inline-energy button.button-primary.pet-assistant-energy-feed { flex: 1 1 0; min-width: 0; min-height: 32px !important; padding: 4px 0 !important; border: 0 !important; background: transparent !important; color: var(--furgo-ai-card-accent) !important; box-shadow: none !important; font-size: 12px !important; white-space: normal; }
+.pet-assistant-page .pet-assistant-energy-coins { font-weight: 700; }
+.pet-assistant-page .pet-assistant-energy-status:empty { display: none; }
+/* Text-only composer trigger and a viewport-clamped popover above it. */
+.furgo-ai-mode-choice { max-width: none; }
+.furgo-ai-mode-choice::after { display: none; }
+.furgo-ai-mode-choice select[hidden] { display: none; }
+.pet-assistant-composer button.furgo-ai-mode-trigger { display: inline-block; flex: 0 0 auto; width: auto; height: 38px; min-width: 0; padding: 6px 3px; border: 0; border-radius: 5px; background: transparent; color: var(--ink); box-shadow: none; font: inherit; font-size: 12px; }
+.furgo-ai-mode-choice:focus-within { outline: none; }
+.pet-assistant-composer button.furgo-ai-mode-trigger:focus-visible { outline: 2px solid #fe7801; outline-offset: 2px; }
+.furgo-ai-model-popover { position: fixed; z-index: 1500; width: 285px; box-sizing: border-box; overflow: auto; padding: 8px; border: 1px solid #eadfd7; border-radius: 16px; background: #fffaf6; color: #28221d; box-shadow: 0 8px 30px #28140429; }
+.furgo-ai-model-popover [role=option] { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; padding: 12px 30px 12px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.furgo-ai-model-popover [role=option][aria-selected=true] { background: #ffead7; }
+.furgo-ai-model-popover [role=option][aria-selected=true]::after { content: '\2713'; position: absolute; right: 10px; top: 12px; color: #b64c00; }
+.furgo-ai-model-popover small { color: #716a65; font-size: 12px; line-height: 1.4; }
+.furgo-ai-model-popover button:disabled { opacity: .5; cursor: not-allowed; }
+.furgo-ai-popover-default { width: 100%; min-height: 38px; border: 1px solid #eadfd7; border-radius: 10px; background: white; color: #b64c00; cursor: pointer; }
+.furgo-ai-model-popover p { margin: 8px 4px 2px; color: #716a65; font-size: 10px; line-height: 1.4; }
+/* Reference C: settings only uses the approved charcoal palette. */
+.furgo-ai-settings-dialog { width: min(620px, calc(100vw - 24px)); max-height: calc(100dvh - max(24px, env(safe-area-inset-top)) - env(safe-area-inset-bottom)); background: #212121; color: #f5f5f5; border: 1px solid #424242; border-radius: 22px; }
+.furgo-ai-settings-dialog .furgo-ai-dialog-body { gap: 0; padding: 22px; }
+.furgo-ai-settings-dialog .furgo-ai-eyebrow { display: none; }
+.furgo-ai-settings-dialog h2 { display: flex; align-items: center; gap: 10px; padding: 0 32px 22px 0; border-bottom: 1px solid #424242; color: #f5f5f5; font-size: 23px; }
+.furgo-ai-settings-icon { color: #fe7801; }
+.furgo-ai-settings-dialog .furgo-ai-dialog-close { position: sticky; top: 8px; z-index: 2; justify-self: end; width: 32px; min-height: 32px; margin: -8px -10px -24px 0; background: #303030; color: #f5f5f5; }
+.furgo-ai-setting-row, .furgo-ai-setting-heading { display: flex; align-items: center; gap: 12px; width: 100%; padding: 22px 0; border: 0; background: transparent; color: #f5f5f5; text-align: left; font: inherit; }
+.furgo-ai-setting-row { cursor: pointer; }
+.furgo-ai-setting-row > span:first-of-type, .furgo-ai-setting-heading > span { flex: 1; min-width: 0; }
+.furgo-ai-setting-row strong, .furgo-ai-setting-heading strong { display: block; font-size: 17px; font-weight: 600; }
+.furgo-ai-setting-row small, .furgo-ai-setting-heading small { display: block; margin-top: 7px; color: #b4b4b4; font-size: 14px; }
+.furgo-ai-setting-row > svg, .furgo-ai-setting-heading > svg { flex: 0 0 22px; }
+.furgo-ai-setting-row > span:last-child { font-size: 26px; color: #b4b4b4; }
+.furgo-ai-default-panel { display: grid; gap: 12px; padding: 16px; margin-bottom: 18px; border-radius: 14px; background: #303030; }
+.furgo-ai-settings-dialog select { border-color: #424242; background: #212121; color: #f5f5f5; }
+.furgo-ai-settings-dialog .button { appearance: none; transition: none; border: 1px solid #424242; background: #303030; color: #f5f5f5; }
+.furgo-ai-settings-dialog p { color: #b4b4b4; font-size: 13px; }
+.furgo-ai-privacy-section { padding-bottom: 22px; border-block: 1px solid #424242; }
+.furgo-ai-setting-heading > svg { color: #fe7801; }
+.furgo-ai-setting-heading small.is-granted { color: #64d68d; }
+.furgo-ai-setting-heading small.is-unavailable { color: #ffbb66; }
+.furgo-ai-consent-panel { display: grid; gap: 14px; padding: 16px; border-radius: 16px; background: #111; }
+.furgo-ai-consent-panel dl { display: grid; gap: 14px; margin: 0; padding-bottom: 18px; border-bottom: 1px solid #424242; }
+.furgo-ai-consent-panel dl > div { display: flex; justify-content: space-between; gap: 16px; }
+.furgo-ai-consent-panel dt { color: #b4b4b4; }
+.furgo-ai-consent-panel dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.furgo-ai-settings-dialog a { color: #ffad66; }
+.furgo-ai-settings-dialog .furgo-ai-withdraw { width: 100%; border: 1px solid #ff6666; border-radius: 999px; color: #ff6666; background: transparent; }
+.furgo-ai-settings-dialog .furgo-ai-clear-row { color: #ff6666; }
+.furgo-ai-settings-refresh { justify-self: start; padding: 6px 0; border: 0; background: transparent; color: #b4b4b4; font: inherit; font-size: 12px; cursor: pointer; }
+.furgo-ai-settings-dialog .furgo-ai-dialog-status { margin-top: 10px; color: #b4b4b4; }
+.furgo-ai-chat-notice { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; text-align: center; }
+.furgo-ai-safety-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; }
+@media (min-width:561px) {
+ .pet-assistant-page .furgo-ai-reward { min-height: 46px; font-size: 16px; }
+ .furgo-ai-inline-energy > button:not(.pet-assistant-energy-feed) { flex-basis: 36px; width: 36px; height: 36px; }
+ .pet-assistant-page .pet-assistant-energy-banner .furgo-ai-inline-energy button.button-primary.pet-assistant-energy-feed { min-height: 38px !important; font-size: 16px !important; }
+ .pet-assistant-page .pet-assistant-energy-coins { font-size: 17px; }
+ .pet-assistant-composer button.furgo-ai-mode-trigger { font-size: 14px; }
+}
+@media (prefers-reduced-motion:reduce) { .furgo-ai-inline-energy { animation: none; } }
+
+/* Final targeted owner corrections: shared menu, existing bubbles and safety footer. */
+.furgo-ai-model-popover { border-color: #424242; background: #212121; color: #f5f5f5; }
+.furgo-ai-model-popover [role=option][aria-selected=true] { background: #363636; }
+.furgo-ai-model-popover [role=option][aria-selected=true]::after { color: #fe7801; }
+.furgo-ai-model-popover small, .furgo-ai-model-popover p { color: #b4b4b4; }
+.furgo-ai-model-popover .furgo-ai-popover-default { border-color: #424242; background: #303030; color: #fe7801; }
+.furgo-ai-model-popover button:focus-visible { outline: 2px solid #fe7801; outline-offset: -2px; }
+.pet-assistant-page .pet-assistant-message.is-assistant .pet-assistant-message-bubble { background: #fff; color: #292929; }
+.pet-assistant-page .pet-assistant-message.is-user .pet-assistant-message-bubble { border-radius: 15px 15px 4px 15px; background: #bf5100; color: #fff; }
+.ai-nutritionist-page .pet-assistant-message.is-user .pet-assistant-message-bubble { border-radius: 18px 18px 5px 18px; background: #16834a; }
+.furgo-ai-emergency-disclaimer { display: block; width: 100%; min-width: 0; white-space: nowrap; text-align: center; color: #77685e; }
+.furgo-ai-urgent-warning { color: #bf5100; }
+
+/* Structured response actions stay below the reply, never beside its text. */
+.pet-assistant-message.is-assistant { width: 100%; }
+.pet-assistant-message.is-assistant > .pet-assistant-message-content { flex: 1 1 0; min-width: 0; }
+.pet-assistant-message-content > .pet-assistant-message-bubble { max-width: 100%; min-width: 0; }
+.furgo-ai-pet-actions { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; margin-top: 8px; }
+.furgo-ai-pet-actions > button, .furgo-ai-pet-choices > button, .furgo-ai-smart-actions > button { flex: 0 0 auto; max-width: 100%; min-width: 0; white-space: normal; word-break: normal; overflow-wrap: anywhere; }
+.pet-assistant-messages { scroll-padding-bottom: 8px; padding-bottom: 8px; }

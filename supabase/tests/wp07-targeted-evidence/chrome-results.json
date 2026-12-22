@@ -1,0 +1,201 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "acceptedEnterImeAttachmentAndDuplicateChecksReused": true,
+      "actualSettledMockExecutionAlreadyPresent": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 320,
+      "singleLine": {
+        "font": 8.36997,
+        "lines": 1,
+        "width": 256.828125,
+        "available": 258,
+        "height": 11,
+        "elementHeight": 12.5625,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "singleLine": {
+        "font": 10.6499,
+        "lines": 1,
+        "width": 326.875,
+        "available": 328,
+        "height": 15,
+        "elementHeight": 15.984375,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "singleLine": {
+        "font": 10.9998,
+        "lines": 1,
+        "width": 337.625,
+        "available": 678,
+        "height": 15,
+        "elementHeight": 16.5,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "singleLine": {
+        "font": 10.9998,
+        "lines": 1,
+        "width": 337.625,
+        "available": 778,
+        "height": 15,
+        "elementHeight": 16.5,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "acceptedEnterImeAttachmentAndDuplicateChecksReused": true,
+      "actualSettledMockExecutionAlreadyPresent": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 320,
+      "singleLine": {
+        "font": 8.36997,
+        "lines": 1,
+        "width": 256.828125,
+        "available": 258,
+        "height": 11,
+        "elementHeight": 12.5625,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "singleLine": {
+        "font": 10.6499,
+        "lines": 1,
+        "width": 326.875,
+        "available": 328,
+        "height": 15,
+        "elementHeight": 15.984375,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "singleLine": {
+        "font": 10.9998,
+        "lines": 1,
+        "width": 337.625,
+        "available": 678,
+        "height": 15,
+        "elementHeight": 16.5,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "singleLine": {
+        "font": 10.9998,
+        "lines": 1,
+        "width": 337.625,
+        "available": 778,
+        "height": 15,
+        "elementHeight": 16.5,
+        "overflow": false
+      },
+      "darkAnchoredMenu": true,
+      "brandBubbles": true,
+      "urgentPopupExactAndFocusRestored": true
+    },
+    {
+      "service": "pet_assistant",
+      "zeroEnergyAndNoConsentUrgentEnabled": true,
+      "popupNoBackendCall": true,
+      "footerClinicActualRegistryAndPortalRoute": true,
+      "popupClinicSameActualRoute": true,
+      "zeroEnergyDeductionsOrReservations": true
+    },
+    {
+      "service": "nutritionist",
+      "zeroEnergyAndNoConsentUrgentEnabled": true,
+      "popupNoBackendCall": true,
+      "footerClinicActualRegistryAndPortalRoute": true,
+      "popupClinicSameActualRoute": true,
+      "zeroEnergyDeductionsOrReservations": true
+    }
+  ],
+  "pageErrors": [],
+  "zeroEnergyHelp": {
+    "before": {
+      "coins": 7,
+      "energy": [
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "nutritionist"
+        },
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "pet_assistant"
+        }
+      ],
+      "ledger": 0,
+      "executions": 0
+    },
+    "after": {
+      "coins": 7,
+      "energy": [
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "nutritionist"
+        },
+        {
+          "balance": 0,
+          "user_id": "93000000-0000-4000-8000-000000000032",
+          "service_id": "pet_assistant"
+        }
+      ],
+      "ledger": 0,
+      "executions": 0
+    },
+    "edgeCalls": 4,
+    "allHelpCallsRegistryResolutionOnly": true,
+    "providerCalls": 0
+  },
+  "actualEnterMockExecutions": 2,
+  "actualProviderHTTPCalls": 0,
+  "externalRequestsBlocked": true
+}

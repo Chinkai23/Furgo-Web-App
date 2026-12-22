@@ -1,0 +1,368 @@
+{
+  "scope": "Final targeted UI-only owner corrections; no backend/migration changes",
+  "productFiles": [
+    "js/furgo-ai-chat.js",
+    "styles.css"
+  ],
+  "backendFilesChanged": 0,
+  "newMigrations": 0,
+  "changedFileCount": 59,
+  "paths": [
+    "js/furgo-ai-chat.js",
+    "styles.css",
+    "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+    "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+    "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+    "supabase/WP07_FINAL_TARGETED_UI_REPORT.md",
+    "supabase/WP07_FINAL_VERIFICATION.json",
+    "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+    "supabase/WP07_TARGETED_CHANGED_FILES.json",
+    "supabase/tests/wp07-review/README.md",
+    "supabase/tests/wp07-review/preview.py",
+    "supabase/tests/wp07-review/targeted-actors.sql",
+    "supabase/tests/wp07-review/targeted-reconcile.py",
+    "supabase/tests/wp07-review/targeted-ui.cjs",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-actual-clinic-route.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-actual-clinic-route.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-1440.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-390.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-768.png",
+    "supabase/tests/wp07-targeted-evidence/chrome-results.json",
+    "supabase/tests/wp07-targeted-evidence/nutritionist-existing-limitation.json",
+    "supabase/tests/wp07-targeted-evidence/preservation.json",
+    "supabase/tests/wp07-targeted-evidence/reconciliation.json",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-actual-clinic-route.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-actual-clinic-route.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-1440.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-390.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-768.png",
+    "supabase/tests/wp07-targeted-evidence/webkit-results.json"
+  ],
+  "files": [
+    {
+      "path": "js/furgo-ai-chat.js",
+      "bytes": 34248,
+      "sha256": "06045e741961d708caf737c6d0b3c7cc31e1c99f0ebe9ab5216e951b386c70a6"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 743019,
+      "sha256": "a0ffbb7ce51c8295f6d2d5d82a2f8b34fb9dd7698a6225420cecae113759380b"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+      "sha256": null,
+      "reason": "self/inventory-reference hash omitted"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+      "bytes": 32604,
+      "sha256": "6ec01506b374a6b2717c378649998b6ec1e953cbda17dd9467ed9d4f04589c50"
+    },
+    {
+      "path": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "bytes": 22061,
+      "sha256": "51d5f22042c8afeec8ae0cdfe6cde4cb5b6a94e48075d947b14a90e270b42067"
+    },
+    {
+      "path": "supabase/WP07_FINAL_TARGETED_UI_REPORT.md",
+      "bytes": 13023,
+      "sha256": "ca3b059bd345ef6057e77a76279549d8e6d66e9551bfad27318c96d16dc4c6fd"
+    },
+    {
+      "path": "supabase/WP07_FINAL_VERIFICATION.json",
+      "bytes": 4927,
+      "sha256": "c4b964cd15d0ccc0198d93b3ad3ec63d5dba25fa265e7bc5f7f23e11229d9975"
+    },
+    {
+      "path": "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+      "bytes": 7057,
+      "sha256": "d1e1d61d6d95cc174e3875b418a67ba6c7071c367464a360bc61320c7f140d74"
+    },
+    {
+      "path": "supabase/WP07_TARGETED_CHANGED_FILES.json",
+      "sha256": null,
+      "reason": "self/inventory-reference hash omitted"
+    },
+    {
+      "path": "supabase/tests/wp07-review/README.md",
+      "bytes": 5913,
+      "sha256": "cdddc264abaef4640bd7db07418419f7a3ce2d8e9fda62761297b2d9e87503a1"
+    },
+    {
+      "path": "supabase/tests/wp07-review/preview.py",
+      "bytes": 6319,
+      "sha256": "6db38776c49a38cfa5130ae445e722bcb30c1b0cd744e416d58a5b59f7399251"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-actors.sql",
+      "bytes": 4770,
+      "sha256": "3b3044010a741830ae06a2ca34118690f4329eb4cd5f47110db60b71cdbd1368"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-reconcile.py",
+      "bytes": 3848,
+      "sha256": "78362fee7a5e3f15d9275155e9ce0f832a11c04735cbc85f12668d44a44564f0"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-ui.cjs",
+      "bytes": 10816,
+      "sha256": "6553ea1fb054016e9d75fd5c23acf739ad3011e9fab2792066eb2830c2bbafad"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-actual-clinic-route.png",
+      "bytes": 38910,
+      "sha256": "6792c3a0e215bab22047f0e98311e35cc90deb41f3970d936a01f7e141f69d41"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-1440.png",
+      "bytes": 155304,
+      "sha256": "923edb4cdb8e80795726eae6d5e75597afae15125ed2cf4e89d2c0a8cdf44356"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-390.png",
+      "bytes": 89205,
+      "sha256": "2ae98a91f535389a6aa5f71e5bbecfb79edae50020251e51c809a46f4732d82f"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-768.png",
+      "bytes": 120478,
+      "sha256": "157ecee14a1e039fc11dc0d5270b2f55513f83c9aa6c8aa15bbcc7df84b87a5c"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-1440.png",
+      "bytes": 172427,
+      "sha256": "a71f68d9f3fb520136067c9cff7508b22d6ddd7e042d1555b7166adbeccaad9b"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-390.png",
+      "bytes": 98120,
+      "sha256": "4d841dff1457ab88f24bd32ddca27c470570aac5ac4d4ddf8c5c8890e410210f"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-768.png",
+      "bytes": 134848,
+      "sha256": "4458e2cc296c7cef73e069c3030a160bbbd462d38f028286d58435b97a7a1e26"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-1440.png",
+      "bytes": 164561,
+      "sha256": "39c9683bf744798abc36ed6f9561a8c17ba8d4936e1a11b3303bcc66aec1e3d8"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-390.png",
+      "bytes": 85878,
+      "sha256": "9b978c2ed4fd0e0e5b44281e5c3c1bb818448fc28ecc8cdd90218b24c0e92918"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-768.png",
+      "bytes": 136171,
+      "sha256": "b4d5530a65c2165ea3bd33016cf3e666915bfeea09e676bae99fbaf960420910"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-actual-clinic-route.png",
+      "bytes": 38910,
+      "sha256": "6792c3a0e215bab22047f0e98311e35cc90deb41f3970d936a01f7e141f69d41"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-1440.png",
+      "bytes": 115071,
+      "sha256": "d70fe88dfdbae7886038478cc50f7b3e43b560dea626b9d478d286239496ad7d"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-390.png",
+      "bytes": 75422,
+      "sha256": "00be040c09e28a52ea1c7f32428182cb6c866c2d39bf4b7f38cd3a3bb18f1632"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-768.png",
+      "bytes": 99803,
+      "sha256": "3f8d740acfb7561e5af04a5acc87834e22a8d17617d6ff2a2a8fd5b36a122f2a"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-1440.png",
+      "bytes": 132813,
+      "sha256": "ed25a33c7411065240abcc3aa340bae9e1091a457ce5722a01dc4cab17fcb675"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-390.png",
+      "bytes": 88541,
+      "sha256": "369e26bf9e900bb1c874a56da189b8575e2260c0a589105e19a5caf0fc0076ec"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-768.png",
+      "bytes": 117172,
+      "sha256": "2b4d9d764d6ace83096fe8263eda7ca0e4e6d7cd5fb241288ac6aeffc223c371"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-1440.png",
+      "bytes": 137595,
+      "sha256": "6b232137a011cb9f41e40f94089c5dd132fbfa738f59f7e38adfb5007ddc31d9"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-390.png",
+      "bytes": 82524,
+      "sha256": "7e0fd9373f2ba88fb02a77fec7be352af0e7135785e3891a180a78f8b09717e0"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-768.png",
+      "bytes": 123415,
+      "sha256": "bc2dbbec6f7c0ae92772b44756fcc0a6083ce85d22cb0c740e6476d919df7387"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-results.json",
+      "bytes": 5017,
+      "sha256": "805ce1be25fdca8e16c9a513e9a7921d9c1ca7e1f4b9b7806022d5ae3b600b30"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/nutritionist-existing-limitation.json",
+      "bytes": 513,
+      "sha256": "496f707aa8d5916cbb9e10e2e3e8c896536a4261f37889c1dbfd906ee9c5c463"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/preservation.json",
+      "bytes": 668,
+      "sha256": "4a107bd98ae1b4fd48eb2ac146c03c6b94f78cf1152c56bd04df84a4b203a075"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/reconciliation.json",
+      "bytes": 3605,
+      "sha256": "84d18f81046dc8b89750d1bfe82860ed660f5cdba8f995c0d7b85a2869b93817"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-actual-clinic-route.png",
+      "bytes": 51868,
+      "sha256": "4de048662929e64b599520571b37270cc92a038f5603b031125ca53216bd4d87"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-1440.png",
+      "bytes": 284931,
+      "sha256": "079e07db5ac4951b07ab77f02c65dccc2d02d27932293ec4883a44a8ede2f2a0"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-390.png",
+      "bytes": 130262,
+      "sha256": "df52d1e53c1f98dcd98ab6f8890b2dba24866854d6f3c2198d59c5451e36ea72"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-768.png",
+      "bytes": 206120,
+      "sha256": "7dbc1c4b47d310a8e5e56147c73dcade130d8e80a4bfc1d3d9925fbe3e23ff8b"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-1440.png",
+      "bytes": 304490,
+      "sha256": "0b61e388de3b922488bd3b3cdf4403063a2d83c300b7ca45ade23ea1b382e1ff"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-390.png",
+      "bytes": 138798,
+      "sha256": "76b3ca6e896f10adddc5df0ae697a9c842792357fd6f7197deb31fa5572e5aa5"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-768.png",
+      "bytes": 223114,
+      "sha256": "a4f0eabb368ceb9db8ee34fd382366012a4a6c5608b14aba68bdc76733cb3a17"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-1440.png",
+      "bytes": 270070,
+      "sha256": "d5922a220c05e901fea65bac892919312a372aa478d0388edfe10f16c5cf6766"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-390.png",
+      "bytes": 127079,
+      "sha256": "47360b72b9bfbc66a12aab637b336595af106696d61deb5dd8b58cfe2c6527d7"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-768.png",
+      "bytes": 212161,
+      "sha256": "18df9eb5a7a5569ac9cda6ce8b18672959aec41be6074d934c29cc334e0be9b2"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-actual-clinic-route.png",
+      "bytes": 51868,
+      "sha256": "4de048662929e64b599520571b37270cc92a038f5603b031125ca53216bd4d87"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-1440.png",
+      "bytes": 246704,
+      "sha256": "901fc9e588af2a96982b6c15d299c8eeb451ce0f343f399ff6ce475c358405df"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-390.png",
+      "bytes": 117222,
+      "sha256": "46d7569d0f3e303a505c3f0b42793cf063f4f3a9816d2f984c25ccb5c01c111e"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-768.png",
+      "bytes": 178739,
+      "sha256": "8ac7b252d597680020453fb4077210b7bbaba58014b8fd5f0753d3642ff6b946"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-1440.png",
+      "bytes": 267254,
+      "sha256": "f81480975d4b7ea41e26f548e474bb2f9da5ae390e8dc934cd6a2a830f180b8e"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-390.png",
+      "bytes": 129910,
+      "sha256": "0f1089fd2cd7bfa487a80e38b5aec59b3bf609ca5ba4783835dd08fc802a6ce7"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-768.png",
+      "bytes": 199108,
+      "sha256": "ed46611549a91665c76af6e7f947d7afa9890edb2d9cd39e87b39e4cb3e1c4d1"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-1440.png",
+      "bytes": 250895,
+      "sha256": "7b480b5eb8d0ba9764828550a8e7516b279c2ae3be028c7276deb23888e3717d"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-390.png",
+      "bytes": 125870,
+      "sha256": "055b75705fe7aea13d286fd02b48667f0f48606631335f844ba515c0409f4ded"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-768.png",
+      "bytes": 204602,
+      "sha256": "668739b405e4ae6859bbde141c1e9512f6fb0691551953ff3f293accd6855e84"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-results.json",
+      "bytes": 5223,
+      "sha256": "656f69619a1a77403cb322484000cb0b3cc7c0fcce8283f60960b4a814df1745"
+    }
+  ]
+}

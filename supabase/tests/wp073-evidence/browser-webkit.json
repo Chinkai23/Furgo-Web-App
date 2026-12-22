@@ -1,0 +1,12 @@
+{
+  "run": "wp073-1797835991107",
+  "passed": [
+    "responsive-dialogs-focus",
+    "settings-select-consistency",
+    "connected-chat-images",
+    "history-pagination-scroll",
+    "withdrawal-state-consistency"
+  ],
+  "errors": [],
+  "final": true
+}

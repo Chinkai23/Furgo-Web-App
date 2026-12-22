@@ -1,0 +1,10 @@
+{
+  "method": "Fresh database restored from accepted WP07.1R 182-migration local checkpoint, then executed final additive migration without edits",
+  "priorMigrationHashesPreserved": 182,
+  "catalog": {
+    "historyMetadata": true,
+    "lookupSignature": true,
+    "metadataServerOnly": true
+  },
+  "newMigrationSha256": "56d1d90af13efa663de1a5d3a442791479eca1f9eeb2c96b946dde86483a1ece"
+}

@@ -1,0 +1,17 @@
+{
+  "run": "wp073-1797835828837",
+  "passed": [
+    "welcome-rewards-exchange-defaults",
+    "responsive-dialogs-focus",
+    "connected-chat-images",
+    "continuation-withdrawal-clear-isolation",
+    "stop-pending-refresh",
+    "settings-select-consistency",
+    "withdrawal-state-consistency",
+    "history-pagination-scroll",
+    "lost-response-wallet-refresh"
+  ],
+  "errors": [],
+  "stopId": "5b29dc1d-8d16-410b-9f7f-32705d3f1839",
+  "final": true
+}

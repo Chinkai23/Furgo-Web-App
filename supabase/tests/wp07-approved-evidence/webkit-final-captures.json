@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "stateAFromUntouchedOwnerA": true,
+      "allCardContentInside": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "stateAFromUntouchedOwnerA": true,
+      "allCardContentInside": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "stateAFromUntouchedOwnerA": true,
+      "allCardContentInside": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "stateAFromUntouchedOwnerA": true,
+      "allCardContentInside": true
+    },
+    {
+      "service": "pet_assistant",
+      "simulatedKeyboardViewport": true,
+      "fiveLineInputVisible": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    },
+    {
+      "service": "nutritionist",
+      "simulatedKeyboardViewport": true,
+      "fiveLineInputVisible": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "finalScreenshot": true,
+      "clearSelectedIndicator": true,
+      "darkWithdrawalButton": true,
+      "inlineDynamicAmount": true
+    }
+  ],
+  "pageErrors": [],
+  "financialMutations": 0,
+  "providerCalls": 0,
+  "stateANote": "Untouched owner A, actual server balances; state B uses disposable acceptance customer"
+}

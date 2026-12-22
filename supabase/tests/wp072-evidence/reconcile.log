@@ -1,0 +1,11 @@
+Storage reconciled {
+  objects: 0,
+  writers: 8,
+  receipts: 8,
+  thinkEligible: false,
+  instantEligible: false,
+  confirmedCleanups: 8,
+  unresolvedAttempts: 0,
+  reservedStorageBytes: 0,
+  unfinishedExecutions: 1
+}

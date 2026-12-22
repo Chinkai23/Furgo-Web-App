@@ -1,0 +1,12 @@
+{
+  "ownerFormMultiPetAccount": true,
+  "authenticatedLogin": true,
+  "existingHistoryLoaded": true,
+  "oneCurrentAssistantPetAction": true,
+  "threeOwnedPetChoicesBelowReply": true,
+  "noUserPetActions": true,
+  "chatSends": 0,
+  "confirmations": 0,
+  "financialSubmissions": 0,
+  "pageErrors": []
+}

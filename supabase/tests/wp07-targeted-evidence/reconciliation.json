@@ -1,0 +1,142 @@
+{
+  "wallets": [
+    {
+      "actor": "zero-help",
+      "balance": "0.00000000",
+      "service": "pet_assistant",
+      "expected": "0"
+    },
+    {
+      "actor": "zero-help",
+      "balance": "0.00000000",
+      "service": "nutritionist",
+      "expected": "0"
+    },
+    {
+      "actor": "chrome",
+      "balance": "994.09375000",
+      "service": "pet_assistant",
+      "expected": "994.09375000"
+    },
+    {
+      "actor": "webkit",
+      "balance": "994.09375000",
+      "service": "pet_assistant",
+      "expected": "994.09375000"
+    },
+    {
+      "actor": "chrome",
+      "balance": "992.91250000",
+      "service": "nutritionist",
+      "expected": "992.91250000"
+    },
+    {
+      "actor": "webkit",
+      "balance": "992.91250000",
+      "service": "nutritionist",
+      "expected": "992.91250000"
+    }
+  ],
+  "executions": [
+    {
+      "actor": "chrome",
+      "state": "settled",
+      "charged": "5.90625000",
+      "service": "pet_assistant",
+      "reserved": "22.57368750"
+    },
+    {
+      "actor": "webkit",
+      "state": "settled",
+      "charged": "5.90625000",
+      "service": "pet_assistant",
+      "reserved": "22.57368750"
+    },
+    {
+      "actor": "chrome",
+      "state": "settled",
+      "charged": "7.08750000",
+      "service": "nutritionist",
+      "reserved": "27.12386250"
+    },
+    {
+      "actor": "webkit",
+      "state": "settled",
+      "charged": "7.08750000",
+      "service": "nutritionist",
+      "reserved": "27.12386250"
+    }
+  ],
+  "executionEntries": [
+    {
+      "actor": "chrome",
+      "charged": "5.90625000",
+      "service": "pet_assistant",
+      "released": "16.66743750",
+      "reserved": "22.57368750"
+    },
+    {
+      "actor": "webkit",
+      "charged": "5.90625000",
+      "service": "pet_assistant",
+      "released": "16.66743750",
+      "reserved": "22.57368750"
+    },
+    {
+      "actor": "chrome",
+      "charged": "7.08750000",
+      "service": "nutritionist",
+      "released": "20.03636250",
+      "reserved": "27.12386250"
+    },
+    {
+      "actor": "webkit",
+      "charged": "7.08750000",
+      "service": "nutritionist",
+      "released": "20.03636250",
+      "reserved": "27.12386250"
+    }
+  ],
+  "chargedEnergyTotal": "25.98750000",
+  "newFinancialLedgerRows": 0,
+  "coinsUnchanged": true,
+  "unexecutedNoPetDiagnosticRequests": 2,
+  "newUnresolvedReservations": 0,
+  "storage": {
+    "objects": 1,
+    "writers": 1,
+    "receipts": 1,
+    "reservedBytes": 304,
+    "thinkEligible": false,
+    "instantEligible": false,
+    "unresolvedUploads": 0,
+    "unfinishedExecutions": 0
+  },
+  "storageAccounting": {
+    "observedAt": "2026-12-22T03:15:15.61355+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 67108864,
+    "uncertainWriterBytes": 0,
+    "activeAttachmentBytes": 304,
+    "releasedReservationBytes": 0,
+    "releasedReservationCount": 0,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 304,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 304,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 67108560,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "localHelpEnergyChanges": 0,
+  "localHelpProviderCalls": 0,
+  "realProviderCalls": 0,
+  "actualMockExecutions": 4,
+  "retainedReservations": "Untouched; no forced release, settlement or redispatch"
+}

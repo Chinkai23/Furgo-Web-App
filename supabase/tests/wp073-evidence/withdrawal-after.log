@@ -1,0 +1,65 @@
+REUSED welcome-rewards-exchange-defaults
+REUSED responsive-dialogs-focus
+REUSED connected-chat-images
+REUSED continuation-withdrawal-clear-isolation
+REUSED stop-pending-refresh
+RUN withdrawal-state-consistency
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('.furgo-ai-settings')[22m
+[2m    - locator resolved to <button disabled type="button" class="furgo-ai-settings">AI Settings</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is visible, enabled and stable[22m
+[2m       - scrolling into view if needed[22m
+[2m       - done scrolling[22m
+[2m       - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at settings (/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:23:73)
+    at /Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:58:312
+    at async step (/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:22:184)
+    at async /Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/supabase/tests/wp073/browser.cjs:58:1 {
+  log: [
+    "  - waiting for locator('.furgo-ai-settings')",
+    '    - locator resolved to <button disabled type="button" class="furgo-ai-settings">AI Settings</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <span class="furgo-ai-eyebrow">FURGO AI</span> from <dialog open="" class="furgo-ai-dialog is-nutritionist" aria-labelledby="furgo-ai-heading-0dc87452-356f-4f0c-ac6e-bb32dc3675b6">…</dialog> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

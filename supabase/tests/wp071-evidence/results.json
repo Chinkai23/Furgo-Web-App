@@ -1,0 +1,19 @@
+{
+  "scope": "WP07.1 browser contract mocks only; no connected backend or provider calls",
+  "passed": [
+    "pet_assistant welcome, explicit versioned consent, one reward and duplicate-click protection",
+    "nutritionist welcome, explicit versioned consent, one reward and duplicate-click protection",
+    "independent wallets and consents",
+    "Coin exchange uses authoritative settlement and replays lost response without double debit",
+    "server duplicate daily denial hides reward; remount limitation explicitly disclosed",
+    "authorized history viewing and Clear Chat remain available after withdrawal",
+    "independent withdrawal restrictions, retained balance and independent re-consent",
+    "insufficient Coins visible without submitting an exchange",
+    "stale consent version fails closed",
+    "wallet error uses unavailable balance, never a fabricated zero",
+    "loading state",
+    "390 / 768 / 1440 layouts, original assets, Pet Assistant switcher and no Nutritionist switcher",
+    "full decimal precision retained for flooring and forced generation submission blocked"
+  ],
+  "errors": []
+}

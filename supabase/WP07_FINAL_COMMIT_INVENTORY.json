@@ -1,0 +1,3951 @@
+{
+  "status": "OWNER-APPROVED INDEPENDENT LOCAL COMMIT INVENTORY",
+  "branch": "codex/furgo-ai-integration",
+  "base": "73762b95d179171987c38561c3742a4e9a469302",
+  "fileCount": 558,
+  "productionContractFiles": 11,
+  "unresolvedOwnerDisposition": [],
+  "credentialLiteralScanFindings": [],
+  "excludedPathRules": [
+    "supabase/.temp/**",
+    "supabase/tests/wp043b/image-deps/**",
+    "**/node_modules/**",
+    "**/__pycache__/**",
+    "**/*.pyc",
+    "/tmp/furgo-*/private.json and password/env/raw state",
+    "browser/runtime/dependency caches",
+    "all unrelated changes"
+  ],
+  "excludedGitPaths": [
+    "supabase/.temp/cli-latest",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/LICENSE",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/NOTICE",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/README.md",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.d.ts",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.js",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/index.umd.cjs",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/x64/magick.wasm",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/dist/x86/magick.wasm",
+    "supabase/tests/wp043b/image-deps/magick-wasm-0.0.47/package.json"
+  ],
+  "files": [
+    {
+      "path": "js/furgo-ai-chat.js",
+      "change": "add",
+      "category": "production/contracts",
+      "bytes": 35649,
+      "sha256": "e41af89199ffe0e87384e35925d18d09447e0ed3ecbd237fffe5100f227c805f"
+    },
+    {
+      "path": "js/furgo-ai-client.js",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 4927,
+      "sha256": "733160a962ca05506eb7f715e180b9b8b4eaf2055936d730d883c9722a7215fd"
+    },
+    {
+      "path": "js/furgo-ai-interface.js",
+      "change": "add",
+      "category": "production/contracts",
+      "bytes": 33317,
+      "sha256": "e3573ea97a4f1ed3c700a96db4f5b4a60a92575abbb03bc057623f13633a92ef"
+    },
+    {
+      "path": "js/pages/ai-nutritionist.js",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 4408,
+      "sha256": "4d9609bd1ac52ea0c276bcd96ce7226a872a0c348ff424a64f52aaefe2949221"
+    },
+    {
+      "path": "js/pages/pet-assistant.js",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 9630,
+      "sha256": "db41a574c4a034dac2668295d5fec0f7a2622b6ee30b18423383c799831a8cdf"
+    },
+    {
+      "path": "styles.css",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 743739,
+      "sha256": "584fd067dabab7c109d9a21e1aa141e0c1fc3e0a6ebb95435c4cdd921910ec53"
+    },
+    {
+      "path": "supabase/WP071R_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 9805,
+      "sha256": "c4dbeb4cfadad4efdd09e52e68ded3af3fbba6f524b0d4a965b2586ce050d8a9"
+    },
+    {
+      "path": "supabase/WP071R_CUSTOMER_CONTRACT_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 14507,
+      "sha256": "6bed87583ab84eb0682f937ed5d49cd593e9e1e7d487f43c0cdb450ec35891b2"
+    },
+    {
+      "path": "supabase/WP071_INTERFACE_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 7862,
+      "sha256": "6ef3c853ca425a1e7a20a0a4aa18ddb910dc3a9477cff2dedf2d92e4cb35d002"
+    },
+    {
+      "path": "supabase/WP071_PRESERVATION.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 37348,
+      "sha256": "a336f0198adfd13eb3719de5a1b1fb450a00ba587ca2d867997c09b88bea3ea8"
+    },
+    {
+      "path": "supabase/WP072_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 14732,
+      "sha256": "39c59991f212ab3bad3f4988a48138cccf58aaeb1565ac679a3a4e859c1d0f00"
+    },
+    {
+      "path": "supabase/WP072_CUSTOMER_CHAT_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 14732,
+      "sha256": "1a3d9762d1b0d1c866b52b7fbb2fbdabcb7b3db329730c29e4534bca2ca059d2"
+    },
+    {
+      "path": "supabase/WP073_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 33778,
+      "sha256": "f495e1f5d087b4f18506114df31bcb7c01c919dffc54dcb87da52a3bc026561d"
+    },
+    {
+      "path": "supabase/WP073_CUSTOMER_UX_ACCEPTANCE_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 14310,
+      "sha256": "d165b6b35082b6feb65d4881e6f1e7ae48445bd998d44ee51d4e983f1a6cf916"
+    },
+    {
+      "path": "supabase/WP07_APPROVED_DESIGN_RESTORATION.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 11272,
+      "sha256": "8f96bd38fe44daedc77832c3a3181ac5935e62ff8bc78ad1906e41c3091a0308"
+    },
+    {
+      "path": "supabase/WP07_APPROVED_RESTORATION_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 31091,
+      "sha256": "181046c1183cff78ce5324fbc8e13e13926fff3d0a84224bd5b88168c9371a48"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+      "change": "add",
+      "category": "review inventory",
+      "sha256": null,
+      "reason": "self hash omitted"
+    },
+    {
+      "path": "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 34169,
+      "sha256": "5cf6e2c05cc34ad353c72fed35864cd1abd0d9f0086e0b6964b63c7ba92a5034"
+    },
+    {
+      "path": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 23416,
+      "sha256": "5687c93971dc2ae588b282ac1cdef82cda0fad1badba018f6553873a1f18f04a"
+    },
+    {
+      "path": "supabase/WP07_FINAL_PRESERVATION.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 76826,
+      "sha256": "1ebfe95eb4bcb217eb23ab830bdf68350dfc3a0339a292cdff54ec9fb24e20d2"
+    },
+    {
+      "path": "supabase/WP07_FINAL_TARGETED_UI_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 13023,
+      "sha256": "ca3b059bd345ef6057e77a76279549d8e6d66e9551bfad27318c96d16dc4c6fd"
+    },
+    {
+      "path": "supabase/WP07_FINAL_VERIFICATION.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 6530,
+      "sha256": "8ce5ad888587c3dbb74133c78ed403add9b132ffbc1ce37bbb0d7b884fe2400d"
+    },
+    {
+      "path": "supabase/WP07_NUTRITIONIST_PET_LAYOUT_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 3960,
+      "sha256": "b0fbc7b55b0de46312f03df817495665792e5cb3f2c51a251b5f4847f1a7f4fc"
+    },
+    {
+      "path": "supabase/WP07_OWNER_VISUAL_CORRECTIONS.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 7953,
+      "sha256": "c8e32ce2ec4679f34740d1854d9aa937c4448cdaf3e4b7ce023857322f065995"
+    },
+    {
+      "path": "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 7559,
+      "sha256": "05d10ffdd9c52eb9d460072683d83feebd460b67203945a7520f334b4b216b31"
+    },
+    {
+      "path": "supabase/WP07_PET_LAYOUT_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 8362,
+      "sha256": "eb4598b82abc8364c8fe57ee48e56bb2809c8af8eeb14f32bbe650202bda2611"
+    },
+    {
+      "path": "supabase/WP07_R01_CORRECTION_REPORT.md",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 2280,
+      "sha256": "66d1c1e1b1e9cd64b21a4fb8800165865d47ff6f90a2bc9ddc84dc1dc32f129d"
+    },
+    {
+      "path": "supabase/WP07_TARGETED_CHANGED_FILES.json",
+      "change": "add",
+      "category": "report/inventory",
+      "bytes": 16394,
+      "sha256": "1fb2337f46923a2d34752c9245993078c02598463267254872e0e30438f8104c"
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-actions.ts",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 3598,
+      "sha256": "f205e18ef0ceb53009bb44d5f3ee5d85293cbb36991f7db2dc53ef4f9f140550"
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-handler.ts",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 16944,
+      "sha256": "bf718d168b772a3aea035af5b9d0c101d13f313d0295571dcf806871e953484f"
+    },
+    {
+      "path": "supabase/functions/furgo-ai-image/index.ts",
+      "change": "modify",
+      "category": "production/contracts",
+      "bytes": 3833,
+      "sha256": "02f2bbc5d29252aedcd760c441d616167905a10fff8cbbe54dfcecddd4e9ff4b"
+    },
+    {
+      "path": "supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+      "change": "add",
+      "category": "production/contracts",
+      "bytes": 11176,
+      "sha256": "3fdef27359d917bf03bc60f0c7b5b3dc0e446ce6638954f44e18a1a711355d34"
+    },
+    {
+      "path": "supabase/migrations/20261221093000_furgo_ai_chat_interface.sql",
+      "change": "add",
+      "category": "production/contracts",
+      "bytes": 5665,
+      "sha256": "ba198fab8cdd29a611e643b39c3985816dd442b8421eab14e9fbd74a9e489435"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-final-captures.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 2248,
+      "sha256": "d3f52046f889cb80b7f8377e6e70225ce529f32ac584f6665a7245b61b43ed90"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-lost-response-recovered.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 88028,
+      "sha256": "32967c23a08598a2ea6e0c44c6a648b39cf3679943bd4157449e27315f941111"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 141358,
+      "sha256": "6636ec1d1904ff841a135a516c35ce136e1623a3b5500205f11aa56fce59f2cd"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 76236,
+      "sha256": "91ca7cf0e138b0bb05115fb397174372ed6e06c560ee33840b6d96f968e4e1cf"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 107311,
+      "sha256": "6bf139bcdff51e1c2c5bd16e488a6d67544d97c5438524102933ba20893324cc"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-claimed-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 141358,
+      "sha256": "6636ec1d1904ff841a135a516c35ce136e1623a3b5500205f11aa56fce59f2cd"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-footer-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5167,
+      "sha256": "e7c7fe45ec50cd7c082da86c0f81a4121febed50b7b264529b06de434ab713ca"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-footer-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5162,
+      "sha256": "76b391012bcc27a216638842a5a1914304dab1468ea0fa2b6f67d8e569af9fa1"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-footer-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5092,
+      "sha256": "92fc37fe6ce0801472ac5118db4e84cfe1aed1705d38a2a683141b888a1c1fa8"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-inline-200-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 141316,
+      "sha256": "f875aaa4e18f368a55c5df77716b7788ea4fece2dbe0e404206324dc90f047b2"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-inline-200-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 76192,
+      "sha256": "595f1b7fa775a10a569e5694343460172195a91cbc4b75e87d9849b4c36be773"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-inline-200-tablet.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 107237,
+      "sha256": "6a8ea475402f6b78da812fdafdcaf96bfa670726acdf4aa45907d3b3732beaf3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-large-balance-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 145514,
+      "sha256": "a91a5c9e5c11b68ec21d0852bef2abffab767bfea5feeb9a7ed4a26db7120c16"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-large-balance-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 78069,
+      "sha256": "8b39ba3717e9da6a7674522fb21a699d6cca07dfc82b8bd8870514792cc1a6d9"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-large-balance-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 111832,
+      "sha256": "25ce0815003a1254c669b76dd8acb818f3c1351e4bbad7acf003e3688275a4b0"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 161049,
+      "sha256": "63489de5b17aa62eeb7e2e84599ab9008c71e61e7fe446907eb6df7a6954b86e"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 93808,
+      "sha256": "55533dccd56fdc365288f5ac1e8df06f35a8c2c8f9aef23b01c312ad13245fd6"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 125434,
+      "sha256": "7e1bd69051352a97e14ee48a9afe4153ac913fadb916329c966a0f8248d9ece7"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-reward-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 141079,
+      "sha256": "e1ba76c6c79154f9636439e3625b7526670c2fc470833026d8cc0eb5caf6a563"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-reward-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 76196,
+      "sha256": "819f416fd19243b61e3f8650d1bcf469c27f48d325bbcc9a649c395e55bea39d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 130594,
+      "sha256": "794b72c78b25293d19bc7f903a1953fb224db3a5c171c4c50e0b77f402d37a27"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 56910,
+      "sha256": "02eea59d34539649d2aa8e5189ab0448eeeaf7be23a81a5d711d45e9e9aefd74"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 93894,
+      "sha256": "b50d32d8816f83bc0729a3929cf5ccae021a73f893a27b3cb76f27a3a6a85f3e"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 104647,
+      "sha256": "336b29c14829f9067b93b09b46f51b31d57a16bce4ce6b673b5a2812f0a072df"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 66589,
+      "sha256": "30d571d4ad84ffa0c0d02a5009a0225a7c4a3c63e586a8eb7012977c468c940c"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 86331,
+      "sha256": "748cfcd8bec7202821cfa080314e4435ac60f31d8ef13366dc753b71806bc325"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-claimed-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 104647,
+      "sha256": "336b29c14829f9067b93b09b46f51b31d57a16bce4ce6b673b5a2812f0a072df"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-footer-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5167,
+      "sha256": "e7c7fe45ec50cd7c082da86c0f81a4121febed50b7b264529b06de434ab713ca"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-footer-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5162,
+      "sha256": "76b391012bcc27a216638842a5a1914304dab1468ea0fa2b6f67d8e569af9fa1"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-footer-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5092,
+      "sha256": "92fc37fe6ce0801472ac5118db4e84cfe1aed1705d38a2a683141b888a1c1fa8"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-inline-200-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 104558,
+      "sha256": "88ae044803d0ea92fc8d49d6a83e39ca862b0835453118beaa6aed0986b9ebc4"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-inline-200-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 66576,
+      "sha256": "0ed8773223680da529742ef6f0346ae1c92c701860220f4280b5eb5f957aa154"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-inline-200-tablet.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 86195,
+      "sha256": "49b03255ada43a2a428155a043e2b1812f23218624d2296826d9b3427d45c4f4"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-large-balance-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 108408,
+      "sha256": "62682f12e9ecbdd5af3c6007a7226a8a3dbee2f543eb60279e5788003ceddbdd"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-large-balance-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 68071,
+      "sha256": "1f8c926e2cfb6977277be0806fd2971e55ecb5cd222434afa5250bb26784ac53"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-large-balance-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 89591,
+      "sha256": "e73c9eff668494b96e991ed057b1e21174e120defd8be2c4a1d3e858f317977f"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 124033,
+      "sha256": "df53092814a92ccc6e652d726513705e7748ca316b933da26891eb40c6ca7207"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 84186,
+      "sha256": "f294e103fd827e42d6af8a32e81b685b1308ddaeefc7fcb139e9978e9c543d43"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 104748,
+      "sha256": "96f062d613b42edaab39f777578ed9365a2b93710fed185b91dc8e80a7d636c6"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-reward-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 102791,
+      "sha256": "113792f48925e8c9f9ebe4ca999906f4d354b39e0fe0499a972489091ec7322e"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-reward-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 65071,
+      "sha256": "f36e6cb1edef6eab28f06315f422dde16a252fb212b143dd6085729401c7d105"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 114278,
+      "sha256": "a0e98a93eee7528b653e77c2adb2dbb6f593d3d2830865b8614444368ed72e70"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 56787,
+      "sha256": "213dce58f747d5fae9d301d958987723eeb3f621f4ff009ad2e8b06d5f522dbf"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 91986,
+      "sha256": "b44ae48672846baad175c2e0e8501d50548cfcb097784ebca59940d5c3056ec7"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 9967,
+      "sha256": "04f637280f5e43d4110474fd01ad7f33eefabce963e0efdedfdaf79776ae48fa"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/chrome-states.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 1232,
+      "sha256": "b43bb9331e8434ec3d89efd96cfb881b284fbf49649f9e1b3aaf79c742d059f3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/preservation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 555,
+      "sha256": "685a997439ac7e2c39cba7a5bd40473c56edd8b04b90594662005ee0486ae26d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/reconciliation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 3295,
+      "sha256": "6df44fbb0d42f1776afcf5f16995698a79dd6c8e0e29b1457cbdb4715b9ca6b9"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/recovery-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 541,
+      "sha256": "c727a25c97b1cc31110f336217d217be3f9d3b54873234e4398a54812f02f7c3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-final-captures.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 2248,
+      "sha256": "d3f52046f889cb80b7f8377e6e70225ce529f32ac584f6665a7245b61b43ed90"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 267602,
+      "sha256": "a720cc0e5c818acc100413ce798491a8cc89bd0e4c4caa23ddad44c796b6887d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 114854,
+      "sha256": "bbc712d6083e080d61c7f58ad6960659569fa2c2babf1ba0c18a1c1cdad72b83"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 190138,
+      "sha256": "d087e15bc547a90faaf2636ddfe16c88e441b6cb32f4b8ef6c57caf07c3769f3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-claimed-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 267602,
+      "sha256": "a720cc0e5c818acc100413ce798491a8cc89bd0e4c4caa23ddad44c796b6887d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-footer-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6547,
+      "sha256": "5e9dcd92c231306b95f046b6db4ddec6b89fbbf2578be16813eb9fc3d47fe244"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-footer-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6222,
+      "sha256": "2607fed473470647c1f7106d8cc76df760a870ab7bc3f4cda76d589f4517bbc4"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-footer-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6391,
+      "sha256": "17f5e6039b2c2942cc753f69b219dc5a91a7bd19adef87d639d2ff2f43477670"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-inline-200-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 267454,
+      "sha256": "91152dc2d98c548207b130d7a3a79e4480b4d48b195c7cfe9d310c36cf5950f3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-inline-200-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 114821,
+      "sha256": "bd0dc1a86b50d1b98df8f071764375d225992ebe8ec57f0d665e08d5b0813fdb"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-inline-200-tablet.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 189886,
+      "sha256": "407745ad717f851157d6a9c6b34bff19b8f510409666c3cad7f7e3c8cda2f269"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-large-balance-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 268895,
+      "sha256": "8377c69cdd84c03a54c2e7fd2a1745c0564d86c3971705cec6c8129af409f82d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-large-balance-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 115084,
+      "sha256": "b5954bbc259d401f20859136693319c99f34daa5b8a2435b6d0f073eaab22bc1"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-large-balance-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 190863,
+      "sha256": "faeb663dfc83c6c2ded1003c4fc1f0fe07d1e660d78ed53cd1ac7c9a3a02964d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 291545,
+      "sha256": "19acfc049ab2d684e6548d3d8bd6603de5f1f7968dce2624735bd4a30a2cb3cb"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 135530,
+      "sha256": "884a0ac54a6f2fefa58ae7b2ad8f316eac6870096d9e71689498224139a28374"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 212577,
+      "sha256": "93eb525046e598bfba9b611f625af0e6c59b2559024168b9ca293c743cf7d2cb"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-reward-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 266171,
+      "sha256": "e101e4b1f531d2c548f602da7623eda8f4149ebe6a37a77045a07b6196299247"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-reward-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 114561,
+      "sha256": "e9a2f6fc32ffaf22ade675cc2c42450519e57baecc1d22a65645e9374e1bc105"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 190730,
+      "sha256": "87fc44b60b424c4155f15c993eae94222661d2640f597f70b9066626f1a9fdf3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 74885,
+      "sha256": "ee584333dae6945be30103f3b33f7cdab50d6ddfe8910a646d13a96410a87936"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 126346,
+      "sha256": "e6ae6dca6a03b9eeec715b56ea0c87b8bcfeca013b75074b62ad7d232d16c36c"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 234685,
+      "sha256": "80f1d150b4ac323b0257b171a293583fb2fd77a98bd5f776100d1d229341485f"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 103887,
+      "sha256": "3d511e61118dce74195e73e4c40b50d9ef4a8acd2cc9a96a2d57238ac3c54bfe"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 164005,
+      "sha256": "7b53a3562d38a0f7a76b7eae147c0c553884d383c29eaf17610aaa0c51c2b64d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-claimed-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 234685,
+      "sha256": "80f1d150b4ac323b0257b171a293583fb2fd77a98bd5f776100d1d229341485f"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-footer-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6547,
+      "sha256": "5e9dcd92c231306b95f046b6db4ddec6b89fbbf2578be16813eb9fc3d47fe244"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-footer-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6222,
+      "sha256": "2607fed473470647c1f7106d8cc76df760a870ab7bc3f4cda76d589f4517bbc4"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-footer-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 6391,
+      "sha256": "17f5e6039b2c2942cc753f69b219dc5a91a7bd19adef87d639d2ff2f43477670"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-inline-200-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 234440,
+      "sha256": "84844cc20292321f3e41cdfc742efc8bdbf9c72852de4624c0497d27e9e19559"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-inline-200-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 103742,
+      "sha256": "840592874373f04cbf83faa1ed9dcb21b19d92bfb85e84f8c204df2aa51ca493"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-inline-200-tablet.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 163909,
+      "sha256": "afadf1d54b13881914bd3b3efc29bed0521a1bdbf096bbadede862614a92b56a"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-large-balance-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 236041,
+      "sha256": "903caf9ffd62235e291c54af37867bc902864ccd972c0e3135b072d82230bb5d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-large-balance-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 104163,
+      "sha256": "591cd3e6c57ead591f1b8474ff630bacc27a452a52e4f3f934689f0f48578ff3"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-large-balance-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 164153,
+      "sha256": "8074bcf241f08694baca23ed1b759b57c335f6f7b1cc9e6ce7641ed39302a9c9"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 258310,
+      "sha256": "ed5557dabd20e3e3e31c88077e17bf5180b286b1382aae83301bdf9354a0851d"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 124499,
+      "sha256": "5b5e8bd4bf65dc1d0111f308a31e7bd76d14a03174e311ee2162e8ecd175ad8b"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 186472,
+      "sha256": "360fa0377ba0a8ec2361b2e09e06fba57cfdd53de22608456f8140432c95fc21"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-reward-desktop.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 230900,
+      "sha256": "b1a1887827aa00b8600e98ac6a718f02a3917f5d6760b3b22409028b75bd5197"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-reward-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 101814,
+      "sha256": "7f3b1a37ddd1e4740f4ece8d96efe463f4c4bb08326d6b2cbd71c94711010ca8"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 176747,
+      "sha256": "176c1218bd99b03c4aa8342eb8472183cbdb05028347d6060090bc9c4aececb9"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 74726,
+      "sha256": "da072983b15b0008017fdd0252f564c0d281395abbf03863dd77a4af37e463f2"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 126388,
+      "sha256": "b2b3a337d28e054e003392a64cc016bbf72ec143620b3602fa00e7b91f416b80"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 9967,
+      "sha256": "04f637280f5e43d4110474fd01ad7f33eefabce963e0efdedfdaf79776ae48fa"
+    },
+    {
+      "path": "supabase/tests/wp07-approved-evidence/webkit-states.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 1232,
+      "sha256": "b43bb9331e8434ec3d89efd96cfb881b284fbf49649f9e1b3aaf79c742d059f3"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 152419,
+      "sha256": "d6fbab35d795c8619d3f56a1039e6b4dad7b67a904bfadd594c0a8b782783473"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-pet-choices-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 88161,
+      "sha256": "97bf5684785ab3ec3e13f4bd363aeb51633ddf45f1a516cf82e8191e995d085f"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 155869,
+      "sha256": "ed625d345f0ddc58d26b2ca66ada32234f16801dec7b2918961907ecd7ae43c9"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-nutritionist-selected-scrolling-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 89332,
+      "sha256": "3548c389fe0d78d847b5f38d03f590123e9d4187a66f6fcab3939df8460cb433"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 138160,
+      "sha256": "b648a4aa159bc251af4f27311a6fe721dcd83faf1a823d996afa18b30baf955c"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-pet-assistant-structured-actions-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 89361,
+      "sha256": "e40a61308947c0567bcbe73a1329faefc7c37a232b2cb470105645ba1fb8f431"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/chrome-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 2049,
+      "sha256": "f10ae2ee7549ea69903944d315e8513529c1cf40bace78e1eb51126c3271f28b"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/owner-refreshed-mobile.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 91045,
+      "sha256": "94c86642a324fd75a843d98e09ab18ad25c60d9f8b198464974217147f03515f"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/preservation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 1244,
+      "sha256": "5c09fcd19861059ee53154910ec9ef0e58adf14e107d62bdb209516d395442e5"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/preview-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 301,
+      "sha256": "313afe6b68ca9ed4c447e0bebc797aa68c74f32e2bec46516aa27ee32899c8ac"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 283332,
+      "sha256": "e24739371a584ce9afe4f551fdfcf1150c584d4e682e6972365ca2756931a3f6"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-pet-choices-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 129059,
+      "sha256": "f0d6d9d4ca998862c14ada4d3a30c408d62f5328eaec52f4ea1222db3a68a165"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 291383,
+      "sha256": "60e1e6db36cd59ee9bce35e1b6fbab4871120e646acc68c07d1fc3f8f8dd41b7"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-nutritionist-selected-scrolling-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 130867,
+      "sha256": "e7030ac20db47b8f41ca5d3c3c36bedd27f6f5626f2937296289de7834fcbe06"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 260771,
+      "sha256": "0c16b05ef29b218dbf71ba0e8caa8c4927d86aa82298d16ff6fe5503ae21f1a2"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-pet-assistant-structured-actions-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 123614,
+      "sha256": "4802d6c9e329322988ba0505b954cd8774953e9903eea70ffb6b8a4e746c84ab"
+    },
+    {
+      "path": "supabase/tests/wp07-pet-layout-evidence/webkit-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 2049,
+      "sha256": "f10ae2ee7549ea69903944d315e8513529c1cf40bace78e1eb51126c3271f28b"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/guidance-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1288,
+      "sha256": "29439f50d4b536426fa5f3466c81b6de73131847728f137daf2e84d63665d786"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/guidance.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 103,
+      "sha256": "93ff37731502039eaf596dd0cb5a814fb91016d8714f29790283dcc5065c99db"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 176328,
+      "sha256": "15fe53c26a2d087af751cd05511a6b8f7ea9cc4c2e9fb19a2701e77209a81c22"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 107780,
+      "sha256": "130a59a009527fca7cafb0c88f134f565102e379e89da34773aefddb190e635d"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 128093,
+      "sha256": "9f67b199735551317bd91cf3ef22700be441276c182da1820853b8c2763d8118"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 90468,
+      "sha256": "010bee43bae82bdebb19034aeb511af932071eaff1c4eccd0934009e24b886b6"
+    },
+    {
+      "path": "supabase/tests/wp07-r01-evidence/preservation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1158,
+      "sha256": "e24bdfc242e409088883cfaf762608a77f52d50000721833262ff8d1d21ae196"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/clean-browser.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 732,
+      "sha256": "c7955d15851ae995f2289ef968fff540a84f02d03f8fb8b8df687207c5f396a9"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/clean-browser.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 112,
+      "sha256": "be3afbd2f76384923cd9eb286014a9a92e7e5184dd4c164e093b1ac1446edff9"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/clean-catalog.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1368,
+      "sha256": "f65aa677496ddf6f1d7f131e54ead2c11ff73b429eb5a5ad1ec76a5d4ed70b3f"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/clean-checkout.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 888,
+      "sha256": "7149f283939f1dc6089d4e240eae05bc6916c046dbdd56306687be921e2ef80d"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/clean-typescript-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/evidence-integrity.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 145,
+      "sha256": "fe49aa75e37fe36d3075812fd9effa909412f7620ecbd4fcc2356950ca2dca8a"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/local-image-preview.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 96180,
+      "sha256": "8f6c4b856f06b6112119522ed42065ed0b6c52bee6a2b1764135d74ae2353d68"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 170882,
+      "sha256": "bf5427b62244527cc857f8cebe1b496dc4718954313bcf6d6b9d593dd3f2a12f"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105670,
+      "sha256": "11d038cbec85d0f24e22a8a20b807658db5378e5dbf306e09a73355af92c52f6"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/nutritionist-add.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 171657,
+      "sha256": "68425a886646c952e66211767a5150b4b82d735c0efbcd43c964c2a4623ab298"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/nutritionist-settings.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 166676,
+      "sha256": "bf2655cb056709c16365f43f592c3085e371c9882792f22182d7793a72c988c2"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 125287,
+      "sha256": "2a9ab50dbe22704aaf8a533f999ec379a53e87276e9bac37234c62705255dba6"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87709,
+      "sha256": "2683c5c834d163dad6d1c627928e4d6362f12117a88b6283dfc0f66d433c34ef"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/pet_assistant-add.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 139005,
+      "sha256": "99c523ebee2d6836e547d63cc036bcde728d5cedc30ad827003e0ea1ff183a6e"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/pet_assistant-settings.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 136643,
+      "sha256": "e673b2926a7457c7804c0f7ed89d7f854765ce5ad3b60715a542ec4333615d14"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/prepare.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 416,
+      "sha256": "63b62ecb6530cf03a22f9cc6c620b69a4887c6e30cc35bfe376bc348c0eef0a3"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/retained-reservations.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1637,
+      "sha256": "93ec28a8d0dcc63394023c9679ed3a20fbc279bb4ea89cddccf4f97917eb14df"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/stop.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 161,
+      "sha256": "9cc9b7e7fda79903cc5f7fac0ca7a41845c1ad2d7d28f87862e32434e541b7b5"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/tooling-clean-bootstrap.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 78,
+      "sha256": "a9790d1bc1f4ed347436eefa41d347ab3260395984ff2e961eec0e06b908fe74"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/unicode-counter-observation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 103873,
+      "sha256": "67c1638de40ca7aa31890b432804830336578310dcde62cdd16e29f7cb91db62"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/wasm.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 144,
+      "sha256": "6e951bd91343e26f3ff55709c59e288b2e684fa0a46e9454e0d9ded714d1730f"
+    },
+    {
+      "path": "supabase/tests/wp07-review-evidence/welcome-consent.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 88955,
+      "sha256": "682d9c86ece77c8e174e654387d029caa2628d3aa4de6768278118bf729913ec"
+    },
+    {
+      "path": "supabase/tests/wp07-review/README.md",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 6367,
+      "sha256": "e91afade3d8db88b442fd8e7f37a7ba883c5eb8b92d6413331b4d34ada23abe0"
+    },
+    {
+      "path": "supabase/tests/wp07-review/approved-actors.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2870,
+      "sha256": "be9d72b2f44b4260ef5d78fddb3d50d08eb7c97b4920b8899cadfe1e04cf44d8"
+    },
+    {
+      "path": "supabase/tests/wp07-review/approved-captures.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4790,
+      "sha256": "b0691b8175b99ed335e48b5d2cc0888fa4fb25ecf55ebf46f1846eaee56fd72d"
+    },
+    {
+      "path": "supabase/tests/wp07-review/approved-recovery.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 5159,
+      "sha256": "3fa22276d73646c0478ab8c9dbd70c3f1a3a2a332bdc242e90886039062509f5"
+    },
+    {
+      "path": "supabase/tests/wp07-review/approved-restoration.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 10707,
+      "sha256": "60be2d6dfde496a34437a38960b175184dc1b00701c7a582de068a460b46ce6d"
+    },
+    {
+      "path": "supabase/tests/wp07-review/approved-states.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2951,
+      "sha256": "9c413777ea4f6c471ec18ed70a579d05c0ecc42882d98c011d53f1ec89b0bbd6"
+    },
+    {
+      "path": "supabase/tests/wp07-review/catalog.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 1953,
+      "sha256": "3ee77b58e5049e8426394ab1b881aa30f17d36496bdb6f28fe7101de5ddafa32"
+    },
+    {
+      "path": "supabase/tests/wp07-review/clean-browser.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4144,
+      "sha256": "48e11402313bd8074f63499eb301d78837609d7de83d68e3f335d934026bbea5"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout-actors.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3854,
+      "sha256": "3d97e8e34e154ef6f6f18a504720f39d6f442169eadf226073eb1a326f017100"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout-preview.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2262,
+      "sha256": "6454788c781a7532b131eb57c11a175d2d6ba43a1b917996aaa4faa0f3140e74"
+    },
+    {
+      "path": "supabase/tests/wp07-review/pet-layout.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 9487,
+      "sha256": "26c469c7d1e0236ce1bc0c51bbf676cf4d35867b12398b85eb8d74985fc16de2"
+    },
+    {
+      "path": "supabase/tests/wp07-review/preview.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 6681,
+      "sha256": "9abcc72afc4a4273f04d67649c363a39df00c5e049b216c37732f7cae7d2771e"
+    },
+    {
+      "path": "supabase/tests/wp07-review/r01-guidance.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3296,
+      "sha256": "65363c0ce67df11b9a6983ebbde554579e2a22359b36380c9397e4f87d4b1396"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-actors.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4770,
+      "sha256": "3b3044010a741830ae06a2ca34118690f4329eb4cd5f47110db60b71cdbd1368"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-reconcile.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3848,
+      "sha256": "78362fee7a5e3f15d9275155e9ce0f832a11c04735cbc85f12668d44a44564f0"
+    },
+    {
+      "path": "supabase/tests/wp07-review/targeted-ui.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 10816,
+      "sha256": "6553ea1fb054016e9d75fd5c23acf739ad3011e9fab2792066eb2830c2bbafad"
+    },
+    {
+      "path": "supabase/tests/wp07-review/visual-actor.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 1933,
+      "sha256": "17d22621c75812e7f6742a1e682fd657807225cb2ea5e2e5c9aca7517b17f45a"
+    },
+    {
+      "path": "supabase/tests/wp07-review/visual-connected.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 7457,
+      "sha256": "4b090337dbf3941c4fe69bb112c622198273be9c0ad5d9467016f35f2eb24123"
+    },
+    {
+      "path": "supabase/tests/wp07-review/visual-corrections.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 7840,
+      "sha256": "011ac9a0847c7017bfe4bae6a0b9210546d9c6290757495630ad3f1f82a70648"
+    },
+    {
+      "path": "supabase/tests/wp07-review/visual-selection-consent.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3721,
+      "sha256": "1dbb81fef5d4c793584dff8779b9e26b7a0b37c9032522f0561bb35dab791c7f"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-actual-clinic-route.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 38910,
+      "sha256": "6792c3a0e215bab22047f0e98311e35cc90deb41f3970d936a01f7e141f69d41"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 155304,
+      "sha256": "923edb4cdb8e80795726eae6d5e75597afae15125ed2cf4e89d2c0a8cdf44356"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 89205,
+      "sha256": "2ae98a91f535389a6aa5f71e5bbecfb79edae50020251e51c809a46f4732d82f"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-bubbles-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 120478,
+      "sha256": "157ecee14a1e039fc11dc0d5270b2f55513f83c9aa6c8aa15bbcc7df84b87a5c"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 172427,
+      "sha256": "a71f68d9f3fb520136067c9cff7508b22d6ddd7e042d1555b7166adbeccaad9b"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 98120,
+      "sha256": "4d841dff1457ab88f24bd32ddca27c470570aac5ac4d4ddf8c5c8890e410210f"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-dark-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 134848,
+      "sha256": "4458e2cc296c7cef73e069c3030a160bbbd462d38f028286d58435b97a7a1e26"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 164561,
+      "sha256": "39c9683bf744798abc36ed6f9561a8c17ba8d4936e1a11b3303bcc66aec1e3d8"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 85878,
+      "sha256": "9b978c2ed4fd0e0e5b44281e5c3c1bb818448fc28ecc8cdd90218b24c0e92918"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-nutritionist-urgent-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 136171,
+      "sha256": "b4d5530a65c2165ea3bd33016cf3e666915bfeea09e676bae99fbaf960420910"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-actual-clinic-route.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 38910,
+      "sha256": "6792c3a0e215bab22047f0e98311e35cc90deb41f3970d936a01f7e141f69d41"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 115071,
+      "sha256": "d70fe88dfdbae7886038478cc50f7b3e43b560dea626b9d478d286239496ad7d"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 75422,
+      "sha256": "00be040c09e28a52ea1c7f32428182cb6c866c2d39bf4b7f38cd3a3bb18f1632"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-bubbles-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 99803,
+      "sha256": "3f8d740acfb7561e5af04a5acc87834e22a8d17617d6ff2a2a8fd5b36a122f2a"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 132813,
+      "sha256": "ed25a33c7411065240abcc3aa340bae9e1091a457ce5722a01dc4cab17fcb675"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 88541,
+      "sha256": "369e26bf9e900bb1c874a56da189b8575e2260c0a589105e19a5caf0fc0076ec"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-dark-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 117172,
+      "sha256": "2b4d9d764d6ace83096fe8263eda7ca0e4e6d7cd5fb241288ac6aeffc223c371"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 137595,
+      "sha256": "6b232137a011cb9f41e40f94089c5dd132fbfa738f59f7e38adfb5007ddc31d9"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 82524,
+      "sha256": "7e0fd9373f2ba88fb02a77fec7be352af0e7135785e3891a180a78f8b09717e0"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-pet_assistant-urgent-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 123415,
+      "sha256": "bc2dbbec6f7c0ae92772b44756fcc0a6083ce85d22cb0c740e6476d919df7387"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/chrome-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5017,
+      "sha256": "805ce1be25fdca8e16c9a513e9a7921d9c1ca7e1f4b9b7806022d5ae3b600b30"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/nutritionist-existing-limitation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 513,
+      "sha256": "496f707aa8d5916cbb9e10e2e3e8c896536a4261f37889c1dbfd906ee9c5c463"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/preservation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 668,
+      "sha256": "4a107bd98ae1b4fd48eb2ac146c03c6b94f78cf1152c56bd04df84a4b203a075"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/reconciliation.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 3605,
+      "sha256": "84d18f81046dc8b89750d1bfe82860ed660f5cdba8f995c0d7b85a2869b93817"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-actual-clinic-route.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 51868,
+      "sha256": "4de048662929e64b599520571b37270cc92a038f5603b031125ca53216bd4d87"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 284931,
+      "sha256": "079e07db5ac4951b07ab77f02c65dccc2d02d27932293ec4883a44a8ede2f2a0"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 130262,
+      "sha256": "df52d1e53c1f98dcd98ab6f8890b2dba24866854d6f3c2198d59c5451e36ea72"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-bubbles-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 206120,
+      "sha256": "7dbc1c4b47d310a8e5e56147c73dcade130d8e80a4bfc1d3d9925fbe3e23ff8b"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 304490,
+      "sha256": "0b61e388de3b922488bd3b3cdf4403063a2d83c300b7ca45ade23ea1b382e1ff"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 138798,
+      "sha256": "76b3ca6e896f10adddc5df0ae697a9c842792357fd6f7197deb31fa5572e5aa5"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-dark-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 223114,
+      "sha256": "a4f0eabb368ceb9db8ee34fd382366012a4a6c5608b14aba68bdc76733cb3a17"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 270070,
+      "sha256": "d5922a220c05e901fea65bac892919312a372aa478d0388edfe10f16c5cf6766"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 127079,
+      "sha256": "47360b72b9bfbc66a12aab637b336595af106696d61deb5dd8b58cfe2c6527d7"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-nutritionist-urgent-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 212161,
+      "sha256": "18df9eb5a7a5569ac9cda6ce8b18672959aec41be6074d934c29cc334e0be9b2"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-actual-clinic-route.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 51868,
+      "sha256": "4de048662929e64b599520571b37270cc92a038f5603b031125ca53216bd4d87"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 246704,
+      "sha256": "901fc9e588af2a96982b6c15d299c8eeb451ce0f343f399ff6ce475c358405df"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 117222,
+      "sha256": "46d7569d0f3e303a505c3f0b42793cf063f4f3a9816d2f984c25ccb5c01c111e"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-bubbles-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 178739,
+      "sha256": "8ac7b252d597680020453fb4077210b7bbaba58014b8fd5f0753d3642ff6b946"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 267254,
+      "sha256": "f81480975d4b7ea41e26f548e474bb2f9da5ae390e8dc934cd6a2a830f180b8e"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 129910,
+      "sha256": "0f1089fd2cd7bfa487a80e38b5aec59b3bf609ca5ba4783835dd08fc802a6ce7"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-dark-models-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 199108,
+      "sha256": "ed46611549a91665c76af6e7f947d7afa9890edb2d9cd39e87b39e4cb3e1c4d1"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-1440.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 250895,
+      "sha256": "7b480b5eb8d0ba9764828550a8e7516b279c2ae3be028c7276deb23888e3717d"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-390.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 125870,
+      "sha256": "055b75705fe7aea13d286fd02b48667f0f48606631335f844ba515c0409f4ded"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-pet_assistant-urgent-768.png",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 204602,
+      "sha256": "668739b405e4ae6859bbde141c1e9512f6fb0691551953ff3f293accd6855e84"
+    },
+    {
+      "path": "supabase/tests/wp07-targeted-evidence/webkit-results.json",
+      "change": "add",
+      "category": "QA evidence",
+      "bytes": 5223,
+      "sha256": "656f69619a1a77403cb322484000cb0b3cc7c0fcce8283f60960b4a814df1745"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-failure.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 72793,
+      "sha256": "fc56b5567b22bdfaf8a492161d2cfb4bb30f920ebd694a1d8938f5ad6215696b"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "c25c2fc2e7b049ef7b2b9029ca6aeec2384d0b189e980a5ff0acf492379587cd"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-latest.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "c25c2fc2e7b049ef7b2b9029ca6aeec2384d0b189e980a5ff0acf492379587cd"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 153302,
+      "sha256": "59e803a040cfe0d6071b62da73d39f2795934c3b73602f579ed46f0c770761e6"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 81180,
+      "sha256": "ea62f7d20058efd1310b6158cad745ab5e71fc299b46e213e3b2139b00c851e9"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 115593,
+      "sha256": "5456d166d86412ad152f9c560f80087178a9dac405e07a8777ad6d8947ba8df8"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-add-images-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 177657,
+      "sha256": "66dbec34d07703073c60c658ba75180b590793b3b48020e937fdd48bd80af282"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-add-images-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 100322,
+      "sha256": "26ccc50450879897524ce1b0b5a748f88e0a49f6f3e863528db75fcfe294029f"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-add-images-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 151139,
+      "sha256": "515f53d40bd4ca3642617b4a1ea7f031cec4692092899ba8e9e42741a5c48431"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-keyboard.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 35352,
+      "sha256": "6880d7c94e3ae9f3364b3f96a8cfc3f1dc12e6cdf8f6bfb3b857000bec8208b5"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-large-ring-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 152564,
+      "sha256": "44d0e9bed3195a4cce35f90e15e735ba68c7e224f5ac5b652d33173e5791f9a9"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-large-ring-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 79209,
+      "sha256": "6f26aa1a328a42035d91cf2aa5ea30d7d9d6bbedd757f2a970819bfae03cd350"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-large-ring-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 115103,
+      "sha256": "7d32da8ca7519c6d7634bf6e3befd606b8bbc5c2ff6e1578862460179a1f888b"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-multiline-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 154658,
+      "sha256": "cd53ef992ff25d19081ec164ec3c0562773c9b31d61fbbdc5ecc02b6e6c43f7f"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-multiline-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 82464,
+      "sha256": "08cd6c66a1934934c3d5a91f0ed287129740b8b6fc2bab61f2919218193bcbc2"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-multiline-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 116948,
+      "sha256": "42f460d83ff65defd45dfcdb1d1595d3a22401858546f0622622adf1bc90834c"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 157028,
+      "sha256": "939d7fb8f273fd267a2daa25fe6443f8a065a69bb28516c07531ddd9efbc69ff"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 58347,
+      "sha256": "218c5b283985c03ac299af7108ee818b535396214a05dfde5292fb6cfa330cd2"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 124237,
+      "sha256": "c0108623e146c4cdddee9836bc2bb50ac2972ed9873e2ecae0f03d00266f8853"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-owner-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "c25c2fc2e7b049ef7b2b9029ca6aeec2384d0b189e980a5ff0acf492379587cd"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 109653,
+      "sha256": "8935c902bb6386600ae116816bdaefda31d3678a6b005f8adad86e369d66f979"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 70246,
+      "sha256": "743747fa76d734ba554cf68ed0adf4460e213bbd78c86d6e7a5cfefec8c952f1"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 93316,
+      "sha256": "f5ffe1c50df41f9931fc804b806bf7addc9982af225d3ee95870b8298df815af"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-add-images-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 145678,
+      "sha256": "18609c7d504a5e3aa29e44a74c665c5b6a16bd97d609c0d0e5fb30bd9ba5fb3e"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-add-images-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 95627,
+      "sha256": "f71a466e11b6a93583d730b6ecdf471881ffc5dac430ac6c0542d776bf540b62"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-add-images-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 130198,
+      "sha256": "b373845301e3983d5c004fa8cbb7c6b2335ac2df44671dc9b7243d15b1c2a142"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-keyboard.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 32666,
+      "sha256": "3b1b26154c92ff2b0c0ff6f581036de8d87bdde7ee7990d476f556b5cb40d37c"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-large-ring-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 122715,
+      "sha256": "3bd3b577444b1a8f7a22e2df3df8e95a00f5c8d245d180db32c4736b9e6ad3ac"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-large-ring-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 74855,
+      "sha256": "5fa041b87c58ff8679cd76fc0487f1af2bb01a6bfdc443ec097a9ff8e8c95ff1"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-large-ring-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 103878,
+      "sha256": "9aceb7863092320c384765088efc37c5cdc46a3f241a7007cf141f485b50a2d0"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-multiline-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 110957,
+      "sha256": "6be0bd92d2d045f07eacc706339c5708c2ef897bf00602bafc97d35bae82a5e8"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-multiline-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 71594,
+      "sha256": "3d7ca38afbf4cea2333c22c903050db5e3c4ffcf0e02ffc7a0b5d7696278ddae"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-multiline-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 93350,
+      "sha256": "0cf113a8682a3f0a64d37c7fb4a46b8e831945a41602da70c4fc4b8543ebeb46"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 131293,
+      "sha256": "da13e5afec2f3d4b1754557e2ec8f82161cecdc800ccaa760c227ffed1be86b6"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 58539,
+      "sha256": "ddb7f3ba79199006441a2b64e3dc4084b5c44d8f3be97a6568ece9208fc944fe"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 112596,
+      "sha256": "8f9c46e3aa06e648fab44a7de9cab3742c4b26fc59ae50255fa2f2e70bef4b58"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 10162,
+      "sha256": "ce9ccab5fb636c6e03ed6c318547bb14baedf866b2a13e5a0b52161a6efde579"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/chrome.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "c25c2fc2e7b049ef7b2b9029ca6aeec2384d0b189e980a5ff0acf492379587cd"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-failure.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 90420,
+      "sha256": "e695fe9230b094fc7c7fcba85e8f6477bc2c89c246b797202e8e81b6d4c95a13"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-nutritionist-complete.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 88735,
+      "sha256": "8ffefa195268b6664298430773d1f86555053bb77e3e0c757177255b4747ea8e"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-nutritionist-selected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91353,
+      "sha256": "767ed6bea6aa910fb588d18366dd1afa78fa61a633a8d243e97be9bb73b65bed"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-nutritionist.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 106,
+      "sha256": "1b6f09b87ad7f69f01a8657da19eec86803a3b38901596cf8ac73787cceeef6d"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-pet_assistant-complete.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 79591,
+      "sha256": "6b0e28db9aacfc398aa56f16f9893f17eaf642db714d1fc8a7bd64e4f5d7fdf7"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-pet_assistant-selected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 84931,
+      "sha256": "12da9267eb0b1ea6d81962cf926e994db8a9de4de5e5afcb76cb2a916168a514"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 652,
+      "sha256": "14b63537fb9128c78bb0a0330a119a1e50c76b676bcbf9b714e3cbbb7f89c955"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/connected.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 167,
+      "sha256": "ccef63b56dd05dd29900cbe02bf806ee12df0caa219ff6034a0cfc5fe7ea6a18"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/new-preview-activity.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 239,
+      "sha256": "683689b2246f2aeb43818c9d5920914d8d9cfc5268dcb7d967ec81e351ad910d"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/pet-connected-actual.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 861,
+      "sha256": "4e8daf28eb8b03b7d066dcf3edce2c312d40d982b81f203f69c8c82d36593517"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/preservation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1237,
+      "sha256": "1feb8aef584fc05ba44ba233cbc6c6b382d133d3c6c373bdfbf1b9aaceecdd04"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/selection-consent-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 376,
+      "sha256": "3f33038a180957121764914dd5e9ebe12ca2988bd362c97a16006d09eb7b82be"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/selection-consent.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 67,
+      "sha256": "3f9fd49a9603626ed57ffc85be51a54cc9d383abc38da25b56822dec3d5b2505"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "db79c2e97054286eae2a62ee4f07b8a655b12b48ffb0d7a0800652e5567ac2f6"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-interaction-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 10193,
+      "sha256": "4d18a7e01031bc7d0b79e4142e0b29bb246d2b3fba24eea1ee9120e065b31497"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 294414,
+      "sha256": "0c509331e0df423a4323d53406755e9bc933250c2f719e267e08fcd27a5dba5e"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 123255,
+      "sha256": "085fac1599f69db3c2fb0dd2f1691478a35d9f5cb3d5c414e642208e5cf40523"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 211948,
+      "sha256": "7d216ae6dda469600766e5aaa0661d568584cd3e3990265f78c0d67e0d802b1a"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-add-images-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 288586,
+      "sha256": "b351190b1595f8e5d2b50bf36f3b2cf086c988a033d01ca20913874e5e6dffb3"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-add-images-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 142394,
+      "sha256": "b6d79a104bc2a69716eb4841b46a70ceb99b51f7b7d68183c116f094f8b12ce4"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-add-images-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 231271,
+      "sha256": "c1ca1fbcba1396e3f04182abe20a023c8f2969a41347df968b4a36ee880d9ae1"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-keyboard.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 45286,
+      "sha256": "98428fca7b33a28a115df074ead1d1d3901a4055b019e7a6a442a1b832733eee"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-large-ring-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 293807,
+      "sha256": "ce969afd0f95829eab76a0837755975766f2d6943a8fd262f1eee6a1d0aaed7f"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-large-ring-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 121735,
+      "sha256": "34367a0c45beef617accf2ca48eeaac8164000f61383110fc151a7b64990af6b"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-large-ring-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 211941,
+      "sha256": "24046d850bc988145b83b0c06b1cceceb4b951653cfb978a97cc03952cb6beb2"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-multiline-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 296512,
+      "sha256": "2936b70e52001d85e006c04698ad6024b8c6249d737a9132ef1949c38fb639de"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-multiline-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 125483,
+      "sha256": "d7a669b29e9de83ec4a3f695609c8949511c69f24d39b62ddcab8f53d5c424ce"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-multiline-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 214031,
+      "sha256": "e70775c9db5068b953f9b7863751d3d9e963f428d9fe1b843b3c47e5c4d87436"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 240815,
+      "sha256": "3d69f25034e38a008fccf15cfb36ab677544580b7279a224ca154e7b365ee7d5"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 80616,
+      "sha256": "a0d1c53eafb4ba5bbc2aeae95659b8bcd608c27ba37323ed38eeae92c938a9c2"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 178889,
+      "sha256": "1bceba472e51e65a1013781b40fcee890fc23ff93641f1df30a99ba6b4486771"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-owner-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "db79c2e97054286eae2a62ee4f07b8a655b12b48ffb0d7a0800652e5567ac2f6"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 256450,
+      "sha256": "2dddf6e96c0e807c61373408cd416776cdb7309d7e31c35d4db07d40c484a8cd"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 110911,
+      "sha256": "272bbfff8a07202a1a1a01d72601eb22fe0b16ef62ba0b835cdc177b6f6be270"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 181155,
+      "sha256": "ea445587b33f9b9c411fcd9bc2ce4746a1c4819ba13ca739bb274ef82934d97d"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-add-images-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 265613,
+      "sha256": "be17565f7def16dd50ced6207feb0c42e7d8d71b71ef90faba26c1fff1209fe6"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-add-images-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 138947,
+      "sha256": "a4ffd59a83c924ec5ad4f8df8bb3e0ca87c1bea1f2cd07b538390f0f97785c77"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-add-images-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 216524,
+      "sha256": "38978c6cbeaf28fb27a3eaa81965838656972c43109e88e5a067673ff6f01930"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-keyboard.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 41918,
+      "sha256": "01d43910cdf70ab74aa8011aaec835b58108e6da0a552451123600110013ca77"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-large-ring-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 269150,
+      "sha256": "3e3fe4b089d9a518d509b34278585e1494ad6cb471f4c943c7532240d59f2d3f"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-large-ring-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 119838,
+      "sha256": "72408235831169b97890628a450373f6a1ea4c1947909c3e6f9d1595fcabeb07"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-large-ring-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 192943,
+      "sha256": "ded0560ab3cf1a6e61bc788cfdf53402bcc656e2bc8b985bb14ead9dd6bb3d56"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-multiline-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 258489,
+      "sha256": "a4d818d2bcbaa9dec33cf3565037ebf915eb7649279a6fd3c5ac57f92a5600e2"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-multiline-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 112459,
+      "sha256": "ead9581ef5437ba3fe2352b0eb217b6e6f48e38ac8f09b0b987070a7e0f1cd80"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-multiline-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 182844,
+      "sha256": "d6369a709012bd5e27932d86695e3142ecdb549ce745c75a968b6c69f4970a12"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 223455,
+      "sha256": "3772eb6d219c5b6b93df2ddea1c8c3bbb060735f2dad7bff78197b357d061f74"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 80977,
+      "sha256": "636a055b0df98dc642fd926a3551f2d4de1b3a03289ea23c826527cdab7ca212"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 170934,
+      "sha256": "f8669c7ecd11677da1b086e36933ff38ad340e00df0772824ddf207a65f80582"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 9175,
+      "sha256": "543144ad3411370336dd52f51f6400a1359c9499a3be7c7e236a97080d0b3b86"
+    },
+    {
+      "path": "supabase/tests/wp07-visual-evidence/webkit.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91,
+      "sha256": "db79c2e97054286eae2a62ee4f07b8a655b12b48ffb0d7a0800652e5567ac2f6"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 152254,
+      "sha256": "d880551c4492e3ea5815465f1d268c4d98a59a2f5e76daf15ed46edf99d2a03f"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 93075,
+      "sha256": "aae30df7ff161d38190e0d117372abe4562355afcc0f737dc6694e14b4e33c9e"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 130573,
+      "sha256": "85f0ee5f6a2f40d846ff0d197f65befe00e87189e0309a4c6acdab9a24b2deac"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/nutritionist-add-energy-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 73831,
+      "sha256": "d7676d440f72b4e3fc9e9f2ac54460d8b31da94a726d22e9f6c49aa598657ff1"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/nutritionist-welcome-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 79397,
+      "sha256": "2121f71d0647e8c931ea73fec241ec6d7f45a9a9e77bfaac043efd2b9347cb2d"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 107307,
+      "sha256": "f1fedaa114b71edc44ccba839150f1609513a3ad0ae3b2e5b6442becee3a8ac3"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 72821,
+      "sha256": "a45a8d879091df5972ef73f6d56f775962e0c9d71be3f5faa08c729852eb9032"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 97763,
+      "sha256": "df352c4838b7e6f3590ffd15f3c4afed0b2e7f710ba9573e9898ec14dd902ef2"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/pet_assistant-welcome-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 77130,
+      "sha256": "b1e6fb8def19e6d3e5919e21f355ad0a4e6b74d8d0fcae3b6c493448e38fed40"
+    },
+    {
+      "path": "supabase/tests/wp071-evidence/results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1118,
+      "sha256": "2ffb8b60082515ec52d8c34ae21150adb0fe9e813aafc5eff93055af30268aaa"
+    },
+    {
+      "path": "supabase/tests/wp071-interface-browser.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 14477,
+      "sha256": "644607f307d4ede787e6137f4f6061ac1db41b1d0b0cf2936f7b40cf44c4f025"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/additional-sql.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1094,
+      "sha256": "335e1c22c3ffd42ae7558f222a92541c93f074db96a4937fdf7f00279e941bb6"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/clean-install.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 112,
+      "sha256": "510c9c03b84a6b2303c47aa5f26a4d5c4ef91d9b5c652486e0d21fa15c185864"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/connected-browser.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1026,
+      "sha256": "ccfc48e389c652662dd63321ee5daa40b6c2734b1f1d9ae7962b5836f8c56607"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/connected-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1273,
+      "sha256": "e77cf59d6befa02c9c11916f6da5d9e89b3eaea64f07dfb96eb8365b902cb363"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/contracts-sql.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 2513,
+      "sha256": "7aaf1c99969fe63c37da21b297e5c252205364e07febb36db1dd447433deba3d"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/financial-reconciliation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 390,
+      "sha256": "cca1270da73cb8f51a5363cba79918c6dc109ad6fb98627a695b86301f1f1469"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 152766,
+      "sha256": "e11ccdef4a4d2c7fef6fa3dbf825a1e1a7428b747537b280034177d5aa0c5386"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87846,
+      "sha256": "48b0d24902a78a4bb452f6422e89e736adff90720187132962d405458d904e99"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 131180,
+      "sha256": "b55b856b4e1966056c8c21e5556d7d46eaf761b1d2f3e5ab110a447129075bef"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-add-energy-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 73372,
+      "sha256": "5050b24974f6e0d9d84694830180f464ab5047c2288b9037f2ad81ec3f9ddb1b"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-welcome-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 82367,
+      "sha256": "025d141fe4a5cdacfc66f708d0744c8409e1d78bc69c0464765ce9733c0d5bad"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 103147,
+      "sha256": "04ce7f3c7a4e6162e378606a9a8b2cacedd297c7f9ee04e3d69492321dbe8b0e"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 67553,
+      "sha256": "ad2e857bb79ba608ef667bba8db3a5c292bd22e703b47d84b4616d7ce29d3da9"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 93222,
+      "sha256": "fa0b52f2cd42fc011ce61d308f9c6dca6e591a3e77c0374594ad3049e05a02bc"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-welcome-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 79904,
+      "sha256": "62502746d28bdb704d088305d12175a0ef13464ffbb8a28cd35c0d68042ee649"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1096,
+      "sha256": "9813e73257a855c1e11925c4eaae6658b74612161563a8f8fc7ed6615e6d72a7"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-1440-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 151923,
+      "sha256": "0710c7c477d5583d8ca00b4faff324c0b62ea79ec4c491aa461e6c5cc87d820c"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-390-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87759,
+      "sha256": "876e90b82962d17061c6164ddc9bd17eee46aa37ce297024c0cad7abcf622f1a"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-768-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 130414,
+      "sha256": "46fa16ff0a23723d5f1237a995f2e0d350a3a19940f65673f0ea029569566453"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-1440-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 100307,
+      "sha256": "88fa4104a35eee48b0802ed6f4f41f9f11115405fe9c9f974d101c7febe46775"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-390-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 65121,
+      "sha256": "97fecaa6688b7c923866a3017ea3b0c16dcf1b56d20c56f114a5c101850b1fab"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-768-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 90479,
+      "sha256": "473a17bebca9d1e93614b24463cc9e8d6f86d0ff0243f00b0593df5b0380b3b8"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preference-final.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 166,
+      "sha256": "d9f9a1f54e729635c12dbbf2972446c53c481a2c68d1caa2a3fd68d6f2181b63"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preference-final.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 56,
+      "sha256": "97b19daace354d1137707fd68157182c2f9bcc886cf56cf97b6d0d75c72dc93b"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preservation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 961,
+      "sha256": "590e06a39087f1a975f5a4a1c5948b0b9b7b9b84e3159e17a093b6725b83a5e5"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/recovered-exchange-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 81860,
+      "sha256": "c9b86a09a06bfbd2f5a29f0a933122a39ca237a6efb0a01282e3e569d1190d2f"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/reused-browser.txt",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 944,
+      "sha256": "711ce1f6ddea38b9637f9ce3072544589582194e9343c68cc99fb809dff4eb30"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/settings-desktop-connected.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 128988,
+      "sha256": "0c15aa45b8da65ac6534683cfa48ced6735c74e0fcb13c471d80ae5344ae2c91"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/summary.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1083,
+      "sha256": "ccca4b6219b1653e96aa26d110f7ff170e4a7adef5abec91199b487d73ee612c"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/uncertain-exchange-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 76870,
+      "sha256": "6ec1aa1ba7efe52e04e8dc33228a68e32ffe6e0784f0c0820e6ddc640d0338fc"
+    },
+    {
+      "path": "supabase/tests/wp071r-interface-browser.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 16277,
+      "sha256": "655e443b557c7d3f9728dab83656f0ec99c01ddccc5832c7442985ed9a4c112e"
+    },
+    {
+      "path": "supabase/tests/wp071r/README.md",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3141,
+      "sha256": "f558db658a4532afacc2b9c587f2fc5aa0eca3b24e157bbaaddd36f84d68bbfe"
+    },
+    {
+      "path": "supabase/tests/wp071r/additional.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4820,
+      "sha256": "c89c7b12a382d4a2fbc63675721d3bd079bb84f28b6d6ffa39f600d888177aee"
+    },
+    {
+      "path": "supabase/tests/wp071r/connected.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 15898,
+      "sha256": "7bfa585d61f71190976297ed9fb4389132796b118826a801c7d8d70f4cf84e2e"
+    },
+    {
+      "path": "supabase/tests/wp071r/contracts.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 10218,
+      "sha256": "5e1aad09a6bda2b25752234fd33f39c0e32b7970c1a5318e2cecb6c87a4bc333"
+    },
+    {
+      "path": "supabase/tests/wp071r/preference-final.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2362,
+      "sha256": "2db1524c73d6e2578cac97a1f3d5c8a83993ae56e2c15b52ffff6acc28743adc"
+    },
+    {
+      "path": "supabase/tests/wp071r/seed.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2845,
+      "sha256": "49c1c112d40c4d543d27920a78caec0267c187e580c14cfdc93fbac1d6ec35e5"
+    },
+    {
+      "path": "supabase/tests/wp071r/server.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4352,
+      "sha256": "59b34ed4c9bf406161a17c7e26cc5295e0f562189f5ba5a5a364a1f411409cfe"
+    },
+    {
+      "path": "supabase/tests/wp071r/setup.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 1982,
+      "sha256": "7142cd616b18ac3ddf9ce1585c04d26e41b39207695d0a84c98c7b11e297fb4f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/browser-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 448,
+      "sha256": "997887d68d1eb9ad881337924eea3c18fa66e1552ce0180bde21443aa998d89f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/browser-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1144,
+      "sha256": "8bcc09acc2ad441ec64c190923f717bc6e6ddd7ea5022d29190e6fc88bb38dcd"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/browser-stop-attempts.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1724,
+      "sha256": "c3d6ed893b1bb55770c8271bcdba939cb9ea3eb094beadef2011783ef2678423"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/clean-install-initial.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 390,
+      "sha256": "c3556957f753c5520f6f52358c6d8b046efe540e1f1a1f10c33397e8840e633f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/clean-install.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 343,
+      "sha256": "fa818c4c5b0b2ad76715c9eb4f3960e7baca8d4406ea2c398145d927ff1fb32f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/contracts.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 956,
+      "sha256": "c764d839fdb325d88cd2c10ff60cd8bdc3c637c9005f4f463d496584636eabfe"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-clear-and-lost-response.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 94168,
+      "sha256": "c03b6b41c2a8a92fae262f4cc7dce95a4b09b74bb09bd728372cbc85c440f893"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-continuation-device.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91314,
+      "sha256": "b1e9a19afe5387a602516f9d6cccbdf3a2077928b19ef2d0edfacaac64098c5f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-images-wasm-storage.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 90399,
+      "sha256": "5c51ba1fe465909f0ca9ec238da7bf6adbb360423026d637bf3b4852763957e1"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-nutrition-image-continuation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 96157,
+      "sha256": "b4883c21ad79843f06723aec184b99693f07e6030c7f95abffe2c7e79982e297"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-recovery-upload-failure-pet-switch.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87688,
+      "sha256": "882d548a0df3abd5be00bd33fc8aedad147cba8ee77bc9e9aa9dc2620c708eca"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-stop-and-responsive.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 86211,
+      "sha256": "38c90e6e900fc73654f744e342242fc91f20794f330612490c2829a86f9c2c1f"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/failure-text-copy-input-actions.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 85529,
+      "sha256": "b48df20d771dc416ec4dcf788acfc94a990d17f840c2990a5b01ed1a84a100d7"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/financial-reconciliation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 2008,
+      "sha256": "111fcd8f124e176bb45f38114f1e63df6b39add682d641bde6ce4e8ad2907ead"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/history-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87064,
+      "sha256": "8578eddc59a5b99d3b76f5dcb8d3a6014c753cb73ad7947ed2ebb17dc82eb7b1"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/image-response-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 81995,
+      "sha256": "74db5eeee87921e45b6f5cbb4b1fc3a092fe6a41d0477984d4df863307eb3d94"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/nutrition-image-continuation-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 100612,
+      "sha256": "f1d52f12cab64f647b04817d794242cfd5a92d685263f7bbf6c5596709ba4003"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/nutrition-pet-selection-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 109531,
+      "sha256": "5003fb39c52f65d09bcc9fa9ae23fe78eb5b1b38e2423bcd13353e9fb83d3d15"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 183265,
+      "sha256": "a7cfc16846afd6d05329880ed45422021d362828566997f81dbaafdef94ecb66"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 99748,
+      "sha256": "495fd9e7fde9b0adc713fb6414dbce2059ffb61fa72b4936929bb73b9247aff6"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 154507,
+      "sha256": "b87c4fafbee0584565c54cb811b57bb507d9c599b41397c7928ba7560dffb3fb"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 137727,
+      "sha256": "0a7025d0d78618f06dd3340aece75df7445f123a64ff3ac03b5e4c6bb20c2e13"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 89169,
+      "sha256": "470865df76fdebf18cc9a7ad414f719ba01fc06989934cd6f8a32e67e13a2a81"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 122034,
+      "sha256": "8db63331de64a7bd34d6db97bd35f244c17fd3db951d704e665c5f86ee57e301"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/prepared-images-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 88680,
+      "sha256": "abee7884d7b783c476b681fedc915f0805c326dea5a79ffebfbbd455af32b6b1"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/preservation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 32773,
+      "sha256": "cd03ddf6cec18f19f7c3175add6b0037204a0263e6636820537e1016931938e0"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/qa-worker-recycles.jsonl",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 285,
+      "sha256": "6279eb81fcc2d48a63899ce586aed6629884373178dea3c800ea5b3f31b3fbe9"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/reconcile.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 218,
+      "sha256": "aef7aacb7d85a1d0244a29547f7e5af2407782607ae530ea8eff68be98dcd578"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/static-checks.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 937,
+      "sha256": "7000c84a93944f05eacb31cee67992e9929c3f09dfb62360ad0e2630f113c293"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/storage-reconciliation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1209,
+      "sha256": "590d3cb313c9c8383e6b290b808c94de9f445077fe1c13d15f60927629a25fd7"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/upload-failure-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 88729,
+      "sha256": "cc573852d62c67be93e8d69b27e673232028b4618739422b6d47138685565afe"
+    },
+    {
+      "path": "supabase/tests/wp072-evidence/upload-progress-mobile.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87073,
+      "sha256": "c843edc108d7864c81597d64e6e6137115ff76053ff156900e5e4851a8e7d269"
+    },
+    {
+      "path": "supabase/tests/wp072/README.md",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2726,
+      "sha256": "ad64adf85010df23fc081fb9c37242c003521724498fda61df42f496af69c71a"
+    },
+    {
+      "path": "supabase/tests/wp072/bridge.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 629,
+      "sha256": "c4e040c5608a3523b48825d81f2af58aabde18d322296a9969c2df193f0edd9a"
+    },
+    {
+      "path": "supabase/tests/wp072/browser.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 23146,
+      "sha256": "a06ba1e985753266e6e00a3e0d5d33527af1d3e23f86a1df32948bfca9f69386"
+    },
+    {
+      "path": "supabase/tests/wp072/contracts.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 5327,
+      "sha256": "604d582b3f0b6cc03e063f23776f1b0e0787eb267836e3c9adfc1ee7d66d4e7e"
+    },
+    {
+      "path": "supabase/tests/wp072/edge.ts",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 7076,
+      "sha256": "dba6ce0aeba10da823b22ebc6f029da709c1c4719d11925a8f3e3d4a13970338"
+    },
+    {
+      "path": "supabase/tests/wp072/financial.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2786,
+      "sha256": "c9297d0f50696f63eba71d96b827ef7e7c766e502ddf68eda600388c38eadb51"
+    },
+    {
+      "path": "supabase/tests/wp072/fixtures/small.png",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 203,
+      "sha256": "3e47de2544f36eb651443db059c18ffe609e371add9af1eba18a676387755d6e"
+    },
+    {
+      "path": "supabase/tests/wp072/fixtures/transparent.png",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 935,
+      "sha256": "2d1249da4b903155b20ddcf6ab96785d78b3799dffc8157aa618bb2ed9c845be"
+    },
+    {
+      "path": "supabase/tests/wp072/fixtures/wide.png",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 6446,
+      "sha256": "7d22389a5e8f7767079653795e5047cdad8325dff0223f6ffd6c97dd812d4c9c"
+    },
+    {
+      "path": "supabase/tests/wp072/gateway.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 612,
+      "sha256": "ac43682753a8bfb913fc74fecfa383e749b0d53c59fda9e5c4b0c5e657e777b6"
+    },
+    {
+      "path": "supabase/tests/wp072/main.mjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 830,
+      "sha256": "8ed398c8a18ac6122c231985d7d200d006a516829be86b99bafc7d094c043d1f"
+    },
+    {
+      "path": "supabase/tests/wp072/reconcile.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4305,
+      "sha256": "05f728c47f0da75b4954a93be0f7af3dc46729e2d26b1bdfc1c898f81fbce708"
+    },
+    {
+      "path": "supabase/tests/wp072/runtime.d.ts",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 70,
+      "sha256": "e7ed4e4116702f248fc4ee6c4d6e517a5ae24c735072cb071c6352ac3d82b201"
+    },
+    {
+      "path": "supabase/tests/wp072/runtime.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3092,
+      "sha256": "7013d3739193d2021bf8f806175b557ac6d3f9cbe9ea90c8c6c323f2ccbbdc7b"
+    },
+    {
+      "path": "supabase/tests/wp072/seed-history.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 973,
+      "sha256": "40a00c043fb17fd464ee4fc40c59b66700c524b4ab466b402d22eaea835fa112"
+    },
+    {
+      "path": "supabase/tests/wp072/server.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 6683,
+      "sha256": "e19982b00362667113d4defe495258a3d8efdd8e4170ff81ceb69aa3d4265bf6"
+    },
+    {
+      "path": "supabase/tests/wp072/setup.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3623,
+      "sha256": "f14a9302788c2343bd1e030a8b456ea59b451a99c567fcf686d757b8de8ec6ef"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-chrome.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 455,
+      "sha256": "628f0e1d44ba15144a1dbf11daf454e1da72664239544d7081d32b115492ad09"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-chrome.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 307,
+      "sha256": "b56a81be388e785b245d7a149f9f7dde9e26595e215966499db95ef7824a458d"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-webkit-chat.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 189,
+      "sha256": "a0d9ba7f201691d1e35d1c99f9b099bf37ce2deebb232d4cd73037cd881e1c6a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-webkit-settings.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 126,
+      "sha256": "70bc76e5d013f3fa1f1baa4ae1b21dfd1f1edd6f1c864ea8cc21fe8286241227"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-webkit.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 251,
+      "sha256": "70b676f75717c208ef0f4026fa27764eeba3962e6e950e4e51543c1e981bfb15"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/browser-webkit.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 123,
+      "sha256": "ea7e9b5c80c7c7ec9b3ccb2d8a40a31da09676afd0bcb4169c4a9cbe3ad6e69a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-add-energy.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 75865,
+      "sha256": "f078baa3952f8bbad900df4cc9fca9ccaf686a159592d9bcd65ea173a1f4d2ff"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-continuation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 92206,
+      "sha256": "e04e4548d53cc5ca0060e440c3b5fb8f60595749ac9c2433ea86be3ca753e0be"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-disposable-settlement-pending.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 97917,
+      "sha256": "66120d69883635ae911b5b32b504edf9ee51c1681ddded759de01ab404a9587f"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-failure-connected-chat-images.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105044,
+      "sha256": "baaba09372f72e12b851d15c91a732438f2d3d77a80149cbb72332e7394c5737"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-failure-continuation-withdrawal-clear-isolation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 91492,
+      "sha256": "1e1f2dea197c0038ef2b77eb0121c1e5bde6ae9e16b46ff58250aef687514e9f"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-failure-welcome-rewards-exchange-defaults.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 5442,
+      "sha256": "594e55019877c6cc8a6d984a805a21b708119f637ae6a69caca9f932ed8d1b8e"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-failure-withdrawal-state-consistency.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 108740,
+      "sha256": "0487a1bbafd25d8d8a7f738a3f79183a3fb4d1f549cef459ac0d5b9c5e2b072d"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-final-release-pending.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 102814,
+      "sha256": "8b40ae56ea31dc7791532d26a01fb1e2ebc6e99dc232b3500f9248884a73b9df"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-final-release-recovered.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 100416,
+      "sha256": "1648e9348dfad2eff473c67412890c1842b91b1c52f48b1f44b3ba44b9c06991"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-historical-image.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 84227,
+      "sha256": "635435ce6defdbbc34f7925d900693713fd9fb887f346888c324bc13567ca2b9"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-history-pagination.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 86171,
+      "sha256": "edd46f8e5f452c8fbf4f5eac1e836554d67e6e6011cba8daec54f0ed82e943fc"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-image-conversation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 84226,
+      "sha256": "8d500e2b4c146c4a2dbb698139aa62e35b6c7841fe7621cdc36cb4ea8c2e4a12"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-keyboard-five-lines.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 33918,
+      "sha256": "f7709f4274463114f65dbe12f43330e20f7344eb24437ccf75a751e770194fe6"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-late-usage-pending.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 102830,
+      "sha256": "3b72df79383cf0ce308a2e08a9aeb209d8c5601114161a94bf536fd3c061c2f2"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-late-usage-recovered.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105081,
+      "sha256": "255b00ea07ff7a34ecfa0cd8bb127673e2e0f9171b91667f572c6a2b2ab6a97a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-lost-response-authoritative-balance.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 94606,
+      "sha256": "9d192e9686d06a474bb534a7eaedc99dd552cdd4d2016027504fd1496c38fc32"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutrition-conversation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 104912,
+      "sha256": "d50068f6ebb650d077405b19b2c637279bc963bc11dec57f8ab3b5154d42d1f3"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 172106,
+      "sha256": "7efba9cb19b625cd6c349755ae1d1066de8322d1b5020261c56a429fff98b9af"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105007,
+      "sha256": "d3954682123505cd4ff3515ad54a55f5a368f3f1a9f510d5b63b8c73d3aeaff9"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 150217,
+      "sha256": "98cad84b22e67f97072409e0c75db2141d010ac948fc670d00407a0ed97b2ec7"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-add-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 171410,
+      "sha256": "5240007f76b0639f57712a63912700e9eba5afe2874db3b58b47abb9b0b81069"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-add-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 86119,
+      "sha256": "18796a0310c23e6bfd7672795384a3577539d2e3a9af204d4fd789f18e2c2d96"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-add-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 143136,
+      "sha256": "3e8ba7be4d3477f283442bd780295f3eee7e2cc93cff5e539257d9761fa0b73b"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 174458,
+      "sha256": "428da1268032b6b9b6f515d846cfd8a7ebef02725107aa9e4fedb5812708446a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 63026,
+      "sha256": "852991b91a043dd54ac98dd729fb8bc95c99c1def6837a284bb4ed7051cb8f1a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 141032,
+      "sha256": "6fcfb1c65505fa544f796fef1432f3b4f92be99eebefe99be555e5ceec686f4b"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-settings-final-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 167718,
+      "sha256": "c35e6a827e043d5e7bf1a7421e118dffd06918b00e6149e90709e572d789ea16"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-settings-final-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 58501,
+      "sha256": "34f675d5b4a5d2acbc2a60ab36610265ea1eaf4ab3676c6f2aa31cce0a9ae65e"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-nutritionist-welcome-consent.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 92327,
+      "sha256": "1f966bea6b13871f0afeb56ec68fb8824c117d1631ce0ed3a7426d53c122c13d"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pending-after-refresh.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 90824,
+      "sha256": "149847a040faabd161ffdce9aed8b7a4d02038791e4be6a18f9679ea7fb1c55a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 125210,
+      "sha256": "7a9fa5c48e87010d09428c220a959e5100230c922e24c519684e8c69538c2a02"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 87525,
+      "sha256": "5bf5cf2d2efae60bb86491562fa132597bc0034e5d4d51d5fe4140972e07ac7f"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 114358,
+      "sha256": "010fd28038d2d13e9acd9d93216079855f592bc481bc899d38179fd6d4263539"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-add-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 139537,
+      "sha256": "b11e28314625fa266693eba2432469f2f2234570a489e6e218e051b623035706"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-add-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 76508,
+      "sha256": "f4823b63a3b071b3e7a8a3e427f30797b5367c20d3e9cf2b993dc7e45a2f67a4"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-add-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 122170,
+      "sha256": "612fa7368ae0f95d5ecc2c64dd4aa0904c6ea83b64a55d3b116797c634ba74d6"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 146222,
+      "sha256": "0a70fcba54885bfb91ab17b76e9fde84a5167ed51dc73e3a08465bc14a9198cf"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 64034,
+      "sha256": "48cccf3fdc484beb0c95214a05a38758f5c334fe2a55995855e95ef88c85f13e"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 124312,
+      "sha256": "a4684dae220643a86f9838b09301c041b11bb6649da4ca4158348ce62833e5c8"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-settings-final-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 150640,
+      "sha256": "494ab555eb3baeeb7c21d6b81be11b0846e453eea7180148ef02540da167db24"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-settings-final-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 58691,
+      "sha256": "f3f789fb997eee6fbed7eaf3340b77213b8ec99755f89782171bc3e55d4e1662"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-pet_assistant-welcome-consent.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 88367,
+      "sha256": "6e2181987d2b6ab361b549cd3aa248a61504e92f43c9cfc64688eeff44e922b6"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-failure.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 2743,
+      "sha256": "3ee45050f35b8c52bf6ca90e70e2230b2fee75a4d523509309158d46d2e9544b"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-grooming.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 220451,
+      "sha256": "a7e5ddcfc4bc78d011ebc3e4687624e9cfb81792675f3d1c52a26d5918b8f2fb"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-home.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 318046,
+      "sha256": "a63cb48a2db3069df2eea1545d7273955ff308ba30f050e111ac7a2290e44ce4"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-local-finder-list.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 38617,
+      "sha256": "b7a2b2b0ad9586d6f5c46442c01c58989216b961a67c09b97ba8dc6a314947bc"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-privacy.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 660713,
+      "sha256": "d091111197b580dc4571752eaa1279dd861ad4f0ef80b0b3e6c7b2611e699098"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-portal-terms.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 899047,
+      "sha256": "8b7f6118d31edf8c21291c0c40c9bbbfd39e2d17053b3c976a8aadef1dd8a440"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-stop-pending.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 93173,
+      "sha256": "27e761579edd78bb9b58e60b982addf62c4b628e7626e65d7af1f7157358299b"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-stopped-settled.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 104369,
+      "sha256": "bd133533b56c55292cce4cf1612054a0bed8ba188beb7f84e65cf522cede0491"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/chrome-withdrawal-controls.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 61741,
+      "sha256": "3b7b45f24d73b8ae062494bb2dd2968ad8dfe195e4da870a48f5a463249c307d"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/financial-reconciliation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 2468,
+      "sha256": "24ddbd8755a80654216b32cd462fd8de5e75dab7fda1933a684b0ffd8fe9112f"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/financial.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 2468,
+      "sha256": "24ddbd8755a80654216b32cd462fd8de5e75dab7fda1933a684b0ffd8fe9112f"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/first-time.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 71,
+      "sha256": "15e93c24832f4eeb3f33c2e69f7bca089fd08b0b5e13b829e96a6673233e77aa"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/history-chrome.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 309,
+      "sha256": "9a801d54d9c7d6c7a8053b0ae5f7ab0668dda8f8bab8ac700c727246fd6834cb"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/history-seed.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 84,
+      "sha256": "fdaad27d6083f5e7fa3e141242b458edc1de2437d939e9941cb6edcd5a330d58"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/history-webkit.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 193,
+      "sha256": "5c612df17cd833151f53f0759b117a23c4a42bb1684a8884ac212b8367f71cc2"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/lost-response.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 348,
+      "sha256": "7c63261182f68a340d95882fd067ea4268c523a05bcc00aca817736f24c847e3"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/portal-results.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 6660,
+      "sha256": "d741ca7ed799e0cceb453032c2a05900a3e48b2c5cbd61bba0023e3f95b3c68e"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/portal.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1748,
+      "sha256": "bae7394f45f19ace7e72c4fdd72c1a0bdb76051ff7865eebb0a8117e3f6daa23"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/preservation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 33004,
+      "sha256": "07cc1e781f7630a02553dc981211867226323eaf866fad4ad4bcc7a473ff6ded"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/qa-worker-recycles.jsonl",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 57,
+      "sha256": "8ca1223a8c3b5b02d9c0faaa97b054d801d312afce882f7237094d8cb5523ce7"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/reconcile-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 218,
+      "sha256": "8f60686d47279b76a1eae5dadb3273028292b5bc99254ae7a590309085461405"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/reconcile.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 13,
+      "sha256": "73bb55f31c7cdeee3f8338db03f024ff6838ddbf99da2e6e9b4cc9648594ca2c"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/recovery-before-balance-fix.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1554,
+      "sha256": "6556bec95041b373383395dc5418a3a99d3e08a90a3761bfa8bd3c56e87370da"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/recovery-final-balance.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105,
+      "sha256": "be64070d3863591b20e00b576f2325f112755b501cd5ea478f70c0849910a3a1"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/recovery-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 105,
+      "sha256": "be64070d3863591b20e00b576f2325f112755b501cd5ea478f70c0849910a3a1"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/recovery.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1642,
+      "sha256": "8a93e938fa05f9b107511d245ef500ec6d2724206c69412513b8e519bd08fea4"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/recovery.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 289,
+      "sha256": "c9bda8f4aee7bde99941391a3bf137d7b58de6827363e511785dd5676c664f0b"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/runtime.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 95,
+      "sha256": "a4c44b6ee51097875bf2e700cb1a76546b427a682f84cb9e98f90a76e3037ea2"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/setup.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 238,
+      "sha256": "93dc285b624bdbfecc3e19576e21eae9bb9ccc3306329f114c4d1ca0ecd691a3"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/static-checks.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 740,
+      "sha256": "cbd5df226f3b2dcd0cc51862418dd8c4ffd2727c387d32fb4df12227ee462681"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/storage-reconciliation.json",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1207,
+      "sha256": "986853ff34b095fdd8f2f139c741146093f3c794e2f7d56601d86eeee1e97752"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-failure-responsive-dialogs-focus.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 154822,
+      "sha256": "b57413fc5819df8de46faed97c388b6fd597c7d6a90a81acec50ce6e56ce7092"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-historical-image.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 150683,
+      "sha256": "3c4fb3aa5a46e3233b59a63a17188cd475a3cca7d1cef37a663fa4c1fa3e82c9"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-history-pagination.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 151383,
+      "sha256": "450f294f88eb984938e070967748b0168f481b7c6dfeb3133dfde4c40b1e7036"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-install.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 4418,
+      "sha256": "bf410494203779a64a6570e02e83f29956919b5f6427a8854594d78b1054190c"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-keyboard-five-lines.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 43932,
+      "sha256": "658b54306a0ff1a97aed5858caae50391f58de531158c11314bb466c9712bce6"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutrition-conversation.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 160134,
+      "sha256": "ff0e67afe15043af748ba6cf75556740bf1841e1a7e06f5c3500ad9292ce10fc"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 325096,
+      "sha256": "720c43337ea4e8ae6be4d20a5a34c02c6255043b418eaccf5c4750744ad080e6"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 157962,
+      "sha256": "5d315cde8ef32ded9744ead3e59f8a32fbf536d4a03adcacdf6253e6224c4758"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 273792,
+      "sha256": "14e98f8d75a43a1a07f3ca8e5fafa7014dcf84c59bea5ac53f68ca602b9af9fe"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-add-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 274478,
+      "sha256": "00f1eef519626052235a4c7fc816c61d3980af13b0db327098b27512b6a62622"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-add-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 121331,
+      "sha256": "fb23a5500a00cfc642e68cec4891823e3fc9eb0baffb5217bac152d4f749a8f3"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-add-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 217892,
+      "sha256": "371a89c52aa09f4f601b67016fdb53a1b67db40a5ef29c5408cf8d258c5690f4"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 255024,
+      "sha256": "9f876990a702320e32a8dd9db04a701a4eb992c10ae9128d750e189f3c5bd638"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 80836,
+      "sha256": "dae9f42baa06c3d01d53dbf52475f09383543918a62dd8a7f571e22d50089fdc"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 197456,
+      "sha256": "e09fc2193a7ce826cb9ff1aebe06559111dd64b73a92e13bf1592a668f606375"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-settings-final-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 255070,
+      "sha256": "0633a76399742970b44d1277c7ac5bf50855c2766f08915c675685da9531b7e3"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-nutritionist-settings-final-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 80836,
+      "sha256": "dae9f42baa06c3d01d53dbf52475f09383543918a62dd8a7f571e22d50089fdc"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 290715,
+      "sha256": "8d79f8e317666b17bb8c9c4a7792194a38299c62316a90a15c06e104f664fe19"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 155079,
+      "sha256": "c57b9ae08f42b80448ae42289d1e66e5a795eaf2aa1ce0f45d2cc7f08b17df96"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 241824,
+      "sha256": "a3fdf4c047e2269c0e73b7974d2e0a6f2069f5b3f1b0c724295bed5cf0f34787"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-add-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 254760,
+      "sha256": "638e615408b716e760157afd4609ce8037d8a4b730c1d8e853220e3f5fe17b89"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-add-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 112275,
+      "sha256": "af2936e8d366a892e2e63fd9e6084e7ea1ce226d3f72ebd6e1f0050f8fd302c2"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-add-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 210412,
+      "sha256": "cc2d04aab1231b2e6700c2b4b479ca78ac36ac92210c216caf19f1c10c260942"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-settings-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 237487,
+      "sha256": "0a518b718d42ce79c3922c1e1f66dd6575a19007a6b13477dd5ec3be6919d7de"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-settings-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 81177,
+      "sha256": "3663a55481094057dddad202363fb85b068dd0e84545b34731a7b570fc9fbab8"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-settings-768.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 192323,
+      "sha256": "a6e0b573e97be901772ddd8c82bd1fd80de87df7b745b67d9e58f2e6b7f25296"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-settings-final-1440.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 243749,
+      "sha256": "ebdf05cdfc8fc1c8923f21c2e3f89eed706932c4d9f39c19dfae7b9ae95c0f22"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-pet_assistant-settings-final-390.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 81177,
+      "sha256": "3663a55481094057dddad202363fb85b068dd0e84545b34731a7b570fc9fbab8"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-portal-grooming.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 293276,
+      "sha256": "1d8edfc92856a20e8132d324aaa9ef988ea57391a9641194f2b134bec0e31bd2"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-portal-home.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 491022,
+      "sha256": "f14a0ef27d8fd2e7f24145200928c2c7a5f37b1942f49c1500eb9964c3612b8c"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-portal-local-finder-list.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 51194,
+      "sha256": "0af44e0dd5089490b505b4147914b5df54be9e816018480016ac0cc74464fc00"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-portal-privacy.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 883057,
+      "sha256": "04531ea6f3e4e030cd3400d3277befc78018de818730c2ddab4f1c29260b4d0a"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-portal-terms.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 1188647,
+      "sha256": "fc8063e9d119de5b10c40fd03040997e3679eb0337691fe58be6f6b3e72019bd"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/webkit-withdrawal-controls.png",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 83307,
+      "sha256": "6cdc8b6bc4c5d03ac32f02da6187d2a0550ac5f804da3b78933eaa7c4644d7d4"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/withdrawal-after.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 4225,
+      "sha256": "c2a4f428820eaec45826f4185b882f2e983dff51e32a4360be0d54b808635743"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/withdrawal-before.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 757,
+      "sha256": "4e0125266484100c6ec8c12ccb18dde1af2e73f8163bb2935c1bd7040ea1f7a5"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/withdrawal-final.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 312,
+      "sha256": "b3f4cd1a5010973370e65a75dad276fa5ea43b87f2a596a0eb53ef88ee438858"
+    },
+    {
+      "path": "supabase/tests/wp073-evidence/withdrawal-webkit.log",
+      "change": "add",
+      "category": "evidence",
+      "bytes": 196,
+      "sha256": "b5aec116b6b2d7cc02188d2049b953feede6d011c87154e6ac8004066d445f34"
+    },
+    {
+      "path": "supabase/tests/wp073/README.md",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3132,
+      "sha256": "4bcf9aec2a0d8e16fcd881b22cd257d5d728ad81f73b1c6003104741c946b29d"
+    },
+    {
+      "path": "supabase/tests/wp073/bridge.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 629,
+      "sha256": "c4e040c5608a3523b48825d81f2af58aabde18d322296a9969c2df193f0edd9a"
+    },
+    {
+      "path": "supabase/tests/wp073/browser.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 18746,
+      "sha256": "5ae985b515b6e757c7bf61c0ddb20de8e2e34cdb17b9979f839f7569c8e67aeb"
+    },
+    {
+      "path": "supabase/tests/wp073/edge.ts",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 7076,
+      "sha256": "f1668dd72258166bfa992f9755f4e977e11b1ed6bf73f0cf19d59da34835215d"
+    },
+    {
+      "path": "supabase/tests/wp073/financial.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2955,
+      "sha256": "9b14d34f1e5992a0ca9d24e86ddc052bce976e17ce80fb2fbab9cd0272b185a6"
+    },
+    {
+      "path": "supabase/tests/wp073/first-time.sql",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 1293,
+      "sha256": "5035fac21414ce8856a8680537e94b8ccd08afd980fdd5d08593f6a17975e255"
+    },
+    {
+      "path": "supabase/tests/wp073/gateway.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 612,
+      "sha256": "ac43682753a8bfb913fc74fecfa383e749b0d53c59fda9e5c4b0c5e657e777b6"
+    },
+    {
+      "path": "supabase/tests/wp073/main.mjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 830,
+      "sha256": "8ed398c8a18ac6122c231985d7d200d006a516829be86b99bafc7d094c043d1f"
+    },
+    {
+      "path": "supabase/tests/wp073/portal.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 2983,
+      "sha256": "f16538e62da73fb1adc0faa2a8ff67926625fed4729ffd09f0a245b7ef419cf8"
+    },
+    {
+      "path": "supabase/tests/wp073/reconcile.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 4357,
+      "sha256": "513118bfb164f3ddf61f4cfb2026882e704f0857b4a6434542cddfbae3e678ee"
+    },
+    {
+      "path": "supabase/tests/wp073/recovery.mjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 5618,
+      "sha256": "239ee7af801ea836ac3b32bcb43a405df5bb3fd7ee57a77de23665b616b1a1b5"
+    },
+    {
+      "path": "supabase/tests/wp073/runtime.d.ts",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 70,
+      "sha256": "e7ed4e4116702f248fc4ee6c4d6e517a5ae24c735072cb071c6352ac3d82b201"
+    },
+    {
+      "path": "supabase/tests/wp073/runtime.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3092,
+      "sha256": "6369c1ce8b600f0278f1768766c208accf251bdb6b747d6d1777e14f5bf354f6"
+    },
+    {
+      "path": "supabase/tests/wp073/seed-history.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 973,
+      "sha256": "0d32204d581e400c392621414e771626dea46a6c0a55fb0a7258d5298bc2f9bb"
+    },
+    {
+      "path": "supabase/tests/wp073/server.cjs",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 7378,
+      "sha256": "1aed2649166ef0f0edfd486f5bebf584b62fb93f024e1674fb1c6f9b9089bdb4"
+    },
+    {
+      "path": "supabase/tests/wp073/setup.py",
+      "change": "add",
+      "category": "QA source/fixture",
+      "bytes": 3623,
+      "sha256": "b0084b77482f4a250319a3d54db2d20c7928f2d096d7da7532140ef6c9f7bf7c"
+    }
+  ],
+  "r01Status": "closed with exact owner-approved wording; focused verification passed",
+  "visualCorrectionStatus": "Owner accepted both services including all subsequent requested UI corrections",
+  "finalTargetedUIStatus": "Owner accepted; Chrome/WebKit evidence reused",
+  "petSelectionLayoutStatus": "Owner accepted; normal-width replies, wrapping owned choices, preserved context/history",
+  "ownerVisualAcceptance": "PASSED: Pet Assistant and AI Nutritionist",
+  "localCommitMessage": "Complete WP07 Furgo AI customer interfaces and approved UI UX",
+  "scope": "Independent WP07 local commit only; no hosted operations, push, merge or WP08",
+  "retainedTechnicalLimitations": [
+    "T-01 pre-existing Nutritionist no-pet context invocation; unchanged",
+    "WP08 historical estimates, recovery scheduling, Storage monitoring and alerts",
+    "All WP09 production gates remain open"
+  ]
+}

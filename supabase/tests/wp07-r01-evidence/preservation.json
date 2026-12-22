@@ -1,0 +1,36 @@
+{
+  "protectedEnvironments": 140,
+  "stateAndMountsUnchanged": true,
+  "migrationHashesPreserved": 183,
+  "backendAndAccountingSourceUnchanged": true,
+  "onlyApplicationDelta": "Exact sentence replacement in js/furgo-ai-chat.js verified by reversing replacement to baseline SHA-256",
+  "originalMainUnchanged": true,
+  "indexByteUnchanged": true,
+  "retainedReservations": [
+    "33.06318750",
+    "26.70806250"
+  ],
+  "acceptedWp072Wp073EvidenceUnchanged": true,
+  "previewActivity": {
+    "executions": 0,
+    "ledgerRows": 0,
+    "imageWriters": 0,
+    "sqlImageGates": [
+      false,
+      false
+    ]
+  },
+  "previewRunningForOwner": true,
+  "previewOnlyStartupFix": "Wait for database readiness before starting dependent QA services",
+  "changedExistingFiles": [
+    "js/furgo-ai-chat.js",
+    "supabase/WP07_FINAL_COMMIT_INVENTORY.json",
+    "supabase/WP07_FINAL_COMMIT_PATHS.txt",
+    "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+    "supabase/WP07_FINAL_VERIFICATION.json",
+    "supabase/WP07_OWNER_VISUAL_PREVIEW.md",
+    "supabase/tests/wp07-review/README.md",
+    "supabase/tests/wp07-review/preview.py"
+  ],
+  "stagingCommitsMergesPushes": 0
+}

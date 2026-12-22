@@ -1,0 +1,17 @@
+{
+  "coin_debit": "10",
+  "closing_coins": "7",
+  "opening_coins": "17",
+  "reward_energy": "200.00000000",
+  "closing_energy": "1253.12345677",
+  "coin_exchanges": 3,
+  "financial_rows": 5,
+  "opening_energy": "53.12345677",
+  "exchange_energy": "1000.00000000",
+  "db_image_eligibility": [
+    false,
+    false
+  ],
+  "unacknowledged_operations": 0,
+  "matching_shared_coin_entries": 3
+}

@@ -1,0 +1,47 @@
+{
+  "productFilesChanged": [
+    "js/furgo-ai-chat.js",
+    "styles.css"
+  ],
+  "previewHelperChanged": true,
+  "backendAndAcceptedEvidenceUnchanged": true,
+  "all183MigrationHashesUnchanged": true,
+  "all154ContainerIdentitiesStatesStartsMountsUnchanged": true,
+  "originalMainWorkspaceUnchanged": true,
+  "stagedFiles": 0,
+  "retainedReservations": "Unchanged; no retained environment restarted or written",
+  "previewServer": "Refreshed only after successful normal approval retry; earlier rejected command had not executed",
+  "reconciliation": {
+    "actors": [
+      {
+        "actor": "chrome",
+        "energy": "1000.00000000",
+        "service": "pet_assistant"
+      },
+      {
+        "actor": "chrome",
+        "energy": "1000.00000000",
+        "service": "nutritionist"
+      },
+      {
+        "actor": "webkit",
+        "energy": "1000.00000000",
+        "service": "pet_assistant"
+      },
+      {
+        "actor": "webkit",
+        "energy": "1000.00000000",
+        "service": "nutritionist"
+      }
+    ],
+    "ledger": 0,
+    "writers": 1,
+    "receipts": 1,
+    "executions": 0,
+    "reservedBytes": 304,
+    "thinkEligible": false,
+    "coinsUnchanged": true,
+    "storageObjects": 1,
+    "instantEligible": false
+  }
+}

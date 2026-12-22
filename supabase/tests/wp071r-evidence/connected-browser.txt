@@ -1,0 +1,12 @@
+PASS real isolated Auth login
+PASS authoritative welcome/daily eligibility, unchecked consent, duplicate click and refresh
+PASS independent durable defaults and claim state across fresh device context and relogin
+PASS successful lost response and refresh recover exact ledger result; repeated identity settles once
+PASS refresh during preparation reconnects to durable identity; only explicit same-operation retry debits
+PASS cross-customer result/preference isolation through real JWT sessions
+PASS insufficient Coins in UI and server settlement; no failed debit
+PASS withdrawn consent blocks prepared exchanges and generation, recovery remains owner-readable
+PASS disabled saved mode/rollout do not silently substitute or erase independent defaults
+PASS customer/recovery unavailable states fail closed without false balances or fresh exchange
+PASS connected 390/768/1440 pages preserve existing assets and responsive layout
+PASS financial reconciliation: A 10−3=7 Coins/+500 Energy, B 7−7=0/+700; zero provider traffic

@@ -1,0 +1,34 @@
+
+{"valid": true}
+{"valid": true}
+{"default_mode": "think"}
+c1f85ff2-a211-4166-8963-1a075522a58c
+{"state": "settled", "reason": null, "result": {"coins": "3", "energy": "100.00000000"}, "wallet": {"coins": "3", "energy": "100.00000000"}, "operation": "c1f85ff2-a211-4166-8963-1a075522a58c", "coins_requested": "1"}
+881ecd77-2d6f-433a-a4b1-2f2f2355e5ff
+{"state": "settled", "reason": null, "result": {"coins": "1", "energy": "200.00000000"}, "wallet": {"coins": "1", "energy": "200.00000000"}, "operation": "881ecd77-2d6f-433a-a4b1-2f2f2355e5ff", "coins_requested": "2"}
+
+NOTICE:  PASS recovered immutable result distinguished from authoritative current wallet
+{"valid": false}
+NOTICE:  PASS withdrawal suppresses first-time welcome without erasing eligibility history
+
+NOTICE:  PASS settled result readable with withdrawn consent
+
+
+
+
+
+NOTICE:  PASS exact WP08 unavailable dependency
+
+4
+
+NOTICE:  PASS disabled saved mode retained with no replacement
+
+
+
+
+
+NOTICE:  PASS new required consent version blocks reward and exchange
+
+
+
+NOTICE:  PASS additional recovery fixture financial reconciliation

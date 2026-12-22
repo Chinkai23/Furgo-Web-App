@@ -1,0 +1,10 @@
+{
+  "method": "Final migration applied to a separate fresh restoration of the accepted 182-migration QA baseline",
+  "catalog": {
+    "historyMetadata": true,
+    "discoveryVolatile": true,
+    "metadataServerOnly": true
+  },
+  "newMigrationSha256": "ba198fab8cdd29a611e643b39c3985816dd442b8421eab14e9fbd74a9e489435",
+  "sqlNamedChecks": 14
+}

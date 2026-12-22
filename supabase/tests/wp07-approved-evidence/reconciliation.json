@@ -1,0 +1,139 @@
+{
+  "coins": [
+    {
+      "actor": "chrome",
+      "coins": 29,
+      "expected": 29
+    },
+    {
+      "actor": "webkit",
+      "coins": 30,
+      "expected": 30
+    }
+  ],
+  "ledger": [
+    {
+      "kind": "daily_reward",
+      "actor": "chrome",
+      "coins": null,
+      "energy": "100.00000000",
+      "service": "pet_assistant"
+    },
+    {
+      "kind": "coin_exchange",
+      "actor": "chrome",
+      "coins": 2,
+      "energy": "200.00000000",
+      "service": "pet_assistant"
+    },
+    {
+      "kind": "daily_reward",
+      "actor": "chrome",
+      "coins": null,
+      "energy": "100.00000000",
+      "service": "nutritionist"
+    },
+    {
+      "kind": "coin_exchange",
+      "actor": "chrome",
+      "coins": 2,
+      "energy": "200.00000000",
+      "service": "nutritionist"
+    },
+    {
+      "kind": "daily_reward",
+      "actor": "webkit",
+      "coins": null,
+      "energy": "100.00000000",
+      "service": "pet_assistant"
+    },
+    {
+      "kind": "coin_exchange",
+      "actor": "webkit",
+      "coins": 2,
+      "energy": "200.00000000",
+      "service": "pet_assistant"
+    },
+    {
+      "kind": "daily_reward",
+      "actor": "webkit",
+      "coins": null,
+      "energy": "100.00000000",
+      "service": "nutritionist"
+    },
+    {
+      "kind": "coin_exchange",
+      "actor": "webkit",
+      "coins": 2,
+      "energy": "200.00000000",
+      "service": "nutritionist"
+    },
+    {
+      "kind": "coin_exchange",
+      "actor": "chrome",
+      "coins": 1,
+      "energy": "100.00000000",
+      "service": "pet_assistant"
+    }
+  ],
+  "storage": {
+    "objects": 1,
+    "writers": 1,
+    "receipts": 1,
+    "reservedBytes": 304,
+    "thinkEligible": false,
+    "instantEligible": false,
+    "unresolvedAttempts": 0,
+    "unfinishedExecutions": 0
+  },
+  "wallets": [
+    {
+      "actor": "chrome",
+      "energy": "550.00000000",
+      "service": "pet_assistant",
+      "expected": "550.00000000"
+    },
+    {
+      "actor": "chrome",
+      "energy": "450.00000000",
+      "service": "nutritionist",
+      "expected": "450.00000000"
+    },
+    {
+      "actor": "webkit",
+      "energy": "450.00000000",
+      "service": "pet_assistant",
+      "expected": "450.00000000"
+    },
+    {
+      "actor": "webkit",
+      "energy": "450.00000000",
+      "service": "nutritionist",
+      "expected": "450.00000000"
+    }
+  ],
+  "newActorExecutions": 0,
+  "storageAccounting": {
+    "observedAt": "2026-12-22T02:37:29.137156+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 67108864,
+    "uncertainWriterBytes": 0,
+    "activeAttachmentBytes": 304,
+    "releasedReservationBytes": 0,
+    "releasedReservationCount": 0,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 304,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 304,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 67108560,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "result": "PASS; no new image writes/deletes or executions; no retained records changed"
+}

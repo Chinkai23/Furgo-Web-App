@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "state": "model",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": true,
+      "financialMutations": 0
+    },
+    {
+      "service": "pet_assistant",
+      "state": "coins",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": false,
+      "financialMutations": 0
+    },
+    {
+      "service": "pet_assistant",
+      "state": "error",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": false,
+      "financialMutations": 0
+    },
+    {
+      "service": "nutritionist",
+      "state": "model",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": true,
+      "financialMutations": 0
+    },
+    {
+      "service": "nutritionist",
+      "state": "coins",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": false,
+      "financialMutations": 0
+    },
+    {
+      "service": "nutritionist",
+      "state": "error",
+      "responseOnly": true,
+      "disabledAccurately": true,
+      "noModelSubstitution": false,
+      "financialMutations": 0
+    }
+  ],
+  "providerCalls": 0
+}

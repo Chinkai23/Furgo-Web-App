@@ -1,0 +1,229 @@
+{
+  "routes": [
+    {
+      "engine": "chrome",
+      "route": "home",
+      "title": "Furgo — Better Care For Every Pet",
+      "headings": [
+        "Hey, Pet Parent",
+        "Notifications",
+        "Pet Profile",
+        "Promotions"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "route": "grooming?pet=94000000-0000-4000-8000-000000000001",
+      "title": "Book Grooming — Furgo",
+      "headings": [
+        "Pet Grooming",
+        "Choose Your Pet",
+        "Select A Service Package",
+        "Outlet, Date & Time",
+        "Pet Taxi (Add On)",
+        "Other Add On Services",
+        "Review & Payment"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "route": "pet-data?id=94000000-0000-4000-8000-000000000001",
+      "title": "Pet Data — Furgo",
+      "headings": [
+        "Synthetic’s Data",
+        "Service History",
+        "Weight Changes",
+        "Vaccination History",
+        "Medicine & Supplement History",
+        "Food, Water & Medicine / Supplement Intake History",
+        "Synthetic’s Exercise History"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "route": "local-finder-list?category=clinic",
+      "title": "Nearby Places — Furgo",
+      "headings": [
+        "Pet Clinic Near Me"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "route": "privacy",
+      "title": "Privacy Policy — Furgo",
+      "headings": [
+        "Privacy Policy",
+        "Contents",
+        "1. Scope of This Policy",
+        "2. Information We Collect",
+        "3. Sources of Information",
+        "4. How We Use Your Information",
+        "5. Sharing of Information",
+        "6. Payments and Financial Information",
+        "7. AI-Powered Features",
+        "8. Location and Device Permissions",
+        "9. Cookies and Similar Technologies",
+        "10. Data Security",
+        "11. Data Retention",
+        "12. International Data Transfers",
+        "13. Your Rights and Choices",
+        "14. Children's Privacy",
+        "15. Third-Party Websites and Services",
+        "16. Changes to This Privacy Policy",
+        "17. Contact Us"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "chrome",
+      "route": "terms",
+      "title": "Terms of Service — Furgo",
+      "headings": [
+        "Terms of Service",
+        "Contents",
+        "1. Acceptance of Terms",
+        "2. Eligibility and Account Registration",
+        "3. Platform Services",
+        "4. Beta Version",
+        "5. Acceptable Use",
+        "6. Marketplace",
+        "7. Orders and Payments",
+        "8. Delivery and Fulfilment",
+        "9. Returns, Refunds and Cancellations",
+        "10. Pet Service Bookings",
+        "11. Pet Profiles and Health Records",
+        "12. AI-Powered Features",
+        "13. Local Finder",
+        "14. Coins, Vouchers and Rewards",
+        "15. User-Generated Content",
+        "16. Intellectual Property",
+        "17. Third-Party Services",
+        "18. Account Suspension and Termination",
+        "19. Service Availability",
+        "20. Limitation of Liability",
+        "21. Governing Law and Dispute Resolution",
+        "22. Changes to These Terms",
+        "23. Contact Us"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "home",
+      "title": "Furgo — Better Care For Every Pet",
+      "headings": [
+        "Hey, Pet Parent",
+        "Notifications",
+        "Pet Profile",
+        "Promotions"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "grooming?pet=94000000-0000-4000-8000-000000000001",
+      "title": "Book Grooming — Furgo",
+      "headings": [
+        "Pet Grooming",
+        "Choose Your Pet",
+        "Select A Service Package",
+        "Outlet, Date & Time",
+        "Pet Taxi (Add On)",
+        "Other Add On Services",
+        "Review & Payment"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "pet-data?id=94000000-0000-4000-8000-000000000001",
+      "title": "Pet Data — Furgo",
+      "headings": [
+        "Synthetic’s Data",
+        "Service History",
+        "Weight Changes",
+        "Vaccination History",
+        "Medicine & Supplement History",
+        "Food, Water & Medicine / Supplement Intake History",
+        "Synthetic’s Exercise History"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "local-finder-list?category=clinic",
+      "title": "Nearby Places — Furgo",
+      "headings": [
+        "Pet Clinic Near Me"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "privacy",
+      "title": "Privacy Policy — Furgo",
+      "headings": [
+        "Privacy Policy",
+        "Contents",
+        "1. Scope of This Policy",
+        "2. Information We Collect",
+        "3. Sources of Information",
+        "4. How We Use Your Information",
+        "5. Sharing of Information",
+        "6. Payments and Financial Information",
+        "7. AI-Powered Features",
+        "8. Location and Device Permissions",
+        "9. Cookies and Similar Technologies",
+        "10. Data Security",
+        "11. Data Retention",
+        "12. International Data Transfers",
+        "13. Your Rights and Choices",
+        "14. Children's Privacy",
+        "15. Third-Party Websites and Services",
+        "16. Changes to This Privacy Policy",
+        "17. Contact Us"
+      ],
+      "overflow": false
+    },
+    {
+      "engine": "webkit",
+      "route": "terms",
+      "title": "Terms of Service — Furgo",
+      "headings": [
+        "Terms of Service",
+        "Contents",
+        "1. Acceptance of Terms",
+        "2. Eligibility and Account Registration",
+        "3. Platform Services",
+        "4. Beta Version",
+        "5. Acceptable Use",
+        "6. Marketplace",
+        "7. Orders and Payments",
+        "8. Delivery and Fulfilment",
+        "9. Returns, Refunds and Cancellations",
+        "10. Pet Service Bookings",
+        "11. Pet Profiles and Health Records",
+        "12. AI-Powered Features",
+        "13. Local Finder",
+        "14. Coins, Vouchers and Rewards",
+        "15. User-Generated Content",
+        "16. Intellectual Property",
+        "17. Third-Party Services",
+        "18. Account Suspension and Termination",
+        "19. Service Availability",
+        "20. Limitation of Liability",
+        "21. Governing Law and Dispute Resolution",
+        "22. Changes to These Terms",
+        "23. Contact Us"
+      ],
+      "overflow": false
+    }
+  ],
+  "pageErrors": [],
+  "actualAppRouter": true,
+  "externalNetworkBlocked": true
+}

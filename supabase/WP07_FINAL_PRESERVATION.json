@@ -1,0 +1,1601 @@
+{
+  "branch": "codex/furgo-ai-integration",
+  "head": "73762b95d179171987c38561c3742a4e9a469302",
+  "existingSourceAndEvidenceFilesUnchanged": 1225,
+  "changedExistingFiles": [],
+  "migrationCount": 183,
+  "committedMigrationCountVerifiedAgainstHead": 181,
+  "migrations": [
+    {
+      "path": "supabase/migrations/0001_accounts_and_pets.sql",
+      "sha256": "41f6025353f0a7ee2bf1bc8e511c8e18538a60bfe6ea1a98fd170aeb592d3dfd"
+    },
+    {
+      "path": "supabase/migrations/0002_grooming_bookings.sql",
+      "sha256": "b7d3b0c8242b7fed92856b7a8eaebafa86b93a778ffb39d07368faf54b57169b"
+    },
+    {
+      "path": "supabase/migrations/0003_shared_app_data.sql",
+      "sha256": "0a7f89cf6ed873c76163bef3436e2bee058c3c6d9157f11f32bf060e3a4980fc"
+    },
+    {
+      "path": "supabase/migrations/0004_profile_contact_sync.sql",
+      "sha256": "be6dfa58a11943922fb937e158074507d5b4cd2b6e2359a7544c277ad6c86adc"
+    },
+    {
+      "path": "supabase/migrations/0005_dedicated_service_orders.sql",
+      "sha256": "26d40c87668a71c77e1b3f69dbe27769294829e492cbe933b47a4ce8788b5557"
+    },
+    {
+      "path": "supabase/migrations/0006_search_analytics.sql",
+      "sha256": "71a3ec13bf38856a263b4a7b744e9030eca579d59954593acdf6161d50c7f250"
+    },
+    {
+      "path": "supabase/migrations/0007_staff_role.sql",
+      "sha256": "e8e7b7b470abab13661512490815bbaf5d47d159ba04f8d5df2634e5b8a02b18"
+    },
+    {
+      "path": "supabase/migrations/0008_staff_order_access.sql",
+      "sha256": "a957d45c9a3a0926fbb0aca048050ff7deb0d3bc234ec313cbbdc552dcbf7f24"
+    },
+    {
+      "path": "supabase/migrations/0009_admin_levels_and_audit.sql",
+      "sha256": "ecb18977a2d28a907f33d0f249936339f3cca43588dfa37d677eb2c9217ff08f"
+    },
+    {
+      "path": "supabase/migrations/0010_manager_permissions.sql",
+      "sha256": "dcd777675fa74a848d5ef8790d01fd30bf04c4bffa8749a87c0aaf12f403f821"
+    },
+    {
+      "path": "supabase/migrations/0011_director_peer_removal.sql",
+      "sha256": "b3122c483dcf4a51174e810b191860c7cdabf73de29bc1eb925be0d4667ca330"
+    },
+    {
+      "path": "supabase/migrations/0012_director_removal_approvals.sql",
+      "sha256": "c99ac1139bfdc5864fdfe1fc213e585f7bb3b2a64a48377ff131d146d6ed781f"
+    },
+    {
+      "path": "supabase/migrations/0013_director_product_service_insights.sql",
+      "sha256": "362fd1d04e2c265b49b91867fc08381cd8f45e780e4a527f36db69ceffc5382f"
+    },
+    {
+      "path": "supabase/migrations/0014_director_vote_password_verification.sql",
+      "sha256": "03e09e250b0a8aaa07a54a6f5d628409cf57636f5d8bfcf349043f0be03731e5"
+    },
+    {
+      "path": "supabase/migrations/0015_admin_help_enquiries_and_executive_audit.sql",
+      "sha256": "6f33ff944164d38f7421947d5edef15817d2ad59793608be553d61d4c39ffa41"
+    },
+    {
+      "path": "supabase/migrations/0016_remove_admin_password_verification.sql",
+      "sha256": "ffcc8b978edc1c21c5b847f53d63be431a25103a8ff55f9e1b3825620a40577d"
+    },
+    {
+      "path": "supabase/migrations/0017_staff_checkin_token_access.sql",
+      "sha256": "69d3eac26bab3e21b0a0e3488968a724b2dc0b19e542fe5938daf07693d2f205"
+    },
+    {
+      "path": "supabase/migrations/0018_executive_marketplace_catalog_access.sql",
+      "sha256": "aebdc5758a5521e518ea4410c2a8b7e88d43eaa219dc1c3e32c288bafc5b4391"
+    },
+    {
+      "path": "supabase/migrations/0019_restore_checkin_code_access.sql",
+      "sha256": "491be3f134b742da7bffa1876879e3acdd49ee17f1dba76882d79dc3056398f0"
+    },
+    {
+      "path": "supabase/migrations/0020_grooming_order_lifecycle_statuses.sql",
+      "sha256": "347657b7341bfe4b8c1b177b687d3bdc28d50504305de79411b36f5c87e150f0"
+    },
+    {
+      "path": "supabase/migrations/0021_pet_taxi_delivery_lifecycle.sql",
+      "sha256": "4a4b8499511060b7d7714a1ffd5ecfe845fc824046f87431cd4c680c459f4ab0"
+    },
+    {
+      "path": "supabase/migrations/0022_manager_director_driver_access.sql",
+      "sha256": "472344b7c62c7a8627c3437998144da138c60326f96c623be3de7f7201ed406f"
+    },
+    {
+      "path": "supabase/migrations/0023_pet_taxi_live_location.sql",
+      "sha256": "b5b06272470cc4ea6c911925dedfe3997155877f2d12be16e2d364c8a2b63355"
+    },
+    {
+      "path": "supabase/migrations/0024_shared_pet_taxi_settings.sql",
+      "sha256": "5f7769163ffbb72fc3b345a2c3e238c5045994e8c9e69431f08f6b0cf9640230"
+    },
+    {
+      "path": "supabase/migrations/0025_service_promotion_banners.sql",
+      "sha256": "1d5a3841c22a64cf218d14579396a149d54450dd1db81b5e1d5c1cf74a3fe257"
+    },
+    {
+      "path": "supabase/migrations/0026_outlet_scoped_admin_access.sql",
+      "sha256": "4cfec549b5a3e500693d712d0491546dc86b2860a4c7e3b3e0cacb6fd5ad3c5b"
+    },
+    {
+      "path": "supabase/migrations/0027_grooming_no_show_status.sql",
+      "sha256": "7c98668e9faa6746dafb2e3c69368e817467282323683bf8881b8c6c0ceb668d"
+    },
+    {
+      "path": "supabase/migrations/0027_outlet_scoped_admin_team_list.sql",
+      "sha256": "d1b9422ff745e7c27fca6dfd6718f64bb93fb63dc07b1c369256087887468b04"
+    },
+    {
+      "path": "supabase/migrations/0028_public_service_outlet_directory.sql",
+      "sha256": "523e2336d7ed0c366361fbdebe7f4228c32436a604895cc57de1e06596808b72"
+    },
+    {
+      "path": "supabase/migrations/0029_manage_outlet_records.sql",
+      "sha256": "9bc27164cbec06e61550c44f48558bf60c9eb8be441e4735745305e6c018aa7e"
+    },
+    {
+      "path": "supabase/migrations/0031_marketplace_supplier_portal.sql",
+      "sha256": "d5cc5faa0af96bb59c90d6e371693349df1694e227b600363d3ba981217c6118"
+    },
+    {
+      "path": "supabase/migrations/0032_marketplace_supplier_fulfillment.sql",
+      "sha256": "9d60a1d5d071bd936d2c7788e871e97cb2c6ccf05983c9907edbe1ea7e66907e"
+    },
+    {
+      "path": "supabase/migrations/0033_marketplace_supplier_catalog_reviews.sql",
+      "sha256": "8724ef6eaf44b5c82ec680f4a9646e7fad46ca0b1554c7812d0ae93fb780aa62"
+    },
+    {
+      "path": "supabase/migrations/0034_supplier_instant_catalog_edits.sql",
+      "sha256": "97d3b84d05da8d4ae34fff84fd34ecb1c47f09fbb01b3a61587a9ae2c8ee2574"
+    },
+    {
+      "path": "supabase/migrations/0035_marketplace_item_returns.sql",
+      "sha256": "f89d7ec8d3128f3e05f4cf83acfd55c20de35929cc24a7a839d507c41a269be7"
+    },
+    {
+      "path": "supabase/migrations/0035_marketplace_supplier_tracking_edits.sql",
+      "sha256": "b5e7602e6643d502b044b6a90e458cafc0bfcfa8a749feca2e514b5a25c33a1a"
+    },
+    {
+      "path": "supabase/migrations/0036_marketplace_cancellation_and_repayment.sql",
+      "sha256": "1124a00f054d54fb2cc62fe37ce6d995e3ea14f381683ebe7f6bede0b7b0fcd0"
+    },
+    {
+      "path": "supabase/migrations/0037_service_booking_cancellation.sql",
+      "sha256": "a7d7c4e305db4b8a8f9537a61386449a1b00d1f31f518d15833240b98bcd0bc8"
+    },
+    {
+      "path": "supabase/migrations/0038_service_payment_deadlines.sql",
+      "sha256": "a1afe7f91819a3e6df0d20a13caa99c34d1077ba13ecebd024edb3663b171d6f"
+    },
+    {
+      "path": "supabase/migrations/0039_clear_marketplace_test_catalog.sql",
+      "sha256": "6979b797f697e92f3c0e01932f29e39dc8b4d7473125e890148d5e749790622a"
+    },
+    {
+      "path": "supabase/migrations/0040_marketplace_product_codes.sql",
+      "sha256": "64b11f7873de6932af65f841bb6233813b2aaedafec9a4831827e84d7adef3fa"
+    },
+    {
+      "path": "supabase/migrations/0041_marketplace_supplier_photo_limits.sql",
+      "sha256": "6c54476163cabae8c10224137248d961ed83fe773ecdb8b12ff7bfacad991694"
+    },
+    {
+      "path": "supabase/migrations/0042_marketplace_portal_notifications.sql",
+      "sha256": "a0679422cb10874d3236c81365a27aadcbb55d7b281e8bee3105fef084adf09a"
+    },
+    {
+      "path": "supabase/migrations/0043_supplier_pending_product_requests.sql",
+      "sha256": "acf9490d515d244ac66bad072218d36d5da79bf6db211ff650191ae79c6e347e"
+    },
+    {
+      "path": "supabase/migrations/0044_supplier_rejected_product_requests.sql",
+      "sha256": "164a4a01d19aaf036ec696147edab8e2c711e2526967ee82af81cd7d9388a65d"
+    },
+    {
+      "path": "supabase/migrations/0045_supplier_profile_editing.sql",
+      "sha256": "f9c9aea27c181aec1e17cc2d9b671c9dbcf74d520365a44dc664455623ee1f9e"
+    },
+    {
+      "path": "supabase/migrations/0046_public_marketplace_supplier_profiles.sql",
+      "sha256": "7048c8e4fca2f226aae607cb3ab81987d49399efcab4f2a84ee1cca022ac68fa"
+    },
+    {
+      "path": "supabase/migrations/0047_marketplace_admin_product_freeze.sql",
+      "sha256": "6c852c46d5e74729350ed236ff9aca2751494f031320559ff81070d4273ec045"
+    },
+    {
+      "path": "supabase/migrations/0048_marketplace_supplier_vouchers.sql",
+      "sha256": "d943c3f882d74d5a23e7fc6288cf75f88d3be19373b3e06e1c645ab13a28bc63"
+    },
+    {
+      "path": "supabase/migrations/0049_auto_generate_supplier_voucher_codes.sql",
+      "sha256": "be9679185f466473173942c1cb64cd7bfd3c78bcbd2efd88c23b1c969f8ec672"
+    },
+    {
+      "path": "supabase/migrations/0050_supplier_free_shipping_vouchers.sql",
+      "sha256": "d871af06e108fe51962f513c0714bfe9ff10a74fb2f2c1ec45ea0f90c0e8a446"
+    },
+    {
+      "path": "supabase/migrations/0051_local_finder_community_directory.sql",
+      "sha256": "3129876eed9d4847bd2f8b67723a555734e7a4c0a82ce1046ac585f47aa4d545"
+    },
+    {
+      "path": "supabase/migrations/0052_local_finder_source_attribution.sql",
+      "sha256": "e9893f07edb7765802c6349db8f93d127a36444cd73edeebd2eee2f4c51168cd"
+    },
+    {
+      "path": "supabase/migrations/0053_local_finder_admin_review_and_visibility.sql",
+      "sha256": "3e204d76f5c5a37b2e4eb00a782399be47962e1bc300bb3562adfeb6c0e03062"
+    },
+    {
+      "path": "supabase/migrations/0054_disable_local_finder_submission_notifications.sql",
+      "sha256": "61d754ef82da2373ded447ec05fbef65465eafe52a46b2ba4db3e3df1e4b6520"
+    },
+    {
+      "path": "supabase/migrations/0055_local_finder_google_places_search_limit.sql",
+      "sha256": "011b7f45d351f04ab21110f742892dbd8c93dd2781d726dc4863c2e921b4a719"
+    },
+    {
+      "path": "supabase/migrations/0056_local_finder_duplicate_place_check.sql",
+      "sha256": "737c3cf738191d049ed3d01d1fae03a8ee922c50673e36d4bcbcaf73a4f9469b"
+    },
+    {
+      "path": "supabase/migrations/0057_local_finder_google_coordinate_retention.sql",
+      "sha256": "dbb812c16ce9f84e1955438f9dc3d68f62bc75c37288f6c3167659b058fabfcd"
+    },
+    {
+      "path": "supabase/migrations/0058_local_finder_openstreetmap_coordinates.sql",
+      "sha256": "a20619211179464130fd5a42cf7f6f8553206e6c39f5d33fb0f564e4638b32cc"
+    },
+    {
+      "path": "supabase/migrations/0059_local_finder_customer_reviews.sql",
+      "sha256": "c38d757fa624557e1d24843fb36949125a8806790ea1a2e364e9ca399134a73d"
+    },
+    {
+      "path": "supabase/migrations/0060_withdraw_rejected_marketplace_edits.sql",
+      "sha256": "4ad667a6a8e8bc100be70fb3de7807f8f868dc352aaebb2837e3e7c45de396c4"
+    },
+    {
+      "path": "supabase/migrations/0061_portal_notification_preferences.sql",
+      "sha256": "d1522e79935ae094aa1a2e04040cfc0a6cb1be4bf121756f9f11998c13abd89d"
+    },
+    {
+      "path": "supabase/migrations/0062_pet_assistant_usage.sql",
+      "sha256": "7d5fea1dc1bc300eb43f2d95e714c050867296375862ea4cc3479f96aee15bff"
+    },
+    {
+      "path": "supabase/migrations/0063_pet_mascot_avatars.sql",
+      "sha256": "6fce9fbaf47489a7f0879127842621b089e7c776ccac5862e40334cb5201fcdc"
+    },
+    {
+      "path": "supabase/migrations/0064_sync_pet_assistant_coins_and_subscriptions.sql",
+      "sha256": "bad2550643c61a06a326efcaeebe3f8e6dc101a48fc72a4522137736ef6af9d6"
+    },
+    {
+      "path": "supabase/migrations/0065_pet_assistant_energy_wallet.sql",
+      "sha256": "2b033c83f1d38d024e8dc59f18ab835ce02d145e959e2440badd1300bfa57fca"
+    },
+    {
+      "path": "supabase/migrations/0066_pet_profile_picture_mode.sql",
+      "sha256": "b0a05166f224908ccd3b94a743af3ca9e23d9756cf015be827020c46dfcfbbb7"
+    },
+    {
+      "path": "supabase/migrations/0067_supplier_orders_variant_fallback.sql",
+      "sha256": "1dd23ea71d6c03511f60afd716bafe4858fda092fe8a6c23b9e2757fcba409ed"
+    },
+    {
+      "path": "supabase/migrations/0068_backfill_legacy_marketplace_orders.sql",
+      "sha256": "c20bfbbca4daaf76c7802972255b76bfad37ab17baa5e953595a8b755deaef67"
+    },
+    {
+      "path": "supabase/migrations/0069_atomic_marketplace_order_items.sql",
+      "sha256": "8a54e1da751a1c6ae1b521069ca4b369db36dd6a93625a6ffa194bbef9ef7db0"
+    },
+    {
+      "path": "supabase/migrations/0070_fix_marketplace_order_rpc_order_id.sql",
+      "sha256": "d3fc5b945bce63f231a13475841c139180d676197900a385dfe3e5c808be5755"
+    },
+    {
+      "path": "supabase/migrations/0071_fix_marketplace_order_notification_supplier_name.sql",
+      "sha256": "0a122cc2f1875b3ae15965c9f0d0280ae07eb5c88663e26893c0a5b9448fa228"
+    },
+    {
+      "path": "supabase/migrations/0072_marketplace_shipments_keep_order_status.sql",
+      "sha256": "d332a6d606edac64ac343c259bb80b49532a6df847a08d50d9ad40342e9ed21d"
+    },
+    {
+      "path": "supabase/migrations/0073_undo_marketplace_shipment_delivery.sql",
+      "sha256": "927cd4307dc15ae36959991e41c34ae1a433833a7968487e88101634d51a1d29"
+    },
+    {
+      "path": "supabase/migrations/0074_furgo_role_applications_and_supplier_management.sql",
+      "sha256": "9777edbe59298e7c363f315f35bee89c740aa93b8a292fd485768594d8a635ce"
+    },
+    {
+      "path": "supabase/migrations/0075_server_authoritative_furgo_coin_checkins.sql",
+      "sha256": "f0b62fcf666a9ea09ce71ca34775f7ae4ec1236cbb24dcee449bc9dc345b4fb1"
+    },
+    {
+      "path": "supabase/migrations/0076_furgo_coin_topups.sql",
+      "sha256": "7c418ca78d9ae131f66486b0e554957e568720e48405bf330fb620b452f317d1"
+    },
+    {
+      "path": "supabase/migrations/0077_furgo_coin_exchange.sql",
+      "sha256": "caa8a583283d39ae8ebd3f42a7c802c7f641964ac67eccc90359aec46bf682a7"
+    },
+    {
+      "path": "supabase/migrations/0078_coin_exchange_voucher_scope.sql",
+      "sha256": "097416392e8a0112734445db728f5f6dee78b0b38e3bdccea4d5f8885ecc3c16"
+    },
+    {
+      "path": "supabase/migrations/0079_furgo_coin_checkin_rewards.sql",
+      "sha256": "d49986f1efd94e7a1af9c669c798092cce8339da63811cc422a260e4453c437d"
+    },
+    {
+      "path": "supabase/migrations/0080_pet_profile_species.sql",
+      "sha256": "36a72d87021ef962865e1de3ea5f070bea394376a5173fbf8f39b0996891b3fc"
+    },
+    {
+      "path": "supabase/migrations/0081_pet_profile_occasion_type.sql",
+      "sha256": "1ece52a6b73062142472428a509adae812484979844eb100c7c5c783d16dd490"
+    },
+    {
+      "path": "supabase/migrations/0082_marketplace_store_product_approval.sql",
+      "sha256": "2d20f08983b02a0617c812d8dc5552e52ba4c0e45986ca60b7d9cbb8be1ea80f"
+    },
+    {
+      "path": "supabase/migrations/0083_customer_notifications_and_push.sql",
+      "sha256": "47e9c336003dc09ef31dd568cda2305914a2cf0f57e1eab1ad3074b91cebfcf3"
+    },
+    {
+      "path": "supabase/migrations/0084_marketplace_store_edit_approval.sql",
+      "sha256": "10f88cd9f87d0eefb6e891f9cbcb2ad15b4c74b4c22b1b27d1a75ba651619d9e"
+    },
+    {
+      "path": "supabase/migrations/0085_marketplace_store_stock_edits_live.sql",
+      "sha256": "0ffeefdadbebf02d1285d33c1e3675c18f5d04910fa7042253607217b557c058"
+    },
+    {
+      "path": "supabase/migrations/0086_admin_marketplace_product_photo_uploads.sql",
+      "sha256": "6ddd0b48fe6c8bcfee65a4205f17f7395bc1d2c44400a5c327d8b0f8e9b79b6b"
+    },
+    {
+      "path": "supabase/migrations/0087_marketplace_received_shipped_order_status.sql",
+      "sha256": "2c733bb6f0850d64bc7099987e69ce2881209f67115877a4d2b3d1c84fab203b"
+    },
+    {
+      "path": "supabase/migrations/0088_marketplace_multiple_product_options.sql",
+      "sha256": "60730e7a04bebaa92aebdabf9e8a9bc1901091c049e634b6c1ab559005783f5c"
+    },
+    {
+      "path": "supabase/migrations/0089_store_warehouse_inventory.sql",
+      "sha256": "ba98b9ed3f34519eb9df33af6f27c616f61fda88216b379f67bfb04177c2fddc"
+    },
+    {
+      "path": "supabase/migrations/0090_warehouse_product_catalog.sql",
+      "sha256": "83afc75450975a34b57e167ec1db1eed596ff056fdfbbdf1bab56eecf2410b71"
+    },
+    {
+      "path": "supabase/migrations/0091_store_warehouse_account_isolation.sql",
+      "sha256": "bb177a02ae542ab1ff326772f82c7b5b9877dc6f130ab53962b246214d9ef94a"
+    },
+    {
+      "path": "supabase/migrations/0092_delete_zero_stock_warehouse_products.sql",
+      "sha256": "39638a7e9432ada1e669bf3bee5641ced8c396eef61f5decbb3c4aec5caa235d"
+    },
+    {
+      "path": "supabase/migrations/0093_marketplace_warehouse_stock_link.sql",
+      "sha256": "610209aca839eaaa87f826888c556c8d032a5ff5839b5f10e2b25281358cc17e"
+    },
+    {
+      "path": "supabase/migrations/0094_sync_marketplace_details_from_warehouse.sql",
+      "sha256": "618c196ce22d48b13308ef85f4b1f1a89b4b2602113a9946052efa54d480cffd"
+    },
+    {
+      "path": "supabase/migrations/0095_fix_marketplace_stock_reservation_lot_alias.sql",
+      "sha256": "68579add5161a948acee53cb903dde00736bc13195f2b734dcad550641d6d2c3"
+    },
+    {
+      "path": "supabase/migrations/0096_warehouse_stock_history_and_adjustments.sql",
+      "sha256": "c759df7232ef2ae086848e687a1c2e102dd337574bb6435bc5628a36004db4c5"
+    },
+    {
+      "path": "supabase/migrations/0097_stock_adjustment_reason_cleanup.sql",
+      "sha256": "6be725e7423a322514a886fb36530c3028eafe52eed4670c301aca43838e1ee5"
+    },
+    {
+      "path": "supabase/migrations/0098_shared_store_warehouses_and_store_management.sql",
+      "sha256": "a35797038e1951a5902beb05bddab783de8e2d6e2e4365b5fa1e79bc8de32966"
+    },
+    {
+      "path": "supabase/migrations/0099_marketplace_store_warehouse_summaries.sql",
+      "sha256": "df3496b9ccfa11271f4e7378004f9328955842fed0c263386b64053dcd92d5ea"
+    },
+    {
+      "path": "supabase/migrations/0100_fix_store_rename_legacy_marketplace_rows.sql",
+      "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"
+    },
+    {
+      "path": "supabase/migrations/0101_fix_store_rename_stale_warehouse_links.sql",
+      "sha256": "37365bae411953ee5883a533a6bac84534e046b60bf6ea33bc83a4b6c818eb14"
+    },
+    {
+      "path": "supabase/migrations/0102_store_membership_and_empty_warehouses.sql",
+      "sha256": "93377a3fd76d213b21e2532f77afe5b6f5ffee09e96b07a6d55167c7406af2af"
+    },
+    {
+      "path": "supabase/migrations/0103_create_empty_marketplace_store.sql",
+      "sha256": "c5a6ae8d1d33cd46e2327e53e6dc6a2eb4a567b77e19adefb47af956f8672717"
+    },
+    {
+      "path": "supabase/migrations/0104_fix_store_account_assignment_ambiguity.sql",
+      "sha256": "de64839bd2a7e7b4b3ff2ad4143bc499cc687a9d15935ab83014d7da76fc7ca2"
+    },
+    {
+      "path": "supabase/migrations/0105_director_store_portal_access.sql",
+      "sha256": "5ce8286b05ed774148be6982db097d310848d7fb3647926b159ecd49d639cae3"
+    },
+    {
+      "path": "supabase/migrations/0106_unify_warehouse_marketplace_product_codes.sql",
+      "sha256": "725b4c641fe61bc16caa577362e09628772723fcfc88d61e942d5d9ae7ded20c"
+    },
+    {
+      "path": "supabase/migrations/0107_category_based_product_codes.sql",
+      "sha256": "1ec59d4efe702135e20dfbbdd9cc9e0c4a0f7527133e533d93be7cafd3b5e8fd"
+    },
+    {
+      "path": "supabase/migrations/0108_marketplace_order_packing.sql",
+      "sha256": "a4d7ae10ef93cfd19b81acd97927883c841545dbda409e6d37d998a9dbf8a8f9"
+    },
+    {
+      "path": "supabase/migrations/0109_reopen_marketplace_order_packing.sql",
+      "sha256": "43f41e4727109d0bf0ea9ec5c1e2f89602c60a885ce7ae569d1ef725739c8b1a"
+    },
+    {
+      "path": "supabase/migrations/0110_marketplace_awaiting_courier_pickup.sql",
+      "sha256": "476c32d96799bb0d6e02199d50a162d2662c5e17f87bc28d2f3c32577552bd41"
+    },
+    {
+      "path": "supabase/migrations/0111_marketplace_return_shipped_parcel_to_pickup.sql",
+      "sha256": "c8a2fdc8a46cd9f6d805f789dfe19aafd023c80ef71c74c7c49b256db610b820"
+    },
+    {
+      "path": "supabase/migrations/0112_remove_retired_store_vouchers.sql",
+      "sha256": "af4c2b4cc9dd3f762a675e1f56e3c44f366d44f26ea58a0f84fd0aa34cfea196"
+    },
+    {
+      "path": "supabase/migrations/0113_marketplace_seller_visibility_portal.sql",
+      "sha256": "53cc11965c3d49c7617781d5c42577af678f90b2e60f4f499a15205d87426708"
+    },
+    {
+      "path": "supabase/migrations/0114_seller_product_request_review.sql",
+      "sha256": "a2d4d22d9db9f0418226666d84e73792f8a6f7293ad76c2cea9916bf963b2eac"
+    },
+    {
+      "path": "supabase/migrations/0115_admin_seller_assignment_business_details.sql",
+      "sha256": "cc2ba685528374134e5f1aeb41303ce34fec10838ecea7260b6ec6855ca4c1dc"
+    },
+    {
+      "path": "supabase/migrations/0116_seller_profile_self_service.sql",
+      "sha256": "e52da7ad539a2ae10468c823f8c90852189c57162d1cf278991be189c5f9c2d7"
+    },
+    {
+      "path": "supabase/migrations/0117_fix_seller_product_photo_upload_policy.sql",
+      "sha256": "a12fc60818c5121138fa7645aba68790b83e819b3a1bcfc093ed2570eb80c0cd"
+    },
+    {
+      "path": "supabase/migrations/0118_seller_product_request_admin_notifications.sql",
+      "sha256": "33f085685f29207cddb63e0a36a773ff9032468cf9e9e4b17d96f54cda3700ea"
+    },
+    {
+      "path": "supabase/migrations/0119_admin_delete_seller_access.sql",
+      "sha256": "9eb17a6b8f8b5a83782b812e113ff6a73e4347780c83252952641acff85eae2b"
+    },
+    {
+      "path": "supabase/migrations/0120_generated_receipts_store_details_only.sql",
+      "sha256": "03700fc4425c65ebcc7be6ef6a651079b2c9e2295fbebef2d4479595ef3b923e"
+    },
+    {
+      "path": "supabase/migrations/0121_seller_portal_store_listing_status.sql",
+      "sha256": "0ba76c97741274eacf05e222a4878c08fa06bb8f7df99a97dd8c493de0a89620"
+    },
+    {
+      "path": "supabase/migrations/0122_seller_portal_live_product_metrics.sql",
+      "sha256": "60799429c494bd5e8ee36d76b579bd2549dae13ec375ea94969c3d99919e647d"
+    },
+    {
+      "path": "supabase/migrations/0123_seller_portal_marketplace_sales_sync.sql",
+      "sha256": "7344311d613d94356f78627dd52b0fb004b0230b66c45889e69ce4d1de020879"
+    },
+    {
+      "path": "supabase/migrations/0124_seller_inventory_batch_details.sql",
+      "sha256": "fd74478424b7bf79a58fc8092f18d4eca7580360b6d65c3470b468828dfa2199"
+    },
+    {
+      "path": "supabase/migrations/0125_admin_edit_marketplace_seller_details.sql",
+      "sha256": "2de9398520563f1c1b7b4765245664b71a7c7054d23fff103583cfa0b9d1faff"
+    },
+    {
+      "path": "supabase/migrations/0126_seller_payout_fee_configuration.sql",
+      "sha256": "c9540b2b4313182957026d3a13fe5d82d022de9c25e80487cfd1e998183794f3"
+    },
+    {
+      "path": "supabase/migrations/0127_seller_portal_fee_breakdown.sql",
+      "sha256": "33a753fd1c4ac2ebd44890b1cb78d1ac76df435cb6b23dc1ae3eb4a87c161370"
+    },
+    {
+      "path": "supabase/migrations/0128_admin_warehouse_fee_rules.sql",
+      "sha256": "14ee6208c77d0d9053303976e149347adec4e06ab139a88cd5f7d6e4184b5300"
+    },
+    {
+      "path": "supabase/migrations/0129_seller_warehouse_fee_allocations.sql",
+      "sha256": "9d984fb1560bd8a0e837786772facc674b9c41376751812902cb9e3e3c8d0821"
+    },
+    {
+      "path": "supabase/migrations/0130_allow_repeated_seller_storage_allocations.sql",
+      "sha256": "a0c4e95945dc7c24c282101260a2b8504a253f906c50df607a5f1ab62d01aa06"
+    },
+    {
+      "path": "supabase/migrations/0131_admin_pack_ship_fee_rules.sql",
+      "sha256": "769bcdf26acc1823a2a2c0bd71342a7319b0914ac5e66e8c18ffdc35cc1e6630"
+    },
+    {
+      "path": "supabase/migrations/0132_admin_delete_warehouse_fee_rules.sql",
+      "sha256": "9280543bb6f14d4383b042e2970df2d725081f30bdb94d031ffa06df64470034"
+    },
+    {
+      "path": "supabase/migrations/0133_admin_marketplace_fee_rule.sql",
+      "sha256": "8d06983f75fb1f926aafd42529f61d77a089c2a47563987d85bf3d4723b974d0"
+    },
+    {
+      "path": "supabase/migrations/0134_seller_low_stock_variant_settings.sql",
+      "sha256": "7c969ce905d0d847961d749724ce9ef9882a565f31748c14ef3a9c23ee1a6ff9"
+    },
+    {
+      "path": "supabase/migrations/0135_canonical_inventory_product_codes.sql",
+      "sha256": "daf98c0fe68b601dec2340c82749194763b742a0d0de2daf41e0660cc059f03e"
+    },
+    {
+      "path": "supabase/migrations/0136_marketplace_order_protection.sql",
+      "sha256": "230e59dbdbd233f50c709beb5c3fa15c447613b861bd472b3640750f45b03c39"
+    },
+    {
+      "path": "supabase/migrations/0137_marketplace_checkout_security.sql",
+      "sha256": "34797fc664fcd9d94f12cb348bc0cfece0ab375709810c3aa92f7ee17e967f7d"
+    },
+    {
+      "path": "supabase/migrations/0138_warehouse_inventory_security.sql",
+      "sha256": "94ff4e05530fc3f6c35a085e010a41f866383bb9688eaa151d52b805f7e9f380"
+    },
+    {
+      "path": "supabase/migrations/0139_version_shared_app_data.sql",
+      "sha256": "7ee3210372cbdc843a703d13385cf58f4202b485d4530e1a7305d97ca53042a3"
+    },
+    {
+      "path": "supabase/migrations/0164_unified_pet_health_records.sql",
+      "sha256": "fa3569efb6e4d3c3c2592d4b92593cd5d53eaead7f7c4a28b49d400f915b276b"
+    },
+    {
+      "path": "supabase/migrations/0165_help_centre_content.sql",
+      "sha256": "96b7827374b1ae3ab1018a668bd4989103f92a01b921a6aef3e2793caf745462"
+    },
+    {
+      "path": "supabase/migrations/0166_support_inbox_upgrade.sql",
+      "sha256": "dfd9fb858107d3cf714c720b7c47a92c3739d179fd70407f9926325eac4e7804"
+    },
+    {
+      "path": "supabase/migrations/0167_customer_reply_notifications.sql",
+      "sha256": "6e5895f7d5f43c67cca3981fc08b09c64aa93a7671e830525ffa167132e4c2d6"
+    },
+    {
+      "path": "supabase/migrations/0169_customer_registration.sql",
+      "sha256": "713e05e4e1a783876505c256104a2c0c087fc9ebf9852adcf34e797e7e8f3c98"
+    },
+    {
+      "path": "supabase/migrations/0170_auth_delivery_limits.sql",
+      "sha256": "168470101e7958d9e8e8d985bb43645ddaad110ff3cb117d183687ad9459eea3"
+    },
+    {
+      "path": "supabase/migrations/0171_versioned_policy_acceptance.sql",
+      "sha256": "7654ba8e961ee9c22fc199eeeb9c993b8e865baf968085e426540ade8428c487"
+    },
+    {
+      "path": "supabase/migrations/0172_oauth_mailbox_authority.sql",
+      "sha256": "59f501cd674339b27022991e3c11d8f37ef496e0521f684a728b05f4ac130830"
+    },
+    {
+      "path": "supabase/migrations/0173_auth_messaging_controls.sql",
+      "sha256": "8890d6c7a75c90aa0435016e064ccef23944e9017be3a7630d749a52d54ca1f1"
+    },
+    {
+      "path": "supabase/migrations/0174_auth_messaging_director.sql",
+      "sha256": "8eedda3fae735bad9a64518b03bf970e014dc18bc8f59de3c47e4dcc67bd963f"
+    },
+    {
+      "path": "supabase/migrations/0175_harden_pet_health_sync_permissions.sql",
+      "sha256": "04bd9c697b191ecc26da27b6925286ff20eb644ca9e9db1d87d6362ab91a9a88"
+    },
+    {
+      "path": "supabase/migrations/20261208141932_unified_pet_health_cutover.sql",
+      "sha256": "36d0f8fce5627b9569bad45a2ed024a6acabb5eefe7dd785887593de58ccabc7"
+    },
+    {
+      "path": "supabase/migrations/20261209070034_auth_007_google_password_registration.sql",
+      "sha256": "03dcfbee0799756fdb9981d6871bed6828976ff02da02ea9e40b72247bc079ae"
+    },
+    {
+      "path": "supabase/migrations/20261210090000_wp05_notification_security.sql",
+      "sha256": "0b8ef22737fb2e5acd02688d1dd4c17c8684d48ef86d0fd4e1db47417192fc92"
+    },
+    {
+      "path": "supabase/migrations/20261210090001_wp05_hybrid_notifications_cleanup.sql",
+      "sha256": "ad099d8e8e062624e406e95b32249c1a46a6ac63d30421656ee550d0a20a1b03"
+    },
+    {
+      "path": "supabase/migrations/20261210090002_wp05_order_booking_categories.sql",
+      "sha256": "50a6afa650d174c2cc9f173f2bc9c5e4fd986fd8947824502989189eb06ff136"
+    },
+    {
+      "path": "supabase/migrations/20261210090003_wp05_background_push.sql",
+      "sha256": "956eb91dbdef739db936f4efd727b855b088952654c98f3b01922c78e05b6031"
+    },
+    {
+      "path": "supabase/migrations/20261210090004_wp05_help_enquiry_notifications.sql",
+      "sha256": "b93119bb7a0b12e25dfd6164e42e6a37e5ece500fac2e1a31341def9471f5cee"
+    },
+    {
+      "path": "supabase/migrations/20261210090005_wp05_pet_care_notification_controls.sql",
+      "sha256": "3fd6da7473d632a2f7ae87cf7b97e6de1b3b0a47967b8b68546ad8f829e66c5c"
+    },
+    {
+      "path": "supabase/migrations/20261210090006_wp05_weight_checkins.sql",
+      "sha256": "a29f33c4052aaef06776f1ceac41db3444a5ebfb0ad644449420788b9a77260d"
+    },
+    {
+      "path": "supabase/migrations/20261210090007_wp05_pet_care_daily_producer.sql",
+      "sha256": "93211bb1cbba34b92bbab09d407fa4fcadbccdf8cf2044de083860bd25463854"
+    },
+    {
+      "path": "supabase/migrations/20261210090008_wp05_compact_pet_reminder_rpc.sql",
+      "sha256": "91af158b794676fb2a5ef3fe03a7f892441aeed84c342c86e3152dbfc0d80c58"
+    },
+    {
+      "path": "supabase/migrations/20261210090009_wp05_timed_pet_care_schedule.sql",
+      "sha256": "cca8a4d64a94ec112c25c06f71ba8231388cd0aa014d6eab84abf193223ab733"
+    },
+    {
+      "path": "supabase/migrations/20261211090010_wp05_shared_campaign_producers.sql",
+      "sha256": "9544ac06f137c3997add60f42bfeb6f8da6b3be218e43975d71eded523bc11f3"
+    },
+    {
+      "path": "supabase/migrations/20261215043717_furgo_ai_shared_foundation.sql",
+      "sha256": "443bb4e048cf85652e5ecad908e7b3d694f81398969b721052a88cf2b23e7400"
+    },
+    {
+      "path": "supabase/migrations/20261215045943_furgo_ai_financial_foundation.sql",
+      "sha256": "7736e585d1275f25204be03b75841453ffc52d1b95fb250d69c680c2aa6cbe91"
+    },
+    {
+      "path": "supabase/migrations/20261215053653_furgo_ai_consent_conversations.sql",
+      "sha256": "110b827cde7cd921802189ab674eef2cd7f0dc1607722a0b4d85e9e65f16be94"
+    },
+    {
+      "path": "supabase/migrations/20261215070000_furgo_ai_context_mappings.sql",
+      "sha256": "afe0138f159e78ba553217912255bc1017a731b71f4d4189baaef2374cb5b75d"
+    },
+    {
+      "path": "supabase/migrations/20261215070100_furgo_ai_execution.sql",
+      "sha256": "80ec143e47e9957422bcd65a12ab5ee4610580ece4b357a72c7a7fa9c1b3c362"
+    },
+    {
+      "path": "supabase/migrations/20261216011415_wp05_ai_safety_nutrition_actions.sql",
+      "sha256": "205d4575153b4fe8f42f351a2cc6e0c377193771694db504d40fd15486aaffe4"
+    },
+    {
+      "path": "supabase/migrations/20261216093000_wp051_pet_switch_safety.sql",
+      "sha256": "98ccf0747eb3d3cd79bb4be4c2941ed661b62bae1cc8a46630957499a4c32ffb"
+    },
+    {
+      "path": "supabase/migrations/20261216100000_furgo_ai_private_images.sql",
+      "sha256": "61f5ce56bf320542bc967647a2d415bf1564a16e91fe45524c145d90ff71042d"
+    },
+    {
+      "path": "supabase/migrations/20261216112348_furgo_ai_pet_image_isolation.sql",
+      "sha256": "fab288fff048965cfdea0da61804b9140fe9c52021e455d7586e788f59274796"
+    },
+    {
+      "path": "supabase/migrations/20261216112751_furgo_ai_retirement_message_fencing.sql",
+      "sha256": "95e0d6fc0b261515ac3f7a5ced7685d903c6b6527ffe5b91f2daa0e1d00d8913"
+    },
+    {
+      "path": "supabase/migrations/20261217005529_furgo_ai_image_reconciliation_read.sql",
+      "sha256": "5f1202513e450dc6a6404479cd1f955621dd4bed7ecd99b27443ad0619b794d2"
+    },
+    {
+      "path": "supabase/migrations/20261217080000_furgo_ai_image_writer_provenance.sql",
+      "sha256": "789746fd742a469d56f66bfc6ef60b6efd333e4ee879498113173b77c8afe709"
+    },
+    {
+      "path": "supabase/migrations/20261217080100_furgo_ai_account_cascade_retirement_guard.sql",
+      "sha256": "9b1876cacdbffadf05b3ac95a9016e31b43c01a2adf79216fbdaf4eb9d01efb9"
+    },
+    {
+      "path": "supabase/migrations/20261217160000_furgo_ai_image_accounting.sql",
+      "sha256": "00ffbd3060b15aa249fac0c660f1a74daa8d76ad52ad86436a33ffd2d965303d"
+    },
+    {
+      "path": "supabase/migrations/20261217180000_furgo_ai_image_lock_order_and_sweep_bound.sql",
+      "sha256": "efec11e9141449d5da8cde51f1a189128a4e8df36f354c9845e51aa8622ff728"
+    },
+    {
+      "path": "supabase/migrations/20261218080000_furgo_ai_image_execution.sql",
+      "sha256": "dc37b33de396e80e2373a2d91bfc352251575885f5754bbf363d363772ee20ff"
+    },
+    {
+      "path": "supabase/migrations/20261219090000_furgo_ai_history_image_references.sql",
+      "sha256": "0df3c1f32865aa4de244071890b2d3fefe2e8bb32dffa24608304a4c73c0107d"
+    },
+    {
+      "path": "supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+      "sha256": "3fdef27359d917bf03bc60f0c7b5b3dc0e446ce6638954f44e18a1a711355d34"
+    },
+    {
+      "path": "supabase/migrations/20261221093000_furgo_ai_chat_interface.sql",
+      "sha256": "ba198fab8cdd29a611e643b39c3985816dd442b8421eab14e9fbd74a9e489435"
+    }
+  ],
+  "retainedEnvironmentCount": 140,
+  "stateAndMountsByteExact": true,
+  "retainedEnvironments": [
+    {
+      "id": "a558df9ce8cdb0b03eb97bf017904d231912da40298e6a1f0bce736c40f2845d",
+      "name": "/furgo-wp073-edge",
+      "stateSha256": "847217dcfd945a019449c8c9747dbb17e9325ae270374347c7ca4c6d2b89dfe1",
+      "mountsSha256": "b1d570eb7bb3b3c0449df8bc94a4fdaedb6042b0f481f23bb02b564443b6372a"
+    },
+    {
+      "id": "e74d5494dbba09d22de2d02c1d18c6e5a0397c1cdd63a47326060363cdeac91d",
+      "name": "/furgo-wp073-gateway",
+      "stateSha256": "244ed44941599ae6d1bd3c7a8b94419d48a6558ca03a706334ac48d11d5a5013",
+      "mountsSha256": "acceb8bdf1185c6b1b76d9201aef7ac82aa08dc748012fbab2ebd8544b8dc15b"
+    },
+    {
+      "id": "44622276801f629e49a64f4bf6956ecd9813a2e9d5c4e2fff265bbe15cb55fae",
+      "name": "/furgo-wp073-qa-rest",
+      "stateSha256": "9416252880a457cd1af3c43f06d5f0c12fb94760c9bd2cbbf0891fb026757464",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a4107f3adbd2a13fe13af6865ad1489b5ec8652cc343e0e039eaa205bce01449",
+      "name": "/furgo-wp073-storage",
+      "stateSha256": "ff896a612c2ff2aa4b3420c43107523a211d09e2adc2f0eb14d1fd191845216a",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "4666dbcf2087c091b6f54f3203c4d741a97a164b3331cd660665c2c20968ac1f",
+      "name": "/furgo-wp073-rest",
+      "stateSha256": "76982dc647e385be23e70bcf02d7c188a5254c09500c0a8705d80a673ef20b30",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "30704a9526f19f6558a4876e9d19c30affbae9d6f77fe8d36c89ad49feab05fb",
+      "name": "/furgo-wp073-auth",
+      "stateSha256": "a72f7907db06cb55b7dc8f495e50e500a08ac60120557cbd2c651567c1c2bb49",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "de177357aba9dc7da04ba0a4fd8a3530f207fd628212ce342fccb7cc043ae6e6",
+      "name": "/furgo-wp073-db",
+      "stateSha256": "53da0bdcd4c5d49d5a60ee7184a6e3d14d72531d3be739ad26fd9a995501cd5b",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "74d8ef9ef018cf6ba8597f25bacaf1b0b999787fd9ec170a708c1eae56ccb540",
+      "name": "/furgo-wp072-edge",
+      "stateSha256": "5df6a9d1c062b3c4c093f37e5bd2e9064f6cc81691485476e8f9555000f03a26",
+      "mountsSha256": "12b956a61e54211ad973f0978e2d687263980a5af7e5e4dd2a0858dc8f656216"
+    },
+    {
+      "id": "010cdc23f582459cb1829d401e1e12634d40e83100ae7f7c694f574f33f18f0d",
+      "name": "/furgo-wp072-gateway",
+      "stateSha256": "447a7a1dfc254719e0dbecccd6198f343886a2d7a05daea29af2bdac067f8f8c",
+      "mountsSha256": "0797a2361fb61aeb403d4e4db3a23a8de3c017c076d9f6820318920ca529d996"
+    },
+    {
+      "id": "0267cb3b34c5f2b5ef3ab30ff4f8967157847cc46cdee185a66856a922578eaa",
+      "name": "/furgo-wp072-qa-rest",
+      "stateSha256": "26fed32684e6c0639263de1586e93b4cff1dcbc31a7c190624037023b3a9c61c",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "ac994cbed5de688be437523bc390dff972d7a93a2cd94570e21e06943166e2ca",
+      "name": "/furgo-wp072-storage",
+      "stateSha256": "67558c8d3789c9d4aa15e0951a696357f058ac737b9c11c9afc8b13009c9825b",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "98373142c0e1b4c1a96e1b9666ce39795d27ef5642a4642bafdce95d8cae2a1d",
+      "name": "/furgo-wp072-rest",
+      "stateSha256": "ba81081cccc37382c14f5a709d9067d422875e439c2a7df737ee0036479a5d27",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "fe2a54ef1d79883eb6a263fe728a4dd02f840d288037679cd3b4197719a17293",
+      "name": "/furgo-wp072-auth",
+      "stateSha256": "0ffd78d898a4db11ebb98dd7ceff8bd73ff79553b9261a569576eb6f81eb1ffb",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "0dee4901bf4c2496727bbedc018174b85bfb44d5966a864b3144d5093d36b415",
+      "name": "/furgo-wp072-db",
+      "stateSha256": "00ac8cedab210e228e0523135edf4e29d1444218d9dcb51446243d9397d15e92",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "8d23c1bec561c5a691d87059d460ca4004f066d246c1672a04eefb87a68064e6",
+      "name": "/furgo-wp071r-rest",
+      "stateSha256": "7b2d0327e90c17552bc2b9ca4ff973195c47ffbaffe94df2b565bbd7ea294c95",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "0f79d20d53dfcb20ec6c20c9402879f24d28c5e3a95e18771e0e7f80005cff35",
+      "name": "/furgo-wp071r-auth",
+      "stateSha256": "8eea119f726266878b85ce13035e9b676ad12973289c495dd56fd5f918ac43ff",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a0388df643e43b8043aae563f30d3d53d57cedb9c7f7e04bb350dd967992bb4f",
+      "name": "/furgo-wp071r-db",
+      "stateSha256": "8e341310ba6796f1899b0f9059ba488acd921f7300901620827d84c56bf5fd5c",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "462258a34958278cb6d8d5e9e12803bb8c9c2bae6c875cbc31ad5e075fe54b4b",
+      "name": "/furgo-wp06c5-clean-auth",
+      "stateSha256": "57f6f20220362a1ff33c9f0b2f2bd70e20e541b8e2bdf4b1ed6580b4752c1d69",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "d424197111c3b5ddef03729d65563c12dcaae360fae1143d6c6d67314c874b2f",
+      "name": "/furgo-wp06c5-clean-db",
+      "stateSha256": "4425e89d5fbc91e3bf8fd16614b8c5bca7d4556a54b2b399bd3441e1b0cafee1",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "7bae1008ff0ef36e8d314f1be5c6007d81e7ac41fb69aa196e262207cea79831",
+      "name": "/furgo-wp06c5-interrupt-edge",
+      "stateSha256": "0a17b107d621f9d11b68fb54790c881fe71624e38ab1c7ca19c764fd568f973f",
+      "mountsSha256": "ced773683e0c279c1c382d87533a876496c6608935eca0bf697ca82a5ab7d0d1"
+    },
+    {
+      "id": "390e2ba9c7ad34f28f64fa59772a380f4b2620634c222f0c216082adff86c26e",
+      "name": "/furgo-wp06c5-exec-edge",
+      "stateSha256": "484ffb2083c7313a47a27752e7a765acd351182d0f67650902cc4cb9c1d7f7b2",
+      "mountsSha256": "c7af89f4d430ab20c03101c57eac02cae8b7dfda1e043b2f7399c6e3cc798281"
+    },
+    {
+      "id": "d559188d547c622f388c000fb70920fca2f0c09e898efebe85444343241a76c3",
+      "name": "/furgo-wp06c5-edge",
+      "stateSha256": "97b5222f00ac4f78c5ffaae019b8bd5c441d823c8228febd8372dc1c1a48a90e",
+      "mountsSha256": "0df162e889b30019b7245f881ac57758d2313e94a80b247dfe5ce4159cb573ae"
+    },
+    {
+      "id": "81db508570963acd8cba3a3756056ea2a69671dcbd5edb05d61276856975ba4b",
+      "name": "/furgo-wp06c5-interrupt-edge-expired-key-evidence",
+      "stateSha256": "5925a9fceaac9c9a699f65ca848929c5614dea020765ec1f71cebc7e2eecdfe5",
+      "mountsSha256": "ced773683e0c279c1c382d87533a876496c6608935eca0bf697ca82a5ab7d0d1"
+    },
+    {
+      "id": "5e76d0a6a84caa405a0c6a4f4b00bc5c3481f931217aa028bcc40d3dfcd8573f",
+      "name": "/furgo-wp06c5-exec-edge-expired-key-evidence",
+      "stateSha256": "43c1bddf3285e85fd31756095f73bf34136b34d1f84dde0ca74286f12272ad39",
+      "mountsSha256": "c7af89f4d430ab20c03101c57eac02cae8b7dfda1e043b2f7399c6e3cc798281"
+    },
+    {
+      "id": "2f63a0bfc7e12dd073ef5f504e31b3225353da1e1d10e13d7526e2ea4b055d85",
+      "name": "/furgo-wp06c5-exec-rest",
+      "stateSha256": "1935d12a10a19249a4c9c317f56dd7fbb556bff7e5fbd059f70629ef012960ac",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "28570ede633f56c9cf7689985b634823d5bd8db51d85f36072cc919badbc0a08",
+      "name": "/furgo-wp06c5-edge-expired-key-evidence",
+      "stateSha256": "b8992303bd6f35e3d82dcdde7fa7281b2b19f983bf26716d9dc53da55b33ce8b",
+      "mountsSha256": "0df162e889b30019b7245f881ac57758d2313e94a80b247dfe5ce4159cb573ae"
+    },
+    {
+      "id": "b6f80338c693f5b1fbef37fb55435208c38de35cb76d987bfd9b3665b210cd46",
+      "name": "/furgo-wp06c5-gateway",
+      "stateSha256": "224f8266eef125ee66818220cc540158a4653aa849653df94b4ef527afb0b262",
+      "mountsSha256": "dd59b3acb2a54581d3254c0610c75fdee1d1dd42814cca07e459bb2888390052"
+    },
+    {
+      "id": "5998a36ac5b75fd5ed8801fcbbbfe7669f4f908efc02cad9454f880e627bde9f",
+      "name": "/furgo-wp069-accept-c5-rest",
+      "stateSha256": "1df54a3590bdec0e6f98a235cbfe54a9312ca71ff74aefe3bb64068d2debc8ab",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "8b35c1cc12f3b39b4dcb7976ca3d48c6194b7cdb90f682e95fc7fd8b90eb8710",
+      "name": "/furgo-wp069-accept-c5-storage",
+      "stateSha256": "0a88b40845d41c03163b11513db13db1e5374262c4e98e8e99662a900888a16c",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "0a3c092ca1a46f0dcce9c42ae3eddd1d96791d42a643fe920b9e074d275cd181",
+      "name": "/furgo-wp069-accept-c5-auth",
+      "stateSha256": "1f4e19ca442185e8f952f91720b032c537d90883fdef00d5369d8efb4e5a1cd0",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "b8158f7fa40464977358d7bcdffc6e035afc4e387456ce3f4e3357f7284c8962",
+      "name": "/furgo-wp069-accept-c5-db",
+      "stateSha256": "5fb48b8ba0dc436d76a7f3dcf564784b9115b9f30164a1877d8b26003f9f860b",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1dc7689628ef91697376f1e6aea5a39bfa8a115f04263bb17ec371c6462a97fe",
+      "name": "/furgo-wp06c4-edge",
+      "stateSha256": "54f9f00db7e47be11d35cdb03ca40914cccc1468d4b636ca8bc6ce75cc7d33bb",
+      "mountsSha256": "ec5ef0f91c06ae413da312fb3205db1ebebf9d2fe3cf60de4749b10b3666b6e4"
+    },
+    {
+      "id": "8aeacf07fc818ca43ad8cf6b807fa036a2409e5838ec207fcb16a42e056e54da",
+      "name": "/furgo-wp06c4-edge-memory-evidence",
+      "stateSha256": "68144095427b7bda7c244607f151d5d8a0c3524bc37f1060402b5cf94d75e681",
+      "mountsSha256": "ec5ef0f91c06ae413da312fb3205db1ebebf9d2fe3cf60de4749b10b3666b6e4"
+    },
+    {
+      "id": "264a0ac91655ba22b42bf35a184861a09c5fc5fb1c217b37bf795f66ccd2ff0c",
+      "name": "/furgo-wp06c4-edge-cpu-evidence",
+      "stateSha256": "bb7abc158dcab98e20cc4a8dcf3e16cd62a5597b72bbad98379cbeaf29a2ce7d",
+      "mountsSha256": "ec5ef0f91c06ae413da312fb3205db1ebebf9d2fe3cf60de4749b10b3666b6e4"
+    },
+    {
+      "id": "1f0b833364cd4c6edd89b2e83556b29f384636c17a6768311dbf1acf0fb7b2ca",
+      "name": "/furgo-wp06c4-gateway",
+      "stateSha256": "a9dcb6ced7093354e0b3913d5da2a6e532f394966f0fab559bfd1c2a07e06cf9",
+      "mountsSha256": "79893b484152a4f45c9054113810d26ac91a38ef2c0393a784947621d3cce707"
+    },
+    {
+      "id": "164aea680500b864d1e0558aee518153bf45020b2b76732de501ebbf37460133",
+      "name": "/furgo-wp069-accept-c4-rest",
+      "stateSha256": "d5901020dc1f039b34b3dd05334daf4927bb2fe683043f35ada1cf24d6c6ed48",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "bb9ea345ed145977a75148874b000156cbbd1a9a193af7cbd4e701ed04aa95e0",
+      "name": "/furgo-wp069-accept-c4-storage",
+      "stateSha256": "7b68ec2d9d767abcaf2fb192fd6be6f8e580079ea6f3ad63db6ee573a8fd6d07",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "eac1672e9f654e5fdd1a093c34a61f85adc85fd761f8a55f3bad185bd788ae43",
+      "name": "/furgo-wp069-accept-c4-auth",
+      "stateSha256": "fbdaa2b30a60da17db9f5f052eafcd20eccc797ae899514f6c577b72a64e7d45",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "2efaa1574b42a56950790bf145a36e2c103c7045d8e8c6f8530bb12e4a9ac830",
+      "name": "/furgo-wp069-accept-c4-db",
+      "stateSha256": "e0e54e91c999b3d577c14ffeac0fe38245a5ee97ea8c151e7eea507d6bc45dbf",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "0767108b2628ba9199810e715e185bd994b01dab3d1942c9acdb47b324ab3bf2",
+      "name": "/furgo-wp06c3-bundles-probe",
+      "stateSha256": "5839a0ec0a92f469bdd86ade655063e673534e326430a1f40f3643093f3e6cae",
+      "mountsSha256": "e3ecd599838615d01101134aa02f9bfb7e5b6eb059ce8395964f0d963b5131a9"
+    },
+    {
+      "id": "3b962555d234ba4466c04c7823dd9c402b187442b6ca726fa5bee5608d716621",
+      "name": "/furgo-wp06c3-bundles",
+      "stateSha256": "ed2be4891d08fbe84b9ec60a39be038a1a7696a38c1b5559aa6a883d764183b2",
+      "mountsSha256": "019cfcdaf1c135e0fc5889ac7f47805f3cb881ca6084e315ef059586596e96f6"
+    },
+    {
+      "id": "c804f6303964393c26e6814d0402efd9cca612c56fa4ad5077eb9957badadb35",
+      "name": "/furgo-wp06c3-artifact-clean-a-probe",
+      "stateSha256": "6c3d214460d94edca57c445cbd4d6db028b284f5910ac48882129e63a9116172",
+      "mountsSha256": "6e685d1643b6f85554bfac278820416b762d90291dfb04d594f7fc21857213f2"
+    },
+    {
+      "id": "77a194a7b6b1cf959f079dba79ec642fd66175e5552ad73ea58f486ec7546777",
+      "name": "/furgo-wp06c3-artifact-clean-a",
+      "stateSha256": "dfadcc23712e056d2e0fc6dd581121d8e8d5cddce8986d5d86761cc2c28aebfe",
+      "mountsSha256": "1ba55c140a0762787177009f24f69300c080a138a1cd0d55c70aae9d234637e9"
+    },
+    {
+      "id": "e3d75883deac5f963ee02ed6416c65ab7f59bbd982181cbaab78647365e6267a",
+      "name": "/furgo-wp06c3-probe",
+      "stateSha256": "7b51a9ff80bda5e10734e1c466dfd8807f0770d7f5009c2e0a2b107362b403c8",
+      "mountsSha256": "e3ecd599838615d01101134aa02f9bfb7e5b6eb059ce8395964f0d963b5131a9"
+    },
+    {
+      "id": "75d14a84473b4901db798e01226d11ded2545362861751fd6e9f0e828fedd6fe",
+      "name": "/furgo-wp06c3-probe-cold",
+      "stateSha256": "7c87fe559c15c52024e2427ffa9518fa670816f5166d583bdeb3438d620ae3db",
+      "mountsSha256": "e3ecd599838615d01101134aa02f9bfb7e5b6eb059ce8395964f0d963b5131a9"
+    },
+    {
+      "id": "182944a0b4ad6537c26b6c60d4ccac9f67ce90827a73856959d13b1eed69104b",
+      "name": "/supabase_db_furgo-wp06c3-cli",
+      "stateSha256": "9c3f18972d0b9a10876913bc92189aaf198cfe4b9f4ad464eadfb89b24727688",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "9dd5afde8a0ddf4600145d27e995e91de74557f528a9aef081c892da4f1eca36",
+      "name": "/furgo-wp069-accept-c2-storage",
+      "stateSha256": "f4c0ff58cd0c80d375de924cc07c7836d23c6a0b34998a5d0476e69b4088f502",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "5af9dcceb351d5b7da925d6f334e38473b7cb9878e30089b8179d734b1451bbe",
+      "name": "/furgo-wp069-accept-c2-auth",
+      "stateSha256": "820955f9c63bb07e93a2506d9acfce7c0438b3b95661179a87edd24f6b0c575d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a89ed8acc3f67ca9f0970305cf4b0c1963be5a912e3b505394c5ae666bff991f",
+      "name": "/furgo-wp069-accept-c2-db",
+      "stateSha256": "8bc9cc81bec5186099e373aa93b5863002b413721803b258547c39a96be0e5b2",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "54afb28b354b89289e966b4844a3cd2e376b681d58dcaa73cbfee337d3d319e9",
+      "name": "/furgo-wp06c2-probe",
+      "stateSha256": "619b664cc5762d8fc6b3c6335e4ee9417d7530e945a04d913b2ab471c33cd710",
+      "mountsSha256": "1fdacde30c6010f9b503297f0332b920ba572fafcca324a7be81124ba8035945"
+    },
+    {
+      "id": "444a2523f7e425f948c58df33f6992a3fb95d1e473e38e254b50cbd28882ad5d",
+      "name": "/furgo-wp06c2-edge",
+      "stateSha256": "86aa3c031d306b041169e9e38e31815797b255620e4c8c9a527c9b3a89292c90",
+      "mountsSha256": "35b1a5565cc2c5114c20e50f7c83024a1306ea6e8b7ec7aebf8ebac5eb4505e4"
+    },
+    {
+      "id": "0b9f81f44344631afcf936c9c2a289220489100c04f48b236afd2198e3dd1b93",
+      "name": "/furgo-wp069-accept-c1-storage",
+      "stateSha256": "02d898c1f9b48a98eda17ac2b631b3f558764971c99dd340baff94d39d459f41",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "f1c91fc746e43e9405ddf496b24d888fe58b45a3a28732b16bbff800ffb6384b",
+      "name": "/furgo-wp069-accept-c1-auth",
+      "stateSha256": "512ccdce2d7a7fe4cde3f9e99f1d6f85b30088e38632697a29f6c4e388f5595a",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "77b12a938f88311d5b855e2de415b7bbd705f0362f35c5be87a507084d574c2e",
+      "name": "/furgo-wp069-accept-c1-db",
+      "stateSha256": "c31dba4b6f1238f674644a65d9c47a8de18f4bbde5c52961c25a38bcc4d78a54",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "f447da619573681446cc10ba5ad35e9f6e6fa6cf0d1e1007dc7a454499765480",
+      "name": "/furgo-wp06c1-probe",
+      "stateSha256": "a7301d09af6a1c85f60a5cc5ca95081ac95eb1cc613139139e7cdd080908e3f8",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "6e6c1eac19627ab3db854659a7c94f63d7c352f4189f852c91e6631d5f6513e0",
+      "name": "/furgo-wp06c1-edge",
+      "stateSha256": "fa0dc131323091bd2a03b9c66738a774340592344aa1abeebc7e3f2dfa494556",
+      "mountsSha256": "a78d11dc12edbaf7eb9bdd3b26af9c599b4e314f45fdb4f9b29fdd13ccb251fb"
+    },
+    {
+      "id": "c9e4893b07601e36db080157263818f6dfe35fd85a4f292e18d9983b3d99876d",
+      "name": "/furgo-wp069-accept-bfinalsql-storage",
+      "stateSha256": "67673620bf1c0449862fac5fd90543f9569e2070d6d06dce2efa2c6dabc67da0",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "9e0c73d8be5bb8a1ba7abc9ac7228868bdf23ba5df4d549f989020eb8fc678f5",
+      "name": "/furgo-wp069-accept-bfinalsql-auth",
+      "stateSha256": "5a09dfda12ce4fc3d0cbcd74d20b1f041ed1ac16e853dcdc1de64fc0cf482742",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "53dc9cd4a675586dd30afd1d785f91f0cd8e207d7d50b463f6ea52d613ec0660",
+      "name": "/furgo-wp069-accept-bfinalsql-db",
+      "stateSha256": "bc926744824105fbd778a3411cdcd49451bdaa686f38e7b83b9c44fbecc8c77f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "ec4bad52d886d94393f3a9e45deb18a76f28fb79cfd4099fe13e1d1542b5ef3f",
+      "name": "/furgo-wp06b4-qa-edge",
+      "stateSha256": "e3cfe48ffcd28d90d8321205974e28da5ef477b34a1ed8ecd2f29c16341d0deb",
+      "mountsSha256": "3a65aea14595146b6428176b696870356e44e34f9b3e2d1182e20548ec19d6f6"
+    },
+    {
+      "id": "0217caccdad2fa2fc95a323ae8ae117d4e7a5773dd6af75a1923355b4cd20170",
+      "name": "/furgo-wp06b4-qa-rest",
+      "stateSha256": "4d8fd07cb80d2839cb0bd1ceda57485d7196efe9fcc5659cf07c4498c5ec207d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "2b41b5a62ce7975940cd29be39fd888e068e85da5fbd8fb8acd6a05e99100beb",
+      "name": "/furgo-wp069-accept-b3b4-storage",
+      "stateSha256": "7ef6ec5894abc1a0b8442a720c13f7cbe555245a2a6209dd2bd44e5619bbca1b",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "37a865efc11d243d3108749c4298b0048cbdca0325fa83e3b5f2de5a5a317ab8",
+      "name": "/furgo-wp069-accept-b3b4-auth",
+      "stateSha256": "b4d40e2891e94935aaa3c7e2fa14dc249b5aa4bab88fdb3efcdc1c17b384da3b",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "055ff0a6475959b87ba1daab58898e15cea1b276573a7d0804245cf360dd66d7",
+      "name": "/furgo-wp069-accept-b3b4-db",
+      "stateSha256": "cb2815a296ce3fa4ef9af2be5f27a5c024ba334df86da9b2a7603247b8cf01ef",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "896d7b207c546cd30e1aff07a3784fea047286d286b3d31008477f3ee09606dd",
+      "name": "/furgo-wp069-accept-b3verify-storage",
+      "stateSha256": "541a3f301f874f5c454c04e4586428f0cd9eab5da1335306d327c001006563b4",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "e7341b4cf972ac02ea373e1ea02c2c12e2d86cb80d6e398a152cbf66090adcc4",
+      "name": "/furgo-wp069-accept-b3verify-auth",
+      "stateSha256": "4a501d54b342de794bd3ff8a4cf3a0ec4ff5c993ec106a60c2277e99ac674367",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "50ca9feafd5d0020e5c9569aa413af91b8a59cabe063cf8c343d647e589c8a08",
+      "name": "/furgo-wp069-accept-b3verify-db",
+      "stateSha256": "3637918773fde9824197d8379483e92344979d55c8e3136d8d23483c59bfb2e3",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "fa21440ca1fa19004399ca443112172c9845f95e2e67b01549eaaf055df13b1c",
+      "name": "/furgo-wp069-accept-b3install-storage",
+      "stateSha256": "de2e8db9c0427d58f6adab61f3c09726d5e75a5bf7016146e3a165deddea2c3d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "9e69dbf7a6400e6be4925d167ece88942475c91e2c214f4072964ebda0d696d8",
+      "name": "/furgo-wp069-accept-b3install-auth",
+      "stateSha256": "afd48809232571e83a31d63a4bea127f84806be48fae3fbb2ff462332556d299",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1cfec9977c4f2c8918b4d13cc5901fb4256a7a1a957cab44714d8686ee7dc137",
+      "name": "/furgo-wp069-accept-b3install-db",
+      "stateSha256": "87b6945369ea7b1a3c3736cbb963b36b6a550c35edac436c4b4ad5b124bccf25",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "71905f62c635d657a6f563ce1333b881a684d7663c8fd2d88633d5b5a3c3cf3e",
+      "name": "/furgo-wp069-accept-b3final-storage",
+      "stateSha256": "20c40d471912e55ba097b49f40efbf8f103eb8ca11371f1f35c660dc6c3b8f7a",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "12e151a5d19b8345f9f8d42000f6c59af2ceca3cf402ef8323eadee7fa955305",
+      "name": "/furgo-wp069-accept-b3final-auth",
+      "stateSha256": "083a128fb4c745b6339229991db7a8d4b57909630de5b8a0063059afee934d5c",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "8dbbca6126174eaaa3dae48cc6859478e2a8468c2f19413fd7ae51197a256fb8",
+      "name": "/furgo-wp069-accept-b3final-db",
+      "stateSha256": "53dad53399da0a6e3cb17bfcf0a38172b58c5b7804ac0c33b1516493f7fd04f8",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a6edb08557038a8940cc6c16df7e0ca1f016f3c2264e63152cb171a611910a8e",
+      "name": "/furgo-wp069-accept-b3reg-storage",
+      "stateSha256": "aefa2aa975dce6bf42a59b1fefcfbce0193ef76f0813f5d5a6f205568f5fd25e",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "03b510498c59ed33dab6ae5fce7885ef824b8c18e6c2c158d88bb0bda7bf48bf",
+      "name": "/furgo-wp069-accept-b3reg-auth",
+      "stateSha256": "7e82952c36dddc2d702484096eb9e716c3d9538bfd2bea0e8e58c7bc896e3252",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "6b93850ddd8dd63f3cc18480153e2cfc6d3444fb263a7c889e08ff3c44c9493e",
+      "name": "/furgo-wp069-accept-b3reg-db",
+      "stateSha256": "981c6ba1b72e673465b2829961c2f8a5e19c2dab66b52c7c23169d3c14457c49",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "d46f84934e5e4a579149a4fd46c0aae81786a03af7c939d97a0486b2fddb7958",
+      "name": "/furgo-wp06b3-qa-edge",
+      "stateSha256": "5d7a762abdbd50dfefcb72893d7dca4c8ab838234df34489f927d24615af68f4",
+      "mountsSha256": "eff850148209d9c7745c33bccdfa190fda48acf7bac3b895abd849bdbbffba51"
+    },
+    {
+      "id": "ed26004adf90658bbd13cf0e3cc9d37d1542213154b55cbec81021d8dd3a9780",
+      "name": "/furgo-wp06b3-qa-rest",
+      "stateSha256": "9f6b951fec92eced7e160c9719be337333e1909c88f2df323885356099be528e",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "09894582f9510117708fce3c738759329a6d14de12eea4a5a64f00fdf627e3ae",
+      "name": "/furgo-wp069-accept-b3clean-storage",
+      "stateSha256": "593db875eb0bdb7c6e0feab826c97bda4f10589e5af2e8e4173aa9691ea633ae",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "e6122036aeb94dfa257186f97c4cfc00dd30420405c9cbd7c2eaaf53b8df71ed",
+      "name": "/furgo-wp069-accept-b3clean-auth",
+      "stateSha256": "a7c1e7efad8ca581c723a11e980bd8385c94142dceaa250e231e4c826eb568a3",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "3eb5dde650354f39e95c3f49773962debaf969fdc0e244dc54d31e171fae10f0",
+      "name": "/furgo-wp069-accept-b3clean-db",
+      "stateSha256": "f292784ad044d140380d8e025dac07340638e3f535795d4d11a89708363b50da",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "56d2edbf21e20a2abed39cb9fdbe93c6c9dd98b3cf3b6ce5df684181cb509c4f",
+      "name": "/furgo-wp069-accept-b3-storage",
+      "stateSha256": "ef576f1ece020286c79b0621da752fc94fba1406bd2a77cff3f11aa36b35a08f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "5ec1d603f4f58313369a8bfa1d4362bb56deb7685e53d4cbbeef08f7325f5855",
+      "name": "/furgo-wp069-accept-b3-auth",
+      "stateSha256": "bb5b239e7a3c1fc89b3d88478b93de15449eadf08d11fcfdea861f6be4e06081",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "30ef29645c0b9d46db5df02355d333306d05d11cc34cdfe7ac143554a2345858",
+      "name": "/furgo-wp069-accept-b3-db",
+      "stateSha256": "e98e15e3ec70486d52a5bb51cb6d3af61c4b38fbeb8a34b522aa4886bf2acee0",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "0f514750cedf95956925cb8727a0723b2db8734817ba0133ef75979f9d6dc753",
+      "name": "/furgo-wp069-accept-b2rpet-storage",
+      "stateSha256": "16d366152a8cda70f9152508a5ebdc128132c399a5a4ea5afc07eef47ac66558",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "77693a938c73d29892703c74590a5008166d5686da403686bdbadb7f6e0a47b2",
+      "name": "/furgo-wp069-accept-b2rpet-auth",
+      "stateSha256": "3fb883fbc2ea980754b30c40f15ae90f7c8d6f727327031f8d74c8a418bdcfa7",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "ad41d57155ef4efa7e69728fcb0bc5beea2bdf1aa082a3956ca2064413d5717c",
+      "name": "/furgo-wp069-accept-b2rpet-db",
+      "stateSha256": "281cce62cef2cb9038127f03ca4a843d3eface22454dfd342fb0c794f43e49b4",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "f79bda6c57dbd610e69e3e6b49c18bd80e5052edbafe56d1c2e01e13dfd2a26a",
+      "name": "/furgo-wp069-accept-b2r-storage",
+      "stateSha256": "02ef234972bd341babc742fc9442656feb5c0802cdd6d1f8000fe8653f253399",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "c18c47a47b1c403459e5bdad42413c6cd68848b1a3ecbc94a44842d5825ff0d4",
+      "name": "/furgo-wp069-accept-b2r-auth",
+      "stateSha256": "83c1a4b0069629c8965791f93562d6f06c26c80d8179c21b438e535b33e6b8ef",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "3704f2a3b8af1ac4ff49c7dc538247a5ab1573c3cb40d005a8ba487338327fb3",
+      "name": "/furgo-wp069-accept-b2r-db",
+      "stateSha256": "db0233c9e5acd63e83c91a15bcc62924b12175dc3a0d5a09837a07a0f8bef496",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "25f1d61537d7e32e34b2ec63f8c5a34a1f43d5ac996e3503d17405644230e914",
+      "name": "/furgo-wp069-accept-b2reg-storage",
+      "stateSha256": "25026c6653ef437f40d221ead38539214b97998a7b3ae44bd3eb6a4c826df489",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "5f6b83e0f9d821cec0dc7f7449b11e2e413b5ca2328fdd90c0481b953819bc58",
+      "name": "/furgo-wp069-accept-b2reg-auth",
+      "stateSha256": "11473713d1ea273837273c1c5e590e880a39a73c7f595e6e4593f4ef27f05ef0",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "c4392f8cd8d35982cbc9c9eeabf90ed4f1bcbd630ed305c150defc94fcad2e09",
+      "name": "/furgo-wp069-accept-b2reg-db",
+      "stateSha256": "3fd7a939ce6e04b8b98916211e707cdb7100149e152acf65c88d817a66223fd3",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "49ed91e542671f10f875507679de6c61e5790416bc0529a54908554eabff5409",
+      "name": "/furgo-wp069-accept-wp06b2-storage",
+      "stateSha256": "729b2105ef442ee70563f35973e1ff01b0a536f3672984409c6c343c3fac65af",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "420d6ec6a83f4f4702ae029d5e81ab0c9823952edf639653090e8eccf19ed186",
+      "name": "/furgo-wp069-accept-wp06b2-auth",
+      "stateSha256": "9c10e72e0eb902a6000c36e2a33e780b88da05ac4df64fe45f31d0dc140361fc",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "3f27bf584ae8ad0d97f3bdeb3ae9ee241bd2cc548aae2fa78ab1a14f36d3bb4d",
+      "name": "/furgo-wp069-accept-wp06b2-db",
+      "stateSha256": "86a10e3516607442380c5bbbb7c775675833fa9b1daf7659403f5b495bf8ea7f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "5fe71454438292b2c3ba8fbd0d335c5cba7afdbaea4dc6393648392a18bf277b",
+      "name": "/furgo-wp069-repro-review-storage",
+      "stateSha256": "ae1d3e3fb19459f372a8ddaad2c75720f4d731df5e916c7eaed01408c388485f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "7bd280f83cc46bc29e7d51ffb8b5627b793b047d41186f4f6a635ec4a3dedbe9",
+      "name": "/furgo-wp069-repro-review-auth",
+      "stateSha256": "7205e26b0cf5c6e5c9f43249842821c506466299d0abad9091ee8db30cfddd51",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "18f66e3e0198748a32126ab7bec99fa89cba90b326efbd286418c5afbdcf352b",
+      "name": "/furgo-wp069-repro-review-db",
+      "stateSha256": "90c455dbcb36f019110c691270d8df3031a07a97aafaa1e0ce8a4e8e146226f6",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "aaab9d8fd90c81c82feed6466c4141dd8b6ffa8d592c73ceaec583f31bf2b636",
+      "name": "/furgo-wp069-accept-review-edge",
+      "stateSha256": "ee072cf4837c90a69580d5752e7c1265b2800effeea3a5756491ee6dd6574232",
+      "mountsSha256": "8bf7d0034b29de31ca298ce0c66d4d593f0299d0c8ecb6930fedb1772a9bed33"
+    },
+    {
+      "id": "1608fe82d8451ba60ebc99b628b1e08784f610175b4b464bf490b5fbe8ef767e",
+      "name": "/furgo-wp069-accept-review-rest",
+      "stateSha256": "54a02fb5d6c3baca4c9df49cd1c6c4e51190d612bb73840545e17524b7938ae1",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "71453d148caeabf135430cb755c9b2c22615b816f7ab002d0ffaa6b145e0c039",
+      "name": "/furgo-wp069-accept-review-storage",
+      "stateSha256": "861a21c97fe92e4b6a6f6cd61770d77ca6e2c19b2fed59015f3d0d9c99fa297f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1d0add8c94ec011e623ced0d9b56412a28c89a5795b157612fe2eae762c39bab",
+      "name": "/furgo-wp069-accept-review-auth",
+      "stateSha256": "41080babee322fdee7ffc8c4e24bcfc59c2363a7e9ebaa243d630f603f221960",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "8eabff537e805d3920c4a08b016cbca7c52e851ce0ad7297c74db6fde736f441",
+      "name": "/furgo-wp069-accept-review-db",
+      "stateSha256": "11bd4695fa5fc1ba542d34967bcd781c2d98d6ea225790a087c8ec556ae12c91",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "113b2646c49f7655f05e2f8bce40f6a7d8e7a3762e609a1bdeeb8e0d7124d442",
+      "name": "/furgo-wp069-repro-edge",
+      "stateSha256": "fa7c8f236121ba75f0a44ccb8197a5510e605c7d9ec4a0de8f9a4a7b42052cfb",
+      "mountsSha256": "72164793db3d6eb86c6ca495d3549e42b9122d08156e3e465e35d2e1f9627ea9"
+    },
+    {
+      "id": "ba93b478fec3d3823e6c8e432232bc01b0b1885adf793c0bf1daf430de6fe690",
+      "name": "/furgo-wp069-repro-rest",
+      "stateSha256": "082cb86163939962294818eb38ba428ab9a895a000f522f042cfa63355622d49",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "2d594076d27eb333feb1f88c85846efe829d6d36ce95f4334d75e4895ef2d97b",
+      "name": "/furgo-wp069-repro-storage",
+      "stateSha256": "0f1d83913c9cf204ea125757cbb04e9efa4722a5057211e0b6cc4964ab559092",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "462f67e974dfb12e7870d362172150e04b91ce38d5eec58ef44182630b16ae88",
+      "name": "/furgo-wp069-repro-auth",
+      "stateSha256": "142ab2ab74bb06b8c77f81f9300c74e2af4eb7afbe4b20b3e31a6d4d05bb0500",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "c4c9a42ed1c40ebcd0c79038ae917a0ea6d5fb058bcf4643600e71ec804b75e0",
+      "name": "/furgo-wp069-repro-db",
+      "stateSha256": "cd2d0a3efbf298df320e7b61e1a3f9c5a3e1bb726233ed2a1fd2c026f55b0a4f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "9f6edacf3f39294338301295a60dd0cbc3b6626a0e8dbf40bcf3008b60ea93cf",
+      "name": "/furgo-wp069-accept-edge",
+      "stateSha256": "fed785ec8feb6ef0383300bb50889bdd6be952e35f5773af022b02b9ee63d227",
+      "mountsSha256": "9f36acf5b99d1207cf662be07b1c3c48c810f6bab7489c4feb7e0b924084bc9a"
+    },
+    {
+      "id": "3a1b6bd6538f84b7c76c6ad2e0c1c38cc3431610d838890beed0a6e42dd1aefe",
+      "name": "/furgo-wp069-accept-rest",
+      "stateSha256": "ba90ac354ce5a68c977171d75c30c59fb6baaa20ad905584b7509298d235014d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "dccaa73959eb747fb4caadd9218d1d66b2eb7c0daf272ae1ddd5aac23e20ce27",
+      "name": "/furgo-wp069-accept-storage",
+      "stateSha256": "601a2456645f95d6710706c335e57e6bcd07fbfcd7de6ab38d83da3605370892",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "d22218132b095e12b68bd97bba39d653ea227bbd735a9bc522d419dd2b632971",
+      "name": "/furgo-wp069-accept-auth",
+      "stateSha256": "e238ee96120f275ef03b5f5c3d570542f44393b8b51fbc2c47fc8be618abcb2f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "bbe22d3b80747e88a887db7add6a3411e67f32e951890106c39ea83a64d28c99",
+      "name": "/furgo-wp069-accept-db",
+      "stateSha256": "bfb4063dafa7168816723de290415da1f9f7c886fe0c20a1f79d25fa7a6f9cd8",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "30940a556a29308a94a4494e31f5bf5618c0bc48ea6a01f9e1f5c7c1d276ea45",
+      "name": "/furgo-wp069-edge",
+      "stateSha256": "b13d1eddf2521d620f17645ed6fdd332351bfb9c08f94c564a97208c960cf04b",
+      "mountsSha256": "a7e4743278a55000ac4f0cdb86a86aaa756330b2b8ba6335e50ada647437a78d"
+    },
+    {
+      "id": "b350e35c2b49899e820e26078aee998804fb628de9b5e38542c7ee4e937808a2",
+      "name": "/furgo-wp069-rest",
+      "stateSha256": "06e2fb6f14a223141b3ce2987805676e419418d777ac17c695b62541fc1e7a0f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1cbe868e7dd0008dbc3d8523940f9056c19227c75008059ddebbf74a8273be48",
+      "name": "/furgo-wp069-storage",
+      "stateSha256": "c49c59aa64eca37ed99fe082af5595712537a25c05c7ffae29658ffc303844ad",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "30afbfd3d1c30de8cb48b9abbfe74ff20bbf87836b051d6d99fcaf817da25bdd",
+      "name": "/furgo-wp069-auth",
+      "stateSha256": "d93f48371e889c8cb677d001092e4dc2697fbd80120c4c198158abff2c818873",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "9a3600364348c6447e2ad42dd6c2ae464cea2068e8498aa4ebf554cbef6eae23",
+      "name": "/furgo-wp069-db",
+      "stateSha256": "bb5fe7524b85369f6ad2b71b6a610fd058fe1319bb887d8435c9c7325255abbe",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1e9f2794bded9aaa445cce1cdcfb1adbb615169796f94e57cdca4aeb1cb396c4",
+      "name": "/furgo-wp068c-edge",
+      "stateSha256": "4c0b4df5dbac499b7a799776940d92283fb69349419e2b311324a840dd8a7a07",
+      "mountsSha256": "2cd7c580f0d662c1ed130ab1a4915cb3e8d1e645fed3d61800f66005867a8559"
+    },
+    {
+      "id": "91bfae9be7c14bd139a7be2ce2d2ecb0c4597d593d8d287997dff527a8307973",
+      "name": "/furgo-wp068c-rest",
+      "stateSha256": "4290b416ca5fd7a78d1263dd52d9516b4fbbfb36c7ead90f8f508db14332f6b7",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "98744bde154968bd5cc99519c2e7d73688f1ee2156d03b5cabce3f36f73aada9",
+      "name": "/furgo-wp068c-storage",
+      "stateSha256": "5128dce97badf2723d12fc7dd097cb316a46b484fd49244def28c68345f5f94d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "b61af8a7e260390d2f89da385a121f0d72dcb1d66eb266975ee91d9cc3f400dc",
+      "name": "/furgo-wp068c-auth",
+      "stateSha256": "64e638280241928f8a14c8b683fbf391c811886e73a717ffcb14f5bd26776a27",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "7410059df308c9ea2581b6bafac8febe0635b3094e64c24bd7fd02bc777acf08",
+      "name": "/furgo-wp068c-db",
+      "stateSha256": "fe70ad484ceeb816b28a919a74fa8515c9707012269f85d9dbdd5c5aa47dbf87",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a752a6aa2cf6bac7e8e0253cb6ca776e37edbae2632808d4c54b53a14fc6d8bc",
+      "name": "/furgo-wp068b2-edge",
+      "stateSha256": "8b1779ed85a738dde47053dac403377c15dc482a9fce37bc35f63734ba63d154",
+      "mountsSha256": "316eceeb14272ab09270288257ee4cf37e692f358854e57cd995339c6ee900a5"
+    },
+    {
+      "id": "6ffd52ee23f36c6f2a6aace1f5fc9f75f743a6d5f5e6986b1791793983801726",
+      "name": "/furgo-wp068b2-rest",
+      "stateSha256": "d15fc3ad5815807dab8a939bc4e55aae55b47eb4de723fb595d10eb4e085efe4",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "554a635a210cae644e4faac5392dfab280f955647a83a604367acc817f8d9fff",
+      "name": "/furgo-wp068b2-storage",
+      "stateSha256": "2b92f594c2f22c5c0e7fca3c1d44f25c14c1da902036f465bb9d788f0a6da6a8",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "af164a90a874a2f9c171a7deadf6aaa0dd8c5154abfea401d3545f078ecf796b",
+      "name": "/furgo-wp068b1-rest",
+      "stateSha256": "f531e4b763de50377bcb5f8226e2d7e4f96c496d4ae8dd8b76ed363cdf37f4ab",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "7b7bbf5a84d162620f2a3d4b9e19be9cee49c296482875bd14dd6a54ee890a3c",
+      "name": "/furgo-wp068b1-auth-repro",
+      "stateSha256": "5c703042fc98d9e98fe2cee6d02d5708c032f8aa990ea610a9a7a19d0d0f3401",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "2c5c9359950f6e2b274e15f5ac332240dbebc8fa9e5c23e9b84588e9c8022c87",
+      "name": "/furgo-wp068b1-db-repro",
+      "stateSha256": "3683d457382e274224b4dd4b3f3438682947bfcb70fca1a5356ee46dd97a0ad7",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "e18f0844a77849dd7738f47fe9965daeae708649c0f8fca13d16309ef69275ac",
+      "name": "/furgo-wp068b1-storage",
+      "stateSha256": "f6f7202913ac2d31b21693c8b443719cfd811c1d307e222f77e3429db9a2d07f",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "a7d90ce009891679dc2b3bf6f1f5e15740c416754a1362b135556d5a09f75dcb",
+      "name": "/furgo-wp068b1-auth",
+      "stateSha256": "a8b23ca2f9f2a005076590f188f75b3790e9695dcce9879c61b9210606658b18",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "63511f0d714b984845554eb0665e689c42878a57f2dd44870bd5a3c756c37231",
+      "name": "/furgo-wp068b1-db",
+      "stateSha256": "b18905faee03fb125904002b2ade714eb0996e463785d01c48284eff22876fc3",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "8beae8afe9027482938d2a3df35cd4876a8c1fb1a4201689c98b2dab095ccfad",
+      "name": "/furgo-wp06-fresh-auth",
+      "stateSha256": "54eaf2f4ecb53bcf0624960179861b9218f740eec16f06d5ac0169ec91e24671",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "1cb8a925f7fe39b3b5785212a01b2fc4619e8199b7851c90d07c5b92591fd78b",
+      "name": "/furgo-wp06-fresh-db",
+      "stateSha256": "21787a27d3f884b5ce342ab64985f22d7cded70620d8067c6d63b802bf3b2a0d",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "2a5592aa9f3f30c12ec695138abd89a4e07abf40a925c8191e8039add40b6577",
+      "name": "/furgo-b143-storage",
+      "stateSha256": "7d541447f109a91f6cf85c8bb782789d72f69f7675124c376eb5c5b11a747ea2",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "14f924e172120e08b5194e5404e22ead3516969030bab8286710a0853b46dc94",
+      "name": "/furgo-b143-auth",
+      "stateSha256": "02274b03a44d13fd0ce0717833bd5739c2a7ab67f474cc7c550004831a07b8dd",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "aa614997386fe67127a2a70de59d3aa964edc39f046883b9a18e3f1c8dc4cb7d",
+      "name": "/furgo-wp01-db-b1430001",
+      "stateSha256": "e875b4b0f232c0d4cab7e8e9bf6c46406a0d95340e774e40dff1aeef6d453434",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "fd1e05b7407e8eb4b4802f0385737d755630bafabc33008d1890990d147ffccc",
+      "name": "/furgo-wp01-db-4428ab35",
+      "stateSha256": "323820cc791acfb5431a3cd4a2883240cb7e0026bb37b11c7f308d03dca3dcd9",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "f1117f644b4ece79b2dfd1a0addfaf5884cd21d51a0adcf1fc09e5bd3b159ade",
+      "name": "/furgo-wp05c-pg17",
+      "stateSha256": "e3bdf1a0bb37b3fd87c009afd9d04bf0692377e1b6c7b63f62f101df190da495",
+      "mountsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "newReviewEnvironmentsStopped": [
+    "furgo-wp07review-db",
+    "furgo-wp07review-auth",
+    "furgo-wp07review-rest",
+    "furgo-wp07review-storage",
+    "furgo-wp07review-qa-rest",
+    "furgo-wp07review-gateway",
+    "furgo-wp07review-edge"
+  ],
+  "originalMainStatusAndDiffUnchanged": true,
+  "gitIndexByteUnchanged": true,
+  "stagedFiles": 0,
+  "bothRetainedEnergyReservationsUnchanged": true,
+  "hostedOperations": 0,
+  "commitsCreated": 0
+}

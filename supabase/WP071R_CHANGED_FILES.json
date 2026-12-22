@@ -1,0 +1,229 @@
+{
+  "baseline": "WP07.1R start; original WP07.1 files preserved",
+  "modified": [
+    "js/furgo-ai-interface.js",
+    "styles.css"
+  ],
+  "added": [
+    "supabase/WP071R_CHANGED_FILES.json",
+    "supabase/WP071R_CUSTOMER_CONTRACT_REPORT.md",
+    "supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+    "supabase/tests/wp071r-evidence/additional-sql.txt",
+    "supabase/tests/wp071r-evidence/clean-install.txt",
+    "supabase/tests/wp071r-evidence/connected-browser.txt",
+    "supabase/tests/wp071r-evidence/connected-results.json",
+    "supabase/tests/wp071r-evidence/contracts-sql.txt",
+    "supabase/tests/wp071r-evidence/financial-reconciliation.json",
+    "supabase/tests/wp071r-evidence/mock/nutritionist-1440.png",
+    "supabase/tests/wp071r-evidence/mock/nutritionist-390.png",
+    "supabase/tests/wp071r-evidence/mock/nutritionist-768.png",
+    "supabase/tests/wp071r-evidence/mock/nutritionist-add-energy-mobile.png",
+    "supabase/tests/wp071r-evidence/mock/nutritionist-welcome-mobile.png",
+    "supabase/tests/wp071r-evidence/mock/pet_assistant-1440.png",
+    "supabase/tests/wp071r-evidence/mock/pet_assistant-390.png",
+    "supabase/tests/wp071r-evidence/mock/pet_assistant-768.png",
+    "supabase/tests/wp071r-evidence/mock/pet_assistant-welcome-mobile.png",
+    "supabase/tests/wp071r-evidence/mock/results.json",
+    "supabase/tests/wp071r-evidence/nutritionist-1440-connected.png",
+    "supabase/tests/wp071r-evidence/nutritionist-390-connected.png",
+    "supabase/tests/wp071r-evidence/nutritionist-768-connected.png",
+    "supabase/tests/wp071r-evidence/pet_assistant-1440-connected.png",
+    "supabase/tests/wp071r-evidence/pet_assistant-390-connected.png",
+    "supabase/tests/wp071r-evidence/pet_assistant-768-connected.png",
+    "supabase/tests/wp071r-evidence/preference-final.json",
+    "supabase/tests/wp071r-evidence/preference-final.txt",
+    "supabase/tests/wp071r-evidence/preservation.json",
+    "supabase/tests/wp071r-evidence/recovered-exchange-mobile.png",
+    "supabase/tests/wp071r-evidence/reused-browser.txt",
+    "supabase/tests/wp071r-evidence/settings-desktop-connected.png",
+    "supabase/tests/wp071r-evidence/summary.json",
+    "supabase/tests/wp071r-evidence/uncertain-exchange-mobile.png",
+    "supabase/tests/wp071r-interface-browser.cjs",
+    "supabase/tests/wp071r/README.md",
+    "supabase/tests/wp071r/additional.sql",
+    "supabase/tests/wp071r/connected.cjs",
+    "supabase/tests/wp071r/contracts.sql",
+    "supabase/tests/wp071r/preference-final.cjs",
+    "supabase/tests/wp071r/seed.py",
+    "supabase/tests/wp071r/server.cjs",
+    "supabase/tests/wp071r/setup.py"
+  ],
+  "files": [
+    {
+      "path": "js/furgo-ai-interface.js",
+      "sha256": "7fa9f5d768ce985e8fd5238e66927e2f1e8b2fdd264f38809087ba0bbc9b1441"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "c6739ec180a19c37b3dccf0fd3c00b990aa58f781329fcb1c7d180b680315e25"
+    },
+    {
+      "path": "supabase/WP071R_CHANGED_FILES.json",
+      "sha256": null
+    },
+    {
+      "path": "supabase/WP071R_CUSTOMER_CONTRACT_REPORT.md",
+      "sha256": "6bed87583ab84eb0682f937ed5d49cd593e9e1e7d487f43c0cdb450ec35891b2"
+    },
+    {
+      "path": "supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+      "sha256": "3fdef27359d917bf03bc60f0c7b5b3dc0e446ce6638954f44e18a1a711355d34"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/additional-sql.txt",
+      "sha256": "335e1c22c3ffd42ae7558f222a92541c93f074db96a4937fdf7f00279e941bb6"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/clean-install.txt",
+      "sha256": "510c9c03b84a6b2303c47aa5f26a4d5c4ef91d9b5c652486e0d21fa15c185864"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/connected-browser.txt",
+      "sha256": "ccfc48e389c652662dd63321ee5daa40b6c2734b1f1d9ae7962b5836f8c56607"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/connected-results.json",
+      "sha256": "e77cf59d6befa02c9c11916f6da5d9e89b3eaea64f07dfb96eb8365b902cb363"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/contracts-sql.txt",
+      "sha256": "7aaf1c99969fe63c37da21b297e5c252205364e07febb36db1dd447433deba3d"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/financial-reconciliation.json",
+      "sha256": "cca1270da73cb8f51a5363cba79918c6dc109ad6fb98627a695b86301f1f1469"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-1440.png",
+      "sha256": "e11ccdef4a4d2c7fef6fa3dbf825a1e1a7428b747537b280034177d5aa0c5386"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-390.png",
+      "sha256": "48b0d24902a78a4bb452f6422e89e736adff90720187132962d405458d904e99"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-768.png",
+      "sha256": "b55b856b4e1966056c8c21e5556d7d46eaf761b1d2f3e5ab110a447129075bef"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-add-energy-mobile.png",
+      "sha256": "5050b24974f6e0d9d84694830180f464ab5047c2288b9037f2ad81ec3f9ddb1b"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/nutritionist-welcome-mobile.png",
+      "sha256": "025d141fe4a5cdacfc66f708d0744c8409e1d78bc69c0464765ce9733c0d5bad"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-1440.png",
+      "sha256": "04ce7f3c7a4e6162e378606a9a8b2cacedd297c7f9ee04e3d69492321dbe8b0e"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-390.png",
+      "sha256": "ad2e857bb79ba608ef667bba8db3a5c292bd22e703b47d84b4616d7ce29d3da9"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-768.png",
+      "sha256": "fa0b52f2cd42fc011ce61d308f9c6dca6e591a3e77c0374594ad3049e05a02bc"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/pet_assistant-welcome-mobile.png",
+      "sha256": "62502746d28bdb704d088305d12175a0ef13464ffbb8a28cd35c0d68042ee649"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/mock/results.json",
+      "sha256": "9813e73257a855c1e11925c4eaae6658b74612161563a8f8fc7ed6615e6d72a7"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-1440-connected.png",
+      "sha256": "0710c7c477d5583d8ca00b4faff324c0b62ea79ec4c491aa461e6c5cc87d820c"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-390-connected.png",
+      "sha256": "876e90b82962d17061c6164ddc9bd17eee46aa37ce297024c0cad7abcf622f1a"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/nutritionist-768-connected.png",
+      "sha256": "46fa16ff0a23723d5f1237a995f2e0d350a3a19940f65673f0ea029569566453"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-1440-connected.png",
+      "sha256": "88fa4104a35eee48b0802ed6f4f41f9f11115405fe9c9f974d101c7febe46775"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-390-connected.png",
+      "sha256": "97fecaa6688b7c923866a3017ea3b0c16dcf1b56d20c56f114a5c101850b1fab"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/pet_assistant-768-connected.png",
+      "sha256": "473a17bebca9d1e93614b24463cc9e8d6f86d0ff0243f00b0593df5b0380b3b8"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preference-final.json",
+      "sha256": "d9f9a1f54e729635c12dbbf2972446c53c481a2c68d1caa2a3fd68d6f2181b63"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preference-final.txt",
+      "sha256": "97b19daace354d1137707fd68157182c2f9bcc886cf56cf97b6d0d75c72dc93b"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/preservation.json",
+      "sha256": "590e06a39087f1a975f5a4a1c5948b0b9b7b9b84e3159e17a093b6725b83a5e5"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/recovered-exchange-mobile.png",
+      "sha256": "c9b86a09a06bfbd2f5a29f0a933122a39ca237a6efb0a01282e3e569d1190d2f"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/reused-browser.txt",
+      "sha256": "711ce1f6ddea38b9637f9ce3072544589582194e9343c68cc99fb809dff4eb30"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/settings-desktop-connected.png",
+      "sha256": "0c15aa45b8da65ac6534683cfa48ced6735c74e0fcb13c471d80ae5344ae2c91"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/summary.json",
+      "sha256": "ccca4b6219b1653e96aa26d110f7ff170e4a7adef5abec91199b487d73ee612c"
+    },
+    {
+      "path": "supabase/tests/wp071r-evidence/uncertain-exchange-mobile.png",
+      "sha256": "6ec1aa1ba7efe52e04e8dc33228a68e32ffe6e0784f0c0820e6ddc640d0338fc"
+    },
+    {
+      "path": "supabase/tests/wp071r-interface-browser.cjs",
+      "sha256": "655e443b557c7d3f9728dab83656f0ec99c01ddccc5832c7442985ed9a4c112e"
+    },
+    {
+      "path": "supabase/tests/wp071r/README.md",
+      "sha256": "f558db658a4532afacc2b9c587f2fc5aa0eca3b24e157bbaaddd36f84d68bbfe"
+    },
+    {
+      "path": "supabase/tests/wp071r/additional.sql",
+      "sha256": "c89c7b12a382d4a2fbc63675721d3bd079bb84f28b6d6ffa39f600d888177aee"
+    },
+    {
+      "path": "supabase/tests/wp071r/connected.cjs",
+      "sha256": "7bfa585d61f71190976297ed9fb4389132796b118826a801c7d8d70f4cf84e2e"
+    },
+    {
+      "path": "supabase/tests/wp071r/contracts.sql",
+      "sha256": "5e1aad09a6bda2b25752234fd33f39c0e32b7970c1a5318e2cecb6c87a4bc333"
+    },
+    {
+      "path": "supabase/tests/wp071r/preference-final.cjs",
+      "sha256": "2db1524c73d6e2578cac97a1f3d5c8a83993ae56e2c15b52ffff6acc28743adc"
+    },
+    {
+      "path": "supabase/tests/wp071r/seed.py",
+      "sha256": "49c1c112d40c4d543d27920a78caec0267c187e580c14cfdc93fbac1d6ec35e5"
+    },
+    {
+      "path": "supabase/tests/wp071r/server.cjs",
+      "sha256": "59b34ed4c9bf406161a17c7e26cc5295e0f562189f5ba5a5a364a1f411409cfe"
+    },
+    {
+      "path": "supabase/tests/wp071r/setup.py",
+      "sha256": "7142cd616b18ac3ddf9ce1585c04d26e41b39207695d0a84c98c7b11e297fb4f"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "totals": {
+    "objects": 0,
+    "writers": 8,
+    "receipts": 8,
+    "thinkEligible": false,
+    "instantEligible": false,
+    "confirmedCleanups": 8,
+    "unresolvedAttempts": 0,
+    "reservedStorageBytes": 0,
+    "unfinishedExecutions": 1
+  },
+  "accounting": {
+    "observedAt": "2026-12-21T05:50:31.520049+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 67108864,
+    "uncertainWriterBytes": 0,
+    "activeAttachmentBytes": 0,
+    "releasedReservationBytes": 14255,
+    "releasedReservationCount": 8,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 0,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 0,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 67108864,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "energyUnchanged": true,
+  "actualStorageDelete": true,
+  "claimDeleteGenerationAck": true,
+  "unresolvedFinancialHoldPreserved": true
+}

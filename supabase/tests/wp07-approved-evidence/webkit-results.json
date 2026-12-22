@@ -1,0 +1,413 @@
+{
+  "checks": [
+    {
+      "service": "pet_assistant",
+      "realRewardAndExchangeReused": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "cardHeight": 131.515625,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "cardHeight": 161.265625,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "cardHeight": 205,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "pet_assistant",
+      "withdrawalBalancePreserved": true,
+      "exchangeControlsDisabled": true,
+      "explicitRegrant": true
+    },
+    {
+      "service": "nutritionist",
+      "realRewardAndExchangeReused": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "cardHeight": 131.515625,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "cardHeight": 161.265625,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "cardHeight": 205,
+      "darkSettings": true,
+      "clearConfirmationFunctional": true,
+      "anchoredCustomModelMenu": true,
+      "approvedDescriptions": true,
+      "naturalTrigger": true,
+      "keyboardAndOutsideDismiss": true,
+      "centeredSafetyFooter": true,
+      "fiveLineExpansion": true,
+      "noOverflowOrOrphanCopy": true
+    },
+    {
+      "service": "nutritionist",
+      "withdrawalBalancePreserved": true,
+      "exchangeControlsDisabled": true,
+      "explicitRegrant": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 390,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 768,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "pet_assistant",
+      "width": 1440,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 390,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 768,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "0",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "9",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "999",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1000",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1234567",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "1234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    },
+    {
+      "service": "nutritionist",
+      "width": 1440,
+      "balance": "123456789012345678901234567890",
+      "ringClearance": true,
+      "responseOnlyFixture": true
+    }
+  ],
+  "pageErrors": [],
+  "financial": {
+    "initialCoins": 34,
+    "finalCoins": 30,
+    "initialEnergyPerService": 150,
+    "rewardPerService": 100,
+    "exchangedCoinsPerService": 2,
+    "finalEnergyPerService": 450,
+    "operations": 2
+  },
+  "providerCalls": 0
+}
