@@ -1,0 +1,79 @@
+91000000-0000-4000-8000-000000000002
+2
+2
+2
+6
+
+3
+3
+3
+6
+
+4
+4
+4
+6
+
+
+
+
+
+
+4
+
+5
+
+6
+
+
+ed106c1d-d244-4335-b80c-a15449f4f52a
+
+
+6fba510e-02ec-4e8f-8f24-8fd08fbc2b07
+
+
+e11f49a3-1a16-48aa-8442-ee6e4f8a69f5
+
+
+
+2
+3
+
+
+91000000-0000-4000-8000-000000000001
+
+{"claim": "b391e95c-6786-4c3c-b85d-c9f77fb56557", "energy": "1095.00000000", "replayed": false, "transaction": "56bb778a-f568-4a57-b265-215ad05efb42"}
+{"coins": "6", "energy": "1195.00000000", "replayed": false, "transaction": "94435b9a-cc93-407a-8f9c-3ec26eeb39b5"}
+
+
+
+{"valid": false}
+
+
+
+
+
+
+
+
+
+
+NOTICE:  PASS 80 percent both periods all scopes
+NOTICE:  PASS 90 percent added independently
+NOTICE:  PASS 100 percent all scopes periods
+NOTICE:  PASS threshold delivery deduplicates across budget changes
+NOTICE:  PASS actual existing portal inbox delivery
+NOTICE:  PASS dashboard reads authoritative budget version
+NOTICE:  PASS independent emergency stop
+NOTICE:  PASS internal testing staff only
+NOTICE:  PASS stop recovery never mutates in-flight or unknown executions
+NOTICE:  PASS production images disabled
+NOTICE:  PASS ordinary correction retains customer grant
+NOTICE:  PASS major version requires reauthorization
+NOTICE:  PASS privacy versions independent
+NOTICE:  PASS interval settings always tomorrow MYT
+NOTICE:  PASS exceeded alert-only budget does not block access
+NOTICE:  PASS exceeded budget rewards and Coin exchange +200 Energy / -1 Coin
+NOTICE:  PASS existing successful daily cycle frozen
+NOTICE:  PASS withdrawal effective
+NOTICE:  PASS withdrawal preserves balance

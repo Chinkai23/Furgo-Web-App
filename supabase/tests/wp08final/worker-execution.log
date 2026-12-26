@@ -1,0 +1,12 @@
+PASS Connected recovery settles captured evidence once; unknown/dispatched holds unchanged; same-slot retry skipped
+PASS Cleanup failure retains capacity; committed ack with lost response retried safely; one decrement and text preserved
+PASS Injected Storage adapter plus connected DB: missing1 unknown1 mismatch1 unresolved2; advisory only
+PASS Connected read-only finance reports two known fixture cost mismatches; exact available2047.8275 and held33.2625
+PASS No synthetic execution is eligible or published; 99/100 cutoff, even P50, full precision and display rounding verified with pure numeric fixtures
+PASS Connected automatic FX accepts deterministic approved-source fixture only; no external request
+PASS All three scopes, daily/monthly and80/90/100 produce18 threshold events and36 Director deliveries; alert-only
+PASS Connected technical-only retention completed; strict 30-day boundary separately verified by SQL
+PASS Two overlapping connected claims yield one lease
+PASS Local minute timer configured at60000ms and suppresses overlapping ticks
+PASS A failed job does not block independent job completion attempts
+PASS All isolated jobs disabled after acceptance

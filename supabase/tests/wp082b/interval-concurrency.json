@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "successes": 1,
+  "duplicateSQLSTATE": "23505",
+  "lockedNextDay": "2026-12-25",
+  "intervalAtSuccessfulClaim": 3,
+  "futureIntervalReductionPreservesBoundary": true,
+  "status": {
+    "coins": "0",
+    "modes": [
+      {
+        "mode": "instant",
+        "available": true,
+        "display_name": "Instant"
+      },
+      {
+        "mode": "think",
+        "available": true,
+        "display_name": "Think"
+      }
+    ],
+    "energy": "100.00000000",
+    "reward": {
+      "day": "2026-12-22",
+      "amount": "100.00000000",
+      "claimed": true,
+      "first_claim": true,
+      "claim_eligible": false,
+      "claim_interval": 3,
+      "welcome_eligible": false,
+      "next_eligible_day": "2026-12-25"
+    },
+    "consent": {
+      "valid": true,
+      "version": "v1",
+      "disclosure": "Synthetic"
+    },
+    "service": "nutritionist",
+    "estimates": {
+      "reason": "wp08_historical_reference_required",
+      "available": false
+    },
+    "can_exchange": true,
+    "can_generate": true,
+    "default_mode": null,
+    "config_version": "3"
+  },
+  "fixture": "Current 3-day interval is a synthetic effective-day fixture; Director API edits remain future-only"
+}

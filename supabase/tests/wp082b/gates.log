@@ -1,0 +1,11 @@
+✔ rollout settings cannot open disabled deployment gate (47.580542ms)
+✔ free local emergency guidance remains before disabled gates (2.079875ms)
+✔ deterministic local mock executes once without external provider calls (2.393417ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.85525

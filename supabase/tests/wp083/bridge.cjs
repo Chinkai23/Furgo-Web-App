@@ -1,0 +1,3 @@
+const http=require('http'),readline=require('readline');
+const emit=q=>process.stdout.write(JSON.stringify(q)+'\n');
+readline.createInterface({input:process.stdin}).on('line',line=>{const q=JSON.parse(line),prefix=q.path.startsWith('/auth/v1/')?'/auth/v1/':'/rest/v1/',port=prefix==='/auth/v1/'?9999:3000;const req=http.request({host:'127.0.0.1',port,path:'/'+q.path.slice(prefix.length),method:q.method,headers:q.headers},r=>{emit({id:q.id,type:'head',status:r.statusCode,headers:r.headers});r.on('data',x=>emit({id:q.id,type:'chunk',data:x.toString('base64')}));r.on('end',()=>emit({id:q.id,type:'end'}));});req.on('error',()=>emit({id:q.id,type:'error'}));req.end(Buffer.from(q.body,'base64'));});

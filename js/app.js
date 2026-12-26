@@ -1,3 +1,4 @@
+import { adminAIPage, setupAdminAI } from './pages/admin-ai.js';
 import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
@@ -6914,6 +6915,7 @@ function wireForms() {
   setupAdminProductServiceInsights();
   setupAdminLocalFinder(supabase);
   setupAdminPortal();
+  void setupAdminAI();
   void setupCustomerEnquiryHistory();
   setupAdminFooterScanner();
   setupDriverPortal();
@@ -7363,7 +7365,7 @@ async function render({ preserveScroll = false } = {}) {
   if (['store', 'seller-portal', 'driver', 'admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules', 'admin-coin-exchange', 'admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare', 'login'].includes(page)) sessionStorage.removeItem('furgo-customer-portal-view');
   const isCustomerPortalView = sessionStorage.getItem('furgo-customer-portal-view') === 'true';
   const hasDemoSession = sessionStorage.getItem('furgo-demo-auth') === 'true';
-  const directorPages = ['admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules'];
+  const directorPages = ['admin-ai', 'admin-customers', 'admin-product-insights', 'admin-home-mvp', 'admin-outlets', 'admin-users', 'admin-suppliers', 'admin-seller-management', 'admin-seller-payout-fee', 'admin-fee-rules'];
   const managerPages = ['admin-promotions', 'admin-pet-taxi', 'admin-marketplace-manage', 'admin-marketplace-products', 'admin-local-finder', 'admin-coin-exchange'];
   const serviceAdminPages = ['admin-marketplace', 'admin-grooming', 'admin-hotel', 'admin-daycare'];
   const portalPages = ['admin', 'admin-orders', 'admin-current-order', 'admin-access', 'admin-enquiries', 'admin-audit', ...managerPages, ...serviceAdminPages, ...directorPages];
@@ -7500,6 +7502,7 @@ async function render({ preserveScroll = false } = {}) {
     'pet-avatar': () => petAvatarPage(routeParams.get('id') || ''),
     'pet-assistant': () => petAssistantPage(routeParams.get('pet') || ''),
     'ai-nutritionist': aiNutritionistPage,
+    'admin-ai': adminAIPage,
     admin: adminPortalPage,
     'admin-orders': () => adminOrdersPage(routeParams),
     'admin-current-order': () => adminCurrentOrderPage(routeParams),

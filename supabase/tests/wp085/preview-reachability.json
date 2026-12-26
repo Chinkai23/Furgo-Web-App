@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "urls": [
+    {
+      "url": "http://127.0.0.1:18887/owner",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18887/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18887/#login",
+      "status": 200
+    }
+  ],
+  "credentialModeOctal": "0o600",
+  "previewKeptRunning": true,
+  "temporaryBrowsersClosed": true
+}

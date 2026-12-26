@@ -1,0 +1,45 @@
+{
+  "syntheticAdapters": true,
+  "results": [
+    {
+      "job": "recovery",
+      "status": "success",
+      "code": "unresolved_evidence"
+    },
+    {
+      "job": "retention",
+      "status": "success",
+      "code": "none"
+    },
+    {
+      "job": "storage",
+      "status": "success",
+      "code": "accounting_drift"
+    },
+    {
+      "job": "fx",
+      "status": "success",
+      "code": "none"
+    },
+    {
+      "job": "budget",
+      "status": "success",
+      "code": "none"
+    },
+    {
+      "job": "financial",
+      "status": "success",
+      "code": "financial_mismatch"
+    },
+    {
+      "job": "estimates",
+      "status": "success",
+      "code": "insufficient_samples"
+    },
+    {
+      "job": "technical",
+      "status": "success",
+      "code": "none"
+    }
+  ]
+}

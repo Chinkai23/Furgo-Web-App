@@ -1,0 +1,65 @@
+{
+  "end": "2026-12-22",
+  "rows": [
+    {
+      "at": "2026-12-22T15:29:20.446235+00:00",
+      "id": "reserve/fbfa62a0-8aa6-46b5-a311-bbf9749d0fec",
+      "usd": null,
+      "coins": "0",
+      "delta": "-12.00000000",
+      "input": null,
+      "model": "gpt-6-luna",
+      "at_myt": "2026-12-22 23:29:20.446235",
+      "cached": null,
+      "energy": "-12.00000000",
+      "output": null,
+      "status": "unknown",
+      "charged": "0",
+      "details": {
+        "request": "fbfa62a0-8aa6-46b5-a311-bbf9749d0fec",
+        "reference": "fbfa62a0-8aa6-46b5-a311-bbf9749d0fec",
+        "time_source": "created_at fallback"
+      },
+      "service": "pet_assistant",
+      "category": "reservation",
+      "cost_myr": null,
+      "released": "0",
+      "reserved": "12.00000000"
+    }
+  ],
+  "as_of": "2026-12-22T15:38:04.733487+00:00",
+  "limit": 25,
+  "start": "2026-11-23",
+  "total": 1,
+  "offset": 0,
+  "filters": {
+    "model": null,
+    "status": "unknown",
+    "service": "pet_assistant",
+    "category": "reservation"
+  },
+  "summary": {
+    "charged": "0",
+    "released": "0",
+    "reserved": "12.00000000",
+    "row_count": "1",
+    "net_movement": "-12.00000000",
+    "energy_credits": "0"
+  },
+  "balances": [
+    {
+      "scope": "pet_assistant",
+      "held_open": "0",
+      "held_close": "12.00000000",
+      "excluded_net": "195.00000000",
+      "filtered_net": "-12.00000000",
+      "balance_basis": "Current authoritative wallet minus recorded subsequent movements; historical completeness must be reconciled. Category/status/model filters do not redefine wallet balances.",
+      "closing_available": "1183.00000000",
+      "opening_available": "1000.00000000"
+    }
+  ],
+  "revision": "9593379984c1bb7ee47c694fbb5cafc4",
+  "timezone": "Asia/Kuala_Lumpur",
+  "statement": "energy",
+  "limitations": "No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin reward config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction assumes completeness of recorded movements; no adjustment ledger is invented."
+}

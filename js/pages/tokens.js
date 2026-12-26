@@ -18,21 +18,23 @@ function checkinTimelineMarkup(state = {}, loading = false) {
   const cycleCompletedToday = checkedInToday && totalStreak > 0 && streak === 0;
   const steps = Array.from({ length: 7 }, (_, index) => {
     const day = index + 1;
-    const reward = day <= 4 ? 1 : day <= 6 ? 5 : 20;
+    const reward = Array.isArray(state.coin_schedule) ? state.coin_schedule[index] : (day <= 4 ? 1 : day <= 6 ? 5 : 20);
     const complete = cycleCompletedToday || day <= streak;
     const current = !checkedInToday && day === streak + 1;
     return `<li class="token-streak-day${complete ? ' is-complete' : ''}${current ? ' is-current' : ''}" data-token-streak-step="${day}"><span class="token-streak-reward">+${reward} <img src="Image/Other%20Image/Pet%20Token-1.png" alt="Furgo Coin" /></span><span class="token-streak-marker" aria-hidden="true">${complete ? '<img src="Image/Other%20Image/Paw.png" alt="" />' : day}</span><span>Day ${day}</span></li>`;
   }).join('');
   const status = loading
     ? 'Loading check-in status…'
-    : cycleCompletedToday
+    : state.enabled === false ? 'Check-in rewards are unavailable'
+      : !checkedInToday && state.claim_eligible === false ? 'Check-in has not opened yet'
+      : cycleCompletedToday
       ? '7-day cycle complete · back to day 0'
       : checkedInToday
         ? `You’re on day ${streak || 7} of your streak`
         : 'Check in today to continue your streak';
   const lastCheckin = String(state.last_checkin_date || '');
   const buttonText = loading ? 'Loading…' : checkedInToday ? 'Checked In Today' : 'Check In Today';
-  return `<div class="token-streak-timeline" data-token-streak-timeline><div class="token-streak-heading"><strong>7-Day Check-In</strong><span data-token-streak-status>${escapeHTML(status)}</span></div><ol data-token-streak-list>${steps}</ol><button class="token-streak-checkin-button" type="button" data-token-checkin ${loading || checkedInToday ? 'disabled' : ''}>${buttonText}</button><p class="token-last-checkin" data-token-last-checkin role="status" aria-live="polite">Last Check In: ${escapeHTML(formatLastCheckinDate(lastCheckin, today))}</p><p class="token-checkin-feedback" data-token-checkin-feedback role="status" aria-live="polite"></p></div>`;
+  return `<div class="token-streak-timeline" data-token-streak-timeline><div class="token-streak-heading"><strong>7-Day Check-In</strong><span data-token-streak-status>${escapeHTML(status)}</span></div><ol data-token-streak-list>${steps}</ol><button class="token-streak-checkin-button" type="button" data-token-checkin ${loading || checkedInToday || state.enabled === false || state.claim_eligible === false ? 'disabled' : ''}>${buttonText}</button><p class="token-last-checkin" data-token-last-checkin role="status" aria-live="polite">Last Check In: ${escapeHTML(formatLastCheckinDate(lastCheckin, today))}</p><p class="token-checkin-feedback" data-token-checkin-feedback role="status" aria-live="polite"></p></div>`;
 }
 
 function topupSectionMarkup() {

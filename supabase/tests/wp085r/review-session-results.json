@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "engine": "chrome",
+      "actualManualFxRpcWrites": 0,
+      "modalClosed": true
+    },
+    {
+      "engine": "webkit",
+      "actualManualFxRpcWrites": 0,
+      "modalClosed": true
+    }
+  ]
+}

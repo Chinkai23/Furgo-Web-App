@@ -1,0 +1,607 @@
+{
+  "audit": [
+    {
+      "id": 8,
+      "actor": "00000000-0000-0000-0000-000000000000",
+      "setting": "fx",
+      "version": 2,
+      "new_value": {
+        "actor": null,
+        "source": "automatic",
+        "usd_myr": 4.6,
+        "version": 2,
+        "created_at": "2026-12-23T05:02:29.639472+00:00",
+        "observed_at": "2026-12-23T05:02:27+00:00"
+      },
+      "created_at": "2026-12-23T05:02:29.644605+00:00",
+      "service_id": null,
+      "previous_value": {
+        "actor": "91000000-0000-4000-8000-000000000002",
+        "source": "manual",
+        "usd_myr": 4.5,
+        "version": 1,
+        "created_at": "2026-12-23T04:58:17.444917+00:00",
+        "observed_at": "2026-12-23T04:58:17.444917+00:00"
+      }
+    },
+    {
+      "id": 7,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "configuration",
+      "version": 3,
+      "new_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "nutritionist",
+        "version": 3,
+        "pricing_version": 1
+      },
+      "created_at": "2026-12-23T04:58:17.486105+00:00",
+      "service_id": "nutritionist",
+      "previous_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "nutritionist",
+        "version": 2,
+        "pricing_version": null
+      }
+    },
+    {
+      "id": 6,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "configuration",
+      "version": 3,
+      "new_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "pet_assistant",
+        "version": 3,
+        "pricing_version": 1
+      },
+      "created_at": "2026-12-23T04:58:17.485063+00:00",
+      "service_id": "pet_assistant",
+      "previous_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "pet_assistant",
+        "version": 2,
+        "pricing_version": null
+      }
+    },
+    {
+      "id": 5,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "fx",
+      "version": 1,
+      "new_value": {
+        "actor": "91000000-0000-4000-8000-000000000002",
+        "source": "manual",
+        "usd_myr": 4.5,
+        "version": 1,
+        "created_at": "2026-12-23T04:58:17.444917+00:00",
+        "observed_at": "2026-12-23T04:58:17.444917+00:00"
+      },
+      "created_at": "2026-12-23T04:58:17.483109+00:00",
+      "service_id": null,
+      "previous_value": null
+    },
+    {
+      "id": 4,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "configuration",
+      "version": 2,
+      "new_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "nutritionist",
+        "version": 2,
+        "pricing_version": null
+      },
+      "created_at": "2026-12-23T04:58:17.480607+00:00",
+      "service_id": "nutritionist",
+      "previous_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "disabled",
+        "service": "nutritionist",
+        "version": 1,
+        "pricing_version": null
+      }
+    },
+    {
+      "id": 3,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "configuration",
+      "version": 2,
+      "new_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "pet_assistant",
+        "version": 2,
+        "pricing_version": null
+      },
+      "created_at": "2026-12-23T04:58:17.478992+00:00",
+      "service_id": "pet_assistant",
+      "previous_value": {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "disabled",
+        "service": "pet_assistant",
+        "version": 1,
+        "pricing_version": null
+      }
+    },
+    {
+      "id": 2,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "consent_major_version",
+      "version": 1,
+      "new_value": {
+        "version": "v1",
+        "service_id": "nutritionist"
+      },
+      "created_at": "2026-12-23T04:58:17.469582+00:00",
+      "service_id": "nutritionist",
+      "previous_value": {
+        "version": null,
+        "service_id": "nutritionist"
+      }
+    },
+    {
+      "id": 1,
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "setting": "consent_major_version",
+      "version": 1,
+      "new_value": {
+        "version": "v1",
+        "service_id": "pet_assistant"
+      },
+      "created_at": "2026-12-23T04:58:17.468518+00:00",
+      "service_id": "pet_assistant",
+      "previous_value": {
+        "version": null,
+        "service_id": "pet_assistant"
+      }
+    }
+  ],
+  "provider": "ExchangeRate-API Open Access",
+  "financial": {
+    "pricing": [
+      {
+        "models": [
+          {
+            "version": 1,
+            "model_id": "gpt-6-luna",
+            "input_usd": 0.1,
+            "reasoning": "none",
+            "cached_usd": 0.01,
+            "output_usd": 0.5,
+            "service_id": "nutritionist"
+          },
+          {
+            "version": 1,
+            "model_id": "gpt-6.1-terra",
+            "input_usd": 1,
+            "reasoning": "low",
+            "cached_usd": 0.05,
+            "output_usd": 5,
+            "service_id": "nutritionist"
+          }
+        ],
+        "service": "nutritionist",
+        "version": 1,
+        "created_at": "2026-12-23T04:58:10.247739+00:00",
+        "parameters": {
+          "version": 1,
+          "multiplier": 1.5,
+          "service_id": "nutritionist",
+          "energy_per_myr": 10000,
+          "energy_per_coin": 100,
+          "reservation_buffer": 1.05
+        }
+      },
+      {
+        "models": [
+          {
+            "version": 1,
+            "model_id": "gpt-6-luna",
+            "input_usd": 0.1,
+            "reasoning": "none",
+            "cached_usd": 0.01,
+            "output_usd": 0.5,
+            "service_id": "pet_assistant"
+          },
+          {
+            "version": 1,
+            "model_id": "gpt-6.1-terra",
+            "input_usd": 1,
+            "reasoning": "low",
+            "cached_usd": 0.05,
+            "output_usd": 5,
+            "service_id": "pet_assistant"
+          }
+        ],
+        "service": "pet_assistant",
+        "version": 1,
+        "created_at": "2026-12-23T04:58:10.247739+00:00",
+        "parameters": {
+          "version": 1,
+          "multiplier": 1.25,
+          "service_id": "pet_assistant",
+          "energy_per_myr": 10000,
+          "energy_per_coin": 100,
+          "reservation_buffer": 1.05
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "kind": "coin_checkin",
+        "actor": null,
+        "amount": null,
+        "enabled": true,
+        "version": 1,
+        "created_at": "2026-12-23T04:58:10.247739+00:00",
+        "reset_minute": 0,
+        "coin_schedule": [
+          1,
+          1,
+          1,
+          1,
+          5,
+          5,
+          20
+        ],
+        "effective_day": "1900-01-01",
+        "claim_interval": 1
+      },
+      {
+        "kind": "nutritionist",
+        "actor": null,
+        "amount": 100,
+        "enabled": true,
+        "version": 1,
+        "created_at": "2026-12-23T04:58:10.247739+00:00",
+        "reset_minute": 0,
+        "coin_schedule": null,
+        "effective_day": "1900-01-01",
+        "claim_interval": 1
+      },
+      {
+        "kind": "pet_assistant",
+        "actor": null,
+        "amount": 100,
+        "enabled": true,
+        "version": 1,
+        "created_at": "2026-12-23T04:58:10.247739+00:00",
+        "reset_minute": 0,
+        "coin_schedule": null,
+        "effective_day": "1900-01-01",
+        "claim_interval": 1
+      }
+    ],
+    "active_fx": {
+      "actor": null,
+      "source": "automatic",
+      "usd_myr": 4.6,
+      "version": 2,
+      "created_at": "2026-12-23T05:02:29.639472+00:00",
+      "observed_at": "2026-12-23T05:02:27+00:00"
+    },
+    "cutover_active": true,
+    "latest_fx_failure": null
+  },
+  "fx_history": [
+    {
+      "actor": null,
+      "source": "automatic",
+      "usd_myr": 4.6,
+      "version": 2,
+      "created_at": "2026-12-23T05:02:29.639472+00:00",
+      "observed_at": "2026-12-23T05:02:27+00:00"
+    },
+    {
+      "actor": "91000000-0000-4000-8000-000000000002",
+      "source": "manual",
+      "usd_myr": 4.5,
+      "version": 1,
+      "created_at": "2026-12-23T04:58:17.444917+00:00",
+      "observed_at": "2026-12-23T04:58:17.444917+00:00"
+    }
+  ],
+  "management": {
+    "models": [
+      {
+        "model_id": "gpt-6-luna",
+        "reasoning_settings": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      },
+      {
+        "model_id": "gpt-6.1-terra",
+        "reasoning_settings": [
+          "none",
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ],
+    "services": [
+      {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "nutritionist",
+        "version": 3,
+        "pricing_version": 1
+      },
+      {
+        "modes": [
+          {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "display_name": "Instant",
+            "max_characters": 1200
+          },
+          {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "display_name": "Think",
+            "max_characters": 1200
+          }
+        ],
+        "rollout": "all",
+        "service": "pet_assistant",
+        "version": 3,
+        "pricing_version": 1
+      }
+    ]
+  },
+  "model_candidates": [],
+  "reward_intervals": [
+    {
+      "actor": null,
+      "version": 1,
+      "service_id": "nutritionist",
+      "effective_day": "1900-01-01",
+      "claim_interval": 1
+    },
+    {
+      "actor": null,
+      "version": 1,
+      "service_id": "pet_assistant",
+      "effective_day": "1900-01-01",
+      "claim_interval": 1
+    },
+    {
+      "actor": null,
+      "version": 90,
+      "service_id": "pet_assistant",
+      "effective_day": "2026-12-23",
+      "claim_interval": 3
+    }
+  ],
+  "automatic_schedule": "Unavailable until WP08.4"
+}

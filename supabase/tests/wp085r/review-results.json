@@ -1,0 +1,50 @@
+{
+  "checks": [
+    {
+      "engine": "chrome",
+      "dialogWidths": [
+        390,
+        768,
+        1440
+      ],
+      "dialogTabs": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "cancelAndEscape": true,
+      "focusTrapAndRestore": true,
+      "clockBoundaries": true,
+      "zeroCoinsRejected": true,
+      "expandedAuditAndMonitoring": true,
+      "sessionBoundReview": true
+    },
+    {
+      "engine": "webkit",
+      "dialogWidths": [
+        390,
+        768,
+        1440
+      ],
+      "dialogTabs": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8
+      ],
+      "cancelAndEscape": true,
+      "focusTrapAndRestore": true,
+      "clockBoundaries": true,
+      "zeroCoinsRejected": true,
+      "expandedAuditAndMonitoring": true,
+      "sessionBoundReview": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

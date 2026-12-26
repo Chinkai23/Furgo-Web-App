@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "services": [
+    "pet_assistant",
+    "nutritionist"
+  ],
+  "actualConnectedState": "unavailable",
+  "syntheticPublished": false,
+  "disclaimerExact": true
+}

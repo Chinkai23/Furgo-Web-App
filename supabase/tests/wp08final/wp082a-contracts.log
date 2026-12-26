@@ -1,0 +1,71 @@
+91000000-0000-4000-8000-000000000002
+
+
+
+
+[{"mode":"instant","model_id":"gpt-6-luna","reasoning":"none","display_name":"Quick QA","enabled":true},{"mode":"think","model_id":"gpt-6.1-terra","reasoning":"low","display_name":"Careful QA","enabled":true}]
+[{"model_id":"gpt-6-luna","reasoning":"none","input_usd":0.11,"cached_usd":0.011,"output_usd":0.55},{"model_id":"gpt-6.1-terra","reasoning":"low","input_usd":1,"cached_usd":0.05,"output_usd":5}]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+91000000-0000-4000-8000-000000000001
+
+
+
+
+
+
+
+{"claim": "83c71d00-20dc-43ed-9266-84c1aba938ad", "energy": "1095.00000000", "replayed": false, "transaction": "d565aac2-8db3-4487-9f17-dd6d45a8e12f"}
+
+
+
+{"today": "2026-12-26", "streak": 1, "enabled": true, "checkin_day": 1, "coin_balance": 8, "reward_coins": 1, "coin_schedule": [1, 1, 1, 1, 5, 5, 20], "checked_in_now": true, "claim_eligible": false, "reward_version": "1", "checked_in_today": true, "last_checkin_date": "2026-12-26"}
+
+
+
+
+NOTICE:  PASS mock registration
+NOTICE:  PASS mock never production
+NOTICE:  PASS atomic independent configuration
+NOTICE:  PASS other service untouched
+NOTICE:  PASS disabled replacement selectable
+NOTICE:  PASS image predicate disabled
+NOTICE:  PASS future energy reward
+NOTICE:  PASS future coin schedule
+NOTICE:  PASS not retroactive
+NOTICE:  PASS FX failure retains last rate
+NOTICE:  PASS manual FX CAS
+NOTICE:  PASS automatic recovery replaces manual
+NOTICE:  PASS automatic status
+NOTICE:  PASS settled and unresolved execution records unchanged
+NOTICE:  PASS historical request anchors unchanged
+NOTICE:  PASS permanent Director audit identities and versions
+NOTICE:  PASS customer disabled replacement and name
+NOTICE:  PASS future reward does not change today
+NOTICE:  PASS one daily/welcome reward
+NOTICE:  PASS initial Coin schedule retained
+NOTICE:  PASS Coin duplicate receives zero
+NOTICE:  PASS Coin +1 reconciled
+NOTICE:  PASS Energy +100 reconciled
+NOTICE:  PASS unknown reservation retained

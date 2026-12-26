@@ -1,0 +1,255 @@
+{
+  "engine": "chrome",
+  "checks": [
+    {
+      "tab": "Financial Dashboard",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Dynamic Model Settings",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Rewards Management",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Manual FX Update",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Management",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Notifications",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Statements",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Privacy Management",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Emergency Stop",
+      "width": 390,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Financial Dashboard",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Dynamic Model Settings",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Rewards Management",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Manual FX Update",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Management",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Notifications",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Statements",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Privacy Management",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Emergency Stop",
+      "width": 768,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Financial Dashboard",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Dynamic Model Settings",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Rewards Management",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Manual FX Update",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Management",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Budget Notifications",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Statements",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Privacy Management",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "tab": "Emergency Stop",
+      "width": 1440,
+      "documentOverflow": false,
+      "activeVisible": true,
+      "bareLabelsStyled": true,
+      "font": "\"Avenir Next\""
+    },
+    {
+      "keyboardLinksAndTableScrolling": true
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "chrome-tab-0-390.png",
+    "chrome-tab-1-390.png",
+    "chrome-tab-2-390.png",
+    "chrome-tab-3-390.png",
+    "chrome-tab-4-390.png",
+    "chrome-tab-5-390.png",
+    "chrome-tab-6-390.png",
+    "chrome-tab-7-390.png",
+    "chrome-tab-8-390.png",
+    "chrome-tab-0-768.png",
+    "chrome-tab-1-768.png",
+    "chrome-tab-2-768.png",
+    "chrome-tab-3-768.png",
+    "chrome-tab-4-768.png",
+    "chrome-tab-5-768.png",
+    "chrome-tab-6-768.png",
+    "chrome-tab-7-768.png",
+    "chrome-tab-8-768.png",
+    "chrome-tab-0-1440.png",
+    "chrome-tab-1-1440.png",
+    "chrome-tab-2-1440.png",
+    "chrome-tab-3-1440.png",
+    "chrome-tab-4-1440.png",
+    "chrome-tab-5-1440.png",
+    "chrome-tab-6-1440.png",
+    "chrome-tab-7-1440.png",
+    "chrome-tab-8-1440.png"
+  ],
+  "passed": true
+}

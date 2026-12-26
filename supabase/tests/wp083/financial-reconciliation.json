@@ -1,0 +1,18 @@
+{
+  "rows": {
+    "api": 3,
+    "coins": 32,
+    "energy": 8,
+    "rewards": 3
+  },
+  "coins": "37",
+  "energy": "2278.00000000",
+  "held_energy": "12.00000000",
+  "recorded_myr": "0.0012450",
+  "credit_energy": "300.00000000",
+  "charged_energy": "10.00000000",
+  "released_energy": "10.00000000",
+  "reserved_energy": "32.00000000",
+  "request_anchors_unchanged": true,
+  "production_images_disabled": true
+}

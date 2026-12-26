@@ -1,0 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+91000000-0000-4000-8000-000000000002
+
+
+
+91000000-0000-4000-8000-000000000001
+
+
+NOTICE:  PASS duplicate worker claim blocked
+NOTICE:  PASS one-minute scheduling slot
+NOTICE:  PASS FX 08:00 Malaysia boundary
+NOTICE:  PASS four-minute captured record not stale
+NOTICE:  PASS six-minute authoritative captured outcome settled
+NOTICE:  PASS repeated recovery no duplicate charge/refund
+NOTICE:  PASS uncertain requests unchanged regardless of age
+NOTICE:  PASS known settlement financial reconciliation
+NOTICE:  PASS completed slot not executed twice
+NOTICE:  PASS cleanup selects only receipt-settled expired object
+NOTICE:  PASS expiry never releases capacity
+NOTICE:  PASS uncertain and unissued pending reservations remain quarantined
+NOTICE:  PASS invalid FX rejects
+NOTICE:  PASS invalid FX retry safe
+NOTICE:  PASS FX failure record deduplicates per daily slot
+NOTICE:  PASS FX failure retains valid rate
+NOTICE:  PASS valid FX replaces manual
+NOTICE:  PASS FX retry observes prior committed effect
+NOTICE:  PASS exactly one successful FX effect per daily slot
+NOTICE:  PASS only technical logs older than 30 days deleted; boundary/audit preserved
+NOTICE:  PASS stale lease reclaimed with new token
+NOTICE:  PASS monitoring never certifies physical snapshot

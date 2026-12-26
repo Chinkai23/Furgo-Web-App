@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "externalCalls": 0,
+  "fixedApprovedUrl": true,
+  "redirect": "error",
+  "timeoutMs": 10000,
+  "maxBytes": 64000,
+  "cancelledOverLimit": true
+}

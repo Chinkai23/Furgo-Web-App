@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "disabledStatus": 503,
+  "wrongMethodStatus": 405,
+  "unauthorizedStatus": 401,
+  "missingConfigStatus": 503,
+  "networkCalls": 0
+}

@@ -1,0 +1,17 @@
+99100000-0000-4000-8000-000000000001
+{"valid": true}
+
+NOTICE:  PASS current effective reward reaches customer contract
+{"claim": "1bfab5be-dda5-40a3-939e-a044e16ba5a4", "energy": "125.00000000", "replayed": false, "transaction": "5c94a94a-6433-4f5f-be43-61d20286a383"}
+NOTICE:  PASS current 125 reward reconciled
+
+NOTICE:  PASS current configured Coin schedule reaches existing claim
+
+NOTICE:  PASS changed schedule does not duplicate check-in
+
+NOTICE:  PASS configured Coins +2 reconciled
+
+91000000-0000-4000-8000-000000000002
+1
+NOTICE:  PASS existing max reasoning declaration supported
+

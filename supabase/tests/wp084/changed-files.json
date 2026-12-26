@@ -1,0 +1,53 @@
+{
+  "modifiedPreexisting": [
+    "js/pages/admin-ai-controls.js",
+    "js/furgo-ai-interface.js",
+    "js/portal-notifications.js"
+  ],
+  "newImplementationAndReport": [
+    "js/ai-automation-status.js",
+    "supabase/migrations/20261222190000_wp084_automation.sql",
+    "supabase/functions/_shared/furgo-ai-automation.ts",
+    "supabase/functions/furgo-ai-automation/index.ts",
+    "supabase/automation/wp084-local-runner.mjs",
+    "supabase/automation/WP084_DEPLOYMENT.sql.example",
+    "supabase/WP084_AUTOMATION_REPORT.md"
+  ],
+  "newQaFiles": [
+    "supabase/tests/wp084/README.md",
+    "supabase/tests/wp084/actors.py",
+    "supabase/tests/wp084/additional.log",
+    "supabase/tests/wp084/additional.sql",
+    "supabase/tests/wp084/ai-nutritionist-estimate-unavailable-mobile.png",
+    "supabase/tests/wp084/bridge.cjs",
+    "supabase/tests/wp084/browser-results.json",
+    "supabase/tests/wp084/browser.cjs",
+    "supabase/tests/wp084/captures.cjs",
+    "supabase/tests/wp084/changed-files.json",
+    "supabase/tests/wp084/contracts.log",
+    "supabase/tests/wp084/contracts.sql",
+    "supabase/tests/wp084/create-actors.cjs",
+    "supabase/tests/wp084/customer-reference-ui.json",
+    "supabase/tests/wp084/director-desktop.png",
+    "supabase/tests/wp084/director-mobile.png",
+    "supabase/tests/wp084/entry-results.json",
+    "supabase/tests/wp084/entry-tests.mjs",
+    "supabase/tests/wp084/estimate-acceptance.log",
+    "supabase/tests/wp084/estimate-acceptance.sql",
+    "supabase/tests/wp084/fx-fetch-results.json",
+    "supabase/tests/wp084/fx-tests.mjs",
+    "supabase/tests/wp084/manifest.json",
+    "supabase/tests/wp084/monitoring-mobile.png",
+    "supabase/tests/wp084/pet-assistant-estimate-unavailable-mobile.png",
+    "supabase/tests/wp084/preservation.json",
+    "supabase/tests/wp084/reconciliation.json",
+    "supabase/tests/wp084/seed.py",
+    "supabase/tests/wp084/server.cjs",
+    "supabase/tests/wp084/setup.py",
+    "supabase/tests/wp084/upgrade-results.json",
+    "supabase/tests/wp084/upgrade.py",
+    "supabase/tests/wp084/worker-results.json",
+    "supabase/tests/wp084/worker-tests.mjs"
+  ],
+  "unrelatedBaselineChanges": []
+}

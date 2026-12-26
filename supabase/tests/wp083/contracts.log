@@ -1,0 +1,39 @@
+91000000-0000-4000-8000-000000000002
+
+
+
+
+
+
+
+
+
+
+
+
+2
+
+
+
+
+
+
+91000000-0000-4000-8000-000000000001
+
+
+
+
+NOTICE:  PASS Coin rows and complete totals
+NOTICE:  PASS Coin opening 7 closing 37
+NOTICE:  PASS Energy credit reservation charge release separation
+NOTICE:  PASS Independent Energy opening/closing and unresolved held
+NOTICE:  PASS Recorded cost and token aggregates without double counts
+NOTICE:  PASS Unavailable image/reasoning splits are NULL not fabricated
+NOTICE:  PASS Three reward systems separate unit totals
+NOTICE:  PASS Frozen 3-day reward cycle included
+NOTICE:  PASS Bounded pagination retains all-filter total
+NOTICE:  PASS AI-only Coin filter
+NOTICE:  PASS Service/model/category/status filters
+NOTICE:  PASS Empty past MYT range
+NOTICE:  PASS Historical FX statements unchanged after current rate update
+NOTICE:  PASS Exactly 1000 export records accepted

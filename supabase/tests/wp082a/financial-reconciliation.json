@@ -1,0 +1,30 @@
+{
+  "coins": "7",
+  "energy": "2078.00000000",
+  "audit_count": 19,
+  "held_energy": "12.00000000",
+  "reward_claims": 1,
+  "charged_energy": "10.00000000",
+  "active_services": [
+    {
+      "service": "pet_assistant",
+      "version": 4
+    },
+    {
+      "service": "nutritionist",
+      "version": 4
+    }
+  ],
+  "model_candidates": [
+    {
+      "model": "gpt-local-browser",
+      "production_eligible": false,
+      "actual_provider_validated": false
+    }
+  ],
+  "recorded_cost_myr": "0.0012450",
+  "issued_reward_energy": "100.00000000",
+  "issued_reward_entries": 1,
+  "production_images_disabled": true,
+  "historical_anchors_unchanged": true
+}

@@ -1,0 +1,357 @@
+{
+  "jobs": [
+    {
+      "code": "none",
+      "name": "budget",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "delivered": 36
+      },
+      "frequency": "every_5_minutes"
+    },
+    {
+      "code": "financial_mismatch",
+      "name": "financial",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "records": 8,
+        "coinWallets": 1,
+        "costMismatch": 2,
+        "energyWallets": 5,
+        "rewardMismatch": 0,
+        "snapshotMissing": 0,
+        "exchangeMismatch": 0,
+        "unresolvedEnergy": "33.26250000",
+        "providerUnverified": 5,
+        "settlementMismatch": 0,
+        "coinBalanceObserved": "7",
+        "energyBalanceObserved": "2047.82750000",
+        "unanchoredEnergyWallets": 5,
+        "observationsShareSnapshot": false
+      },
+      "frequency": "daily_0030_myt"
+    },
+    {
+      "code": "none",
+      "name": "technical",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "deletedTechnicalLogs": 0
+      },
+      "frequency": "daily_0100_myt"
+    },
+    {
+      "code": "unresolved_evidence",
+      "name": "recovery",
+      "state": "running",
+      "enabled": false,
+      "metrics": {
+        "settled": 1,
+        "staleMinutes": 5,
+        "unresolvedStale": 1,
+        "capturedFailures": 0
+      },
+      "frequency": "every_minute"
+    },
+    {
+      "code": "none",
+      "name": "retention",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "confirmed": 0,
+        "processed": 0,
+        "retryPending": 0
+      },
+      "frequency": "daily_0015_myt"
+    },
+    {
+      "code": "accounting_drift",
+      "name": "storage",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "scanPages": 2,
+        "missingObjects": 1,
+        "sizeMismatches": 1,
+        "unknownObjects": 1,
+        "traversalComplete": true,
+        "databaseDriftBytes": 0,
+        "incompleteFindings": 0,
+        "unknownObjectBytes": 55,
+        "observedObjectBytes": 306,
+        "conflictingObservations": 0,
+        "unresolvedWriterObjects": 2,
+        "consistentPhysicalSnapshot": false,
+        "databaseAccountingVerified": true
+      },
+      "frequency": "every_5_minutes"
+    },
+    {
+      "code": "insufficient_samples",
+      "name": "estimates",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "available": false,
+        "verifiedOnly": true,
+        "minimumSamples": 100,
+        "eligibleSamples": 0,
+        "groupsAvailable": 0,
+        "sampleBoundExceeded": false
+      },
+      "frequency": "monday_0045_myt"
+    },
+    {
+      "code": "none",
+      "name": "fx",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "updated": true
+      },
+      "frequency": "daily_0800_myt"
+    }
+  ],
+  "dashboard": {
+    "as_of": "2026-12-26T13:49:21.27251+00:00",
+    "budgets": [
+      {
+        "scope": "nutritionist",
+        "daily_myr": "0.00010000",
+        "monthly_myr": "0.00010000"
+      },
+      {
+        "scope": "overall",
+        "daily_myr": "0.00010000",
+        "monthly_myr": "0.00010000"
+      },
+      {
+        "scope": "pet_assistant",
+        "daily_myr": "0.00010000",
+        "monthly_myr": "0.00010000"
+      }
+    ],
+    "metrics": [
+      {
+        "scope": "nutritionist",
+        "period": "all",
+        "values": {
+          "requests": "3",
+          "held_energy": "21.26250000",
+          "input_tokens": "2000",
+          "output_tokens": "200",
+          "settled_energy": "13.91000000",
+          "coins_converted": "0",
+          "exchange_energy": "0",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "400",
+          "free_welcome_energy": "100.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.00121650000000000000000000000000"
+        }
+      },
+      {
+        "scope": "nutritionist",
+        "period": "day",
+        "values": {
+          "requests": "3",
+          "held_energy": "21.26250000",
+          "input_tokens": "2000",
+          "output_tokens": "200",
+          "settled_energy": "13.91000000",
+          "coins_converted": "0",
+          "exchange_energy": "0",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "400",
+          "free_welcome_energy": "100.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.00121650000000000000000000000000"
+        }
+      },
+      {
+        "scope": "nutritionist",
+        "period": "month",
+        "values": {
+          "requests": "3",
+          "held_energy": "21.26250000",
+          "input_tokens": "2000",
+          "output_tokens": "200",
+          "settled_energy": "13.91000000",
+          "coins_converted": "0",
+          "exchange_energy": "0",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "400",
+          "free_welcome_energy": "100.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.00121650000000000000000000000000"
+        }
+      },
+      {
+        "scope": "overall",
+        "period": "all",
+        "values": {
+          "requests": "10",
+          "held_energy": "33.26250000",
+          "input_tokens": "3000",
+          "output_tokens": "300",
+          "settled_energy": "18.91000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "2",
+          "cached_input_tokens": "600",
+          "free_welcome_energy": "300.00000000",
+          "unresolved_requests": "2",
+          "recorded_api_cost_myr": "0.00183900000000000000000000000000"
+        }
+      },
+      {
+        "scope": "overall",
+        "period": "day",
+        "values": {
+          "requests": "10",
+          "held_energy": "33.26250000",
+          "input_tokens": "3000",
+          "output_tokens": "300",
+          "settled_energy": "18.91000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "2",
+          "cached_input_tokens": "600",
+          "free_welcome_energy": "300.00000000",
+          "unresolved_requests": "2",
+          "recorded_api_cost_myr": "0.00183900000000000000000000000000"
+        }
+      },
+      {
+        "scope": "overall",
+        "period": "month",
+        "values": {
+          "requests": "10",
+          "held_energy": "33.26250000",
+          "input_tokens": "3000",
+          "output_tokens": "300",
+          "settled_energy": "18.91000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "2",
+          "cached_input_tokens": "600",
+          "free_welcome_energy": "300.00000000",
+          "unresolved_requests": "2",
+          "recorded_api_cost_myr": "0.00183900000000000000000000000000"
+        }
+      },
+      {
+        "scope": "pet_assistant",
+        "period": "all",
+        "values": {
+          "requests": "7",
+          "held_energy": "12.00000000",
+          "input_tokens": "1000",
+          "output_tokens": "100",
+          "settled_energy": "5.00000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "200",
+          "free_welcome_energy": "200.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.0006225"
+        }
+      },
+      {
+        "scope": "pet_assistant",
+        "period": "day",
+        "values": {
+          "requests": "7",
+          "held_energy": "12.00000000",
+          "input_tokens": "1000",
+          "output_tokens": "100",
+          "settled_energy": "5.00000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "200",
+          "free_welcome_energy": "200.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.0006225"
+        }
+      },
+      {
+        "scope": "pet_assistant",
+        "period": "month",
+        "values": {
+          "requests": "7",
+          "held_energy": "12.00000000",
+          "input_tokens": "1000",
+          "output_tokens": "100",
+          "settled_energy": "5.00000000",
+          "coins_converted": "2",
+          "exchange_energy": "200.00000000",
+          "unknown_cost_count": "1",
+          "cached_input_tokens": "200",
+          "free_welcome_energy": "200.00000000",
+          "unresolved_requests": "1",
+          "recorded_api_cost_myr": "0.0006225"
+        }
+      }
+    ],
+    "rewards": [
+      {
+        "service": "pet_assistant",
+        "multiplier": "1.25000000",
+        "held_energy": "12.00000000",
+        "energy_per_myr": "10000.00000000",
+        "available_energy": "1383.00000000",
+        "potential_held_myr": "0.00096000000000000000",
+        "potential_available_myr": "0.11064000000000000000"
+      },
+      {
+        "service": "nutritionist",
+        "multiplier": "1.50000000",
+        "held_energy": "21.26250000",
+        "energy_per_myr": "10000.00000000",
+        "available_energy": "1164.82750000",
+        "potential_held_myr": "0.00141750000000000000",
+        "potential_available_myr": "0.07765516666666666667"
+      }
+    ],
+    "timezone": "Asia/Kuala_Lumpur",
+    "outstanding_coins": "37",
+    "coin_potential_max_myr": "0.29600000000000000000",
+    "coin_potential_min_myr": "0.24666666666666666667"
+  },
+  "snapshots": [
+    {
+      "fx": 1,
+      "config": 3,
+      "pricing": 1
+    },
+    {
+      "fx": 1,
+      "config": 3,
+      "pricing": 1
+    },
+    {
+      "fx": 1,
+      "config": 3,
+      "pricing": 1
+    },
+    {
+      "fx": 1,
+      "config": 3,
+      "pricing": 1
+    },
+    {
+      "fx": 1,
+      "config": 3,
+      "pricing": 1
+    }
+  ],
+  "productionImageEligible": false,
+  "immutableSettingsTrigger": 1,
+  "privateTableClientGrants": 0
+}

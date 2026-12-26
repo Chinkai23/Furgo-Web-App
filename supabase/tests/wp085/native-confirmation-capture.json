@@ -1,0 +1,7 @@
+{
+  "captured": false,
+  "actualDialogsVerified": true,
+  "reason": "Native computer-use capture failed/expired; temporary headed browser closed after its click timeout. No native screenshot was fabricated.",
+  "manualInspection": "Use Review controls in the running isolated preview; cancel to retain settings.",
+  "transcripts": "workflow-results.json dialogs"
+}

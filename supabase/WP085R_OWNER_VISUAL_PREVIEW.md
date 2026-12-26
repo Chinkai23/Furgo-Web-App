@@ -1,0 +1,40 @@
+# WP08.5R owner visual preview
+
+Final Order-style pill navigation correction is complete; owner visual approval is pending. [Open isolated preview](http://127.0.0.1:18888/owner) · [Admin Portal sign-in](http://127.0.0.1:18888/#login).
+
+Use **wp085r-director@example.test**. Copy its synthetic local password without printing or sending it:
+
+```sh
+pbcopy < /tmp/furgo-wp085r/password
+```
+
+After login: Advanced Management → Manage AI. The preview uses actual isolated local Auth, PostgREST and PostgreSQL. All records are synthetic; no production credentials, provider or physical Storage API. The four new furgo-wp085r containers and loopback adapter remain running. Earlier QA environments remain untouched. The truthful disconnected live-update banner refers to absent Realtime; connected database operations work.
+
+All nine actual connected views follow. Every link is an acceptance capture, not a design mock. Financial/configuration snapshots reflect capture time; later precision checks restored FX to4.61 and did not change balances or holds.
+
+| Tab / live route after login | Chrome mobile / tablet / desktop | WebKit mobile / tablet / desktop | Before Chrome mobile / desktop |
+| --- | --- | --- | --- |
+| [Financial Dashboard](http://127.0.0.1:18888/#admin-ai?tab=0) | [390](tests/wp085r/chrome-pill-tab-0-390.png) · [768](tests/wp085r/chrome-pill-tab-0-768.png) · [1440](tests/wp085r/chrome-pill-tab-0-1440.png) | [390](tests/wp085r/webkit-pill-tab-0-390.png) · [768](tests/wp085r/webkit-pill-tab-0-768.png) · [1440](tests/wp085r/webkit-pill-tab-0-1440.png) | [390](tests/wp085r/before-tab-0-390.png) · [1440](tests/wp085r/before-tab-0-1440.png) |
+| [Dynamic Model Settings](http://127.0.0.1:18888/#admin-ai?tab=1) | [390](tests/wp085r/chrome-pill-tab-1-390.png) · [768](tests/wp085r/chrome-pill-tab-1-768.png) · [1440](tests/wp085r/chrome-pill-tab-1-1440.png) | [390](tests/wp085r/webkit-pill-tab-1-390.png) · [768](tests/wp085r/webkit-pill-tab-1-768.png) · [1440](tests/wp085r/webkit-pill-tab-1-1440.png) | [390](tests/wp085r/before-tab-1-390.png) · [1440](tests/wp085r/before-tab-1-1440.png) |
+| [Rewards Management](http://127.0.0.1:18888/#admin-ai?tab=2) | [390](tests/wp085r/chrome-pill-tab-2-390.png) · [768](tests/wp085r/chrome-pill-tab-2-768.png) · [1440](tests/wp085r/chrome-pill-tab-2-1440.png) | [390](tests/wp085r/webkit-pill-tab-2-390.png) · [768](tests/wp085r/webkit-pill-tab-2-768.png) · [1440](tests/wp085r/webkit-pill-tab-2-1440.png) | [390](tests/wp085r/before-tab-2-390.png) · [1440](tests/wp085r/before-tab-2-1440.png) |
+| [Manual FX Update](http://127.0.0.1:18888/#admin-ai?tab=3) | [390](tests/wp085r/chrome-pill-tab-3-390.png) · [768](tests/wp085r/chrome-pill-tab-3-768.png) · [1440](tests/wp085r/chrome-pill-tab-3-1440.png) | [390](tests/wp085r/webkit-pill-tab-3-390.png) · [768](tests/wp085r/webkit-pill-tab-3-768.png) · [1440](tests/wp085r/webkit-pill-tab-3-1440.png) | [390](tests/wp085r/before-tab-3-390.png) · [1440](tests/wp085r/before-tab-3-1440.png) |
+| [Budget Management](http://127.0.0.1:18888/#admin-ai?tab=4) | [390](tests/wp085r/chrome-pill-tab-4-390.png) · [768](tests/wp085r/chrome-pill-tab-4-768.png) · [1440](tests/wp085r/chrome-pill-tab-4-1440.png) | [390](tests/wp085r/webkit-pill-tab-4-390.png) · [768](tests/wp085r/webkit-pill-tab-4-768.png) · [1440](tests/wp085r/webkit-pill-tab-4-1440.png) | [390](tests/wp085r/before-tab-4-390.png) · [1440](tests/wp085r/before-tab-4-1440.png) |
+| [Budget Notifications](http://127.0.0.1:18888/#admin-ai?tab=5) | [390](tests/wp085r/chrome-pill-tab-5-390.png) · [768](tests/wp085r/chrome-pill-tab-5-768.png) · [1440](tests/wp085r/chrome-pill-tab-5-1440.png) | [390](tests/wp085r/webkit-pill-tab-5-390.png) · [768](tests/wp085r/webkit-pill-tab-5-768.png) · [1440](tests/wp085r/webkit-pill-tab-5-1440.png) | [390](tests/wp085r/before-tab-5-390.png) · [1440](tests/wp085r/before-tab-5-1440.png) |
+| [Statements](http://127.0.0.1:18888/#admin-ai?tab=6) | [390](tests/wp085r/chrome-pill-tab-6-390.png) · [768](tests/wp085r/chrome-pill-tab-6-768.png) · [1440](tests/wp085r/chrome-pill-tab-6-1440.png) | [390](tests/wp085r/webkit-pill-tab-6-390.png) · [768](tests/wp085r/webkit-pill-tab-6-768.png) · [1440](tests/wp085r/webkit-pill-tab-6-1440.png) | [390](tests/wp085r/before-tab-6-390.png) · [1440](tests/wp085r/before-tab-6-1440.png) |
+| [Privacy Management](http://127.0.0.1:18888/#admin-ai?tab=7) | [390](tests/wp085r/chrome-pill-tab-7-390.png) · [768](tests/wp085r/chrome-pill-tab-7-768.png) · [1440](tests/wp085r/chrome-pill-tab-7-1440.png) | [390](tests/wp085r/webkit-pill-tab-7-390.png) · [768](tests/wp085r/webkit-pill-tab-7-768.png) · [1440](tests/wp085r/webkit-pill-tab-7-1440.png) | [390](tests/wp085r/before-tab-7-390.png) · [1440](tests/wp085r/before-tab-7-1440.png) |
+| [Emergency Stop](http://127.0.0.1:18888/#admin-ai?tab=8) | [390](tests/wp085r/chrome-pill-tab-8-390.png) · [768](tests/wp085r/chrome-pill-tab-8-768.png) · [1440](tests/wp085r/chrome-pill-tab-8-1440.png) | [390](tests/wp085r/webkit-pill-tab-8-390.png) · [768](tests/wp085r/webkit-pill-tab-8-768.png) · [1440](tests/wp085r/webkit-pill-tab-8-1440.png) | [390](tests/wp085r/before-tab-8-390.png) · [1440](tests/wp085r/before-tab-8-1440.png) |
+
+Actual dark confirmation dialogs (Cancel is initially focused; Escape cancels; Tab stays inside; account switch closes without submitting):
+
+| Review | Chrome390 /768 /1440 | WebKit390 /768 /1440 |
+| --- | --- | --- |
+| Dynamic Model Settings | [390](tests/wp085r/chrome-review-tab-1-390.png) · [768](tests/wp085r/chrome-review-tab-1-768.png) · [1440](tests/wp085r/chrome-review-tab-1-1440.png) | [390](tests/wp085r/webkit-review-tab-1-390.png) · [768](tests/wp085r/webkit-review-tab-1-768.png) · [1440](tests/wp085r/webkit-review-tab-1-1440.png) |
+| Rewards Management | [390](tests/wp085r/chrome-review-tab-2-390.png) · [768](tests/wp085r/chrome-review-tab-2-768.png) · [1440](tests/wp085r/chrome-review-tab-2-1440.png) | [390](tests/wp085r/webkit-review-tab-2-390.png) · [768](tests/wp085r/webkit-review-tab-2-768.png) · [1440](tests/wp085r/webkit-review-tab-2-1440.png) |
+| Manual FX Update | [390](tests/wp085r/chrome-review-tab-3-390.png) · [768](tests/wp085r/chrome-review-tab-3-768.png) · [1440](tests/wp085r/chrome-review-tab-3-1440.png) | [390](tests/wp085r/webkit-review-tab-3-390.png) · [768](tests/wp085r/webkit-review-tab-3-768.png) · [1440](tests/wp085r/webkit-review-tab-3-1440.png) |
+| Budget Management | [390](tests/wp085r/chrome-review-tab-4-390.png) · [768](tests/wp085r/chrome-review-tab-4-768.png) · [1440](tests/wp085r/chrome-review-tab-4-1440.png) | [390](tests/wp085r/webkit-review-tab-4-390.png) · [768](tests/wp085r/webkit-review-tab-4-768.png) · [1440](tests/wp085r/webkit-review-tab-4-1440.png) |
+| Privacy Management | [390](tests/wp085r/chrome-review-tab-7-390.png) · [768](tests/wp085r/chrome-review-tab-7-768.png) · [1440](tests/wp085r/chrome-review-tab-7-1440.png) | [390](tests/wp085r/webkit-review-tab-7-390.png) · [768](tests/wp085r/webkit-review-tab-7-768.png) · [1440](tests/wp085r/webkit-review-tab-7-1440.png) |
+| Emergency Stop | [390](tests/wp085r/chrome-review-tab-8-390.png) · [768](tests/wp085r/chrome-review-tab-8-768.png) · [1440](tests/wp085r/chrome-review-tab-8-1440.png) | [390](tests/wp085r/webkit-review-tab-8-390.png) · [768](tests/wp085r/webkit-review-tab-8-768.png) · [1440](tests/wp085r/webkit-review-tab-8-1440.png) |
+
+Expanded [audit mobile](tests/wp085r/chrome-expanded-audit-390.png) / [desktop](tests/wp085r/webkit-expanded-audit-1440.png), [monitoring mobile](tests/wp085r/chrome-expanded-monitoring-390.png) / [desktop](tests/wp085r/webkit-expanded-monitoring-1440.png), [loading](tests/wp085r/chrome-loading-mobile.png), [error/retry](tests/wp085r/webkit-error-mobile.png), [pending-save disabled](tests/wp085r/chrome-saving-disabled-mobile.png), [empty statement](tests/wp085r/webkit-empty-statements-mobile.png). Both engines/all widths have matching expanded captures in the evidence folder.
+
+No production activation, final WP08 approval, Git operation or WP09 is implied. Await owner visual approval and separate commit authorization.

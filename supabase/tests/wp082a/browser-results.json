@@ -1,0 +1,230 @@
+{
+  "checks": [
+    "reuse prior confirmed independent model save v4; cancellation already passed",
+    "local model addition cannot enable provider/image eligibility",
+    "three independent future-effective reward configurations confirmed",
+    "manual FX confirmation cancel/commit and source status",
+    "server rejects invalid or malformed manual FX rates",
+    "stale FX configuration rejects concurrent overwrite",
+    "permanent audit exposes authorized actor timestamp old/new and version",
+    "all three tabs mobile and desktop screenshots with no page overflow",
+    "customer new settings read/write RPCs denied",
+    "manager new settings read/write RPCs denied",
+    "executive new settings read/write RPCs denied",
+    "supplier new settings read/write RPCs denied",
+    "driver new settings read/write RPCs denied",
+    "anonymous new settings endpoint denied"
+  ],
+  "errors": [],
+  "rpc": [
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_configure_reward",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_configure_reward",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_configure_reward",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 400
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 500
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_save_model_settings",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_save_model_settings",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_save_model_settings",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_save_model_settings",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_register_model",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_save_model_settings",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_manual_fx",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_settings_state",
+      "status": 401
+    }
+  ],
+  "passed": true
+}

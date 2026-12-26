@@ -1,0 +1,23 @@
+[
+  "js/app.js",
+  "js/pages/admin.js",
+  "styles.css",
+  "js/pages/admin-ai.js",
+  "supabase/migrations/20261222150000_wp081_management_dashboard.sql",
+  "supabase/WP081_MANAGEMENT_REPORT.md",
+  "supabase/tests/wp081/authorization.sql",
+  "supabase/tests/wp081/baseline.json",
+  "supabase/tests/wp081/browser-results.json",
+  "supabase/tests/wp081/browser.cjs",
+  "supabase/tests/wp081/changed-files.json",
+  "supabase/tests/wp081/dashboard-1440.png",
+  "supabase/tests/wp081/dashboard-390.png",
+  "supabase/tests/wp081/empty.png",
+  "supabase/tests/wp081/error.png",
+  "supabase/tests/wp081/financial-projection.json",
+  "supabase/tests/wp081/preservation.json",
+  "supabase/tests/wp081/reconcile.py",
+  "supabase/tests/wp081/sql.log",
+  "supabase/tests/wp081/synthetic-fixtures.sql",
+  "supabase/tests/wp081/changed-files.json"
+]

@@ -1,0 +1,179 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 1844 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (OpenAI API Cost Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: OpenAI API Cost Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-23 through 2026-12-22) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-22T15:40:07.922101+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":null,"service":null,"category":null}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 3) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: feacc183bc82a1632aabeb7619b93428) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total row_count: 3) Tj ET
+BT /F1 9 Tf 38 388 Td (Total input_tokens: 2000) Tj ET
+BT /F1 9 Tf 38 376 Td (Total output_tokens: 200) Tj ET
+BT /F1 9 Tf 38 364 Td (Total token_split_note: Input and output aggregate usage only; unavailable image/reasoning splits are not added.) Tj ET
+BT /F1 9 Tf 38 352 Td (Total missing_cost_rows: 1) Tj ET
+BT /F1 9 Tf 38 340 Td (Total cached_input_tokens: 400) Tj ET
+BT /F1 9 Tf 38 328 Td (Total provider_verified_myr: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Total derived_usd_unverified: 0.0002766666666666) Tj ET
+BT /F1 9 Tf 38 304 Td (Total recorded_myr_unverified: 0.0012450) Tj ET
+BT /F1 9 Tf 38 292 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 4) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2389 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (OpenAI API Cost Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 1 / 3) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 23:29:20.441789) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: ea5f4f7f-66cd-43d7-8d70-123f76bd4ad0) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: recorded_unverified) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 448 Td (Recorded USD derived - unverified: 0.0001383333333333) Tj ET
+BT /F1 9 Tf 38 436 Td (Recorded MYR - unverified: 0.0006225) Tj ET
+BT /F1 9 Tf 38 424 Td (Input tokens including cache/images: 1000) Tj ET
+BT /F1 9 Tf 38 412 Td (Cached input subset: 200) Tj ET
+BT /F1 9 Tf 38 400 Td (Output tokens including reasoning: 100) Tj ET
+BT /F1 9 Tf 38 388 Td (Image token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 376 Td (Reasoning token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 364 Td (Pricing version: 1) Tj ET
+BT /F1 9 Tf 38 352 Td (FX version: 1) Tj ET
+BT /F1 9 Tf 38 340 Td (Historical USD MYR: 4.500000000000) Tj ET
+BT /F1 9 Tf 38 328 Td (Snapshot priced USD: 0.00013200000000000000) Tj ET
+BT /F1 9 Tf 38 316 Td (Provider verification: Unavailable: provider/mock provenance not persisted) Tj ET
+BT /F1 9 Tf 38 304 Td (Record details: {"request":"ea5f4f7f-66cd-43d7-8d70-123f76bd4ad0","reference":"ea5f4f7f-66cd-43d7-8d70-123f76bd4ad0",") Tj ET
+BT /F1 9 Tf 38 292 Td (usd_basis":"Derived from recorded MYR / locked FX; not invoice verified","fx_version":1,"token_note":"Input includes i) Tj ET
+BT /F1 9 Tf 38 280 Td (mages/cache if present; output includes reasoning. No separate authoritative image/reasoning counts. Never add them ag) Tj ET
+BT /F1 9 Tf 38 268 Td (ain.","image_count":null,"image_tokens":null,"config_version":3,"pricing_version":1,"reasoning_tokens":null,"historica) Tj ET
+BT /F1 9 Tf 38 256 Td (l_usd_myr":"4.500000000000","snapshot_priced_usd":"0.00013200000000000000","input_usd_per_million":"0.10000000","provi) Tj ET
+BT /F1 9 Tf 38 244 Td (der_verification":"Unavailable: provider/mock provenance not persisted","cached_usd_per_million":"0.01000000","output_) Tj ET
+BT /F1 9 Tf 38 232 Td (usd_per_million":"0.50000000","reservation_estimate_usd":null}) Tj ET
+BT /F1 9 Tf 38 220 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 2 of 4) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2388 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (OpenAI API Cost Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 2 / 3) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 23:29:20.445462) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 6cd9369f-5d4b-4368-aed2-5b235c09d34d) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: recorded_unverified) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 448 Td (Recorded USD derived - unverified: 0.0001383333333333) Tj ET
+BT /F1 9 Tf 38 436 Td (Recorded MYR - unverified: 0.0006225) Tj ET
+BT /F1 9 Tf 38 424 Td (Input tokens including cache/images: 1000) Tj ET
+BT /F1 9 Tf 38 412 Td (Cached input subset: 200) Tj ET
+BT /F1 9 Tf 38 400 Td (Output tokens including reasoning: 100) Tj ET
+BT /F1 9 Tf 38 388 Td (Image token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 376 Td (Reasoning token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 364 Td (Pricing version: 1) Tj ET
+BT /F1 9 Tf 38 352 Td (FX version: 1) Tj ET
+BT /F1 9 Tf 38 340 Td (Historical USD MYR: 4.500000000000) Tj ET
+BT /F1 9 Tf 38 328 Td (Snapshot priced USD: 0.00013200000000000000) Tj ET
+BT /F1 9 Tf 38 316 Td (Provider verification: Unavailable: provider/mock provenance not persisted) Tj ET
+BT /F1 9 Tf 38 304 Td (Record details: {"request":"6cd9369f-5d4b-4368-aed2-5b235c09d34d","reference":"6cd9369f-5d4b-4368-aed2-5b235c09d34d",") Tj ET
+BT /F1 9 Tf 38 292 Td (usd_basis":"Derived from recorded MYR / locked FX; not invoice verified","fx_version":1,"token_note":"Input includes i) Tj ET
+BT /F1 9 Tf 38 280 Td (mages/cache if present; output includes reasoning. No separate authoritative image/reasoning counts. Never add them ag) Tj ET
+BT /F1 9 Tf 38 268 Td (ain.","image_count":null,"image_tokens":null,"config_version":3,"pricing_version":1,"reasoning_tokens":null,"historica) Tj ET
+BT /F1 9 Tf 38 256 Td (l_usd_myr":"4.500000000000","snapshot_priced_usd":"0.00013200000000000000","input_usd_per_million":"0.10000000","provi) Tj ET
+BT /F1 9 Tf 38 244 Td (der_verification":"Unavailable: provider/mock provenance not persisted","cached_usd_per_million":"0.01000000","output_) Tj ET
+BT /F1 9 Tf 38 232 Td (usd_per_million":"0.50000000","reservation_estimate_usd":null}) Tj ET
+BT /F1 9 Tf 38 220 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 3 of 4) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2367 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (OpenAI API Cost Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 3 / 3) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 23:29:20.446235) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: fbfa62a0-8aa6-46b5-a311-bbf9749d0fec) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: unresolved) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: unknown) Tj ET
+BT /F1 9 Tf 38 448 Td (Recorded USD derived - unverified: Unavailable) Tj ET
+BT /F1 9 Tf 38 436 Td (Recorded MYR - unverified: Unavailable) Tj ET
+BT /F1 9 Tf 38 424 Td (Input tokens including cache/images: Unavailable) Tj ET
+BT /F1 9 Tf 38 412 Td (Cached input subset: Unavailable) Tj ET
+BT /F1 9 Tf 38 400 Td (Output tokens including reasoning: Unavailable) Tj ET
+BT /F1 9 Tf 38 388 Td (Image token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 376 Td (Reasoning token split: Unavailable) Tj ET
+BT /F1 9 Tf 38 364 Td (Pricing version: 1) Tj ET
+BT /F1 9 Tf 38 352 Td (FX version: 1) Tj ET
+BT /F1 9 Tf 38 340 Td (Historical USD MYR: 4.500000000000) Tj ET
+BT /F1 9 Tf 38 328 Td (Snapshot priced USD: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Provider verification: Unavailable: provider/mock provenance not persisted) Tj ET
+BT /F1 9 Tf 38 304 Td (Record details: {"request":"fbfa62a0-8aa6-46b5-a311-bbf9749d0fec","reference":"fbfa62a0-8aa6-46b5-a311-bbf9749d0fec",") Tj ET
+BT /F1 9 Tf 38 292 Td (usd_basis":"Derived from recorded MYR / locked FX; not invoice verified","fx_version":1,"token_note":"Input includes i) Tj ET
+BT /F1 9 Tf 38 280 Td (mages/cache if present; output includes reasoning. No separate authoritative image/reasoning counts. Never add them ag) Tj ET
+BT /F1 9 Tf 38 268 Td (ain.","image_count":null,"image_tokens":null,"config_version":3,"pricing_version":1,"reasoning_tokens":null,"historica) Tj ET
+BT /F1 9 Tf 38 256 Td (l_usd_myr":"4.500000000000","snapshot_priced_usd":null,"input_usd_per_million":"0.10000000","provider_verification":"U) Tj ET
+BT /F1 9 Tf 38 244 Td (navailable: provider/mock provenance not persisted","cached_usd_per_million":"0.01000000","output_usd_per_million":"0.) Tj ET
+BT /F1 9 Tf 38 232 Td (50000000","reservation_estimate_usd":null}) Tj ET
+BT /F1 9 Tf 38 220 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 4 of 4) Tj ET
+endstream
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000134 00000 n 
+0000000202 00000 n 
+0000000328 00000 n 
+0000002223 00000 n 
+0000002349 00000 n 
+0000004789 00000 n 
+0000004915 00000 n 
+0000007354 00000 n 
+0000007482 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+9901
+%%EOF

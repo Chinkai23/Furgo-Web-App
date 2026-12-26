@@ -1,0 +1,89 @@
+{
+  "passed": true,
+  "scopePeriods": 9,
+  "exactNumericChecks": 45,
+  "independentQueries": [
+    {
+      "cost": "0.00183900000000000000000000000000",
+      "held": "33.26250000",
+      "input": "3000",
+      "scope": "overall",
+      "cached": "600",
+      "output": "300",
+      "period": "all"
+    },
+    {
+      "cost": "0.00183900000000000000000000000000",
+      "held": "33.26250000",
+      "input": "3000",
+      "scope": "overall",
+      "cached": "600",
+      "output": "300",
+      "period": "day"
+    },
+    {
+      "cost": "0.00183900000000000000000000000000",
+      "held": "33.26250000",
+      "input": "3000",
+      "scope": "overall",
+      "cached": "600",
+      "output": "300",
+      "period": "month"
+    },
+    {
+      "cost": "0.0006225",
+      "held": "12.00000000",
+      "input": "1000",
+      "scope": "pet_assistant",
+      "cached": "200",
+      "output": "100",
+      "period": "all"
+    },
+    {
+      "cost": "0.0006225",
+      "held": "12.00000000",
+      "input": "1000",
+      "scope": "pet_assistant",
+      "cached": "200",
+      "output": "100",
+      "period": "day"
+    },
+    {
+      "cost": "0.0006225",
+      "held": "12.00000000",
+      "input": "1000",
+      "scope": "pet_assistant",
+      "cached": "200",
+      "output": "100",
+      "period": "month"
+    },
+    {
+      "cost": "0.00121650000000000000000000000000",
+      "held": "21.26250000",
+      "input": "2000",
+      "scope": "nutritionist",
+      "cached": "400",
+      "output": "200",
+      "period": "all"
+    },
+    {
+      "cost": "0.00121650000000000000000000000000",
+      "held": "21.26250000",
+      "input": "2000",
+      "scope": "nutritionist",
+      "cached": "400",
+      "output": "200",
+      "period": "day"
+    },
+    {
+      "cost": "0.00121650000000000000000000000000",
+      "held": "21.26250000",
+      "input": "2000",
+      "scope": "nutritionist",
+      "cached": "400",
+      "output": "200",
+      "period": "month"
+    }
+  ],
+  "sourceLimit": "Recorded unverified fixture costs; input includes cached and output includes reasoning; unavailable splits never added"
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "tab": 1,
+    "activeVisible": false,
+    "overflow": false,
+    "unstyledLabels": [],
+    "staleUnavailable": false
+  },
+  {
+    "tab": 3,
+    "activeVisible": false,
+    "overflow": false,
+    "unstyledLabels": [
+      {
+        "text": "Manual USD/MYR rate",
+        "display": "inline"
+      }
+    ],
+    "staleUnavailable": true
+  },
+  {
+    "tab": 5,
+    "activeVisible": false,
+    "overflow": false,
+    "unstyledLabels": [],
+    "staleUnavailable": true
+  },
+  {
+    "tab": 7,
+    "activeVisible": false,
+    "overflow": false,
+    "unstyledLabels": [
+      {
+        "text": "Proposed major version",
+        "display": "inline"
+      },
+      {
+        "text": "Revision type\nMajor — requires reauthorization\nOrdinary text correction — same major version",
+        "display": "inline"
+      },
+      {
+        "text": "Unpublished legal draft",
+        "display": "inline"
+      },
+      {
+        "text": "Proposed major version",
+        "display": "inline"
+      },
+      {
+        "text": "Revision type\nMajor — requires reauthorization\nOrdinary text correction — same major version",
+        "display": "inline"
+      },
+      {
+        "text": "Unpublished legal draft",
+        "display": "inline"
+      }
+    ],
+    "staleUnavailable": false
+  },
+  {
+    "tab": 8,
+    "activeVisible": false,
+    "overflow": false,
+    "unstyledLabels": [
+      {
+        "text": "Rollout\nDisabled\nInternal Testing\nAll Eligible Customers",
+        "display": "inline"
+      },
+      {
+        "text": "Rollout\nDisabled\nInternal Testing\nAll Eligible Customers",
+        "display": "inline"
+      }
+    ],
+    "staleUnavailable": false
+  }
+]

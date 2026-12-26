@@ -1,0 +1,129 @@
+{
+  "checks": [
+    "Director actual login and Advanced Management navigation",
+    "Authoritative Dashboard reconciles synthetic costs, charges, Coins and held Energy",
+    "Independent model forms confirm/cancel and retain locked financial history",
+    "Local model declaration cannot enable real provider or image validation",
+    "Three reward systems and independent approved1–7 day intervals confirmed",
+    "Manual FX validates, cancels and saves with actual automatic job status",
+    "Independent budgets remain Alert Only and cancellation preserves version",
+    "Budget notifications delivered18, deduplicated and marked read in existing inbox",
+    "Four statement categories, pagination, filters and representative exports reconcile",
+    "Independent privacy versions, draft review and unauthorized legal publication denial",
+    "Independent emergency stop/internal/recovery retains all holds and production gates"
+  ],
+  "dialogs": [
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant configuration v3\n\nFixed input/output budgets and 105% buffer remain unchanged. Old requests retain snapshots. Replacement models must stay disabled; no production or image activation is authorized.\n\nReviewed values\nSetting\tPrevious\tProposed\nModes / Item 1 / Mode\tInstant\tInstant\nModes / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nModes / Item 1 / Reasoning\tnone\tnone\nModes / Item 1 / Display name\tInstant\tInstant · Pet Assistant\nModes / Item 1 / Enabled\tYes\tYes\nModes / Item 2 / Mode\tThink\tThink\nModes / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nModes / Item 2 / Reasoning\tlow\tlow\nModes / Item 2 / Display name\tThink\tThink\nModes / Item 2 / Enabled\tYes\tYes\nPrices / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nPrices / Item 1 / Reasoning\tnone\tnone\nPrices / Item 1 / Input USD / million tokens\t0.1\t0.1\nPrices / Item 1 / Cached input USD / million tokens\t0.01\t0.01\nPrices / Item 1 / Output USD / million tokens\t0.5\t0.5\nPrices / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nPrices / Item 2 / Reasoning\tlow\tlow\nPrices / Item 2 / Input USD / million tokens\t1\t1\nPrices / Item 2 / Cached input USD / million tokens\t0.05\t0.05\nPrices / Item 2 / Output USD / million tokens\t5\t5\nMultiplier\t1.25\t1.25\nCancel\nConfirm changes",
+      "accepted": false
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant configuration v3\n\nFixed input/output budgets and 105% buffer remain unchanged. Old requests retain snapshots. Replacement models must stay disabled; no production or image activation is authorized.\n\nReviewed values\nSetting\tPrevious\tProposed\nModes / Item 1 / Mode\tInstant\tInstant\nModes / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nModes / Item 1 / Reasoning\tnone\tnone\nModes / Item 1 / Display name\tInstant\tInstant · Pet Assistant\nModes / Item 1 / Enabled\tYes\tYes\nModes / Item 2 / Mode\tThink\tThink\nModes / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nModes / Item 2 / Reasoning\tlow\tlow\nModes / Item 2 / Display name\tThink\tThink\nModes / Item 2 / Enabled\tYes\tYes\nPrices / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nPrices / Item 1 / Reasoning\tnone\tnone\nPrices / Item 1 / Input USD / million tokens\t0.1\t0.1\nPrices / Item 1 / Cached input USD / million tokens\t0.01\t0.01\nPrices / Item 1 / Output USD / million tokens\t0.5\t0.5\nPrices / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nPrices / Item 2 / Reasoning\tlow\tlow\nPrices / Item 2 / Input USD / million tokens\t1\t1\nPrices / Item 2 / Cached input USD / million tokens\t0.05\t0.05\nPrices / Item 2 / Output USD / million tokens\t5\t5\nMultiplier\t1.25\t1.25\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist configuration v3\n\nFixed input/output budgets and 105% buffer remain unchanged. Old requests retain snapshots. Replacement models must stay disabled; no production or image activation is authorized.\n\nReviewed values\nSetting\tPrevious\tProposed\nModes / Item 1 / Mode\tInstant\tInstant\nModes / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nModes / Item 1 / Reasoning\tnone\tnone\nModes / Item 1 / Display name\tInstant\tInstant · Nutritionist\nModes / Item 1 / Enabled\tYes\tYes\nModes / Item 2 / Mode\tThink\tThink\nModes / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nModes / Item 2 / Reasoning\tlow\tlow\nModes / Item 2 / Display name\tThink\tThink\nModes / Item 2 / Enabled\tYes\tYes\nPrices / Item 1 / Model id\tgpt-6-luna\tgpt-6-luna\nPrices / Item 1 / Reasoning\tnone\tnone\nPrices / Item 1 / Input USD / million tokens\t0.1\t0.1\nPrices / Item 1 / Cached input USD / million tokens\t0.01\t0.01\nPrices / Item 1 / Output USD / million tokens\t0.5\t0.5\nPrices / Item 2 / Model id\tgpt-6.1-terra\tgpt-6.1-terra\nPrices / Item 2 / Reasoning\tlow\tlow\nPrices / Item 2 / Input USD / million tokens\t1\t1\nPrices / Item 2 / Cached input USD / million tokens\t0.05\t0.05\nPrices / Item 2 / Output USD / million tokens\t5\t5\nMultiplier\t1.5\t1.5\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review local model declaration\n\nThis validates a local declaration only. It cannot enable actual provider or image execution.\n\nReviewed values\nSetting\tPrevious\tProposed\nModel id\twp085-local-model\twp085-local-model\nRegistered version\t0\tUnavailable\nReasoning settings / Item 1\tUnavailable\tnone\nValidation\tUnavailable\tLocal mock only\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant after v1\n\nThe server confirms the final effective day. Amounts follow pending versions; interval changes take effect tomorrow MYT independently. Existing issued rewards, consent rules and locked claim boundaries remain unchanged.\n\nReviewed values\nSetting\tPrevious\tProposed\nEnabled\tYes\tYes\nAmount\t100\t120\nClaim frequency\t3\t7\nFrequency version\t90\tUnavailable\nFrequency effective day\t23 Dec 2026 MYT\tUnavailable\nVersion\t1\tUnavailable\nEffective day\t01 Jan 1900 MYT\tUnavailable\nInterval effective day\tUnavailable\t24 Dec 2026 MYT\nAmount schedule day\tUnavailable\t24 Dec 2026 MYT\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist after v1\n\nThe server confirms the final effective day. Amounts follow pending versions; interval changes take effect tomorrow MYT independently. Existing issued rewards, consent rules and locked claim boundaries remain unchanged.\n\nReviewed values\nSetting\tPrevious\tProposed\nEnabled\tYes\tYes\nAmount\t100\t90\nClaim frequency\t1\t1\nFrequency version\t1\tUnavailable\nFrequency effective day\t01 Jan 1900 MYT\tUnavailable\nVersion\t1\tUnavailable\nEffective day\t01 Jan 1900 MYT\tUnavailable\nInterval effective day\tUnavailable\t24 Dec 2026 MYT\nAmount schedule day\tUnavailable\t24 Dec 2026 MYT\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Furgo Daily Check-In after v1\n\nThe server confirms the final effective day. Amounts follow pending versions; interval changes take effect tomorrow MYT independently. Existing issued rewards, consent rules and locked claim boundaries remain unchanged.\n\nReviewed values\nSetting\tPrevious\tProposed\nEnabled\tYes\tYes\nSeven-day Coin schedule / Day 1\t1\t1\nSeven-day Coin schedule / Day 2\t1\t1\nSeven-day Coin schedule / Day 3\t1\t1\nSeven-day Coin schedule / Day 4\t1\t1\nSeven-day Coin schedule / Day 5\t5\t5\nSeven-day Coin schedule / Day 6\t5\t5\nSeven-day Coin schedule / Day 7\t20\t20\nDaily check-in opens (MYT)\t0\t480\nVersion\t1\tUnavailable\nEffective day\t01 Jan 1900 MYT\tUnavailable\nAmount schedule day\tUnavailable\t24 Dec 2026 MYT\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review manual FX update\n\nThe next automatic success replaces this temporary manual rate. Failed updates retain the last valid rate. Historical request snapshots do not change.\n\nReviewed values\nSetting\tPrevious\tProposed\nUSD/MYR\t4.6\t4.61\nSource\tAutomatic\tManual\nVersion\t2\tUnavailable\nCancel\nConfirm changes",
+      "accepted": false
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review manual FX update\n\nThe next automatic success replaces this temporary manual rate. Failed updates retain the last valid rate. Historical request snapshots do not change.\n\nReviewed values\nSetting\tPrevious\tProposed\nUSD/MYR\t4.6\t4.61\nSource\tAutomatic\tManual\nVersion\t2\tUnavailable\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Overall budget v1\n\nAlert Only. This never stops requests, rewards or Coin exchange.\n\nReviewed values\nSetting\tPrevious\tProposed\nDaily budget (MYR)\t10\t.0001\nMonthly budget (MYR)\t300\t.0001\nCancel\nConfirm changes",
+      "accepted": false
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Overall budget v1\n\nAlert Only. This never stops requests, rewards or Coin exchange.\n\nReviewed values\nSetting\tPrevious\tProposed\nDaily budget (MYR)\t10\t.0001\nMonthly budget (MYR)\t300\t.0001\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant budget v1\n\nAlert Only. This never stops requests, rewards or Coin exchange.\n\nReviewed values\nSetting\tPrevious\tProposed\nDaily budget (MYR)\t6\t.0001\nMonthly budget (MYR)\t180\t.0001\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist budget v1\n\nAlert Only. This never stops requests, rewards or Coin exchange.\n\nReviewed values\nSetting\tPrevious\tProposed\nDaily budget (MYR)\t4\t.0001\nMonthly budget (MYR)\t120\t.0001\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Evaluate current AI alerts\n\nWebsite inbox only. This does not stop requests, change budgets, grant consent or alter wallets.\n\nReviewed values\nSetting\tPrevious\tProposed\nLoaded alert records\t0\tUnavailable\nEvaluation\tUnavailable\tEvaluate current authoritative recorded usage; deliver only new deduplicated alerts\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Save unpublished Pet Assistant draft\n\nThis does not change customer consent or current approved text. Drafts are never customer-visible.\n\nReviewed values\nSetting\tPrevious\tProposed\nVersion\tv1\tunapproved-preview-v2\nDisclosure\tSynthetic\tUnapproved synthetic preview draft. It must never become customer legal text.\nKind\tUnavailable\tMajor revision\nStatus\tUnavailable\tUnpublished draft\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review consent event 3\n\nAcknowledges this event only. It never grants, withdraws, resets or changes customer consent.\n\nReviewed values\nSetting\tPrevious\tProposed\nEvent\t3\t3\nService\tAI Nutritionist\tUnavailable\nReviewed\tNo\tYes\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant stop / recovery v4\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tAll eligible customers\tDisabled\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant stop / recovery v5\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tDisabled\tInternal testing\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review Pet Assistant stop / recovery v6\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tInternal testing\tAll eligible customers\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist stop / recovery v4\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tAll eligible customers\tDisabled\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist stop / recovery v5\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tDisabled\tInternal testing\nCancel\nConfirm changes",
+      "accepted": true
+    },
+    {
+      "type": "accessible-review",
+      "message": "Review AI Nutritionist stop / recovery v6\n\nNo production activation is authorized. Existing held reservations and recovery remain protected; no forced release or duplicate dispatch.\n\nReviewed values\nSetting\tPrevious\tProposed\nRollout\tInternal testing\tAll eligible customers\nCancel\nConfirm changes",
+      "accepted": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source": "Read-only WP08.3 schema snapshot",
+  "target": "New WP08.4 container, wp084_upgrade database",
+  "migration": "20261222190000_wp084_automation.sql",
+  "priorMigrations": 187,
+  "newTotal": 188
+}

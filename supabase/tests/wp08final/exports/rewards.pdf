@@ -1,0 +1,119 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2654 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Reward Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: Reward Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-27 through 2026-12-26) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-26T13:47:13.072864+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":null,"service":null,"category":null}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 3) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: 44f446b9918a24be4e615b822a5f0945) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total row_count: 3) Tj ET
+BT /F1 9 Tf 38 388 Td (Total reward_coins: 1) Tj ET
+BT /F1 9 Tf 38 376 Td (Total reward_energy_nutritionist: 100.00000000) Tj ET
+BT /F1 9 Tf 38 364 Td (Total reward_energy_pet_assistant: 100.00000000) Tj ET
+BT /F1 9 Tf 38 352 Td () Tj ET
+BT /F1 9 Tf 38 340 Td (RECORD 1 / 3) Tj ET
+BT /F1 9 Tf 38 328 Td (Date MYT: 2026-12-26 21:47:05.933614) Tj ET
+BT /F1 9 Tf 38 316 Td (Reference: bd331f3f-daf6-44c9-858d-aaeae47bf771) Tj ET
+BT /F1 9 Tf 38 304 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 292 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 280 Td (Category: coin_checkin) Tj ET
+BT /F1 9 Tf 38 268 Td (Status: claimed) Tj ET
+BT /F1 9 Tf 38 256 Td (Coin reward: 1) Tj ET
+BT /F1 9 Tf 38 244 Td (Energy reward: 0) Tj ET
+BT /F1 9 Tf 38 232 Td (Claim date MYT: 2026-12-26) Tj ET
+BT /F1 9 Tf 38 220 Td (Reward version: Unavailable) Tj ET
+BT /F1 9 Tf 38 208 Td (Interval calendar days: 1) Tj ET
+BT /F1 9 Tf 38 196 Td (Locked next eligible date MYT: Unavailable) Tj ET
+BT /F1 9 Tf 38 184 Td (Configuration status: Historical Coin reward version is not stored; not inferred) Tj ET
+BT /F1 9 Tf 38 172 Td (Record details: {"reference":"bd331f3f-daf6-44c9-858d-aaeae47bf771","claim_date":"2026-12-26","interval_days":1,"quant) Tj ET
+BT /F1 9 Tf 38 160 Td (ity_unit":"Coins","ledger_matches":1,"reward_version":null,"configuration_status":"Historical Coin reward version is n) Tj ET
+BT /F1 9 Tf 38 148 Td (ot stored; not inferred"}) Tj ET
+BT /F1 9 Tf 38 136 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2506 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Reward Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 2 / 3) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:47:05.933614) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 43b05cf7-3de5-49eb-93bf-c651a4b02072) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: free_energy) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: claimed) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin reward: 0) Tj ET
+BT /F1 9 Tf 38 436 Td (Energy reward: 100.00000000) Tj ET
+BT /F1 9 Tf 38 424 Td (Claim date MYT: 2026-12-26) Tj ET
+BT /F1 9 Tf 38 412 Td (Reward version: 1) Tj ET
+BT /F1 9 Tf 38 400 Td (Interval calendar days: 1) Tj ET
+BT /F1 9 Tf 38 388 Td (Locked next eligible date MYT: 2026-12-27) Tj ET
+BT /F1 9 Tf 38 376 Td (Configuration status: Recorded Energy claim version) Tj ET
+BT /F1 9 Tf 38 364 Td (Record details: {"reference":"43b05cf7-3de5-49eb-93bf-c651a4b02072","claim_date":"2026-12-26","interval_days":1,"quant) Tj ET
+BT /F1 9 Tf 38 352 Td (ity_unit":"Energy","reward_version":1,"locked_next_day":"2026-12-27","ledger_reference":"0b187c9a-032c-476d-932f-f40a1) Tj ET
+BT /F1 9 Tf 38 340 Td (97f3d1b"}) Tj ET
+BT /F1 9 Tf 38 328 Td () Tj ET
+BT /F1 9 Tf 38 316 Td (RECORD 3 / 3) Tj ET
+BT /F1 9 Tf 38 304 Td (Date MYT: 2026-12-26 21:47:05.933614) Tj ET
+BT /F1 9 Tf 38 292 Td (Reference: d0c1b4bc-c6cd-428b-b30a-ce4ab480ab02) Tj ET
+BT /F1 9 Tf 38 280 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 268 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 256 Td (Category: free_energy) Tj ET
+BT /F1 9 Tf 38 244 Td (Status: claimed) Tj ET
+BT /F1 9 Tf 38 232 Td (Coin reward: 0) Tj ET
+BT /F1 9 Tf 38 220 Td (Energy reward: 100.00000000) Tj ET
+BT /F1 9 Tf 38 208 Td (Claim date MYT: 2026-12-26) Tj ET
+BT /F1 9 Tf 38 196 Td (Reward version: 1) Tj ET
+BT /F1 9 Tf 38 184 Td (Interval calendar days: 3) Tj ET
+BT /F1 9 Tf 38 172 Td (Locked next eligible date MYT: 2026-12-29) Tj ET
+BT /F1 9 Tf 38 160 Td (Configuration status: Recorded Energy claim version) Tj ET
+BT /F1 9 Tf 38 148 Td (Record details: {"reference":"d0c1b4bc-c6cd-428b-b30a-ce4ab480ab02","claim_date":"2026-12-26","interval_days":3,"quant) Tj ET
+BT /F1 9 Tf 38 136 Td (ity_unit":"Energy","reward_version":1,"locked_next_day":"2026-12-29","ledger_reference":"eaad6aec-1e46-450e-b4b3-07881) Tj ET
+BT /F1 9 Tf 38 124 Td (eecafb5"}) Tj ET
+BT /F1 9 Tf 38 112 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 2 of 2) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000189 00000 n 
+0000000315 00000 n 
+0000003020 00000 n 
+0000003146 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+5703
+%%EOF

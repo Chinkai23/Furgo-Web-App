@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "incompleteRejected": true,
+  "over1000Rejected": true,
+  "formulaInputsEscaped": 7,
+  "negativeDecimalsPreserved": true,
+  "unsupportedPDFTextExplicitlyRejected": true
+}

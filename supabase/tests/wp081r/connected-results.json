@@ -1,0 +1,396 @@
+{
+  "checks": [
+    {
+      "label": "Director actual UI login, Admin Home Manage AI navigation and authoritative RPC",
+      "passed": true
+    },
+    {
+      "label": "Connected 390 layout, budgets, rewards and separate held reservations",
+      "passed": true
+    },
+    {
+      "label": "Connected 1440 layout, budgets, rewards and separate held reservations",
+      "passed": true
+    },
+    {
+      "label": "Nine approved tabs; eight unavailable; no AI mutation requests or controls",
+      "passed": true,
+      "requests": [
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard",
+        "/rest/v1/rpc/furgo_ai_management_dashboard"
+      ]
+    },
+    {
+      "label": "Director → customer clears displayed financial data without reload",
+      "passed": true
+    },
+    {
+      "label": "customer direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "customer direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "customer direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "customer direct page denial and refresh; no persisted dashboard cache",
+      "passed": true
+    },
+    {
+      "label": "Director → manager clears displayed financial data without reload",
+      "passed": true
+    },
+    {
+      "label": "manager direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "manager direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "manager direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "manager direct page denial and refresh; no persisted dashboard cache",
+      "passed": true
+    },
+    {
+      "label": "Director → executive clears displayed financial data without reload",
+      "passed": true
+    },
+    {
+      "label": "executive direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "executive direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "executive direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "executive direct page denial and refresh; no persisted dashboard cache",
+      "passed": true
+    },
+    {
+      "label": "Director → supplier clears displayed financial data without reload",
+      "passed": true
+    },
+    {
+      "label": "supplier direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "supplier direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "supplier direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "supplier direct page denial and refresh; no persisted dashboard cache",
+      "passed": true
+    },
+    {
+      "label": "Director → driver clears displayed financial data without reload",
+      "passed": true
+    },
+    {
+      "label": "driver direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "driver direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "driver direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 403,
+      "code": "42501"
+    },
+    {
+      "label": "driver direct page denial and refresh; no persisted dashboard cache",
+      "passed": true
+    },
+    {
+      "label": "anonymous direct furgo_ai_management_dashboard denied",
+      "passed": true,
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "label": "anonymous direct furgo_ai_financial_summary denied",
+      "passed": true,
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "label": "anonymous direct furgo_ai_financial_configuration denied",
+      "passed": true,
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "label": "Director sign-out and anonymous refresh clear all dashboard data",
+      "passed": true
+    },
+    {
+      "label": "customer fresh actual UI login denies Manage AI",
+      "passed": true
+    },
+    {
+      "label": "manager fresh actual UI login denies Manage AI",
+      "passed": true
+    },
+    {
+      "label": "executive fresh actual UI login denies Manage AI",
+      "passed": true
+    },
+    {
+      "label": "supplier fresh actual UI login denies Manage AI",
+      "passed": true
+    },
+    {
+      "label": "driver fresh actual UI login denies Manage AI",
+      "passed": true
+    }
+  ],
+  "http": [
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 403
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 200
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_management_dashboard",
+      "status": 401
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_summary",
+      "status": 401
+    },
+    {
+      "path": "/rest/v1/rpc/furgo_ai_financial_configuration",
+      "status": 401
+    }
+  ],
+  "pageErrors": [],
+  "externalRequestsBlocked": [
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+    "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  ],
+  "scope": "Actual full Admin Portal + local Auth, PostgREST and PostgreSQL; no financial mocks",
+  "passed": true
+}

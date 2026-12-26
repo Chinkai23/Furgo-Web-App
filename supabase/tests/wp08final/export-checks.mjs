@@ -1,0 +1,9 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {exportTable,csvExport,xlsxExport,pdfExport,safeSpreadsheetText} from '/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App/js/ai-statement-export.js';
+const D='/tmp/furgo-wp08final/evidence',expected={};for(const kind of ['coins','energy','api','rewards']){const d=JSON.parse(fs.readFileSync(D+'/'+kind+'-expected.json'));expected[kind]=exportTable(d);assert.throws(()=>exportTable({...d,total:d.total+1}),/Incomplete/);}
+fs.writeFileSync(D+'/export-expected-tables.json',JSON.stringify(expected,null,2));
+for(const x of ['=2+2','+cmd','@SUM(1,2)','-cmd','\t=1','\r@evil','  =1'])assert(safeSpreadsheetText(x).startsWith("'"));assert.equal(safeSpreadsheetText('-123.00000001'),'-123.00000001');
+const d=JSON.parse(fs.readFileSync(D+'/coins-expected.json'));const injected={...d,total:1,rows:[{...d.rows[0],details:{reference:'=HYPERLINK("https://invalid","x")\n"quoted"',AI_related:false,source:'\t=cmd'}}]};for(const[name,fn]of Object.entries({csv:csvExport,xlsx:xlsxExport}))fs.writeFileSync(D+'/exports/injection.'+name,Buffer.from(await fn(injected).arrayBuffer()));
+fs.writeFileSync(D+'/exports/injection.pdf',Buffer.from(await pdfExport({...injected,rows:[{...injected.rows[0],details:{...injected.rows[0].details,source:'=cmd'}}]}).arrayBuffer()));
+const many={...d,total:1001,rows:Array.from({length:1001},()=>d.rows[0])};for(const fn of [csvExport,xlsxExport,pdfExport])assert.throws(()=>fn(many),/over-limit/);
+assert.throws(()=>pdfExport({...d,filters:{model:'猫'}}),/unsupported text/);
+fs.writeFileSync(D+'/export-boundary-results.json',JSON.stringify({passed:true,incompleteRejected:true,over1000Rejected:true,formulaInputsEscaped:7,negativeDecimalsPreserved:true,unsupportedPDFTextExplicitlyRejected:true},null,2));console.log('PASS serializer precision/injection/incomplete/export-boundary checks');

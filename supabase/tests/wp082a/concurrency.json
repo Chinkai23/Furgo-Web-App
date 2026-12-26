@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "successful_commits": 1,
+  "stale_rejections": 1,
+  "rejection_sqlstate": "40001",
+  "scope": "Two real PostgreSQL sessions race the same expected Nutritionist config version; one immutable configuration/pricing version commits"
+}

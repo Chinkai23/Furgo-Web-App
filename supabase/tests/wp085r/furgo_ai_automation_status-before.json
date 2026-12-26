@@ -1,0 +1,197 @@
+{
+  "jobs": [
+    {
+      "code": "none",
+      "name": "budget",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "delivered": 0
+      },
+      "attempts": 1,
+      "frequency": "every_5_minutes",
+      "last_attempt": "2026-12-23T05:02:29.654555+00:00",
+      "last_success": "2026-12-23T05:02:29.680881+00:00"
+    },
+    {
+      "code": "insufficient_samples",
+      "name": "estimates",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "available": false,
+        "verifiedOnly": true,
+        "minimumSamples": 100,
+        "eligibleSamples": 0,
+        "groupsAvailable": 0,
+        "sampleBoundExceeded": false
+      },
+      "attempts": 1,
+      "frequency": "monday_0045_myt",
+      "last_attempt": "2026-12-23T05:02:29.703964+00:00",
+      "last_success": "2026-12-23T05:02:29.749362+00:00"
+    },
+    {
+      "code": "financial_mismatch",
+      "name": "financial",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "records": 8,
+        "coinWallets": 1,
+        "costMismatch": 2,
+        "energyWallets": 5,
+        "rewardMismatch": 0,
+        "snapshotMissing": 0,
+        "exchangeMismatch": 0,
+        "unresolvedEnergy": "33.26250000",
+        "providerUnverified": 5,
+        "settlementMismatch": 0,
+        "coinBalanceObserved": "7",
+        "energyBalanceObserved": "2047.82750000",
+        "unanchoredEnergyWallets": 5,
+        "observationsShareSnapshot": false
+      },
+      "attempts": 1,
+      "frequency": "daily_0030_myt",
+      "last_attempt": "2026-12-23T05:02:29.684182+00:00",
+      "last_success": "2026-12-23T05:02:29.699775+00:00"
+    },
+    {
+      "code": "none",
+      "name": "fx",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "updated": true
+      },
+      "attempts": 1,
+      "frequency": "daily_0800_myt",
+      "last_attempt": "2026-12-23T05:02:29.63685+00:00",
+      "last_success": "2026-12-23T05:02:29.65038+00:00"
+    },
+    {
+      "code": "unresolved_evidence",
+      "name": "recovery",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "settled": 1,
+        "staleMinutes": 5,
+        "unresolvedStale": 1,
+        "capturedFailures": 0
+      },
+      "attempts": 1,
+      "frequency": "every_minute",
+      "last_attempt": "2026-12-23T05:02:29.326839+00:00",
+      "last_success": "2026-12-23T05:02:29.408297+00:00"
+    },
+    {
+      "code": "none",
+      "name": "retention",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "confirmed": 1,
+        "processed": 1,
+        "retryPending": 0
+      },
+      "attempts": 1,
+      "frequency": "daily_0015_myt",
+      "last_attempt": "2026-12-23T05:02:29.469858+00:00",
+      "last_success": "2026-12-23T05:02:29.549255+00:00"
+    },
+    {
+      "code": "accounting_drift",
+      "name": "storage",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "scanPages": 2,
+        "missingObjects": 1,
+        "sizeMismatches": 1,
+        "unknownObjects": 1,
+        "traversalComplete": true,
+        "databaseDriftBytes": 0,
+        "incompleteFindings": 0,
+        "unknownObjectBytes": 55,
+        "observedObjectBytes": 306,
+        "conflictingObservations": 0,
+        "unresolvedWriterObjects": 2,
+        "consistentPhysicalSnapshot": false,
+        "databaseAccountingVerified": true
+      },
+      "attempts": 1,
+      "frequency": "every_5_minutes",
+      "last_attempt": "2026-12-23T05:02:29.555087+00:00",
+      "last_success": "2026-12-23T05:02:29.632133+00:00"
+    },
+    {
+      "code": "none",
+      "name": "technical",
+      "state": "success",
+      "enabled": false,
+      "metrics": {
+        "deletedTechnicalLogs": 0
+      },
+      "attempts": 1,
+      "frequency": "daily_0100_myt",
+      "last_attempt": "2026-12-23T05:02:29.757273+00:00",
+      "last_success": "2026-12-23T05:02:29.770689+00:00"
+    }
+  ],
+  "estimates": {
+    "reason": "insufficient_verified_samples_or_configuration_mismatch",
+    "available": false,
+    "disclaimer": "Energy estimates are for reference only. Actual usage may vary depending on the conversation."
+  },
+  "attachments": {
+    "active": 2,
+    "pending": 0
+  },
+  "storageAdvisory": {
+    "scanPages": 2,
+    "missingObjects": 1,
+    "sizeMismatches": 1,
+    "unknownObjects": 1,
+    "traversalComplete": true,
+    "databaseDriftBytes": 0,
+    "incompleteFindings": 0,
+    "unknownObjectBytes": 55,
+    "observedObjectBytes": 306,
+    "conflictingObservations": 0,
+    "unresolvedWriterObjects": 2,
+    "consistentPhysicalSnapshot": false,
+    "databaseAccountingVerified": true
+  },
+  "storageDatabase": {
+    "observedAt": "2026-12-23T05:07:30.185394+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 10000,
+    "uncertainWriterBytes": 230,
+    "activeAttachmentBytes": 270,
+    "releasedReservationBytes": 100,
+    "releasedReservationCount": 1,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 500,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 500,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 9500,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "uncertainWriters": 1,
+  "unresolvedWriters": 2,
+  "cleanupPendingObjects": 2,
+  "lastMonitoringSuccess": "2026-12-23T05:02:29.632133+00:00",
+  "physicalAvailableBytes": null,
+  "physicalSnapshotCertified": false,
+  "permanentEvidenceRetention": "unchanged",
+  "productionImageEligibility": false
+}

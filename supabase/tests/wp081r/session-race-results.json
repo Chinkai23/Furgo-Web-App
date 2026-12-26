@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "delayedResponse": "Actual Director PostgREST 200 fetched, then delivered after real Customer identity switch; no financial content rendered",
+  "forgedBrowserRole": {
+    "data": null,
+    "code": "42501",
+    "status": 403
+  },
+  "refreshRestoresAuthoritativeCustomerRole": true
+}

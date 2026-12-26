@@ -1,0 +1,26 @@
+{
+  "checks": [
+    {
+      "engine": "chrome",
+      "loading": true,
+      "errorRetry": true,
+      "empty": true,
+      "saveFocus": true,
+      "duplicateSubmitBlocked": true,
+      "keyboardScroll": true,
+      "longValuesNoOverflow": true
+    },
+    {
+      "engine": "webkit",
+      "loading": true,
+      "errorRetry": true,
+      "empty": true,
+      "saveFocus": true,
+      "duplicateSubmitBlocked": true,
+      "keyboardScroll": true,
+      "longValuesNoOverflow": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,14 @@
+{
+  "settingsSaveFocusLost": true,
+  "settingsLoadingText": "Loading financial dashboard…",
+  "tableBefore": {
+    "scrollLeft": 0,
+    "overflow": true,
+    "focused": true
+  },
+  "tableAfter": {
+    "scrollLeft": 0,
+    "overflow": true,
+    "focused": true
+  }
+}

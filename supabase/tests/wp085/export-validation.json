@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "representativeExports": [
+    {
+      "statement": "coins",
+      "format": "CSV",
+      "rows": 32,
+      "exactRows": true
+    },
+    {
+      "statement": "rewards",
+      "format": "CSV",
+      "rows": 3,
+      "exactRows": true
+    },
+    {
+      "statement": "energy",
+      "format": "XLSX",
+      "exactRowsAndTotals": true,
+      "formulas": 0
+    },
+    {
+      "statement": "api",
+      "format": "PDF",
+      "allRecordValuesPresent": true
+    }
+  ],
+  "unaffectedTwelveExportMatrix": "Reused accepted WP08.3 evidence"
+}

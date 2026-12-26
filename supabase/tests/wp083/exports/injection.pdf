@@ -1,0 +1,73 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2844 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-23 through 2026-12-22) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-22T15:40:06.258199+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":null,"service":null,"category":null}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 1) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: dfb3f37954c6eaec9d94466051cd4acb) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total row_count: 32) Tj ET
+BT /F1 9 Tf 38 388 Td (Total coin_credits: 31) Tj ET
+BT /F1 9 Tf 38 376 Td (Total net_movement: 30) Tj ET
+BT /F1 9 Tf 38 364 Td (Total coin_deductions: 1) Tj ET
+BT /F1 9 Tf 38 352 Td (overall_coins scope: overall_coins) Tj ET
+BT /F1 9 Tf 38 340 Td (overall_coins held_open: 0) Tj ET
+BT /F1 9 Tf 38 328 Td (overall_coins held_close: 0) Tj ET
+BT /F1 9 Tf 38 316 Td (overall_coins excluded_net: 0) Tj ET
+BT /F1 9 Tf 38 304 Td (overall_coins filtered_net: 30) Tj ET
+BT /F1 9 Tf 38 292 Td (overall_coins balance_basis: Current authoritative wallet minus recorded subsequent movements; historical completeness) Tj ET
+BT /F1 9 Tf 38 280 Td ( must be reconciled. Category/status/model filters do not redefine wallet balances.) Tj ET
+BT /F1 9 Tf 38 268 Td (overall_coins closing_available: 37) Tj ET
+BT /F1 9 Tf 38 256 Td (overall_coins opening_available: 7) Tj ET
+BT /F1 9 Tf 38 244 Td () Tj ET
+BT /F1 9 Tf 38 232 Td (RECORD 1 / 1) Tj ET
+BT /F1 9 Tf 38 220 Td (Date MYT: 2026-12-22 00:00:01.000000) Tj ET
+BT /F1 9 Tf 38 208 Td (Reference: =HYPERLINK\("https://invalid","x"\)) Tj ET
+BT /F1 9 Tf 38 196 Td ("quoted") Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: =cmd) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"reference":"=HYPERLINK\(\\"https://invalid\\",\\"x\\"\)\\n\\"quoted\\"","AI_related":false,"source":"=cmd"}) Tj ET
+BT /F1 9 Tf 38 88 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3204
+%%EOF

@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2320 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-23 through 2026-12-22) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-22T15:38:05.248795+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":"no_matching_status","service":"pet_assistant","category":"reservation"}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 0) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: ce3c6ae7454f047e2f0f4f3002644a54) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total charged: 0) Tj ET
+BT /F1 9 Tf 38 388 Td (Total released: 0) Tj ET
+BT /F1 9 Tf 38 376 Td (Total reserved: 0) Tj ET
+BT /F1 9 Tf 38 364 Td (Total row_count: 0) Tj ET
+BT /F1 9 Tf 38 352 Td (Total net_movement: 0) Tj ET
+BT /F1 9 Tf 38 340 Td (Total energy_credits: 0) Tj ET
+BT /F1 9 Tf 38 328 Td (pet_assistant scope: pet_assistant) Tj ET
+BT /F1 9 Tf 38 316 Td (pet_assistant held_open: 0) Tj ET
+BT /F1 9 Tf 38 304 Td (pet_assistant held_close: 12.00000000) Tj ET
+BT /F1 9 Tf 38 292 Td (pet_assistant excluded_net: 183.00000000) Tj ET
+BT /F1 9 Tf 38 280 Td (pet_assistant filtered_net: 0) Tj ET
+BT /F1 9 Tf 38 268 Td (pet_assistant balance_basis: Current authoritative wallet minus recorded subsequent movements; historical completeness) Tj ET
+BT /F1 9 Tf 38 256 Td ( must be reconciled. Category/status/model filters do not redefine wallet balances.) Tj ET
+BT /F1 9 Tf 38 244 Td (pet_assistant closing_available: 1183.00000000) Tj ET
+BT /F1 9 Tf 38 232 Td (pet_assistant opening_available: 1000.00000000) Tj ET
+BT /F1 9 Tf 38 220 Td () Tj ET
+BT /F1 9 Tf 38 208 Td (No matching records.) Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 1) Tj ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000183 00000 n 
+0000000309 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2680
+%%EOF

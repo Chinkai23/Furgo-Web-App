@@ -1,0 +1,42 @@
+{
+  "coins": "37",
+  "rewards": 3,
+  "storage": {
+    "observedAt": "2026-12-26T13:49:01.31305+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 10000,
+    "uncertainWriterBytes": 230,
+    "activeAttachmentBytes": 270,
+    "releasedReservationBytes": 100,
+    "releasedReservationCount": 1,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 500,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 500,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 9500,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "executions": 5,
+  "heldEnergy": "33.26250000",
+  "recordedMyr": "0.00183900000000000000000000000000",
+  "budgetEvents": 18,
+  "jobsDisabled": true,
+  "settledCharges": "18.91000000",
+  "availableEnergy": "2547.82750000",
+  "energyByService": {
+    "nutritionist": "1164.82750000",
+    "pet_assistant": "1383.00000000"
+  },
+  "budgetDeliveries": 36,
+  "financialEntries": 5,
+  "realProvenanceRows": 0,
+  "productionImageEligible": false,
+  "publishedReferenceGroups": 0
+}

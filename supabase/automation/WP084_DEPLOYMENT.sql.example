@@ -1,0 +1,14 @@
+-- REVIEW TEMPLATE ONLY. Do not execute/register against hosted Supabase without WP09 approval.
+-- Existing Furgo pattern: pg_cron + pg_net invokes one protected Edge dispatcher each minute.
+-- Keep FURGO_AI_AUTOMATION_ENABLED=false and FURGO_AI_AUTOMATION_ALLOW_LIVE_FX=false initially.
+-- Keep all automation_jobs.enabled=false until the specific local/hosted rollout is authorized.
+-- Supply webhook/service/scanner secrets through existing private environment/Vault configuration;
+-- never paste secrets or signed URLs in SQL logs. Do not change AI execution/image deployment gates.
+-- Candidate registration (commented, deliberately no concrete URL/key):
+-- select cron.schedule('furgo-ai-maintenance','* * * * *',
+--   $$select net.http_post(url := <approved Edge URL from private config>,
+--      headers := <private automation auth header>, body := '{}'::jsonb);$$);
+-- Internal periods: recovery 1 minute; budget/storage 5 minutes;
+-- retention 00:15 MYT daily; financial 00:30 MYT daily; technical 01:00 MYT daily;
+-- FX 08:00 MYT daily; historical estimates Monday 00:45 MYT weekly.
+-- Definitions are reproducible; this file performs no hosted operation or registration.

@@ -1,0 +1,6 @@
+91000000-0000-4000-8000-000000000001
+{"claim": "42019fec-5680-4a6f-83ad-f767dda173fa", "energy": "1083.00000000", "replayed": false, "transaction": "6f0522f1-c330-4d84-bcb9-917f9fc05537"}
+{"claim": "ed49f023-1519-4cf5-9561-764ee8a9f9f5", "energy": "1095.00000000", "replayed": false, "transaction": "9dcf7d5f-cf3d-4830-959d-a3bd9ee00d87"}
+{"today": "2026-12-22", "streak": 1, "enabled": true, "checkin_day": 1, "coin_balance": 8, "reward_coins": 1, "coin_schedule": [1, 1, 1, 1, 5, 5, 20], "checked_in_now": true, "claim_eligible": false, "reward_version": "1", "checked_in_today": true, "last_checkin_date": "2026-12-22"}
+{"coins": "7", "energy": "1183.00000000", "replayed": false, "transaction": "91e11ac2-ef1a-47c7-884e-e6ddfe3144e5"}
+

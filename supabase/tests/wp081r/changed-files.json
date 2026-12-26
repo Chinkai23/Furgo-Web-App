@@ -1,0 +1,21 @@
+[
+  "js/pages/admin-ai.js",
+  "supabase/WP081R_CONNECTED_ACCEPTANCE_REPORT.md",
+  "supabase/tests/wp081r/README.md",
+  "supabase/tests/wp081r/actors.py",
+  "supabase/tests/wp081r/authoritative-dashboard.json",
+  "supabase/tests/wp081r/bridge.cjs",
+  "supabase/tests/wp081r/changed-files.json",
+  "supabase/tests/wp081r/connected-results.json",
+  "supabase/tests/wp081r/connected.cjs",
+  "supabase/tests/wp081r/create-actors.cjs",
+  "supabase/tests/wp081r/customer-after-delayed-director-response.png",
+  "supabase/tests/wp081r/database-reconciliation.json",
+  "supabase/tests/wp081r/director-1440.png",
+  "supabase/tests/wp081r/director-390.png",
+  "supabase/tests/wp081r/preservation.json",
+  "supabase/tests/wp081r/server.cjs",
+  "supabase/tests/wp081r/session-race-results.json",
+  "supabase/tests/wp081r/session-race.cjs",
+  "supabase/tests/wp081r/setup.py"
+]

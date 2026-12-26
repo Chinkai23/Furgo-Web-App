@@ -1,0 +1,97 @@
+{
+  "coins": "7",
+  "storage": {
+    "observedAt": "2026-12-23T01:09:18.366806+00:00",
+    "contractVersion": 1,
+    "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+    "accountingVerified": true,
+    "imageAdmissionSafe": true,
+    "pendingUploadBytes": 0,
+    "cleanupPendingBytes": 0,
+    "integrityErrorCount": 0,
+    "configuredLimitBytes": 10000,
+    "uncertainWriterBytes": 230,
+    "activeAttachmentBytes": 270,
+    "releasedReservationBytes": 100,
+    "releasedReservationCount": 1,
+    "accountingDiscrepancyBytes": 0,
+    "authoritativeReservedBytes": 500,
+    "consistentDatabaseSnapshot": true,
+    "outstandingReservationBytes": 500,
+    "unclassifiedReservationBytes": 0,
+    "databaseAdmissionHeadroomBytes": 9500,
+    "verifiedPhysicalAvailableBytes": null
+  },
+  "heldEnergy": "33.26250000",
+  "jobMetrics": {
+    "fx": {
+      "updated": true
+    },
+    "budget": {
+      "delivered": 36
+    },
+    "storage": {
+      "scanPages": 2,
+      "missingObjects": 1,
+      "sizeMismatches": 1,
+      "unknownObjects": 1,
+      "traversalComplete": true,
+      "databaseDriftBytes": 0,
+      "incompleteFindings": 0,
+      "unknownObjectBytes": 55,
+      "observedObjectBytes": 306,
+      "conflictingObservations": 0,
+      "unresolvedWriterObjects": 2,
+      "consistentPhysicalSnapshot": false,
+      "databaseAccountingVerified": true
+    },
+    "recovery": {
+      "settled": 0,
+      "staleMinutes": 5,
+      "unresolvedStale": 2,
+      "capturedFailures": 0
+    },
+    "estimates": {
+      "available": false,
+      "verifiedOnly": true,
+      "minimumSamples": 100,
+      "eligibleSamples": 0,
+      "groupsAvailable": 0,
+      "sampleBoundExceeded": false
+    },
+    "financial": {
+      "records": 8,
+      "coinWallets": 1,
+      "costMismatch": 2,
+      "energyWallets": 5,
+      "rewardMismatch": 0,
+      "snapshotMissing": 0,
+      "exchangeMismatch": 0,
+      "unresolvedEnergy": "33.26250000",
+      "providerUnverified": 5,
+      "settlementMismatch": 0,
+      "coinBalanceObserved": "7",
+      "energyBalanceObserved": "2047.82750000",
+      "unanchoredEnergyWallets": 5,
+      "observationsShareSnapshot": false
+    },
+    "retention": {
+      "confirmed": 0,
+      "processed": 0,
+      "retryPending": 0
+    },
+    "technical": {
+      "deletedTechnicalLogs": 0
+    }
+  },
+  "recordedMyr": "0.00183900000000000000000000000000",
+  "budgetEvents": 18,
+  "retainedText": 1,
+  "settledCharges": "18.91000000",
+  "allJobsDisabled": true,
+  "availableEnergy": "2047.82750000",
+  "budgetDeliveries": 36,
+  "imageProductionGate": false,
+  "realHistoricalSamples": 0,
+  "publishedReferenceGroups": 0
+}

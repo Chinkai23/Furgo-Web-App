@@ -1,0 +1,41 @@
+{
+  "wallets": {
+    "nutritionist": "995.00000000",
+    "pet_assistant": "983.00000000"
+  },
+  "by_service": [
+    {
+      "requests": 1,
+      "actual_myr": "0.0006225",
+      "service_id": "nutritionist",
+      "held_energy": null,
+      "input_tokens": "1000",
+      "cached_tokens": "200",
+      "output_tokens": "100",
+      "charged_energy": "5.00000000"
+    },
+    {
+      "requests": 2,
+      "actual_myr": "0.0006225",
+      "service_id": "pet_assistant",
+      "held_energy": "12.00000000",
+      "input_tokens": "1000",
+      "cached_tokens": "200",
+      "output_tokens": "100",
+      "charged_energy": "5.00000000"
+    }
+  ],
+  "overall_cost_myr": "0.0012450",
+  "outstanding_coins": "7",
+  "unknown_reservations": [
+    {
+      "state": "unknown",
+      "charged": "0.00000000",
+      "service": "pet_assistant",
+      "reserved": "12.00000000"
+    }
+  ],
+  "overall_settled_energy": "10.00000000",
+  "financial_ledger_entries": 0,
+  "production_image_accounting_disabled": true
+}

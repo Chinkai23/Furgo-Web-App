@@ -1,0 +1,11 @@
+from pathlib import Path
+import subprocess
+r=Path('/Users/CKdesign/.codex/worktrees/furgo-ai/Furgo Web App');d=Path('/tmp/furgo-wp085')
+for name in ['bridge.cjs','create-actors.cjs']:(d/name).write_text((r/'supabase/tests/wp084'/name).read_text().replace('wp084','wp085').replace('WP084','WP085'))
+subprocess.run(['docker','run','-d','--pull=never','--network','container:furgo-wp085-db','--name','furgo-wp085-gateway','--user','0','--entrypoint','node','-v',str(d)+':/qa:ro','public.ecr.aws/supabase/storage-api:v1.103.0','-e','setInterval(()=>{},60000)'],check=True,capture_output=True)
+for name in ['actors.py','seed.py']:
+ s=(r/'supabase/tests/wp084'/name).read_text().replace('wp084','wp085').replace('WP084','WP085');p=Path('/tmp/wp085-'+name);p.write_text(s);subprocess.run(['python3',str(p)],check=True)
+s=(r/'supabase/tests/wp084/server.cjs').read_text().replace('wp084','wp085').replace('WP084','WP085').replace('18886','18887').replace('+28800','+2592000')
+s=s.replace(" if(pathname==='/__sdk.js')", " if(pathname==='/owner'){res.setHeader('Content-Type','text/html');res.end('<!doctype html><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>WP08.5 isolated preview</title><h1>Director Manage AI — synthetic local preview</h1><p>No hosted services, provider calls or production activation. Financial records and accounts are synthetic.</p><p><a href=\"/#login\">Sign in to the Admin Portal</a>, then Admin Home → Advanced Management → Manage AI. The nine tabs scroll horizontally on narrow screens.</p><p>Use the synthetic Director email wp085-director@example.test. Retrieve its password locally from /tmp/furgo-wp085/password; never send it in chat. Customer preview account: wp085-customer@example.test, same synthetic password.</p><p>Backend historical estimates remain unavailable without verified real-provider history. Positive synthetic estimate display is tested only in isolated browser response fixtures, never published as real history. Storage scans are advisory; no physical Storage API or provider is running.</p>');return;}\n if(pathname==='/__sdk.js')")
+Path('/tmp/wp085-server.cjs').write_text(s)
+print('Isolated preview actors and synthetic recovery/Storage fixtures ready')

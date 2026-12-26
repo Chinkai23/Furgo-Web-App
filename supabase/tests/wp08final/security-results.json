@@ -1,0 +1,71 @@
+{
+  "checks": [
+    "Director financial authority does not grant private conversation/image access",
+    "customer UI and26 direct privileged read/write/export/maintenance calls denied",
+    "manager UI and26 direct privileged read/write/export/maintenance calls denied",
+    "executive UI and26 direct privileged read/write/export/maintenance calls denied",
+    "supplier UI and26 direct privileged read/write/export/maintenance calls denied",
+    "driver UI and26 direct privileged read/write/export/maintenance calls denied",
+    "Anonymous UI and all privileged contracts denied",
+    "Actual delayed Director furgo_ai_management_dashboard response cannot render after account switch",
+    "Actual delayed Director furgo_ai_settings_state response cannot render after account switch",
+    "Actual delayed Director furgo_ai_controls_state response cannot render after account switch",
+    "Actual delayed Director furgo_ai_statement response cannot render after account switch",
+    "Forged browser-only Director shell never obtains management data"
+  ],
+  "roles": [
+    {
+      "role": "customer",
+      "deniedContracts": 26,
+      "routeAndRefreshDenied": true
+    },
+    {
+      "role": "manager",
+      "deniedContracts": 26,
+      "routeAndRefreshDenied": true
+    },
+    {
+      "role": "executive",
+      "deniedContracts": 26,
+      "routeAndRefreshDenied": true
+    },
+    {
+      "role": "supplier",
+      "deniedContracts": 26,
+      "routeAndRefreshDenied": true
+    },
+    {
+      "role": "driver",
+      "deniedContracts": 26,
+      "routeAndRefreshDenied": true
+    }
+  ],
+  "races": [
+    {
+      "tab": 0,
+      "actualDelayedDirectorResponse": true,
+      "switchedTo": "customer",
+      "exposed": false
+    },
+    {
+      "tab": 1,
+      "actualDelayedDirectorResponse": true,
+      "switchedTo": "customer",
+      "exposed": false
+    },
+    {
+      "tab": 8,
+      "actualDelayedDirectorResponse": true,
+      "switchedTo": "customer",
+      "exposed": false
+    },
+    {
+      "tab": 6,
+      "actualDelayedDirectorResponse": true,
+      "switchedTo": "customer",
+      "exposed": false
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

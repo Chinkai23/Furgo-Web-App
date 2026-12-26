@@ -47,6 +47,8 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
   const modeChoice=document.createElement('span');modeChoice.className='furgo-ai-mode-choice';
   const modeTrigger=document.createElement('button');modeTrigger.type='button';modeTrigger.className='furgo-ai-mode-trigger';modeTrigger.setAttribute('aria-label','Choose AI model');modeTrigger.setAttribute('aria-haspopup','listbox');modeTrigger.setAttribute('aria-expanded','false');
   modeChoice.append(mode,modeTrigger);form?.insertBefore(modeChoice,form.querySelector('[type=submit]'));
+  let references=null;
+  const estimateLabel=(id=mode.value)=>{const images=Boolean(root.querySelector('[data-ai-file]'));const ref=references?.groups?.find(x=>x.mode===id&&x.image_assisted===images);return ref?.available&&ref.display_energy!=null?'Est. '+ref.display_energy+' Energy / response':'Energy estimate unavailable';};
   let modePopover=null;
   function closeModes(focus=false){const pop=modePopover;modePopover=null;if(pop){pop.remove();modeTrigger.setAttribute('aria-expanded','false');modeTrigger.removeAttribute('aria-controls');if(focus&&current())modeTrigger.focus({preventScroll:true});}}
   function syncModel(){
@@ -65,7 +67,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     const pop=document.createElement('div');modePopover=pop;pop.className='furgo-ai-model-popover';pop.id='furgo-model-'+crypto.randomUUID();modeTrigger.setAttribute('aria-controls',pop.id);modeTrigger.setAttribute('aria-expanded','true');
     const list=document.createElement('div');list.setAttribute('role','listbox');list.setAttribute('aria-label','AI capabilities');pop.append(list);
     for(const item of customer?.modes||[]){if(!['instant','think'].includes(item.mode))continue;const option=document.createElement('button');option.type='button';option.setAttribute('role','option');option.setAttribute('aria-selected',String(item.mode===mode.value));option.disabled=!item.available;option.dataset.mode=item.mode;
-      const label=document.createElement('strong');label.textContent=item.display_name;option.append(label);const description={instant:'Fast responses for everyday questions',think:'More reasoning for complex questions'}[item.mode];if(description){const desc=document.createElement('small');desc.textContent=description;option.append(desc);}if(!item.available){const note=document.createElement('small');note.textContent='Currently unavailable';option.append(note);}
+      const label=document.createElement('strong');label.textContent=item.display_name;option.append(label);const description={instant:'Fast responses for everyday questions',think:'More reasoning for complex questions'}[item.mode];if(description){const desc=document.createElement('small');desc.textContent=description;option.append(desc);}{const estimate=document.createElement('small');estimate.textContent=estimateLabel(item.mode);option.append(estimate);}if(!item.available){const note=document.createElement('small');note.textContent='Currently unavailable';option.append(note);}
       option.addEventListener('click',()=>{if(option.disabled)return;mode.value=item.mode;mode.dispatchEvent(new Event('change',{bubbles:true}));closeModes(true);});list.append(option);}
     const save=document.createElement('button');save.type='button';save.className='furgo-ai-popover-default';save.textContent='Set As Default';save.disabled=!customer?.modes?.some(m=>m.mode===mode.value&&m.available);save.addEventListener('click',async()=>{if(busy||save.disabled)return;const selected=mode.value;busy=true;render();try{await rpc('furgo_ai_set_mode_preference',{p_service:service,p_mode:selected,p_config_version:customer.config_version});await refresh();say('Default saved for this AI.');}catch{say('Default could not be saved. Check availability in Settings.');}finally{busy=false;closeModes(true);render();}});pop.append(save);
     const note=document.createElement('p');note.textContent='Energy estimates are for reference only. Actual usage may vary depending on the conversation.';pop.append(note);document.body.append(pop);positionModes();
@@ -128,7 +130,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     reward.disabled=busy||loading||!showReward;
     if(topup){topup.textContent='Add '+(inlineCoins*100n).toLocaleString()+' Energy';topup.disabled=busy||loading||balance===null||coinBalance===null||inlineCoins>coinBalance||!customer?.can_exchange||!consent?.valid||unresolved;}
     minus.disabled=busy||loading||inlineCoins<=1n||!customer?.can_exchange||!consent?.valid||unresolved;plus.disabled=busy||loading||coinBalance===null||inlineCoins>=coinBalance||!customer?.can_exchange||!consent?.valid||unresolved;
-    const rate=root.querySelector('.pet-assistant-energy-rate');if(rate)rate.textContent=showReward?'Free daily reward · Once a day':'Spend '+inlineCoins.toLocaleString()+' '+(inlineCoins===1n?'Coin':'Coins')+' → Get '+(inlineCoins*100n).toLocaleString()+' Energy';
+    const rate=root.querySelector('.pet-assistant-energy-rate');if(rate)rate.textContent=showReward?('Free reward · '+((eligibility?.claim_interval||1)===1?'Once a day':'Every '+eligibility.claim_interval+' calendar days')):'Spend '+inlineCoins.toLocaleString()+' '+(inlineCoins===1n?'Coin':'Coins')+' → Get '+(inlineCoins*100n).toLocaleString()+' Energy';
     syncModel();
     recovery.hidden = exchangeState?.state === 'none'; recovery.disabled = busy;
     const submit = form?.querySelector('[type="submit"]');
@@ -144,9 +146,11 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
       const results = await Promise.allSettled([
         rpc('furgo_ai_customer_status', { p_service: service }),
         rpc('furgo_ai_exchange_status', { p_service: service }),
+        rpc('furgo_ai_energy_references', { p_service: service }),
       ]);
       if (!current()) return;
-      const [snapshot, operation] = results;
+      const [snapshot, operation, reference] = results;
+      references = reference.status === 'fulfilled' ? reference.value : null;
       const previousDay = customer?.reward?.day;
       customer = snapshot.status === 'fulfilled' ? snapshot.value : null;
       if (customer?.reward?.claimed || (previousDay && customer?.reward?.day !== previousDay)) claimOperation = null;
@@ -162,7 +166,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
         !consent?.version ? 'AI consent is unavailable. Claims and exchange are disabled.' :
         !consent.valid ? 'Consent required. Manage consent in AI Settings.' :
         !customer.modes?.some(m => m.available) ? 'AI modes are currently unavailable.' : '');
-    } catch { balance = null; customer = null; exchangeState = null; say('Energy balance is unavailable. Retry in AI Settings.'); }
+    } catch { balance = null; customer = null; references = null; exchangeState = null; say('Energy balance is unavailable. Retry in AI Settings.'); }
     loading = false; render();
     if (!welcomePrompted && !busy && !modal && customer?.reward?.welcome_eligible && exchangeState?.state === 'none') {
       welcomePrompted = true; reward.click();
@@ -192,13 +196,13 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     if (busy || !(customer?.reward?.welcome_eligible || customer?.reward?.claim_eligible)) return;
     const needsConsent = !consent?.valid;
     const version = consent?.version;
-    const dialog = open(!customer.reward.first_claim ? `${whole(customer.reward.amount)} Free ${title} Energy` : 'Daily Energy', `${needsConsent ? disclosure() + '<label class="furgo-ai-consent"><input type="checkbox" data-ai-consent> I agree to the AI data usage described above for this service.</label>' : ''}<p>One manual daily reward per AI. Welcome and daily rewards are the same claim. Today’s reward: ${whole(customer.reward.amount)} Energy. Eligibility uses the server’s Malaysian reward day.</p><button type="button" class="button button-primary" data-ai-claim ${needsConsent ? 'disabled' : ''}>${needsConsent ? 'Agree & Claim' : 'Claim Daily Energy'}</button>`);
+    const dialog = open(!customer.reward.first_claim ? `${whole(customer.reward.amount)} Free ${title} Energy` : 'Free Energy', `${needsConsent ? disclosure() + '<label class="furgo-ai-consent"><input type="checkbox" data-ai-consent> I agree to the AI data usage described above for this service.</label>' : ''}<p>One manual reward per AI every ${customer.reward.claim_interval||1} MYT calendar day(s). Welcome and interval rewards are the same claim. Current reward: ${whole(customer.reward.amount)} Energy. Next eligible date: ${customer.reward.next_eligible_day||'After the first claim'}. Eligibility uses the server’s Malaysian reward day.</p><button type="button" class="button button-primary" data-ai-claim ${needsConsent ? 'disabled' : ''}>${needsConsent ? 'Agree & Claim' : 'Claim Free Energy'}</button>`);
     if (!dialog) return;
     const button = dialog.querySelector('[data-ai-claim]');
     dialog.querySelector('[data-ai-consent]')?.addEventListener('change', e => { button.disabled = !e.target.checked; });
     button.addEventListener('click', async () => {
       if (busy || (needsConsent && !dialog.querySelector('[data-ai-consent]').checked)) return;
-      busy = true; button.disabled = true; render(); notice(dialog, 'Confirming daily reward…');
+      busy = true; button.disabled = true; render(); notice(dialog, 'Confirming reward…');
       try {
         if (needsConsent) {
           consent = { ...consent, ...await rpc('furgo_ai_set_consent', { p_service: service, p_version: version, p_grant: true, p_explicit: true }) };
@@ -209,7 +213,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
         energyFloor(result.energy); balance = result.energy; claimOperation = null;
         customer.reward = { ...customer.reward, claimed: true, claim_eligible: false, welcome_eligible: false };
         render(true);
-        busy = false; close(); await refresh(); say('Daily Energy claimed.'); render(true);
+        busy = false; close(); await refresh(); say('Free Energy claimed.'); render(true);
       } catch (error) {
         if (String(error.message).includes('Daily reward already claimed')) {
           claimOperation = null; notice(dialog, 'Today’s reward has already been claimed.');
@@ -231,7 +235,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     const dialog = open('Energy Exchange', settled ? `<p>${whole(state.coins_requested)} Coins exchanged for ${(energyFloor(state.coins_requested) * 100n).toLocaleString()} Energy.</p><p>Exchange completed.</p><button type="button" class="button button-primary" data-ai-ack-exchange>Done</button>` :
       rejected ? `<p>${state.reason === 'insufficient_coins' ? 'Insufficient Furgo Coins. No exchange was completed.' : 'Exchange denied. No exchange was completed.'}</p><button type="button" class="button" data-ai-ack-exchange>Dismiss Result</button>` :
       `${state?.state === 'pending' ? `<p>Pending exchange: ${whole(state.coins_requested)} Coins for ${(energyFloor(state.coins_requested) * 100n).toLocaleString()} Energy.</p>` : ''}<p>${state?.state === 'pending' ? 'This exchange has no confirmed result. Check its status or explicitly retry the same operation.' : 'Exchange status is unavailable. Check again before starting a new exchange.'}</p><button type="button" class="button" data-ai-check-exchange>Check Status</button>${state?.state === 'pending' ? `<button type="button" class="button button-primary" data-ai-retry-exchange ${!customer?.can_exchange ? 'disabled' : ''}>Retry Same Exchange</button>` : ''}`);
-    if (!dialog) return;
+    if (!dialog) return;const reference=document.createElement('p');reference.className='furgo-ai-fine';reference.textContent=estimateLabel()+' Energy estimates are for reference only. Actual usage may vary depending on the conversation.';dialog.append(reference);
     dialog.querySelector('[data-ai-ack-exchange]')?.addEventListener('click', async e => {
       if (busy) return;
       busy = true; e.target.disabled = true;
@@ -288,7 +292,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     const brain=icon('M9 5a3 3 0 0 0-5 3 3 3 0 0 0-1 5 3 3 0 0 0 4 5 3 3 0 0 0 4 2V4a3 3 0 0 0-2 1m6 0a3 3 0 0 1 5 3 3 3 0 0 1 1 5 3 3 0 0 1-4 5 3 3 0 0 1-4 2V4a3 3 0 0 1 2 1');
     const shield=icon('M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Zm-4 9 3 3 5-6');
     const trash=icon('M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7');
-    const dialog=open('AI Settings',`<button type="button" class="furgo-ai-setting-row" data-ai-model-section aria-expanded="false">${brain}<span><strong>Default Model</strong><small>${escapeHTML(currentDefault)}</small></span><span aria-hidden="true">›</span></button><div class="furgo-ai-default-panel" data-ai-model-panel hidden><label>Default capability<select aria-label="Preferred AI capability"></select></label><button type="button" class="button" data-ai-save-mode>Set As Default</button><p data-ai-mode-status></p><p class="furgo-ai-fine">Usage estimates are currently unavailable. Energy estimates are for reference only. Actual usage may vary depending on the conversation.</p></div><section class="furgo-ai-privacy-section"><div class="furgo-ai-setting-heading">${shield}<span><strong>AI Privacy &amp; Consent</strong><small class="${consent?.valid?'is-granted':'is-unavailable'}">${consent?.valid?'Consent Granted':'Consent Required'}</small></span></div><div class="furgo-ai-consent-panel"><dl><div><dt>Consent Version</dt><dd>${escapeHTML(consent?.version||'Unavailable')}</dd></div><div><dt>Applies to</dt><dd>${actualService}</dd></div></dl><p class="furgo-ai-disclosure">${escapeHTML(consent?.disclosure||'Current consent information is unavailable.')}</p><p><a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="#terms" target="_blank" rel="noopener">Terms of Service</a></p><p>You can withdraw consent at any time. Your Energy balance is preserved. Withdrawal disables generation, rewards and Coin exchange. Authorized history viewing and deletion remain available.</p>${!consent?.valid&&consent?.version?'<label class="furgo-ai-consent"><input type="checkbox" data-ai-settings-consent> I agree to the AI data usage described above for this service.</label><button type="button" class="button" data-ai-grant disabled>Give Consent</button>':''}<button type="button" class="button furgo-ai-withdraw" data-ai-withdraw ${!consent?.valid?'disabled':''}>Withdraw AI Consent</button></div></section><button type="button" class="furgo-ai-setting-row furgo-ai-clear-row" data-ai-clear>${trash}<span><strong>Clear Chat History</strong><small>Delete this conversation’s history.</small></span><span aria-hidden="true">›</span></button><button type="button" class="furgo-ai-settings-refresh" data-ai-refresh>Refresh status</button>`);
+    const dialog=open('AI Settings',`<button type="button" class="furgo-ai-setting-row" data-ai-model-section aria-expanded="false">${brain}<span><strong>Default Model</strong><small>${escapeHTML(currentDefault)}</small></span><span aria-hidden="true">›</span></button><div class="furgo-ai-default-panel" data-ai-model-panel hidden><label>Default capability<select aria-label="Preferred AI capability"></select></label><button type="button" class="button" data-ai-save-mode>Set As Default</button><p data-ai-mode-status></p><p class="furgo-ai-fine" data-ai-preferred-estimate>${escapeHTML(estimateLabel())}. Energy estimates are for reference only. Actual usage may vary depending on the conversation.</p></div><section class="furgo-ai-privacy-section"><div class="furgo-ai-setting-heading">${shield}<span><strong>AI Privacy &amp; Consent</strong><small class="${consent?.valid?'is-granted':'is-unavailable'}">${consent?.valid?'Consent Granted':'Consent Required'}</small></span></div><div class="furgo-ai-consent-panel"><dl><div><dt>Consent Version</dt><dd>${escapeHTML(consent?.version||'Unavailable')}</dd></div><div><dt>Applies to</dt><dd>${actualService}</dd></div></dl><p class="furgo-ai-disclosure">${escapeHTML(consent?.disclosure||'Current consent information is unavailable.')}</p><p><a href="#privacy" target="_blank" rel="noopener">Privacy Policy</a> · <a href="#terms" target="_blank" rel="noopener">Terms of Service</a></p><p>You can withdraw consent at any time. Your Energy balance is preserved. Withdrawal disables generation, rewards and Coin exchange. Authorized history viewing and deletion remain available.</p>${!consent?.valid&&consent?.version?'<label class="furgo-ai-consent"><input type="checkbox" data-ai-settings-consent> I agree to the AI data usage described above for this service.</label><button type="button" class="button" data-ai-grant disabled>Give Consent</button>':''}<button type="button" class="button furgo-ai-withdraw" data-ai-withdraw ${!consent?.valid?'disabled':''}>Withdraw AI Consent</button></div></section><button type="button" class="furgo-ai-setting-row furgo-ai-clear-row" data-ai-clear>${trash}<span><strong>Clear Chat History</strong><small>Delete this conversation’s history.</small></span><span aria-hidden="true">›</span></button><button type="button" class="furgo-ai-settings-refresh" data-ai-refresh>Refresh status</button>`);
     if(!dialog)return;dialog.classList.add('furgo-ai-settings-dialog');
     dialog.querySelector('h2').insertAdjacentHTML('afterbegin','<span class="furgo-ai-settings-icon" aria-hidden="true">⚙</span> ');
     const modelRow=dialog.querySelector('[data-ai-model-section]'),modelPanel=dialog.querySelector('[data-ai-model-panel]');modelRow.addEventListener('click',()=>{modelPanel.hidden=!modelPanel.hidden;modelRow.setAttribute('aria-expanded',String(!modelPanel.hidden));if(!modelPanel.hidden)modelPanel.querySelector('select').focus();});
@@ -297,7 +301,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     preferred.value = customer?.default_mode || mode.value;
     preferred.disabled = mode.disabled;
     const saveMode = dialog.querySelector('[data-ai-save-mode]');
-    const syncSave = () => { saveMode.disabled = busy || !customer?.modes?.some(m => m.mode === preferred.value && m.available); };
+    const syncSave = () => { saveMode.disabled = busy || !customer?.modes?.some(m => m.mode === preferred.value && m.available); dialog.querySelector('[data-ai-preferred-estimate]').textContent=estimateLabel(preferred.value)+'. Energy estimates are for reference only. Actual usage may vary depending on the conversation.'; };
     preferred.addEventListener('change', syncSave); syncSave();
     dialog.querySelector('[data-ai-mode-status]').textContent = customer?.default_mode ? 'Saved default is retained independently for this AI.' : 'Choose Instant or Think to save a default for this AI.';
     saveMode.addEventListener('click', async () => {

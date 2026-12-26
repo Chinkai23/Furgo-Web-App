@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "budget cancellation preserves version",
+    "confirmed independent daily/monthly Alert Only budgets",
+    "18 actual Director website inbox threshold alerts and no duplicates",
+    "unpublished privacy drafts, record review and blocked unapproved publication",
+    "independent confirmed stop/internal/recovery",
+    "confirmed independent 1–7 calendar-day interval UI and audit",
+    "mobile and desktop layouts for four controls plus interval settings",
+    "customer controls/interval RPCs denied; no Director alerts exposed",
+    "manager controls/interval RPCs denied; no Director alerts exposed",
+    "executive controls/interval RPCs denied; no Director alerts exposed",
+    "supplier controls/interval RPCs denied; no Director alerts exposed",
+    "driver controls/interval RPCs denied; no Director alerts exposed",
+    "anonymous controls denied"
+  ],
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,9 @@
+# WP08.1R connected acceptance harness
+
+Run only in a NEW disposable local environment. `setup.py` adapts the accepted isolated QA bootstrap, captures preservation baselines, installs the unchanged 184-migration chain, and reuses WP08.1 synthetic-fixtures.sql exactly once. It does not repeat accepted suites. Generated passwords/keys live under `/tmp/furgo-wp081r` with mode 600 and are never evidence artifacts.
+
+`bridge.cjs` uses the existing offline Node-capable Storage API image as a pure transport in the database network namespace. Mount the private runtime directory read-only into a new `furgo-wp081r-gateway` container and run a Node keepalive. Place bridge.cjs and create-actors.cjs there. `actors.py` invokes create-actors.cjs via Docker, which creates six distinct accounts through actual Auth admin operations, then assigns synthetic registration, portal/store/driver roles in the new QA database. Do not seed an existing environment.
+
+`server.cjs` binds only 127.0.0.1:18882. It serves the real index.html/app.js and existing local Supabase UMD SDK; its only application module adaptation is js/supabase.js pointing at the local services and SDK. Auth and PostgREST responses pass through unchanged. Function/Storage paths return unavailable. Browser contexts deny remote origins and block service workers. Realtime is outside this fixture, so the standard disconnected-live-update banner is visible; it does not affect actual RPC snapshot data.
+
+Run `node connected.cjs` and `node session-race.cjs` after the fresh services and actor setup are ready. The source scripts use the current known worktree/runtime paths; adapt those paths together for another checkout. Scripts write raw evidence under `/tmp/furgo-wp081r/evidence`; retained accepted evidence is never overwritten. No live OpenAI operations are provided. This fixture does not qualify hosted Auth/JWT behavior, Realtime or production activation.

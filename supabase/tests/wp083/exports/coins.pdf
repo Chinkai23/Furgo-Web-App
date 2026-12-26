@@ -1,0 +1,630 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2873 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-23 through 2026-12-22) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-22T15:40:06.524426+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":null,"service":null,"category":null}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 32) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: dfb3f37954c6eaec9d94466051cd4acb) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total row_count: 32) Tj ET
+BT /F1 9 Tf 38 388 Td (Total coin_credits: 31) Tj ET
+BT /F1 9 Tf 38 376 Td (Total net_movement: 30) Tj ET
+BT /F1 9 Tf 38 364 Td (Total coin_deductions: 1) Tj ET
+BT /F1 9 Tf 38 352 Td (overall_coins scope: overall_coins) Tj ET
+BT /F1 9 Tf 38 340 Td (overall_coins held_open: 0) Tj ET
+BT /F1 9 Tf 38 328 Td (overall_coins held_close: 0) Tj ET
+BT /F1 9 Tf 38 316 Td (overall_coins excluded_net: 0) Tj ET
+BT /F1 9 Tf 38 304 Td (overall_coins filtered_net: 30) Tj ET
+BT /F1 9 Tf 38 292 Td (overall_coins balance_basis: Current authoritative wallet minus recorded subsequent movements; historical completeness) Tj ET
+BT /F1 9 Tf 38 280 Td ( must be reconciled. Category/status/model filters do not redefine wallet balances.) Tj ET
+BT /F1 9 Tf 38 268 Td (overall_coins closing_available: 37) Tj ET
+BT /F1 9 Tf 38 256 Td (overall_coins opening_available: 7) Tj ET
+BT /F1 9 Tf 38 244 Td () Tj ET
+BT /F1 9 Tf 38 232 Td (RECORD 1 / 32) Tj ET
+BT /F1 9 Tf 38 220 Td (Date MYT: 2026-12-22 00:00:01.000000) Tj ET
+BT /F1 9 Tf 38 208 Td (Reference: 0849a47f-7f42-44da-9a7e-dc5dc1d6cf4b) Tj ET
+BT /F1 9 Tf 38 196 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 184 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 172 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 160 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 148 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 136 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 124 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 112 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"0849a47f-7f42-44da-9a7e-dc5dc1d6cf4b) Tj ET
+BT /F1 9 Tf 38 100 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 88 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 12) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2474 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 2 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:02.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 3867cdc0-7b75-4266-b9c8-e8ce2bcc045c) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"3867cdc0-7b75-4266-b9c8-e8ce2bcc045c) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 3 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:03.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 7d566127-7cb6-4ce0-a213-ef1953acbc6b) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"7d566127-7cb6-4ce0-a213-ef1953acbc6b) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 4 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:04.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: c418e4fa-0d12-48d0-82d9-2595f932587d) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"c418e4fa-0d12-48d0-82d9-2595f932587d) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 2 of 12) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2474 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 5 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:05.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 86b7b1e1-b6d2-40bd-91b3-f9f62f867e68) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"86b7b1e1-b6d2-40bd-91b3-f9f62f867e68) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 6 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:06.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 9b7c60ab-edff-40aa-8e3b-5350b1c35654) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"9b7c60ab-edff-40aa-8e3b-5350b1c35654) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 7 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:07.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: c6fb2b6e-02a3-4dc4-9848-9a20740cc32c) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"c6fb2b6e-02a3-4dc4-9848-9a20740cc32c) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 3 of 12) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 2475 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 8 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:08.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: acefe9f2-613c-462d-b235-888672db6df0) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"acefe9f2-613c-462d-b235-888672db6df0) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 9 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:09.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: c1bc37bb-a1bc-49cd-a428-1becaa523b55) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"c1bc37bb-a1bc-49cd-a428-1becaa523b55) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 10 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:10.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: 2f5a13cf-dc0b-41b4-82d8-9df9e71112cf) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"2f5a13cf-dc0b-41b4-82d8-9df9e71112cf) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 4 of 12) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2477 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 11 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:11.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 1012008f-234b-4b79-b2d8-772c926479cf) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"1012008f-234b-4b79-b2d8-772c926479cf) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 12 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:12.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 78392d10-0247-484e-8a80-3ddea2b91e86) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"78392d10-0247-484e-8a80-3ddea2b91e86) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 13 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:13.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: fd703e5c-f7ca-4d42-9d55-b5368881b313) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"fd703e5c-f7ca-4d42-9d55-b5368881b313) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 5 of 12) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2477 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 14 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:14.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 3c4ab222-4ba3-4565-be01-02bb60a2b009) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"3c4ab222-4ba3-4565-be01-02bb60a2b009) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 15 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:15.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: c170ea32-9fc3-443a-a6b7-1ad825ad8744) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"c170ea32-9fc3-443a-a6b7-1ad825ad8744) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 16 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:16.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: aa500a62-c45c-405b-b89e-fdb28de5e926) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"aa500a62-c45c-405b-b89e-fdb28de5e926) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 6 of 12) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2477 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 17 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:17.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 0624bec6-7903-42b9-81cf-f44d9ea9cad1) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"0624bec6-7903-42b9-81cf-f44d9ea9cad1) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 18 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:18.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: c38052a4-5b57-4b8b-9d9f-1d7f3eefd2af) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"c38052a4-5b57-4b8b-9d9f-1d7f3eefd2af) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 19 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:19.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: ed0f8317-f687-421f-a5d0-bf0ae1e120f3) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"ed0f8317-f687-421f-a5d0-bf0ae1e120f3) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 7 of 12) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2477 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 20 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:20.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 1ccb54c6-8e9c-4899-84ba-2c48d71c95b4) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"1ccb54c6-8e9c-4899-84ba-2c48d71c95b4) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 21 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:21.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 87b92869-cd95-4eb2-b22f-0270a2abc456) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"87b92869-cd95-4eb2-b22f-0270a2abc456) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 22 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:22.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: 1cd070fd-5371-4f40-ba43-0ad2466f6831) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"1cd070fd-5371-4f40-ba43-0ad2466f6831) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 8 of 12) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2477 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 23 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:23.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 1be97274-5a07-450c-9b7f-3746b859c0c3) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"1be97274-5a07-450c-9b7f-3746b859c0c3) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 24 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:24.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 3c95c820-bb8a-4ee0-afe0-4c61eba91996) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"3c95c820-bb8a-4ee0-afe0-4c61eba91996) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 25 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:25.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: e94a1800-a1f5-48d8-a5a8-32b3efa14ad0) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"e94a1800-a1f5-48d8-a5a8-32b3efa14ad0) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 9 of 12) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 2478 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 26 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:26.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 10cb1c7f-69c7-4800-8ba2-4ef73ae56159) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"10cb1c7f-69c7-4800-8ba2-4ef73ae56159) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 27 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:27.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 7ac2d524-5e77-44d8-86dd-d53bb309a6bc) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"7ac2d524-5e77-44d8-86dd-d53bb309a6bc) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 28 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 00:00:28.000000) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: 0f4116bc-19a3-4a7d-b365-e39ddcae794b) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"0f4116bc-19a3-4a7d-b365-e39ddcae794b) Tj ET
+BT /F1 9 Tf 38 88 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 10 of 12) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 2527 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 29 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 00:00:29.000000) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: a9ebe544-534f-4123-9f8a-1d4642017396) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"a9ebe544-534f-4123-9f8a-1d4642017396) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 9 Tf 38 376 Td (RECORD 30 / 32) Tj ET
+BT /F1 9 Tf 38 364 Td (Date MYT: 2026-12-22 00:00:30.000000) Tj ET
+BT /F1 9 Tf 38 352 Td (Reference: 89dc294d-e559-4dc7-8b84-3cae77a1e5d3) Tj ET
+BT /F1 9 Tf 38 340 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 328 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 316 Td (Category: coin_top_up) Tj ET
+BT /F1 9 Tf 38 304 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 292 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 280 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 268 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 256 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"89dc294d-e559-4dc7-8b84-3cae77a1e5d3) Tj ET
+BT /F1 9 Tf 38 244 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 232 Td () Tj ET
+BT /F1 9 Tf 38 220 Td (RECORD 31 / 32) Tj ET
+BT /F1 9 Tf 38 208 Td (Date MYT: 2026-12-22 23:32:43.683979) Tj ET
+BT /F1 9 Tf 38 196 Td (Reference: c16b55bd-6851-4480-a230-2937826974e4) Tj ET
+BT /F1 9 Tf 38 184 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 172 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 160 Td (Category: coin_exchange) Tj ET
+BT /F1 9 Tf 38 148 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 136 Td (Coin movement: -1) Tj ET
+BT /F1 9 Tf 38 124 Td (AI related: true) Tj ET
+BT /F1 9 Tf 38 112 Td (Source: AI Coin-to-Energy exchange) Tj ET
+BT /F1 9 Tf 38 100 Td (Record details: {"source":"AI Coin-to-Energy exchange","operation":"99500000-0000-4000-8000-000000000003","reference":) Tj ET
+BT /F1 9 Tf 38 88 Td ("c16b55bd-6851-4480-a230-2937826974e4","AI_related":true}) Tj ET
+BT /F1 9 Tf 38 76 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 11 of 12) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 937 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Coins Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 32 / 32) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-22 23:32:43.683979) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: db9acf2b-e1a8-44bb-970d-d550bac5827f) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: other) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_checkin) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: recorded) Tj ET
+BT /F1 9 Tf 38 448 Td (Coin movement: 1) Tj ET
+BT /F1 9 Tf 38 436 Td (AI related: false) Tj ET
+BT /F1 9 Tf 38 424 Td (Source: other Furgo Coin ledger) Tj ET
+BT /F1 9 Tf 38 412 Td (Record details: {"source":"other Furgo Coin ledger","operation":null,"reference":"db9acf2b-e1a8-44bb-970d-d550bac5827f) Tj ET
+BT /F1 9 Tf 38 400 Td (","AI_related":false}) Tj ET
+BT /F1 9 Tf 38 388 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 12 of 12) Tj ET
+endstream
+endobj
+xref
+0 28
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000191 00000 n 
+0000000259 00000 n 
+0000000385 00000 n 
+0000003309 00000 n 
+0000003435 00000 n 
+0000005960 00000 n 
+0000006086 00000 n 
+0000008611 00000 n 
+0000008739 00000 n 
+0000011266 00000 n 
+0000011394 00000 n 
+0000013923 00000 n 
+0000014051 00000 n 
+0000016580 00000 n 
+0000016708 00000 n 
+0000019237 00000 n 
+0000019365 00000 n 
+0000021894 00000 n 
+0000022022 00000 n 
+0000024551 00000 n 
+0000024679 00000 n 
+0000027209 00000 n 
+0000027337 00000 n 
+0000029916 00000 n 
+0000030044 00000 n 
+trailer
+<< /Size 28 /Root 1 0 R >>
+startxref
+31032
+%%EOF

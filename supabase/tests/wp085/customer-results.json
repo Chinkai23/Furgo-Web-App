@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "Actual customer consent and one welcome reward per service",
+    "Actual one-Coin check-in and inline exchange; authoritative200/100 Energy and0 Coins",
+    "chrome both services: independent synthetic mode estimates, selection updates, exact disclaimer, Escape/focus, real unavailable state",
+    "webkit both services: independent synthetic mode estimates, selection updates, exact disclaimer, Escape/focus, real unavailable state"
+  ],
+  "errors": [],
+  "positiveEstimatesAreSynthetic": true,
+  "passed": true
+}

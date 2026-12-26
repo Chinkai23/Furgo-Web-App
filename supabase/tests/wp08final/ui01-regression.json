@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "engine": "chrome",
+      "petChatRoute": true,
+      "approvedAsset": true,
+      "dimensions": {
+        "x": 165.984375,
+        "y": 910.203125,
+        "width": 58,
+        "height": 58
+      },
+      "checkInRoute": true,
+      "consentStillRequired": true
+    },
+    {
+      "engine": "webkit",
+      "petChatRoute": true,
+      "approvedAsset": true,
+      "dimensions": {
+        "x": 165.984375,
+        "y": 910.203125,
+        "width": 58,
+        "height": 58
+      },
+      "checkInRoute": true,
+      "consentStillRequired": true
+    }
+  ]
+}

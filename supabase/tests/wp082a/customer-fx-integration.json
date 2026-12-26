@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "fxFailureRetainsManual": 4.61,
+  "fxAutomaticRecovery": 4.57,
+  "fxProvider": "Local synthetic record_fx only; no external responses or scheduled job",
+  "customerBefore": {
+    "coins": "0",
+    "modes": [
+      {
+        "mode": "instant",
+        "available": true,
+        "display_name": "Quick Assistant"
+      },
+      {
+        "mode": "think",
+        "available": true,
+        "display_name": "Think"
+      }
+    ],
+    "energy": "0",
+    "reward": {
+      "day": "2026-12-22",
+      "amount": "100.00000000",
+      "claimed": false,
+      "first_claim": false,
+      "claim_eligible": false,
+      "welcome_eligible": true
+    },
+    "consent": {
+      "valid": false,
+      "version": "v1",
+      "disclosure": "Synthetic"
+    },
+    "service": "pet_assistant",
+    "estimates": {
+      "reason": "wp08_historical_reference_required",
+      "available": false
+    },
+    "can_exchange": false,
+    "can_generate": false,
+    "default_mode": "instant",
+    "config_version": "4"
+  },
+  "nutritionist": {
+    "coins": "0",
+    "modes": [
+      {
+        "mode": "instant",
+        "available": true,
+        "display_name": "Instant"
+      },
+      {
+        "mode": "think",
+        "available": true,
+        "display_name": "Think"
+      }
+    ],
+    "energy": "0",
+    "reward": {
+      "day": "2026-12-22",
+      "amount": "100.00000000",
+      "claimed": false,
+      "first_claim": false,
+      "claim_eligible": false,
+      "welcome_eligible": true
+    },
+    "consent": {
+      "valid": false,
+      "version": "v1",
+      "disclosure": "Synthetic"
+    },
+    "service": "nutritionist",
+    "estimates": {
+      "reason": "wp08_historical_reference_required",
+      "available": false
+    },
+    "can_exchange": false,
+    "can_generate": false,
+    "default_mode": "think",
+    "config_version": "4"
+  },
+  "customerAfter": {
+    "coins": "0",
+    "modes": [
+      {
+        "mode": "instant",
+        "available": true,
+        "display_name": "Quick Assistant"
+      },
+      {
+        "mode": "think",
+        "available": true,
+        "display_name": "Think"
+      }
+    ],
+    "energy": "100.00000000",
+    "reward": {
+      "day": "2026-12-22",
+      "amount": "100.00000000",
+      "claimed": true,
+      "first_claim": true,
+      "claim_eligible": false,
+      "welcome_eligible": false
+    },
+    "consent": {
+      "valid": true,
+      "version": "v1",
+      "disclosure": "Synthetic"
+    },
+    "service": "pet_assistant",
+    "estimates": {
+      "reason": "wp08_historical_reference_required",
+      "available": false
+    },
+    "can_exchange": true,
+    "can_generate": true,
+    "default_mode": "instant",
+    "config_version": "4"
+  },
+  "providerRequests": 0,
+  "duplicateClaimDenied": "23505",
+  "inlineTopUp": "shown; zero-Coin operations disabled"
+}

@@ -2,6 +2,10 @@ import { escapeHTML } from './shared.js';
 import { supabase } from './supabase.js';
 
 const notificationCopy = {
+  ai_automation: {action:'Review AI monitoring',href:'#admin-ai?tab=8'},
+  ai_budget: {action:'Manage AI budgets',href:'#admin-ai?tab=5'},
+  ai_fx_failure: {action:'Review AI FX',href:'#admin-ai?tab=3'},
+  ai_provider_availability: {action:'Review AI availability',href:'#admin-ai?tab=8'},
   marketplace_product_request: { action: 'Review seller request', href: '#admin-seller-management' },
   marketplace_order: { action: 'Open orders', tab: 'orders' },
   marketplace_product_status: { action: 'View products', tab: 'home' },
@@ -536,7 +540,7 @@ export function setupPortalNotifications() {
         const browserEnabled = getNotificationPreference(preferences, item?.event_type || '', item?.entity_id).browser === true;
         const refreshBeforeAlert = portal === 'customer' &&
           ['marketplace_order_status', 'service_booking_update'].includes(item?.event_type || '');
-        if (item && (browserEnabled || refreshBeforeAlert) && 'Notification' in window && Notification.permission === 'granted') {
+        if (item && !item.event_type?.startsWith('ai_') && (browserEnabled || refreshBeforeAlert) && 'Notification' in window && Notification.permission === 'granted') {
           void showPortalBrowserNotification(item.event_type, item.title, item.message,
             { tag: item.id, entityId: item.entity_id, fromRealtime: true });
         }

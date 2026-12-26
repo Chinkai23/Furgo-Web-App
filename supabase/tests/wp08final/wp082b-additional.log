@@ -1,0 +1,21 @@
+91000000-0000-4000-8000-000000000001
+6c5d2bb3-b416-4303-be6a-f9a0299fccac
+
+99300000-0000-4000-8000-000000000001
+{"valid": true}
+
+
+
+
+91000000-0000-4000-8000-000000000002
+
+
+
+
+
+NOTICE:  PASS actual reserve gate remains available above budget
+NOTICE:  PASS old cycle boundary preserved after interval reduction
+NOTICE:  PASS not eligible before frozen midnight
+NOTICE:  PASS no retroactive or accumulated reward issued
+NOTICE:  PASS Director inbox positive fixture
+NOTICE:  PASS demoted Director cannot read own historical AI alerts

@@ -1,0 +1,8 @@
+{
+  "syntheticResponseOnly": true,
+  "committedHistory": false,
+  "preferred": "instant",
+  "expected": 12,
+  "actual": "Est. 34 Energy / response. Energy estimates are for reference only. Actual usage may vary depending on the conversation.",
+  "defect": true
+}

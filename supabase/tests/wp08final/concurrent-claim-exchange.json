@@ -1,0 +1,32 @@
+{
+  "claimSuccesses": 1,
+  "duplicateSqlstate": "23505",
+  "exchangeResults": [
+    {
+      "success": true,
+      "error": null,
+      "data": {
+        "coins": "0",
+        "energy": "200.00000000",
+        "replayed": false,
+        "transaction": "0395b434-93d6-49b9-85e5-8e4db45fadf7"
+      },
+      "count": null,
+      "status": 200,
+      "statusText": "OK"
+    },
+    {
+      "success": true,
+      "error": null,
+      "data": {
+        "coins": "0",
+        "energy": "200.00000000",
+        "replayed": true,
+        "transaction": "0395b434-93d6-49b9-85e5-8e4db45fadf7"
+      },
+      "count": null,
+      "status": 200,
+      "statusText": "OK"
+    }
+  ]
+}

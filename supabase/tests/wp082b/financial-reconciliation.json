@@ -1,0 +1,21 @@
+{
+  "coins": "7",
+  "energy": "2078.00000000",
+  "held_energy": "12.00000000",
+  "credit_count": 1,
+  "budget_alerts": 18,
+  "credit_energy": "100.00000000",
+  "reward_cycles": [
+    {
+      "service": "nutritionist",
+      "interval": 3,
+      "claim_day": "2026-12-22",
+      "locked_next_day": "2026-12-25"
+    }
+  ],
+  "charged_energy": "10.00000000",
+  "recorded_api_cost_myr": "0.0012450",
+  "portal_alert_deliveries": 36,
+  "historical_request_anchors": true,
+  "production_images_disabled": true
+}

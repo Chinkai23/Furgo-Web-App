@@ -1,0 +1,309 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 7 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 3033 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (Furgo: Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 520 Td (Reporting period MYT: 2026-11-27 through 2026-12-26) Tj ET
+BT /F1 9 Tf 38 508 Td (Timezone: Asia/Kuala_Lumpur) Tj ET
+BT /F1 9 Tf 38 496 Td (As of: 2026-12-26T13:47:11.584431+00:00) Tj ET
+BT /F1 9 Tf 38 484 Td (Filters: {"model":null,"status":null,"service":null,"category":null}) Tj ET
+BT /F1 9 Tf 38 472 Td (Records: 11) Tj ET
+BT /F1 9 Tf 38 460 Td (Revision: 569f062beab45b3771a6dc6a30d57054) Tj ET
+BT /F1 9 Tf 38 448 Td (Accounting note: Financial values are exact decimal text; unavailable is not zero.) Tj ET
+BT /F1 9 Tf 38 436 Td (Limitations: No provider/mock provenance or invoice verification. Image/reasoning token splits and historical Coin rew) Tj ET
+BT /F1 9 Tf 38 424 Td (ard config references unavailable. USD is derived with locked FX, never verified provider spend. Wallet reconstruction) Tj ET
+BT /F1 9 Tf 38 412 Td ( assumes completeness of recorded movements; no adjustment ledger is invented.) Tj ET
+BT /F1 9 Tf 38 400 Td (Total charged: 18.91000000) Tj ET
+BT /F1 9 Tf 38 388 Td (Total released: 22.35250000) Tj ET
+BT /F1 9 Tf 38 376 Td (Total reserved: 74.52500000) Tj ET
+BT /F1 9 Tf 38 364 Td (Total row_count: 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Total net_movement: 247.82750000) Tj ET
+BT /F1 9 Tf 38 340 Td (Total energy_credits: 300.00000000) Tj ET
+BT /F1 9 Tf 38 328 Td (pet_assistant scope: pet_assistant) Tj ET
+BT /F1 9 Tf 38 316 Td (pet_assistant held_open: 0) Tj ET
+BT /F1 9 Tf 38 304 Td (pet_assistant held_close: 12.00000000) Tj ET
+BT /F1 9 Tf 38 292 Td (pet_assistant excluded_net: 0.00000000) Tj ET
+BT /F1 9 Tf 38 280 Td (pet_assistant filtered_net: 183.00000000) Tj ET
+BT /F1 9 Tf 38 268 Td (pet_assistant balance_basis: Current authoritative wallet minus recorded subsequent movements; historical completeness) Tj ET
+BT /F1 9 Tf 38 256 Td ( must be reconciled. Category/status/model filters do not redefine wallet balances.) Tj ET
+BT /F1 9 Tf 38 244 Td (pet_assistant closing_available: 1183.00000000) Tj ET
+BT /F1 9 Tf 38 232 Td (pet_assistant opening_available: 1000.00000000) Tj ET
+BT /F1 9 Tf 38 220 Td (nutritionist scope: nutritionist) Tj ET
+BT /F1 9 Tf 38 208 Td (nutritionist held_open: 0) Tj ET
+BT /F1 9 Tf 38 196 Td (nutritionist held_close: 21.26250000) Tj ET
+BT /F1 9 Tf 38 184 Td (nutritionist excluded_net: 0.00000000) Tj ET
+BT /F1 9 Tf 38 172 Td (nutritionist filtered_net: 64.82750000) Tj ET
+BT /F1 9 Tf 38 160 Td (nutritionist balance_basis: Current authoritative wallet minus recorded subsequent movements; historical completeness ) Tj ET
+BT /F1 9 Tf 38 148 Td (must be reconciled. Category/status/model filters do not redefine wallet balances.) Tj ET
+BT /F1 9 Tf 38 136 Td (nutritionist closing_available: 1164.82750000) Tj ET
+BT /F1 9 Tf 38 124 Td (nutritionist opening_available: 1100.00000000) Tj ET
+BT /F1 9 Tf 38 112 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 1 of 7) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1905 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 1 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:43:27.975872) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: b646bde0-9549-4539-91ca-44b22a8767f6) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: reservation) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: -10.00000000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 10.00000000) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"request":"b646bde0-9549-4539-91ca-44b22a8767f6","reference":"b646bde0-9549-4539-91ca-44b22a8767f6",") Tj ET
+BT /F1 9 Tf 38 388 Td (time_source":"created_at fallback"}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 9 Tf 38 364 Td (RECORD 2 / 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Date MYT: 2026-12-26 21:43:27.976135) Tj ET
+BT /F1 9 Tf 38 340 Td (Reference: b646bde0-9549-4539-91ca-44b22a8767f6) Tj ET
+BT /F1 9 Tf 38 328 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 316 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 304 Td (Category: settlement) Tj ET
+BT /F1 9 Tf 38 292 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 280 Td (Available Energy movement: 5.00000000) Tj ET
+BT /F1 9 Tf 38 268 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 256 Td (Charged Energy: 5.00000000) Tj ET
+BT /F1 9 Tf 38 244 Td (Released Energy: 5.00000000) Tj ET
+BT /F1 9 Tf 38 232 Td (Record details: {"outcome":"completed","request":"b646bde0-9549-4539-91ca-44b22a8767f6","reference":"b646bde0-9549-453) Tj ET
+BT /F1 9 Tf 38 220 Td (9-91ca-44b22a8767f6","charge_is_informational":true}) Tj ET
+BT /F1 9 Tf 38 208 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 2 of 7) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1903 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 3 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:43:27.977538) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 53d16185-5114-4381-9508-819b6b9f703d) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: reservation) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: -10.00000000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 10.00000000) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"request":"53d16185-5114-4381-9508-819b6b9f703d","reference":"53d16185-5114-4381-9508-819b6b9f703d",") Tj ET
+BT /F1 9 Tf 38 388 Td (time_source":"created_at fallback"}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 9 Tf 38 364 Td (RECORD 4 / 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Date MYT: 2026-12-26 21:43:27.977579) Tj ET
+BT /F1 9 Tf 38 340 Td (Reference: 53d16185-5114-4381-9508-819b6b9f703d) Tj ET
+BT /F1 9 Tf 38 328 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 316 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 304 Td (Category: settlement) Tj ET
+BT /F1 9 Tf 38 292 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 280 Td (Available Energy movement: 5.00000000) Tj ET
+BT /F1 9 Tf 38 268 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 256 Td (Charged Energy: 5.00000000) Tj ET
+BT /F1 9 Tf 38 244 Td (Released Energy: 5.00000000) Tj ET
+BT /F1 9 Tf 38 232 Td (Record details: {"outcome":"completed","request":"53d16185-5114-4381-9508-819b6b9f703d","reference":"53d16185-5114-438) Tj ET
+BT /F1 9 Tf 38 220 Td (1-9508-819b6b9f703d","charge_is_informational":true}) Tj ET
+BT /F1 9 Tf 38 208 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 3 of 7) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1876 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 5 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:43:27.978403) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 1679118f-637b-450a-8095-43fe2e8bb939) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: reservation) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: unknown) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: -12.00000000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 12.00000000) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"request":"1679118f-637b-450a-8095-43fe2e8bb939","reference":"1679118f-637b-450a-8095-43fe2e8bb939",") Tj ET
+BT /F1 9 Tf 38 388 Td (time_source":"created_at fallback"}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 9 Tf 38 364 Td (RECORD 6 / 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Date MYT: 2026-12-26 21:43:59.695228) Tj ET
+BT /F1 9 Tf 38 340 Td (Reference: caa9cf5f-cca6-4a0c-bdd9-fbc99eedea6f) Tj ET
+BT /F1 9 Tf 38 328 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 316 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 304 Td (Category: reservation) Tj ET
+BT /F1 9 Tf 38 292 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 280 Td (Available Energy movement: -21.26250000) Tj ET
+BT /F1 9 Tf 38 268 Td (Reserved Energy: 21.26250000) Tj ET
+BT /F1 9 Tf 38 256 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 244 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 232 Td (Record details: {"request":"caa9cf5f-cca6-4a0c-bdd9-fbc99eedea6f","reference":"caa9cf5f-cca6-4a0c-bdd9-fbc99eedea6f",") Tj ET
+BT /F1 9 Tf 38 220 Td (time_source":"dispatched_at"}) Tj ET
+BT /F1 9 Tf 38 208 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 4 of 7) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1902 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 7 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:43:59.709611) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: ffa435eb-78f1-472e-8e02-1984a4ef8665) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: reservation) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: dispatched) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: -21.26250000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 21.26250000) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"request":"ffa435eb-78f1-472e-8e02-1984a4ef8665","reference":"ffa435eb-78f1-472e-8e02-1984a4ef8665",") Tj ET
+BT /F1 9 Tf 38 388 Td (time_source":"dispatched_at"}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 9 Tf 38 364 Td (RECORD 8 / 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Date MYT: 2026-12-26 21:44:29.589141) Tj ET
+BT /F1 9 Tf 38 340 Td (Reference: caa9cf5f-cca6-4a0c-bdd9-fbc99eedea6f) Tj ET
+BT /F1 9 Tf 38 328 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 316 Td (Model: gpt-6-luna) Tj ET
+BT /F1 9 Tf 38 304 Td (Category: settlement) Tj ET
+BT /F1 9 Tf 38 292 Td (Status: settled) Tj ET
+BT /F1 9 Tf 38 280 Td (Available Energy movement: 12.35250000) Tj ET
+BT /F1 9 Tf 38 268 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 256 Td (Charged Energy: 8.91000000) Tj ET
+BT /F1 9 Tf 38 244 Td (Released Energy: 12.35250000) Tj ET
+BT /F1 9 Tf 38 232 Td (Record details: {"outcome":"completed","request":"caa9cf5f-cca6-4a0c-bdd9-fbc99eedea6f","reference":"caa9cf5f-cca6-4a0) Tj ET
+BT /F1 9 Tf 38 220 Td (c-bdd9-fbc99eedea6f","charge_is_informational":true}) Tj ET
+BT /F1 9 Tf 38 208 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 5 of 7) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 2031 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 9 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:47:05.955283) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: eaad6aec-1e46-450e-b4b3-07881eecafb5) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: daily_reward) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: credited) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: 100.00000000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"claim":"d0c1b4bc-c6cd-428b-b30a-ce4ab480ab02","operation":"99500000-0000-4000-8000-000000000001","re) Tj ET
+BT /F1 9 Tf 38 388 Td (ference":"eaad6aec-1e46-450e-b4b3-07881eecafb5","interval_days":3,"reward_version":1,"locked_next_day":"2026-12-29"}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 9 Tf 38 364 Td (RECORD 10 / 11) Tj ET
+BT /F1 9 Tf 38 352 Td (Date MYT: 2026-12-26 21:47:05.957387) Tj ET
+BT /F1 9 Tf 38 340 Td (Reference: 0b187c9a-032c-476d-932f-f40a197f3d1b) Tj ET
+BT /F1 9 Tf 38 328 Td (Service: nutritionist) Tj ET
+BT /F1 9 Tf 38 316 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 304 Td (Category: daily_reward) Tj ET
+BT /F1 9 Tf 38 292 Td (Status: credited) Tj ET
+BT /F1 9 Tf 38 280 Td (Available Energy movement: 100.00000000) Tj ET
+BT /F1 9 Tf 38 268 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 256 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 244 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 232 Td (Record details: {"claim":"43b05cf7-3de5-49eb-93bf-c651a4b02072","operation":"99500000-0000-4000-8000-000000000002","re) Tj ET
+BT /F1 9 Tf 38 220 Td (ference":"0b187c9a-032c-476d-932f-f40a197f3d1b","interval_days":1,"reward_version":1,"locked_next_day":"2026-12-27"}) Tj ET
+BT /F1 9 Tf 38 208 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 6 of 7) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 1063 >>
+stream
+0.996 0.471 0.004 rg 0 550 842 45 re f
+0 0 0 rg
+BT /F1 12 Tf 38 568 Td (Furgo Energy Statement) Tj ET
+BT /F1 9 Tf 38 532 Td (RECORD 11 / 11) Tj ET
+BT /F1 9 Tf 38 520 Td (Date MYT: 2026-12-26 21:47:05.966882) Tj ET
+BT /F1 9 Tf 38 508 Td (Reference: 164a033e-0ba5-4d6f-9e7a-d686afd659b9) Tj ET
+BT /F1 9 Tf 38 496 Td (Service: pet_assistant) Tj ET
+BT /F1 9 Tf 38 484 Td (Model: Unavailable) Tj ET
+BT /F1 9 Tf 38 472 Td (Category: coin_exchange) Tj ET
+BT /F1 9 Tf 38 460 Td (Status: credited) Tj ET
+BT /F1 9 Tf 38 448 Td (Available Energy movement: 100.00000000) Tj ET
+BT /F1 9 Tf 38 436 Td (Reserved Energy: 0) Tj ET
+BT /F1 9 Tf 38 424 Td (Charged Energy: 0) Tj ET
+BT /F1 9 Tf 38 412 Td (Released Energy: 0) Tj ET
+BT /F1 9 Tf 38 400 Td (Record details: {"claim":null,"operation":"99500000-0000-4000-8000-000000000003","reference":"164a033e-0ba5-4d6f-9e7a-) Tj ET
+BT /F1 9 Tf 38 388 Td (d686afd659b9","interval_days":null,"reward_version":null,"locked_next_day":null}) Tj ET
+BT /F1 9 Tf 38 376 Td () Tj ET
+BT /F1 8 Tf 38 28 Td (Asia/Kuala_Lumpur | Page 7 of 7) Tj ET
+endstream
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000155 00000 n 
+0000000223 00000 n 
+0000000349 00000 n 
+0000003433 00000 n 
+0000003559 00000 n 
+0000005515 00000 n 
+0000005641 00000 n 
+0000007595 00000 n 
+0000007723 00000 n 
+0000009651 00000 n 
+0000009779 00000 n 
+0000011733 00000 n 
+0000011861 00000 n 
+0000013944 00000 n 
+0000014072 00000 n 
+trailer
+<< /Size 18 /Root 1 0 R >>
+startxref
+15187
+%%EOF

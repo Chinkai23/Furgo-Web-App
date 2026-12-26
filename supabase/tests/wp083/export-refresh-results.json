@@ -1,0 +1,96 @@
+{
+  "checks": [
+    "coins UI totals and three actual downloads",
+    "energy UI totals and three actual downloads",
+    "api UI totals and three actual downloads",
+    "rewards UI totals and three actual downloads"
+  ],
+  "exports": [
+    {
+      "kind": "coins",
+      "format": "csv",
+      "records": 32,
+      "file": "coins.csv",
+      "passed": true
+    },
+    {
+      "kind": "coins",
+      "format": "xlsx",
+      "records": 32,
+      "file": "coins.xlsx",
+      "passed": true
+    },
+    {
+      "kind": "coins",
+      "format": "pdf",
+      "records": 32,
+      "file": "coins.pdf",
+      "passed": true
+    },
+    {
+      "kind": "energy",
+      "format": "csv",
+      "records": 8,
+      "file": "energy.csv",
+      "passed": true
+    },
+    {
+      "kind": "energy",
+      "format": "xlsx",
+      "records": 8,
+      "file": "energy.xlsx",
+      "passed": true
+    },
+    {
+      "kind": "energy",
+      "format": "pdf",
+      "records": 8,
+      "file": "energy.pdf",
+      "passed": true
+    },
+    {
+      "kind": "api",
+      "format": "csv",
+      "records": 3,
+      "file": "api.csv",
+      "passed": true
+    },
+    {
+      "kind": "api",
+      "format": "xlsx",
+      "records": 3,
+      "file": "api.xlsx",
+      "passed": true
+    },
+    {
+      "kind": "api",
+      "format": "pdf",
+      "records": 3,
+      "file": "api.pdf",
+      "passed": true
+    },
+    {
+      "kind": "rewards",
+      "format": "csv",
+      "records": 3,
+      "file": "rewards.csv",
+      "passed": true
+    },
+    {
+      "kind": "rewards",
+      "format": "xlsx",
+      "records": 3,
+      "file": "rewards.xlsx",
+      "passed": true
+    },
+    {
+      "kind": "rewards",
+      "format": "pdf",
+      "records": 3,
+      "file": "rewards.pdf",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "passed": true
+}

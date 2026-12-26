@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "engine": "chrome",
+      "cancelPreservesVersion": true,
+      "exactPrecisionReview": true,
+      "focusInside": true
+    },
+    {
+      "engine": "webkit",
+      "cancelPreservesVersion": true,
+      "exactPrecisionReview": true,
+      "focusInside": true
+    }
+  ]
+}

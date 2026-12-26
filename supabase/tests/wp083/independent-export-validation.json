@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "twelve_exports": [
+    {
+      "kind": "coins",
+      "format": "csv",
+      "passed": true,
+      "records": 32
+    },
+    {
+      "kind": "coins",
+      "format": "xlsx",
+      "passed": true,
+      "records": 32
+    },
+    {
+      "kind": "coins",
+      "format": "pdf",
+      "passed": true,
+      "records": 32
+    },
+    {
+      "kind": "energy",
+      "format": "csv",
+      "passed": true,
+      "records": 8
+    },
+    {
+      "kind": "energy",
+      "format": "xlsx",
+      "passed": true,
+      "records": 8
+    },
+    {
+      "kind": "energy",
+      "format": "pdf",
+      "passed": true,
+      "records": 8
+    },
+    {
+      "kind": "api",
+      "format": "csv",
+      "passed": true,
+      "records": 3
+    },
+    {
+      "kind": "api",
+      "format": "xlsx",
+      "passed": true,
+      "records": 3
+    },
+    {
+      "kind": "api",
+      "format": "pdf",
+      "passed": true,
+      "records": 3
+    },
+    {
+      "kind": "rewards",
+      "format": "csv",
+      "passed": true,
+      "records": 3
+    },
+    {
+      "kind": "rewards",
+      "format": "xlsx",
+      "passed": true,
+      "records": 3
+    },
+    {
+      "kind": "rewards",
+      "format": "pdf",
+      "passed": true,
+      "records": 3
+    }
+  ],
+  "formulaProtection": true,
+  "emptyExports": true,
+  "precision": "All financial cell/CSV strings compared exactly; PDF contains every full value via wrapped text chunks"
+}

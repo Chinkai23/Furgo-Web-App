@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Director connected monitoring renders desktop/mobile, nine tabs and sanitized advisory data",
+    "customer denied monitoring/worker RPCs; switch/refresh clears Director view; no synthetic estimate",
+    "manager denied monitoring/worker RPCs; switch/refresh clears Director view; no synthetic estimate",
+    "executive denied monitoring/worker RPCs; switch/refresh clears Director view; no synthetic estimate",
+    "supplier denied monitoring/worker RPCs; switch/refresh clears Director view; no synthetic estimate",
+    "driver denied monitoring/worker RPCs; switch/refresh clears Director view; no synthetic estimate",
+    "Anonymous monitoring and reference RPCs denied",
+    "No browser page errors"
+  ],
+  "errors": []
+}

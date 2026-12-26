@@ -1,0 +1,130 @@
+{
+  "checks": [
+    "Director actual login and Advanced Management navigation",
+    "Authoritative Dashboard reconciles synthetic costs, charges, Coins and held Energy",
+    "Independent model forms confirm/cancel and retain locked financial history",
+    "Local model declaration cannot enable real provider or image validation",
+    "Three reward systems and independent approved1\u20137 day intervals confirmed",
+    "Manual FX validates, cancels and saves with actual automatic job status",
+    "Independent budgets remain Alert Only and cancellation preserves version",
+    "Budget notifications delivered18, deduplicated and marked read in existing inbox",
+    "Four statement categories, pagination, filters and representative exports reconcile",
+    "Independent privacy versions, draft review and unauthorized legal publication denial",
+    "Independent emergency stop/internal/recovery retains all holds and production gates"
+  ],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "Save Pet Assistant configuration v3? New model assignments, names, availability and USD/million prices:\n[{\"mode\":\"instant\",\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"display_name\":\"Instant \u00b7 Pet Assistant\",\"enabled\":true},{\"mode\":\"think\",\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"display_name\":\"Think\",\"enabled\":true}]\n[{\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"input_usd\":0.1,\"cached_usd\":0.01,\"output_usd\":0.5},{\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"input_usd\":1,\"cached_usd\":0.05,\"output_usd\":5}]\nMultiplier 1.25; buffer 105%. Old requests unchanged. Replacement models must remain disabled.",
+      "accepted": false
+    },
+    {
+      "type": "confirm",
+      "message": "Save Pet Assistant configuration v3? New model assignments, names, availability and USD/million prices:\n[{\"mode\":\"instant\",\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"display_name\":\"Instant \u00b7 Pet Assistant\",\"enabled\":true},{\"mode\":\"think\",\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"display_name\":\"Think\",\"enabled\":true}]\n[{\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"input_usd\":0.1,\"cached_usd\":0.01,\"output_usd\":0.5},{\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"input_usd\":1,\"cached_usd\":0.05,\"output_usd\":5}]\nMultiplier 1.25; buffer 105%. Old requests unchanged. Replacement models must remain disabled.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Save AI Nutritionist configuration v3? New model assignments, names, availability and USD/million prices:\n[{\"mode\":\"instant\",\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"display_name\":\"Instant \u00b7 Nutritionist\",\"enabled\":true},{\"mode\":\"think\",\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"display_name\":\"Think\",\"enabled\":true}]\n[{\"model_id\":\"gpt-6-luna\",\"reasoning\":\"none\",\"input_usd\":0.1,\"cached_usd\":0.01,\"output_usd\":0.5},{\"model_id\":\"gpt-6.1-terra\",\"reasoning\":\"low\",\"input_usd\":1,\"cached_usd\":0.05,\"output_usd\":5}]\nMultiplier 1.5; buffer 105%. Old requests unchanged. Replacement models must remain disabled.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Register wp085-local-model, reasoning none with LOCAL MOCK validation only? This cannot enable production or image execution.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Schedule Pet Assistant after v1? {\"p_kind\":\"pet_assistant\",\"p_expected\":1,\"p_enabled\":true,\"p_amount\":120,\"p_reset_minute\":0,\"p_schedule\":null,\"p_interval\":7}. Effective no earlier than tomorrow MYT. Existing issued rewards and today's eligibility remain unchanged.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Schedule AI Nutritionist after v1? {\"p_kind\":\"nutritionist\",\"p_expected\":1,\"p_enabled\":true,\"p_amount\":90,\"p_reset_minute\":0,\"p_schedule\":null,\"p_interval\":1}. Effective no earlier than tomorrow MYT. Existing issued rewards and today's eligibility remain unchanged.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Schedule Furgo Daily Check-In after v1? {\"p_kind\":\"coin_checkin\",\"p_expected\":1,\"p_enabled\":true,\"p_amount\":null,\"p_reset_minute\":0,\"p_schedule\":[1,1,1,1,5,5,20],\"p_interval\":1}. Effective no earlier than tomorrow MYT. Existing issued rewards and today's eligibility remain unchanged.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Replace effective USD/MYR 4.6 with temporary manual rate 4.61? Next automatic success replaces it. Historical snapshots unchanged.",
+      "accepted": false
+    },
+    {
+      "type": "confirm",
+      "message": "Replace effective USD/MYR 4.6 with temporary manual rate 4.61? Next automatic success replaces it. Historical snapshots unchanged.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Overall budget v2: daily RM10 \u2192 RM.0001, monthly RM300 \u2192 RM.0001? Alert Only.",
+      "accepted": false
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Overall budget v2: daily RM10 \u2192 RM.0001, monthly RM300 \u2192 RM.0001? Alert Only.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Pet Assistant budget v1: daily RM6 \u2192 RM.0001, monthly RM180 \u2192 RM.0001? Alert Only.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm AI Nutritionist budget v1: daily RM4 \u2192 RM.0001, monthly RM120 \u2192 RM.0001? Alert Only.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Evaluate recorded usage and deliver deduplicated website inbox alerts to current Directors? This does not stop requests or change budgets.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Save this UNPUBLISHED legal draft? It does not change any customer consent or current text.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Mark this consent event reviewed? Consent itself will remain unchanged.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Pet Assistant rollout all \u2192 disabled, version 4? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Pet Assistant rollout disabled \u2192 internal, version 5? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm Pet Assistant rollout internal \u2192 all, version 6? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm AI Nutritionist rollout all \u2192 disabled, version 4? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm AI Nutritionist rollout disabled \u2192 internal, version 5? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    },
+    {
+      "type": "confirm",
+      "message": "Confirm AI Nutritionist rollout internal \u2192 all, version 6? No production activation is authorized. Held reservations and existing recovery must not be released.",
+      "accepted": true
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "resolvedHarnessObservation": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 2347.8275000000003\n- 2347.8275\n           ^\n"
+}

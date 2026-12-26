@@ -1,0 +1,4 @@
+NOTICE:  PASS rollback-only customer projection returns current estimate51 and rejects changed-FX or stale cache
+NOTICE:  PASS 99 and1 samples with different FX snapshots do not combine into an eligible group
+NOTICE:  PASS rollback-only 99/100 threshold, four independent service/mode/model/text-image groups, P50 rounding and exclusions; no synthetic history committed
+PASS actual cache empty after rollback

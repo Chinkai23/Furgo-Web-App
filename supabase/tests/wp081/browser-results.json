@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "widths": [
+    390,
+    1440
+  ],
+  "tabs": 9,
+  "unavailableTabs": 8,
+  "deniedRoles": 7,
+  "empty": true,
+  "error": true,
+  "errors": [],
+  "scope": "Isolated browser module with synthetic RPC response from actual SQL dashboard; no provider calls"
+}
