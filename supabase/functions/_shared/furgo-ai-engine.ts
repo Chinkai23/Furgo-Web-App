@@ -45,6 +45,7 @@ export interface ExecutionStore {
   reservePrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput): Promise<
     {dispatch:false;state:string}|{dispatch:true;mode:ModelMode;maxOutput:number;identity:string}>;
   claimPrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput):Promise<boolean>;
+  claimTextDispatch?(id:string):Promise<boolean>;
   reauthorizeDisclosure(id: string): Promise<boolean>;
   checkpoint?(id: string, sequence: number, text: string): Promise<boolean>;
   capture(id: string, result: Captured): Promise<void>;
@@ -71,6 +72,7 @@ export async function executeRequest(id: string, prompt: string | import("./furg
       }
     } catch {await store.markUnknown(id);return "authorization_expired";}
   }
+  if(!image && store.claimTextDispatch && !await store.claimTextDispatch(id)){await store.markUnknown(id);return "authorization_expired";}
   const controller=new AbortController();
   const abort=()=>controller.abort();
   if (signal?.aborted) abort(); else signal?.addEventListener("abort",abort,{once:true});
@@ -101,6 +103,7 @@ export async function executeRequest(id: string, prompt: string | import("./furg
       }
     }
     if (!terminal) throw new Error("provider_outcome_unknown");
+    if(!image && store.claimTextDispatch && terminal.usage===null)throw new Error("provider_usage_unknown");
     await store.capture(id,terminal);
   } catch {
     // May have been accepted or captured. Never redispatch on this path.

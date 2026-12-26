@@ -1,7 +1,7 @@
 import type { ExecutionStore, Captured } from "./furgo-ai-engine.ts";
 type Rpc = { rpc(name: string, args: Record<string, unknown>): PromiseLike<{data: unknown; error: unknown}> };
 // Instantiate only with a server-only service-role client after verifying the user.
-export function executionStore(client: Rpc, user: string): ExecutionStore {
+export function executionStore(client: Rpc, user: string, acceptance?: "real"|"mock"): ExecutionStore {
   async function call(name: string, args: Record<string, unknown>) {
     const {data,error}=await client.rpc(name,args);
     if (error) throw new Error("execution_unavailable");
@@ -9,11 +9,12 @@ export function executionStore(client: Rpc, user: string): ExecutionStore {
   }
   return {
     async reserveAndAuthorize(id,input) {
-      const result=await call("furgo_ai_reserve_execution",{p_user:user,p_request:id,p_input:input}) as
+      const result=await call(acceptance?"furgo_ai_acceptance_reserve":"furgo_ai_reserve_execution",{p_user:user,p_request:id,p_input:input,...(acceptance?{p_provenance:acceptance}:{})}) as
         {dispatch:boolean;state:string;mode:"instant"|"think";maxOutput:number};
       return result.dispatch ? {dispatch:true,mode:result.mode,maxOutput:result.maxOutput} :
         {dispatch:false,state:result.state};
     },
+    async claimTextDispatch(id) { return !acceptance || await call("furgo_ai_acceptance_claim",{p_request:id})===true; },
     async reauthorizeDisclosure(id) {
       return await call("furgo_ai_worker_active",{p_request:id}) === true;
     },

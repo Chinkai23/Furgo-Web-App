@@ -1,0 +1,27 @@
+
+
+
+
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to function wp092_qa.ok(boolean,text)
+drop cascades to function wp092_qa.reject(text)
+drop cascades to function wp092_qa.request(text,boolean)
+NOTICE:  PASS one pet eligible pet_assistant
+NOTICE:  PASS one remaining pet pet_assistant
+NOTICE:  PASS last deletion blocks dispatch pet_assistant
+NOTICE:  PASS rejections preserve Energy pet_assistant
+NOTICE:  PASS no execution created pet_assistant
+NOTICE:  PASS add restores pet eligibility pet_assistant
+NOTICE:  PASS one pet eligible nutritionist
+NOTICE:  PASS one remaining pet nutritionist
+NOTICE:  PASS last deletion blocks dispatch nutritionist
+NOTICE:  PASS rejections preserve Energy nutritionist
+NOTICE:  PASS no execution created nutritionist
+NOTICE:  PASS add restores pet eligibility nutritionist
+NOTICE:  PASS mock permit
+NOTICE:  PASS duplicate admission denied
+NOTICE:  PASS first claim
+NOTICE:  PASS duplicate dispatch denied
+NOTICE:  PASS actual USD reconciles
+NOTICE:  PASS no exposure recycled
+NOTICE:  PASS Energy settlement once

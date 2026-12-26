@@ -1,0 +1,16 @@
+{
+  "attempts": 110,
+  "admitted": 100,
+  "denied": 10,
+  "threads": 16,
+  "sharedState": {
+    "id": true,
+    "enabled": true,
+    "requests": 100,
+    "authorized_usd": 0.5
+  },
+  "concurrentClaims": 1,
+  "unknownExposurePreserved": 100,
+  "independentDollarAndRequestLimits": "PASS",
+  "elapsedSeconds": 13.53
+}

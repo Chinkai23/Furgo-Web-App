@@ -1,0 +1,20 @@
+{
+  "outcomes": [
+    "pet_assistant normal mock generation",
+    "pet_assistant multiple pets",
+    "pet_assistant deleting one preserves operation",
+    "pet_assistant stale/direct no-pet denial with no charge",
+    "pet_assistant emergency available",
+    "pet_assistant addition restores generation",
+    "nutritionist normal mock generation",
+    "nutritionist multiple pets",
+    "nutritionist deleting one preserves operation",
+    "nutritionist stale/direct no-pet denial with no charge",
+    "nutritionist emergency available",
+    "nutritionist addition restores generation",
+    "missing terminal usage retains Energy and acceptance exposure"
+  ],
+  "providerCalls": 8,
+  "realCalls": 0,
+  "imageEligibility": false
+}

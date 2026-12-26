@@ -1,0 +1,36 @@
+{
+  "head": "c17795dfb74c13795dd1c7d60907341ce5770f5f",
+  "originalMigrationHashesMatched": 188,
+  "migrationCount": 189,
+  "newMigrationSha256": "b7d4f1acf271c2176ff57ac3aa6c5dce001aa422fca5e4f2bfea80ea3c063577",
+  "protectedContainerIdentityStateMountMatches": 184,
+  "existingWP08FinancialAndStorageSnapshot": {
+    "held": "33.26250000",
+    "coins": "37",
+    "storage": {
+      "observedAt": "2026-12-26T14:51:23.196007+00:00",
+      "contractVersion": 1,
+      "categoryContract": "exclusive_outstanding; released_history_excluded; unresolved_precedes_cleanup",
+      "accountingVerified": true,
+      "imageAdmissionSafe": true,
+      "pendingUploadBytes": 0,
+      "cleanupPendingBytes": 0,
+      "integrityErrorCount": 0,
+      "configuredLimitBytes": 10000,
+      "uncertainWriterBytes": 230,
+      "activeAttachmentBytes": 270,
+      "releasedReservationBytes": 100,
+      "releasedReservationCount": 1,
+      "accountingDiscrepancyBytes": 0,
+      "authoritativeReservedBytes": 500,
+      "consistentDatabaseSnapshot": true,
+      "outstandingReservationBytes": 500,
+      "unclassifiedReservationBytes": 0,
+      "databaseAdmissionHeadroomBytes": 9500,
+      "verifiedPhysicalAvailableBytes": null
+    },
+    "available": "2547.82750000"
+  },
+  "originalMain": "No task writes or Git mutations",
+  "elapsedSinceFirstImplementationFileSeconds": 572.0
+}

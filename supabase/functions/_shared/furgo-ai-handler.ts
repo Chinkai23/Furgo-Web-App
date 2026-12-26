@@ -98,6 +98,8 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       });
       return result.error ? json(403,{error:"request_unavailable"}) : json(200,result.data);
     }
+    const pets=await userClient.rpc('furgo_ai_pet_eligibility',{});
+    if(pets.error || pets.data!==true)return json(403,{error:'pet_profile_required'});
     const input=validateEnvelope(body);
     if (input.service!==service) return json(400,{error:"invalid_request"});
     const pausedParent=body.action==="continue_paused" ? body.parentId as string : undefined;
@@ -145,7 +147,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     if (/\b(health|vaccination|checkup|vet)\b/i.test(input.message)) topics.push("health");
     if (/\b(food|water|diet|nutrition|weight)\b/i.test(input.message)) topics.push("daily");
     if (/\b(reminder|due)\b/i.test(input.message)) topics.push("reminders");
-    const ctx=await server.rpc("furgo_ai_pet_context",{p_user:user,p_service:service,p_pet:petId,
+    const ctx=await server.rpc("furgo_ai_pet_context",{p_user:user,p_service:service,p_pet:petId ?? null,
       p_topics:topics,p_request:receipt.id});
     if (ctx.error) return json(403,{error:"context_unavailable"});
     const instruction=service==="pet_assistant"
@@ -179,7 +181,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     const key=env(service==="pet_assistant" ? "FURGO_PET_ASSISTANT_OPENAI_KEY" : "FURGO_NUTRITIONIST_OPENAI_KEY");
     if (!key) return json(503,{error:"service_unavailable"});
     const provider=safetyFilteredProvider(providerFactory(key));
-    const store=executionStore(server,user);
+    const store=executionStore(server,user,providerFactory===responsesProvider?"real":"mock");
     const encoder=new TextEncoder();
     let connected=true;
     const stream=new ReadableStream<Uint8Array>({

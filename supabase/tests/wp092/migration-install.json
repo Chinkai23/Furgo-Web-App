@@ -1,0 +1,6 @@
+{
+  "result": "PASS",
+  "baseline": "unchanged WP08 final local QA copy",
+  "additionalMigrations": 1,
+  "database": "wp092_install"
+}

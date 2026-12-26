@@ -1,0 +1,1011 @@
+{
+  "status": "PRELIMINARY \u2014 source-by-source completeness, gate-specific financial/privacy impacts and dependencies require further verification; production not approved",
+  "counts": {
+    "status": {
+      "OPEN": 18,
+      "BLOCKED": 9,
+      "CLOSED": 2,
+      "CONDITIONAL": 5,
+      "SUPERSEDED": 3
+    },
+    "severity": {
+      "critical": 21,
+      "high": 14,
+      "medium": 1,
+      "low": 1
+    }
+  },
+  "gates": [
+    {
+      "id": "09-01",
+      "description": "Writer termination and accepted uploads with lost response",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP06_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Obtain a supported general Storage closure guarantee or approve a sustainable fail-closed operating architecture; retain uncertain reservations.",
+      "required_acceptance_evidence": "Provider contract and destructive-free interrupted-write and terminal-receipt tests",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "5\u201312d"
+    },
+    {
+      "id": "09-02",
+      "description": "Gateway retries redirects and writer provenance",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06A8B1_WRITER_FOUNDATION.md",
+      "supporting_evidence": [
+        "supabase/WP06A8B1_WRITER_FOUNDATION.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Qualify every accepted writer, redirects, retry identity, duplicates and lost responses; no implicit redispatch.",
+      "required_acceptance_evidence": "Hosted transport trace matched to durable permits and verified terminal receipts",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "09-03",
+      "description": "Verifier and scanner secret lifecycle",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP06_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Provision separated private verifier and scanner keys, immutable key references, rotation and fail-closed handling.",
+      "required_acceptance_evidence": "Hosted least-privilege, wrong-key, rotation and identity-continuity tests",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "09-04",
+      "description": "Accounting scale under singleton lock",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md",
+      "supporting_evidence": [
+        "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Measure recomputation, lock contention and bounded recovery without stale clean totals or automatic repairs.",
+      "required_acceptance_evidence": "Production-scale concurrency latency and drift-denial report",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "09-05",
+      "description": "Application account deletion and immutable financial history",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06A7_ACCOUNT_CASCADE.md",
+      "supporting_evidence": [
+        "supabase/WP06A7_ACCOUNT_CASCADE.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Design authenticated full application deletion respecting immutable financial, legacy Energy and audit retention plus Storage cleanup.",
+      "required_acceptance_evidence": "Realistic retained-ledger, Auth cascade and Storage tests through supported app entry",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "5\u201310d"
+    },
+    {
+      "id": "09-06",
+      "description": "Main migration history and document writer compatibility",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06A4R_PET_DEPENDENCIES.md",
+      "supporting_evidence": [
+        "supabase/WP06A4R_PET_DEPENDENCIES.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Reconcile complete main graph, 0139\u21920142\u21920143\u21920145, versioned writers and duplicate 0027/0035 prefixes against hosted history.",
+      "required_acceptance_evidence": "Reviewed dependency matrix and upgrade rehearsal on production-like copy",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "5\u201310d"
+    },
+    {
+      "id": "09-07",
+      "description": "Hosted image authorization and private Storage policy",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md",
+      "supporting_evidence": [
+        "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Qualify private bucket, RLS, staff/customer/dual-role matrix, gateway and deployment policy.",
+      "required_acceptance_evidence": "Hosted authenticated matrix, private retrieval and lifecycle tests",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20135d"
+    },
+    {
+      "id": "09-08",
+      "description": "Physical Storage capacity and unknown objects",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md",
+      "supporting_evidence": [
+        "supabase/WP06A9_GLOBAL_CAPACITY_RECONCILIATION.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Obtain supported physical accounting/consistency contract or safe independent admission protection; quarantine unknown objects.",
+      "required_acceptance_evidence": "Hosted mutation-scan and provider capacity evidence with no blind deletion",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20137d"
+    },
+    {
+      "id": "09-09",
+      "description": "Exact model multimodal count",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP06B_FINAL_SECURITY_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP06B_FINAL_SECURITY_REVIEW.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Verify exact configured models, aliases, detail modes, all frozen inputs, count/generation equivalence, limits and 60-second ticket behavior; no guessed formulas.",
+      "required_acceptance_evidence": "Approved synthetic real-provider count and eventual usage comparisons",
+      "dependencies": [],
+      "qualification": "real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "09-10",
+      "description": "Real image usage and billing settlement",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP06B3_IMAGE_ENERGY_INTEGRATION.md",
+      "supporting_evidence": [
+        "supabase/WP06B3_IMAGE_ENERGY_INTEGRATION.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Reconcile actual aggregate, cached, reasoning, cache writes, premiums and locked pricing/FX with Energy and overage.",
+      "required_acceptance_evidence": "Real provider usage and billing evidence, exact once reservation settlement and release",
+      "dependencies": [
+        "09-09",
+        "P-01",
+        "P-04"
+      ],
+      "qualification": "real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "09-11",
+      "description": "Real vision and multimodal injection safety",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP06B4_MULTIMODAL_SAFETY_ACCEPTANCE.md",
+      "supporting_evidence": [
+        "supabase/WP06B4_MULTIMODAL_SAFETY_ACCEPTANCE.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Test both services and modes, visual and multilingual injection, medical limits, private-data claims and unsafe partials.",
+      "required_acceptance_evidence": "Owner-reviewed synthetic real-provider adversarial matrix",
+      "dependencies": [
+        "09-12",
+        "P-04"
+      ],
+      "qualification": "real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "09-12",
+      "description": "Production image reader and provider dispatch",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06C5_END_TO_END_ACCEPTANCE.md",
+      "supporting_evidence": [
+        "supabase/WP06C5_END_TO_END_ACCEPTANCE.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Implement reviewed least-privilege integrity reader and real counter/provider over identical immutable authorized input.",
+      "required_acceptance_evidence": "Local then hosted auth/consent/revocation/failure and provenance tests",
+      "dependencies": [
+        "09-01",
+        "09-02",
+        "09-03",
+        "09-09"
+      ],
+      "qualification": "local+hosted+real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "5\u201310d"
+    },
+    {
+      "id": "09-13",
+      "description": "Hosted WASM CPU memory and worker reuse",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP06C2_VALIDATION_RESOURCE_ACCEPTANCE.md",
+      "supporting_evidence": [
+        "supabase/WP06C2_VALIDATION_RESOURCE_ACCEPTANCE.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Measure 10 MiB, 12 MP, 8192 edge, three-image supported workload, cold and reused workers, malformed input and concurrency under actual limits.",
+      "required_acceptance_evidence": "Hosted per-worker and shared-process CPU memory/OOM matrix; approved limits intact",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "4\u20138d"
+    },
+    {
+      "id": "09-14",
+      "description": "JWT lifecycle and revocation boundary",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP06C4_AUTHORIZATION_MATRIX.md",
+      "supporting_evidence": [
+        "supabase/WP06C4_AUTHORIZATION_MATRIX.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Agree token lifetime, gateway and revocation behavior, including stateless preflight and Auth revalidation.",
+      "required_acceptance_evidence": "Hosted expired invalid revoked token matrix and policy sign-off",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "09-15",
+      "description": "WASM licenses and redistribution",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md",
+      "supporting_evidence": [
+        "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Identify linked delegates and satisfy Apache and any LGPL/dual-license source/relinking and notice obligations.",
+      "required_acceptance_evidence": "Legal review and verified packaged notices/materials",
+      "dependencies": [],
+      "qualification": "local+owner",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20135d"
+    },
+    {
+      "id": "T-01",
+      "description": "Owned-pet admission for both services and Nutritionist null-pet RPC argument \u2014 locally corrected",
+      "status": "CLOSED",
+      "severity": "high",
+      "original_source": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+        "supabase/WP092_ACCEPTANCE_REPORT.md",
+        "supabase/tests/wp092/application-results.json",
+        "supabase/tests/wp092/browser-results.json",
+        "supabase/tests/wp092/focused-results.txt"
+      ],
+      "affected_components": "text+image",
+      "text_ai_impact": "Local defect closed; hosted deployment still gated",
+      "image_ai_impact": "Shared pet rule enforced; image gates unchanged",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Local correction accepted under owner-approved no-pet policy; reuse focused evidence. Hosted deployment remains D-03/D-04.",
+      "required_acceptance_evidence": "WP092_ACCEPTANCE_REPORT.md and tests/wp092/ local SQL, application and browser PASS",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "local work completed"
+    },
+    {
+      "id": "P-01",
+      "description": "Exact model and account availability",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP04_AI_ENGINE.md",
+      "supporting_evidence": [
+        "supabase/WP04_AI_ENGINE.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Confirm gpt-6-luna none and gpt-6.1-terra low, service modes, actual Project access and current terms.",
+      "required_acceptance_evidence": "Dated official documentation and separately authorized account/provider evidence",
+      "dependencies": [],
+      "qualification": "real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "1\u20132d"
+    },
+    {
+      "id": "P-02",
+      "description": "Text pricing counting and provider accounting",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP04_AI_ENGINE.md",
+      "supporting_evidence": [
+        "supabase/WP04_AI_ENGINE.md"
+      ],
+      "affected_components": "text+image",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Verify official prices, cached input, cache writes, reasoning, all premiums and actual usage versus byte-based estimate; prevent underreservation.",
+      "required_acceptance_evidence": "Real text samples and reconciled immutable price FX Energy and actual provider bills",
+      "dependencies": [],
+      "qualification": "real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "P-03",
+      "description": "Streaming partials Stop and uncertain execution",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP08_FINAL_CONSOLIDATED_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP08_FINAL_CONSOLIDATED_REVIEW.md",
+        "supabase/tests/wp092/application-results.json"
+      ],
+      "affected_components": "text+image",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Qualify real streaming, interruptions, provider errors, stop and uncertain acceptance without unsafe redispatch or unsupported release. WP09.2 locally verifies missing usage retains Energy and acceptance exposure; real streaming/Stop/provider-outcome qualification remains open.",
+      "required_acceptance_evidence": "Provider request IDs, terminal/partial traces and reconciled holds",
+      "dependencies": [],
+      "qualification": "local+hosted+real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "P-04",
+      "description": "Acceptance spending enforcement",
+      "status": "CONDITIONAL",
+      "severity": "critical",
+      "original_source": "supabase/WP082B_BUDGET_PRIVACY_EMERGENCY_REPORT.md",
+      "supporting_evidence": [
+        "supabase/WP082B_BUDGET_PRIVACY_EMERGENCY_REPORT.md",
+        "supabase/WP092_ACCEPTANCE_REPORT.md",
+        "supabase/tests/wp092/concurrency-results.json",
+        "supabase/tests/wp092/additional-results.txt"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Local atomic permit and cost authorization controls accepted with mock evidence. Before any live round, owner must separately approve hosted configuration and real-provider qualification, establish reliable exact-model pricing and a defensible all-cost input/output authorization certificate, and enable the round. No real certificate or provider-side hard cap is established.",
+      "required_acceptance_evidence": "Local 110-attempt concurrency, duplicate-claim, independent cap, null-usage and observed-overage PASS; actual provider billing/bound evidence still required",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "local controls complete; remaining qualification shared with P-01/P-02/P-03"
+    },
+    {
+      "id": "P-05",
+      "description": "Provider provenance and historical estimates",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP084_AUTOMATION_REPORT.md",
+      "supporting_evidence": [
+        "supabase/WP084_AUTOMATION_REPORT.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Implement verified provider usage provenance and preserve unavailable estimates absent eligible real samples.",
+      "required_acceptance_evidence": "End-to-end trace and P50 30-day weekly minimum-100 exact-group validation",
+      "dependencies": [
+        "P-01",
+        "P-02"
+      ],
+      "qualification": "local+hosted+real-provider",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20135d"
+    },
+    {
+      "id": "S-01",
+      "description": "Physical cleanup scheduler and unresolved reservations",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP08_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP08_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Qualify scheduler-to-Storage cleanup and lost acknowledgements; escalate unresolved work without timeout release or deleting unknown objects.",
+      "required_acceptance_evidence": "Hosted interrupted retries and receipt-bound exactly-once cleanup",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "S-02",
+      "description": "Quarantine admission and monitoring policy",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP06_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP06_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Approve exhaustion policy, thresholds, retention, unknown-provenance handling and alert response.",
+      "required_acceptance_evidence": "Hosted alert drills and fail-closed admission with text isolation",
+      "dependencies": [],
+      "qualification": "local+hosted+owner",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "L-01",
+      "description": "Consent legal and privacy activation",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP03_AI_LEGAL_PROPOSAL.md",
+      "supporting_evidence": [
+        "supabase/WP03_AI_LEGAL_PROPOSAL.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Owner/legal approve versions, AI disclosures, counting-before-generation, privacy, retention and Terms compatibility.",
+      "required_acceptance_evidence": "Approved published versions and authenticated version/withdrawal tests",
+      "dependencies": [],
+      "qualification": "owner+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20135d"
+    },
+    {
+      "id": "L-02",
+      "description": "Pet deletion and shared Nutritionist isolation",
+      "status": "CONDITIONAL",
+      "severity": "high",
+      "original_source": "supabase/WP06A4S_PET_ISOLATION.md",
+      "supporting_evidence": [
+        "supabase/WP06A4S_PET_ISOLATION.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Retain local correction; repeat through integrated production-like deletion writer with real retained history and independent Storage.",
+      "required_acceptance_evidence": "Integrated pet A deletion preserving pet B with fencing and financial checks",
+      "dependencies": [
+        "09-06"
+      ],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "L-03",
+      "description": "Coin wallet and Energy preservation",
+      "status": "OPEN",
+      "severity": "critical",
+      "original_source": "supabase/WP02_AI_FINANCIAL_FOUNDATION.md",
+      "supporting_evidence": [
+        "supabase/WP02_AI_FINANCIAL_FOUNDATION.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Reconcile legacy references and preserve Coin/wallet/holds; isolate synthetic test Energy from customers.",
+      "required_acceptance_evidence": "Upgrade snapshots and independent financial invariants including legacy anchors",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "L-04",
+      "description": "Director authorization and data-source limits",
+      "status": "CONDITIONAL",
+      "severity": "high",
+      "original_source": "supabase/WP08_FINAL_CONSOLIDATED_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP08_FINAL_CONSOLIDATED_REVIEW.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Repeat role/session fencing on hosted environment and preserve unavailable invoice, historical split and unanchored wallet labels.",
+      "required_acceptance_evidence": "Hosted role matrix and reviewed source completeness limitations",
+      "dependencies": [],
+      "qualification": "hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "D-01",
+      "description": "Backups and restore rehearsal",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP06_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP06_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Inventory DB/Auth, independent Storage, functions/config, production Git; take protected backups and rehearse restore.",
+      "required_acceptance_evidence": "Verified checksums, isolated restore, customer/pet/order/booking/Coin/wallet and object reconciliation",
+      "dependencies": [],
+      "qualification": "hosted+owner",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "D-02",
+      "description": "Shared frontend and service worker integration",
+      "status": "OPEN",
+      "severity": "high",
+      "original_source": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Review main shared-file changes and UI01, cache-version strategy and stale-client compatibility.",
+      "required_acceptance_evidence": "Integration diff and cross-version offline/update regression",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "2\u20134d"
+    },
+    {
+      "id": "D-03",
+      "description": "Infrastructure secrets rollout and alerting",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP084_AUTOMATION_REPORT.md",
+      "supporting_evidence": [
+        "supabase/WP084_AUTOMATION_REPORT.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Configure company Project, independent credentials, Edge secrets, FX, private bucket, scheduler, alert delivery and emergency controls.",
+      "required_acceptance_evidence": "Secret inventory without values, rotation drill, role denial and independent service disable tests",
+      "dependencies": [],
+      "qualification": "hosted+owner",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "D-04",
+      "description": "Hosted cutover SQL and owner acceptance",
+      "status": "BLOCKED",
+      "severity": "critical",
+      "original_source": "supabase/WP08_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP08_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "blocks activation pending resolution",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": true,
+        "text_activation": true,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Approve reviewed migration selection, preflight, targeted rollback, deployment order and separate service activations.",
+      "required_acceptance_evidence": "Owner-approved SQL, postflight, regression and explicit rollout decision",
+      "dependencies": [
+        "09-06",
+        "D-01",
+        "D-03"
+      ],
+      "qualification": "hosted+owner",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "3\u20136d"
+    },
+    {
+      "id": "C-01",
+      "description": "Actual local WASM processing and packaging",
+      "status": "CONDITIONAL",
+      "severity": "high",
+      "original_source": "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md",
+      "supporting_evidence": [
+        "supabase/WP06C3_PRODUCTION_WASM_PACKAGING.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Retain local accepted fixture and hash/packaging proof while completing 09-13 and 09-15.",
+      "required_acceptance_evidence": "Existing actual WASM and source-free bundle evidence plus hosted tests",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "included in 09-13"
+    },
+    {
+      "id": "C-02",
+      "description": "Local private image HTTP and signed retrieval",
+      "status": "CONDITIONAL",
+      "severity": "high",
+      "original_source": "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md",
+      "supporting_evidence": [
+        "supabase/WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "blocks activation pending resolution",
+      "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": true,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Preserve local acceptance; close hosted policy and JWT gates 09-07 and 09-14.",
+      "required_acceptance_evidence": "Existing connected matrix and hosted repeat",
+      "dependencies": [],
+      "qualification": "local+hosted",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "included in 09-07"
+    },
+    {
+      "id": "C-03",
+      "description": "WP07 customer UI and UI01 acceptance",
+      "status": "CLOSED",
+      "severity": "medium",
+      "original_source": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+      "supporting_evidence": [
+        "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "no direct activation block identified",
+      "financial_or_privacy_impact": "Locally resolved or superseded within stated scope",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Preserve approved designs and commit; integration regressions remain D-02 and T-01.",
+      "required_acceptance_evidence": "WP07 review and WP08 UI01 regression evidence",
+      "dependencies": [],
+      "qualification": "local",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "included in D-02"
+    },
+    {
+      "id": "C-04",
+      "description": "Old shared Nutritionist pet-isolation defect",
+      "status": "SUPERSEDED",
+      "severity": "high",
+      "original_source": "supabase/WP06A4R_PET_DEPENDENCIES.md",
+      "supporting_evidence": [
+        "supabase/WP06A4R_PET_DEPENDENCIES.md"
+      ],
+      "affected_components": "image",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "no direct activation block identified",
+      "financial_or_privacy_impact": "Locally resolved or superseded within stated scope",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
+        "optional_feature_only": false
+      },
+      "required_resolution": "WP06A4S correction supersedes original defect locally; integrated lifecycle remains L-02.",
+      "required_acceptance_evidence": "WP06A4S_PET_ISOLATION.md and associated evidence",
+      "dependencies": [],
+      "qualification": "local",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "included in L-02"
+    },
+    {
+      "id": "C-05",
+      "description": "WP08 local commit approval wording",
+      "status": "SUPERSEDED",
+      "severity": "low",
+      "original_source": "supabase/WP08_FINAL_GATE_REGISTER.md",
+      "supporting_evidence": [
+        "supabase/WP08_FINAL_GATE_REGISTER.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "no direct activation block identified",
+      "financial_or_privacy_impact": "Locally resolved or superseded within stated scope",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Owner-approved commit c17795d supersedes historical pending-commit wording; no production approval follows.",
+      "required_acceptance_evidence": "Git HEAD and approved ancestry",
+      "dependencies": [],
+      "qualification": "local",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "none"
+    },
+    {
+      "id": "C-06",
+      "description": "WP04 initial recovery wording",
+      "status": "SUPERSEDED",
+      "severity": "critical",
+      "original_source": "supabase/WP04_AI_ENGINE.md",
+      "supporting_evidence": [
+        "supabase/WP04_AI_ENGINE.md"
+      ],
+      "affected_components": "both",
+      "text_ai_impact": "no direct activation block identified",
+      "image_ai_impact": "no direct activation block identified",
+      "financial_or_privacy_impact": "Locally resolved or superseded within stated scope",
+      "blocks": {
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
+        "optional_feature_only": false
+      },
+      "required_resolution": "Use later WP08 unknown hold preservation; historical automatic release wording must not authorize release.",
+      "required_acceptance_evidence": "WP084_AUTOMATION_REPORT.md and WP08 final review",
+      "dependencies": [],
+      "qualification": "local",
+      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
+      "estimated_effort": "none"
+    }
+  ]
+}

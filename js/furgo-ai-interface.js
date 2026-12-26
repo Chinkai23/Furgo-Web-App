@@ -80,7 +80,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
   window.addEventListener('resize',positionModes);window.visualViewport?.addEventListener('resize',positionModes);window.visualViewport?.addEventListener('scroll',positionModes);window.addEventListener('scroll',positionModes,true);
   const modeCleanup=new MutationObserver(()=>{if(!current()){closeModes();modeCleanup.disconnect();}});modeCleanup.observe(document.body,{childList:true,subtree:true});
   supabase.auth.onAuthStateChange?.(()=>closeModes());
-  const canGenerate = () => Boolean(!loading && customer?.can_generate && consent?.valid && customer.modes?.some(m => m.mode === mode.value && m.available));
+  const canGenerate = () => Boolean(hasPet && !loading && customer?.can_generate && consent?.valid && customer.modes?.some(m => m.mode === mode.value && m.available));
   mode.addEventListener('change', () => {render();syncModel();});
   const updateModes = () => {
     const selection = mode.value || customer?.default_mode || '';
@@ -135,11 +135,14 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
     recovery.hidden = exchangeState?.state === 'none'; recovery.disabled = busy;
     const submit = form?.querySelector('[type="submit"]');
     if (submit) { submit.dataset.aiAvailable = String(!busy && !loading && canGenerate()); if (!form?.hasAttribute('data-ai-chat-managed')) submit.disabled = busy || loading || !canGenerate(); }
-    root.dispatchEvent(new CustomEvent('furgo-ai-availability')); 
+    root.dispatchEvent(new CustomEvent('furgo-ai-availability'));
     if (animate && value && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       value.animate([{ opacity: .55, transform: 'scale(.96)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 320 });
     }
   };
+  const petEmpty=document.createElement('section');petEmpty.className='pet-assistant-no-pets';petEmpty.hidden=true;
+  petEmpty.innerHTML='<h2>Add Your Pet</h2><p>Add a pet profile to start using Furgo AI.</p><a class="button button-primary" href="#pet-profile?mode=add&amp;from=home">Add Pet Profile</a>';
+  root.append(petEmpty);let hasPet=false;
   const refresh = async () => {
     loading = true; render(); say('Loading Energy…');
     try {
@@ -147,9 +150,14 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
         rpc('furgo_ai_customer_status', { p_service: service }),
         rpc('furgo_ai_exchange_status', { p_service: service }),
         rpc('furgo_ai_energy_references', { p_service: service }),
+        rpc('furgo_ai_pet_eligibility', {}),
       ]);
       if (!current()) return;
-      const [snapshot, operation, reference] = results;
+      const [snapshot, operation, reference, eligibility] = results;
+      hasPet=eligibility.status==='fulfilled' && eligibility.value===true;
+      petEmpty.hidden=hasPet;
+      const composer=root.querySelector('form');if(composer)composer.hidden=!hasPet;
+      const energy=root.querySelector('.pet-assistant-energy-layout');if(energy)energy.hidden=!hasPet;
       references = reference.status === 'fulfilled' ? reference.value : null;
       const previousDay = customer?.reward?.day;
       customer = snapshot.status === 'fulfilled' ? snapshot.value : null;
@@ -168,7 +176,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
         !customer.modes?.some(m => m.available) ? 'AI modes are currently unavailable.' : '');
     } catch { balance = null; customer = null; references = null; exchangeState = null; say('Energy balance is unavailable. Retry in AI Settings.'); }
     loading = false; render();
-    if (!welcomePrompted && !busy && !modal && customer?.reward?.welcome_eligible && exchangeState?.state === 'none') {
+    if (hasPet && !welcomePrompted && !busy && !modal && customer?.reward?.welcome_eligible && exchangeState?.state === 'none') {
       welcomePrompted = true; reward.click();
     }
   };
@@ -359,5 +367,5 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
   window.addEventListener('hashchange', () => { if (!root.isConnected) { modal?.close(); modal?.remove(); } }, { once: true });
   document.addEventListener('visibilitychange', () => { if (current() && document.visibilityState === 'visible' && !busy && !modal) void refresh(); });
   render(); void refresh();
-  return { refresh, syncModel, openPopup: open, closePopup: close, getMode: () => mode.value, canGenerate: (selected = mode.value) => Boolean(!loading && customer?.can_generate && consent?.valid && customer.modes?.some(m => m.mode === selected && m.available)), getSnapshot: () => customer }; 
+  return { refresh, syncModel, openPopup: open, closePopup: close, getMode: () => mode.value, canGenerate: (selected = mode.value) => Boolean(hasPet && !loading && customer?.can_generate && consent?.valid && customer.modes?.some(m => m.mode === selected && m.available)), getSnapshot: () => customer };
 }
