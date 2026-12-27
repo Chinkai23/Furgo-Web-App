@@ -2,7 +2,7 @@
 
 This preliminary register consolidates the evidence reviewed so far; complete source-by-source reconciliation and gate-specific financial/privacy impact and dependency review are still required before treating it as authoritative. It is not approval to deploy. Impact flags are conservative: deployment means the proposed integrated production deployment, not an assertion that every code-only disabled release is inherently impossible. Estimates overlap and are not additive. Hosted/provider evidence and policy decisions remain outstanding.
 
-Counts after WP09.2: {'status': {'OPEN': 18, 'BLOCKED': 9, 'CLOSED': 2, 'CONDITIONAL': 5, 'SUPERSEDED': 3}, 'severity': {'critical': 21, 'high': 14, 'medium': 1, 'low': 1}}
+Current counts after final WP09.4R: {'status': {'OPEN': 15, 'DEFERRED': 1, 'CONDITIONAL': 7, 'BLOCKED': 9, 'CLOSED': 2, 'SUPERSEDED': 3}, 'severity': {'critical': 21, 'high': 14, 'medium': 1, 'low': 1}}
 
 ## 09-01 — Writer termination and accepted uploads with lost response
 **OPEN · critical** | Source/evidence: [WP06_FINAL_GATE_REGISTER.md](WP06_FINAL_GATE_REGISTER.md) | Components: image
@@ -24,15 +24,19 @@ Block flags: {'deployment': False, 'text_activation': False, 'image_activation':
 Text: no direct activation block identified; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
 Block flags: {'deployment': False, 'text_activation': False, 'image_activation': True, 'optional_feature_only': False}. Resolution: Measure recomputation, lock contention and bounded recovery without stale clean totals or automatic repairs. Evidence: Production-scale concurrency latency and drift-denial report. Dependencies: see roadmap sequence. Qualification: hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 3–6d.
 
-## 09-05 — Application account deletion and immutable financial history
-**OPEN · critical** | Source/evidence: [WP06A7_ACCOUNT_CASCADE.md](WP06A7_ACCOUNT_CASCADE.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': True, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Design authenticated full application deletion respecting immutable financial, legacy Energy and audit retention plus Storage cleanup. Evidence: Realistic retained-ledger, Auth cascade and Storage tests through supported app entry. Dependencies: see roadmap sequence. Qualification: local+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 5–10d.
+## 09-05 — Full application account deletion and account-specific financial retention — owner-deferred
+**DEFERRED · critical**. Original source: [WP06A7_ACCOUNT_CASCADE.md](WP06A7_ACCOUNT_CASCADE.md).
+
+Separate future Furgo Account Deletion package: full app deletion; account-deletion Coin/Credit/Energy handling and retention policy; account-level AI image cleanup. Not passed. Existing pet deletion, customer isolation, normal wallet compatibility and independent privacy rights remain mandatory under L-01/L-02/L-03.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## 09-06 — Main migration history and document writer compatibility
-**OPEN · critical** | Source/evidence: [WP06A4R_PET_DEPENDENCIES.md](WP06A4R_PET_DEPENDENCIES.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': True, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Reconcile complete main graph, 0139→0142→0143→0145, versioned writers and duplicate 0027/0035 prefixes against hosted history. Evidence: Reviewed dependency matrix and upgrade rehearsal on production-like copy. Dependencies: see roadmap sequence. Qualification: local+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 5–10d.
+**CONDITIONAL · critical**. Original source: [WP06A4R_PET_DEPENDENCIES.md](WP06A4R_PET_DEPENDENCIES.md).
+
+Reconcile complete main graph, 0139→0142→0143→0145, versioned writers and duplicate 0027/0035 prefixes against hosted history. WP09.3 inspection: 164 byte-identical shared migration names plus 25 integration-only and 25 original-main-only files; all 189 integration hashes preserved. Original-main-only files are untracked; hosted inventory remains unknown. Do not replay whole chain.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## 09-07 — Hosted image authorization and private Storage policy
 **OPEN · critical** | Source/evidence: [WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md](WP06C4_IMAGE_AUTHORIZATION_PRIVACY_ACCEPTANCE.md) | Components: image
@@ -126,19 +130,25 @@ Text: no direct activation block identified; image: blocks activation pending re
 Block flags: {'deployment': False, 'text_activation': False, 'image_activation': True, 'optional_feature_only': False}. Resolution: Approve exhaustion policy, thresholds, retention, unknown-provenance handling and alert response. Evidence: Hosted alert drills and fail-closed admission with text isolation. Dependencies: see roadmap sequence. Qualification: local+hosted+owner. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 2–4d.
 
 ## L-01 — Consent legal and privacy activation
-**BLOCKED · critical** | Source/evidence: [WP03_AI_LEGAL_PROPOSAL.md](WP03_AI_LEGAL_PROPOSAL.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': False, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Owner/legal approve versions, AI disclosures, counting-before-generation, privacy, retention and Terms compatibility. Evidence: Approved published versions and authenticated version/withdrawal tests. Dependencies: see roadmap sequence. Qualification: owner+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 2–5d.
+**BLOCKED · critical**. Original source: [WP03_AI_LEGAL_PROPOSAL.md](WP03_AI_LEGAL_PROPOSAL.md).
+
+Owner/legal approve versions, AI disclosures, counting-before-generation, privacy, retention and Terms compatibility. WP09.3 deferral does not waive privacy rights: verify an owned operational contact/request process for access, correction, withdrawal and deletion requests with applicable retention exceptions before activation. Existing published privacy policy provides a contact route, not proof of AI request handling. No full self-service account-deletion feature is required by this roadmap decision.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## L-02 — Pet deletion and shared Nutritionist isolation
-**CONDITIONAL · high** | Source/evidence: [WP06A4S_PET_ISOLATION.md](WP06A4S_PET_ISOLATION.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': False, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Retain local correction; repeat through integrated production-like deletion writer with real retained history and independent Storage. Evidence: Integrated pet A deletion preserving pet B with fencing and financial checks. Dependencies: 09-06. Qualification: local+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 2–4d.
+**CONDITIONAL · high**. Original source: [WP06A4S_PET_ISOLATION.md](WP06A4S_PET_ISOLATION.md).
+
+Preserve existing pet-deletion protection, shared Nutritionist isolation, selected-pet/generation fences and authorized privacy controls. Qualify integrated delete_pet_with_care with current writers and realistic legacy financial references. Only full account-level deletion/cleanup is deferred; no existing pet contract is deferred.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## L-03 — Coin wallet and Energy preservation
-**OPEN · critical** | Source/evidence: [WP02_AI_FINANCIAL_FOUNDATION.md](WP02_AI_FINANCIAL_FOUNDATION.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': True, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Reconcile legacy references and preserve Coin/wallet/holds; isolate synthetic test Energy from customers. Evidence: Upgrade snapshots and independent financial invariants including legacy anchors. Dependencies: see roadmap sequence. Qualification: local+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 3–6d.
+**OPEN · critical**. Original source: [WP02_AI_FINANCIAL_FOUNDATION.md](WP02_AI_FINANCIAL_FOUNDATION.md).
+
+Reconcile legacy references and preserve Coin/wallet/holds; isolate synthetic test Energy from customers. Only account-deletion-specific balance/retention decisions are deferred. Ordinary Coin/Credit/Energy compatibility, existing financial immutability, legacy pet-reference behavior, safe cutover and retained holds remain text activation gates.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## L-04 — Director authorization and data-source limits
 **CONDITIONAL · high** | Source/evidence: [WP08_FINAL_CONSOLIDATED_REVIEW.md](WP08_FINAL_CONSOLIDATED_REVIEW.md) | Components: both
@@ -151,9 +161,11 @@ Text: blocks activation pending resolution; image: blocks activation pending res
 Block flags: {'deployment': True, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Inventory DB/Auth, independent Storage, functions/config, production Git; take protected backups and rehearse restore. Evidence: Verified checksums, isolated restore, customer/pet/order/booking/Coin/wallet and object reconciliation. Dependencies: see roadmap sequence. Qualification: hosted+owner. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 3–6d.
 
 ## D-02 — Shared frontend and service worker integration
-**OPEN · high** | Source/evidence: [WP07_FINAL_CONSOLIDATED_REVIEW.md](WP07_FINAL_CONSOLIDATED_REVIEW.md) | Components: both
-Text: blocks activation pending resolution; image: blocks activation pending resolution. Financial/privacy: Financial, privacy or operational consequences require assessment in acceptance.
-Block flags: {'deployment': True, 'text_activation': True, 'image_activation': True, 'optional_feature_only': False}. Resolution: Review main shared-file changes and UI01, cache-version strategy and stale-client compatibility. Evidence: Integration diff and cross-version offline/update regression. Dependencies: see roadmap sequence. Qualification: local+hosted. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: 2–4d.
+**CONDITIONAL · high**. Original source: [WP07_FINAL_CONSOLIDATED_REVIEW.md](WP07_FINAL_CONSOLIDATED_REVIEW.md).
+
+Review main shared-file changes and UI01, cache-version strategy and stale-client compatibility. WP09.3 read-only committed merge preview: app.js overlaps but auto-merges with zero text conflict markers. Main untracked Icon-36 differs from approved UI01; preserve both versions for owner selection and retain approved Pet Chat asset. CSS and service worker have no two-sided committed conflict; stale-client/cache integration still needs focused verification.
+
+Current evidence: [WP09.3 integration preparation](WP093_INTEGRATION_PREPARATION_REPORT.md). Original acceptance remains reusable within its recorded scope; no new tests or gate closure are claimed. Remaining structured fields are in the JSON register.
 
 ## D-03 — Infrastructure secrets rollout and alerting
 **BLOCKED · critical** | Source/evidence: [WP084_AUTOMATION_REPORT.md](WP084_AUTOMATION_REPORT.md) | Components: both
@@ -194,3 +206,15 @@ Block flags: {'deployment': False, 'text_activation': False, 'image_activation':
 **SUPERSEDED · critical** | Source/evidence: [WP04_AI_ENGINE.md](WP04_AI_ENGINE.md) | Components: both
 Text: no direct activation block identified; image: no direct activation block identified. Financial/privacy: Locally resolved or superseded within stated scope.
 Block flags: {'deployment': False, 'text_activation': False, 'image_activation': False, 'optional_feature_only': False}. Resolution: Use later WP08 unknown hold preservation; historical automatic release wording must not authorize release. Evidence: WP084_AUTOMATION_REPORT.md and WP08 final review. Dependencies: see roadmap sequence. Qualification: local. Owner: Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap. Effort: none.
+
+## WP09.4 integration checkpoint
+
+09-06 is BLOCKED pending owner-approved inclusion of missing uncommitted main migration dependencies. Committed branches merged on the separate text-integration branch; branch inventory189, candidate union214. D-02 has partial syntax/type evidence only; no complete integration pass. See [WP09.4 report](WP094_LOCAL_INTEGRATION_REPORT.md). Account deletion remains DEFERRED; all image gates and text-first priority remain. Current counts: {'status': {'OPEN': 16, 'DEFERRED': 1, 'BLOCKED': 10, 'CLOSED': 2, 'CONDITIONAL': 5, 'SUPERSEDED': 3}, 'severity': {'critical': 21, 'high': 14, 'medium': 1, 'low': 1}}
+
+## WP09.4R checkpoint
+
+09-06 remains BLOCKED.196-migration install PASS after seven approved byte-identical imports; first focused0142 row assertion fails with registration-incomplete synthetic actors. Remaining acceptance stopped; no code/schema corruption conclusion or gate closure. See [current report](WP094_LOCAL_INTEGRATION_REPORT.md).
+
+## Final WP09.4R acceptance
+
+09-06 and D-02 are CONDITIONAL: focused local acceptance PASS; hosted migration/data/cache qualification remains. Favorites failure resolved as enrolled-fixture visibility, with explicit unenrolled denial preserved.196 migration hashes verified. All account-deletion/image deferrals remain. See WP094_LOCAL_INTEGRATION_REPORT.md. Current counts: {'status': {'OPEN': 15, 'DEFERRED': 1, 'CONDITIONAL': 7, 'BLOCKED': 9, 'CLOSED': 2, 'SUPERSEDED': 3}, 'severity': {'critical': 21, 'high': 14, 'medium': 1, 'low': 1}}

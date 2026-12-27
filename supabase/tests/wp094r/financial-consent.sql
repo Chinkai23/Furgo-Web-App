@@ -1,0 +1,23 @@
+begin;
+do $$declare q uuid;u uuid; op uuid:=gen_random_uuid(); result jsonb;begin
+ q:=wp092_qa.request('nutritionist');select user_id into u from furgo_ai.requests where id=q;
+ perform set_config('request.jwt.claim.sub',u::text,true);
+ insert into public.furgo_coin_wallets(user_id,balance)values(u,7);
+ insert into furgo_ai.energy_wallets(user_id,service_id,balance)values(u,'pet_assistant',300) on conflict(user_id,service_id)do update set balance=300;
+ insert into public.app_data(record_id,scope,storage_key,owner_id,payload)values('customer:furgo-demo-credit-balance:'||u,'customer','furgo-demo-credit-balance',u,'123.45');
+ set local role authenticated;
+ perform public.furgo_registration_pre_request();
+ result:=public.furgo_ai_exchange('nutritionist',2,op);perform public.furgo_ai_exchange('nutritionist',2,op);
+ reset role;
+ if (select balance from public.furgo_coin_wallets where user_id=u)<>5 then raise exception 'Coin debit mismatch';end if;
+ if (select balance from furgo_ai.energy_wallets where user_id=u and service_id='nutritionist')<>1200 then raise exception 'Energy credit mismatch';end if;
+ if (select balance from furgo_ai.energy_wallets where user_id=u and service_id='pet_assistant')<>300 then raise exception 'Wallet isolation failed';end if;
+ if (select payload from public.app_data where owner_id=u and storage_key='furgo-demo-credit-balance')<>'123.45'::jsonb then raise exception 'Credit snapshot changed';end if;
+ perform public.furgo_ai_set_consent('nutritionist','v1',false,true);
+ if public.furgo_ai_execution_authorized(q) then raise exception 'Withdrawal permits execution';end if;
+ begin perform public.furgo_ai_reserve_execution(u,q,1000);raise exception 'Withdrawal allows reserve';exception when insufficient_privilege then null;end;
+ if exists(select from furgo_ai.executions where request_id=q) then raise exception 'Rejected execution inserted';end if;
+ if (select balance from furgo_ai.energy_wallets where user_id=u and service_id='nutritionist')<>1200 then raise exception 'Withdrawal changed balance';end if;
+ if furgo_ai.image_accounting_eligible('gpt-6-luna') or furgo_ai.image_accounting_eligible('gpt-6.1-terra') then raise exception 'Image eligible';end if;
+end$$;
+rollback;

@@ -2,10 +2,11 @@
   "status": "PRELIMINARY \u2014 source-by-source completeness, gate-specific financial/privacy impacts and dependencies require further verification; production not approved",
   "counts": {
     "status": {
-      "OPEN": 18,
+      "OPEN": 15,
+      "DEFERRED": 1,
+      "CONDITIONAL": 7,
       "BLOCKED": 9,
       "CLOSED": 2,
-      "CONDITIONAL": 5,
       "SUPERSEDED": 3
     },
     "severity": {
@@ -122,38 +123,41 @@
     },
     {
       "id": "09-05",
-      "description": "Application account deletion and immutable financial history",
-      "status": "OPEN",
+      "description": "Full application account deletion and account-specific financial retention \u2014 owner-deferred",
+      "status": "DEFERRED",
       "severity": "critical",
       "original_source": "supabase/WP06A7_ACCOUNT_CASCADE.md",
       "supporting_evidence": [
-        "supabase/WP06A7_ACCOUNT_CASCADE.md"
+        "supabase/WP06A7_ACCOUNT_CASCADE.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md"
       ],
       "affected_components": "both",
-      "text_ai_impact": "blocks activation pending resolution",
-      "image_ai_impact": "blocks activation pending resolution",
+      "text_ai_impact": "Account-deletion implementation is deferred; independently applicable privacy handling remains L-01",
+      "image_ai_impact": "Account-level cleanup deferred; other image lifecycle gates retained",
       "financial_or_privacy_impact": "Financial, privacy or operational consequences require assessment in acceptance",
       "blocks": {
-        "deployment": true,
-        "text_activation": true,
-        "image_activation": true,
+        "deployment": false,
+        "text_activation": false,
+        "image_activation": false,
         "optional_feature_only": false
       },
-      "required_resolution": "Design authenticated full application deletion respecting immutable financial, legacy Energy and audit retention plus Storage cleanup.",
+      "required_resolution": "Separate future Furgo Account Deletion package: full app deletion; account-deletion Coin/Credit/Energy handling and retention policy; account-level AI image cleanup. Not passed. Existing pet deletion, customer isolation, normal wallet compatibility and independent privacy rights remain mandatory under L-01/L-02/L-03.",
       "required_acceptance_evidence": "Realistic retained-ledger, Auth cascade and Storage tests through supported app entry",
       "dependencies": [],
-      "qualification": "local+hosted",
-      "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "5\u201310d"
+      "qualification": "future separate account-deletion package",
+      "owner_approval": "Owner explicitly deferred this scope in WP09.3; future package and policy require separate approval",
+      "estimated_effort": "Deferred; no estimate before policy decision"
     },
     {
       "id": "09-06",
       "description": "Main migration history and document writer compatibility",
-      "status": "OPEN",
+      "status": "CONDITIONAL",
       "severity": "critical",
       "original_source": "supabase/WP06A4R_PET_DEPENDENCIES.md",
       "supporting_evidence": [
-        "supabase/WP06A4R_PET_DEPENDENCIES.md"
+        "supabase/WP06A4R_PET_DEPENDENCIES.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md",
+        "supabase/WP094_LOCAL_INTEGRATION_REPORT.md"
       ],
       "affected_components": "both",
       "text_ai_impact": "blocks activation pending resolution",
@@ -165,7 +169,7 @@
         "image_activation": true,
         "optional_feature_only": false
       },
-      "required_resolution": "Reconcile complete main graph, 0139\u21920142\u21920143\u21920145, versioned writers and duplicate 0027/0035 prefixes against hosted history.",
+      "required_resolution": "Reconcile complete main graph, 0139\u21920142\u21920143\u21920145, versioned writers and duplicate 0027/0035 prefixes against hosted history. WP09.3 inspection: 164 byte-identical shared migration names plus 25 integration-only and 25 original-main-only files; all 189 integration hashes preserved. Original-main-only files are untracked; hosted inventory remains unknown. Do not replay whole chain. WP09.4 committed merge completed, but required public customer-document/pet-delete RPC definitions remain only in untracked main migrations. Owner must approve the selected dependency set before importing uncommitted schema/RLS/writer changes. Candidate union214, actual branch189. See WP094_LOCAL_INTEGRATION_REPORT.md. WP09.4R: seven approved imports resolve missing definitions;196-file installation PASS. Qualification remains BLOCKED at0142 authenticated row assertion in a test fixture without registration enrollment. Correct synthetic actor setup without weakening RLS, then complete focused acceptance. No commit or production closure. Final WP09.4R:196 migration installation and focused enrolled document/pet/RLS and mock AI/financial acceptance PASS. Prior favorites failure confirmed fixture visibility; no production correction. Hosted migration history, duplicate version registration and actual data/writer preflight remain required.",
       "required_acceptance_evidence": "Reviewed dependency matrix and upgrade rehearsal on production-like copy",
       "dependencies": [],
       "qualification": "local+hosted",
@@ -644,7 +648,8 @@
       "severity": "critical",
       "original_source": "supabase/WP03_AI_LEGAL_PROPOSAL.md",
       "supporting_evidence": [
-        "supabase/WP03_AI_LEGAL_PROPOSAL.md"
+        "supabase/WP03_AI_LEGAL_PROPOSAL.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md"
       ],
       "affected_components": "both",
       "text_ai_impact": "blocks activation pending resolution",
@@ -656,7 +661,7 @@
         "image_activation": true,
         "optional_feature_only": false
       },
-      "required_resolution": "Owner/legal approve versions, AI disclosures, counting-before-generation, privacy, retention and Terms compatibility.",
+      "required_resolution": "Owner/legal approve versions, AI disclosures, counting-before-generation, privacy, retention and Terms compatibility. WP09.3 deferral does not waive privacy rights: verify an owned operational contact/request process for access, correction, withdrawal and deletion requests with applicable retention exceptions before activation. Existing published privacy policy provides a contact route, not proof of AI request handling. No full self-service account-deletion feature is required by this roadmap decision.",
       "required_acceptance_evidence": "Approved published versions and authenticated version/withdrawal tests",
       "dependencies": [],
       "qualification": "owner+hosted",
@@ -670,7 +675,8 @@
       "severity": "high",
       "original_source": "supabase/WP06A4S_PET_ISOLATION.md",
       "supporting_evidence": [
-        "supabase/WP06A4S_PET_ISOLATION.md"
+        "supabase/WP06A4S_PET_ISOLATION.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md"
       ],
       "affected_components": "both",
       "text_ai_impact": "blocks activation pending resolution",
@@ -682,7 +688,7 @@
         "image_activation": true,
         "optional_feature_only": false
       },
-      "required_resolution": "Retain local correction; repeat through integrated production-like deletion writer with real retained history and independent Storage.",
+      "required_resolution": "Preserve existing pet-deletion protection, shared Nutritionist isolation, selected-pet/generation fences and authorized privacy controls. Qualify integrated delete_pet_with_care with current writers and realistic legacy financial references. Only full account-level deletion/cleanup is deferred; no existing pet contract is deferred.",
       "required_acceptance_evidence": "Integrated pet A deletion preserving pet B with fencing and financial checks",
       "dependencies": [
         "09-06"
@@ -698,7 +704,8 @@
       "severity": "critical",
       "original_source": "supabase/WP02_AI_FINANCIAL_FOUNDATION.md",
       "supporting_evidence": [
-        "supabase/WP02_AI_FINANCIAL_FOUNDATION.md"
+        "supabase/WP02_AI_FINANCIAL_FOUNDATION.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md"
       ],
       "affected_components": "both",
       "text_ai_impact": "blocks activation pending resolution",
@@ -710,7 +717,7 @@
         "image_activation": true,
         "optional_feature_only": false
       },
-      "required_resolution": "Reconcile legacy references and preserve Coin/wallet/holds; isolate synthetic test Energy from customers.",
+      "required_resolution": "Reconcile legacy references and preserve Coin/wallet/holds; isolate synthetic test Energy from customers. Only account-deletion-specific balance/retention decisions are deferred. Ordinary Coin/Credit/Energy compatibility, existing financial immutability, legacy pet-reference behavior, safe cutover and retained holds remain text activation gates.",
       "required_acceptance_evidence": "Upgrade snapshots and independent financial invariants including legacy anchors",
       "dependencies": [],
       "qualification": "local+hosted",
@@ -772,11 +779,13 @@
     {
       "id": "D-02",
       "description": "Shared frontend and service worker integration",
-      "status": "OPEN",
+      "status": "CONDITIONAL",
       "severity": "high",
       "original_source": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
       "supporting_evidence": [
-        "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md"
+        "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
+        "supabase/WP093_INTEGRATION_PREPARATION_REPORT.md",
+        "supabase/WP094_LOCAL_INTEGRATION_REPORT.md"
       ],
       "affected_components": "both",
       "text_ai_impact": "blocks activation pending resolution",
@@ -788,7 +797,7 @@
         "image_activation": true,
         "optional_feature_only": false
       },
-      "required_resolution": "Review main shared-file changes and UI01, cache-version strategy and stale-client compatibility.",
+      "required_resolution": "Review main shared-file changes and UI01, cache-version strategy and stale-client compatibility. WP09.3 read-only committed merge preview: app.js overlaps but auto-merges with zero text conflict markers. Main untracked Icon-36 differs from approved UI01; preserve both versions for owner selection and retain approved Pet Chat asset. CSS and service worker have no two-sided committed conflict; stale-client/cache integration still needs focused verification. WP09.4 app.js automatic merge reviewed and strict handler TypeScript/JS syntax checks pass. Approved Pet Chat asset retained; main untracked Icon-36 has no current JS/CSS references and remains untouched. Full runtime acceptance waits for missing migration dependency inclusion. Final WP09.4R local shared app startup/login and approved AI interfaces PASS; hosted cache/old-client qualification remains.",
       "required_acceptance_evidence": "Integration diff and cross-version offline/update regression",
       "dependencies": [],
       "qualification": "local+hosted",

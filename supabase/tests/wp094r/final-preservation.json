@@ -1,0 +1,8 @@
+{
+  "priorMigrationHashes": 189,
+  "importHashes": 7,
+  "migrationCount": 196,
+  "protectedContainerIdentityStateMountMatches": 184,
+  "originalBranchReferencesUnchanged": true,
+  "writes": "new integration worktree and furgo-wp094r QA only"
+}

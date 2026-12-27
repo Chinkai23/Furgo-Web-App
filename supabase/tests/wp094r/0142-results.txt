@@ -1,0 +1,2 @@
+ERROR:  Rejected write changed data
+CONTEXT:  PL/pgSQL function inline_code_block line 43 at RAISE

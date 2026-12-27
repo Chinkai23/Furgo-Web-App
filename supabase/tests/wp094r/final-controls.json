@@ -1,0 +1,11 @@
+{
+  "round": {
+    "id": true,
+    "enabled": false,
+    "requests": 9,
+    "authorized_usd": 0.045
+  },
+  "imagesDisabled": true,
+  "automationDisabled": true,
+  "textRolloutDisabled": true
+}

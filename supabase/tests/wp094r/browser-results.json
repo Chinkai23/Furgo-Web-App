@@ -1,0 +1,35 @@
+[
+  {
+    "service": "pet_assistant",
+    "noPet": {
+      "title": "Add Your Pet",
+      "message": "Add a pet profile to start using Furgo AI.",
+      "href": "#pet-profile?mode=add&from=home",
+      "composerHidden": true,
+      "canGenerate": false,
+      "dialogs": 0
+    },
+    "privacy": true,
+    "restored": true,
+    "lastDeletionBlocks": true,
+    "writes": []
+  },
+  {
+    "service": "nutritionist",
+    "noPet": {
+      "title": "Add Your Pet",
+      "message": "Add a pet profile to start using Furgo AI.",
+      "href": "#pet-profile?mode=add&from=home",
+      "composerHidden": true,
+      "canGenerate": false,
+      "dialogs": 0
+    },
+    "privacy": true,
+    "restored": true,
+    "lastDeletionBlocks": true,
+    "writes": []
+  },
+  {
+    "startup": "login route rendered"
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "migration": "0142",
+      "result": "PASS",
+      "evidence": "0142-enrolled-results.txt"
+    },
+    {
+      "migration": "0143",
+      "result": "PASS",
+      "evidence": "0143-enrolled-results.txt"
+    },
+    {
+      "migration": "0144",
+      "result": "PASS",
+      "evidence": "0144-enrolled-results.txt"
+    },
+    {
+      "migration": "0145",
+      "result": "PASS",
+      "evidence": "0145-enrolled-results.txt"
+    },
+    {
+      "migration": "0146",
+      "result": "PASS",
+      "evidence": "0146-enrolled-results.txt"
+    },
+    {
+      "migration": "0148",
+      "result": "PASS",
+      "evidence": "0148-enrolled-results.txt"
+    },
+    {
+      "migration": "0151",
+      "result": "PASS",
+      "evidence": "0151-enrolled-results.txt"
+    }
+  ],
+  "originalAssertionsPreserved": true,
+  "RLSChanges": false,
+  "fixture": "complete synthetic verified identity, password setup, policy receipt, age and enrollment; no legacy exception used"
+}

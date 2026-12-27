@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "migrationFiles": 196,
+  "order": "filename sorted",
+  "environment": "furgo-wp094r-db with isolated Auth",
+  "priorHashesPreserved": 189,
+  "importHashesMatchOriginalMain": 7,
+  "acceptance": "STOPPED at first failure; no commit",
+  "elapsedSecondsSinceImports": 111.0
+}
