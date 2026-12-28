@@ -1,0 +1,51 @@
+91000000-0000-4000-8000-000000000002
+
+5
+5
+3
+NOTICE:  PASS no real certificate denies before reservation
+NOTICE:  PASS no execution without real certificate
+NOTICE:  PASS no Energy debit without real certificate
+NOTICE:  PASS pet_assistant instant input/output USD
+NOTICE:  PASS pet_assistant instant mock permit
+NOTICE:  PASS pet_assistant instant unchanged output limit
+NOTICE:  PASS pet_assistant instant single claim
+NOTICE:  PASS pet_assistant instant duplicate claim rejected
+NOTICE:  PASS pet_assistant instant acceptance USD reconciliation
+NOTICE:  PASS pet_assistant instant locked FX/Energy settlement
+NOTICE:  PASS pet_assistant instant reservation remainder refunded
+NOTICE:  PASS pet_assistant instant idempotent settlement
+NOTICE:  PASS pet_assistant instant independent wallet preserved
+NOTICE:  PASS pet_assistant think input/output USD
+NOTICE:  PASS pet_assistant think mock permit
+NOTICE:  PASS pet_assistant think unchanged output limit
+NOTICE:  PASS pet_assistant think single claim
+NOTICE:  PASS pet_assistant think duplicate claim rejected
+NOTICE:  PASS pet_assistant think acceptance USD reconciliation
+NOTICE:  PASS pet_assistant think locked FX/Energy settlement
+NOTICE:  PASS pet_assistant think reservation remainder refunded
+NOTICE:  PASS pet_assistant think idempotent settlement
+NOTICE:  PASS pet_assistant think independent wallet preserved
+NOTICE:  PASS nutritionist instant input/output USD
+NOTICE:  PASS nutritionist instant mock permit
+NOTICE:  PASS nutritionist instant unchanged output limit
+NOTICE:  PASS nutritionist instant single claim
+NOTICE:  PASS nutritionist instant duplicate claim rejected
+NOTICE:  PASS nutritionist instant acceptance USD reconciliation
+NOTICE:  PASS nutritionist instant locked FX/Energy settlement
+NOTICE:  PASS nutritionist instant reservation remainder refunded
+NOTICE:  PASS nutritionist instant idempotent settlement
+NOTICE:  PASS nutritionist instant independent wallet preserved
+NOTICE:  PASS nutritionist think input/output USD
+NOTICE:  PASS nutritionist think mock permit
+NOTICE:  PASS nutritionist think unchanged output limit
+NOTICE:  PASS nutritionist think single claim
+NOTICE:  PASS nutritionist think duplicate claim rejected
+NOTICE:  PASS nutritionist think acceptance USD reconciliation
+NOTICE:  PASS nutritionist think locked FX/Energy settlement
+NOTICE:  PASS nutritionist think reservation remainder refunded
+NOTICE:  PASS nutritionist think idempotent settlement
+NOTICE:  PASS nutritionist think independent wallet preserved
+NOTICE:  PASS both services and modes share nonrecycled authorization
+NOTICE:  PASS pet_assistant independent USD0.50/100 ceilings reject before Energy reservation
+NOTICE:  PASS nutritionist independent USD0.50/100 ceilings reject before Energy reservation

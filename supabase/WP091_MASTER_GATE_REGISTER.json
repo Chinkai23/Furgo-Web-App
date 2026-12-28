@@ -476,7 +476,19 @@
       "dependencies": [],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "1\u20132d"
+      "estimated_effort": "1\u20132d",
+      "wp096eStage1": {
+        "status": "FOCUSED LOCAL ACCEPTANCE PASS;HOSTED PATCH AND REAL-PROVIDER QUALIFICATION PENDING",
+        "profile": "furgo-text-standard-no-cache-v1",
+        "evidence": "supabase/tests/wp096e/acceptance.json",
+        "noAdditionalSql": true,
+        "remaining": [
+          "Owner project/billing/two-key setup and exact account model access",
+          "Separately approved individual redeployment of pet-assistant-chat and ai-nutritionist-chat from this patch, execution disabled",
+          "Reliable global/Standard/no-cache exact-model input/output and all-cost certificate qualification before dispatch; local bound is not tokenizer or invoice proof",
+          "Separately authorized controlled real-provider profile/streaming/Stop/uncertain-outcome/billing reconciliation and existing hosted Auth/consent/legal/privacy/ordinary wallet gates"
+        ]
+      }
     },
     {
       "id": "P-02",
@@ -502,7 +514,30 @@
       "dependencies": [],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3\u20136d",
+      "wp096eStage1": {
+        "status": "FOCUSED LOCAL ACCEPTANCE PASS;HOSTED PATCH AND REAL-PROVIDER QUALIFICATION PENDING",
+        "profile": "furgo-text-standard-no-cache-v1",
+        "evidence": "supabase/tests/wp096e/acceptance.json",
+        "noAdditionalSql": true,
+        "remaining": [
+          "Owner project/billing/two-key setup and exact account model access",
+          "Separately approved individual redeployment of pet-assistant-chat and ai-nutritionist-chat from this patch, execution disabled",
+          "Reliable global/Standard/no-cache exact-model input/output and all-cost certificate qualification before dispatch; local bound is not tokenizer or invoice proof",
+          "Separately authorized controlled real-provider profile/streaming/Stop/uncertain-outcome/billing reconciliation and existing hosted Auth/consent/legal/privacy/ordinary wallet gates"
+        ]
+      },
+      "stage2CacheAccounting": {
+        "status": "DEFERRED;NOT PASSED",
+        "requirements": [
+          "Complete cache-write token parsing and durable usage tracking",
+          "Versioned cache-write pricing/profile locking",
+          "Financial reservation and settlement adjustments",
+          "Provider cost and invoice reconciliation",
+          "Separately approved additive migration and focused acceptance"
+        ],
+        "ownerApprovalRequiredForAdditiveMigration": true
+      }
     },
     {
       "id": "P-03",
@@ -558,7 +593,19 @@
       "dependencies": [],
       "qualification": "local+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "local controls complete; remaining qualification shared with P-01/P-02/P-03"
+      "estimated_effort": "local controls complete; remaining qualification shared with P-01/P-02/P-03",
+      "wp096eStage1": {
+        "status": "FOCUSED LOCAL ACCEPTANCE PASS;HOSTED PATCH AND REAL-PROVIDER QUALIFICATION PENDING",
+        "profile": "furgo-text-standard-no-cache-v1",
+        "evidence": "supabase/tests/wp096e/acceptance.json",
+        "noAdditionalSql": true,
+        "remaining": [
+          "Owner project/billing/two-key setup and exact account model access",
+          "Separately approved individual redeployment of pet-assistant-chat and ai-nutritionist-chat from this patch, execution disabled",
+          "Reliable global/Standard/no-cache exact-model input/output and all-cost certificate qualification before dispatch; local bound is not tokenizer or invoice proof",
+          "Separately authorized controlled real-provider profile/streaming/Stop/uncertain-outcome/billing reconciliation and existing hosted Auth/consent/legal/privacy/ordinary wallet gates"
+        ]
+      }
     },
     {
       "id": "P-05",
@@ -828,7 +875,19 @@
       "dependencies": [],
       "qualification": "hosted+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3\u20136d",
+      "wp096eStage1": {
+        "status": "FOCUSED LOCAL ACCEPTANCE PASS;HOSTED PATCH AND REAL-PROVIDER QUALIFICATION PENDING",
+        "profile": "furgo-text-standard-no-cache-v1",
+        "evidence": "supabase/tests/wp096e/acceptance.json",
+        "noAdditionalSql": true,
+        "remaining": [
+          "Owner project/billing/two-key setup and exact account model access",
+          "Separately approved individual redeployment of pet-assistant-chat and ai-nutritionist-chat from this patch, execution disabled",
+          "Reliable global/Standard/no-cache exact-model input/output and all-cost certificate qualification before dispatch; local bound is not tokenizer or invoice proof",
+          "Separately authorized controlled real-provider profile/streaming/Stop/uncertain-outcome/billing reconciliation and existing hosted Auth/consent/legal/privacy/ordinary wallet gates"
+        ]
+      }
     },
     {
       "id": "D-04",

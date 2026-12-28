@@ -59,14 +59,16 @@ test('Responses streaming uses explicit parameters and parses terminal usage',as
   const fake=async(_url,opts)=>{
     body=JSON.parse(opts.body);
     return new Response('data: '+JSON.stringify({type:'response.output_text.delta',delta:'hello'})+'\r\n\r\n'+
-      'data: '+JSON.stringify({type:'response.completed',response:{usage:{input_tokens:10,
-      input_tokens_details:{cached_tokens:2},output_tokens:5}}})+'\r\n\r\n');
+      'data: '+JSON.stringify({type:'response.completed',response:{model:'gpt-6-luna',service_tier:'default',reasoning:{effort:'none'},
+      prompt_cache_options:{mode:'explicit',ttl:'30m'},usage:{input_tokens:10,
+      input_tokens_details:{cached_tokens:0,cache_write_tokens:0},output_tokens:5}}})+'\r\n\r\n');
   };
   const events=[];
   for await (const e of responsesProvider('synthetic',fake).execute('instant',boundedPrompt('system','hello',{},[]),128)) events.push(e);
   assert.equal(body.store,false); assert.equal(body.reasoning.effort,'none');
+  assert.equal(body.service_tier,'default'); assert.deepEqual(body.prompt_cache_options,{mode:'explicit',ttl:'30m'});
   assert.equal(body.instructions,'system');
-  assert.deepEqual(events,[{type:'text',text:'hello'},{type:'terminal',status:'completed',usage:{input:10,cached:2,output:5}}]);
+  assert.deepEqual(events,[{type:'text',text:'hello'},{type:'terminal',status:'completed',usage:{input:10,cached:0,output:5}}]);
 });
 test('stop before validated terminal prevents all checkpoint and client delivery',async()=>{
   const checkpoints=[], emitted=[]; let active=true,unknown=0;

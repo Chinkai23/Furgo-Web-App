@@ -1,0 +1,121 @@
+{
+  "package": "WP09.6E",
+  "status": "FOCUSED LOCAL ACCEPTANCE PASS;HOSTED PATCH AND REAL-PROVIDER QUALIFICATION PENDING",
+  "branch": "codex/furgo-ai-text-integration",
+  "baselineHead": "03c8c41935650ceb1af22062a1fc0f3546579376",
+  "profile": "furgo-text-standard-no-cache-v1",
+  "models": {
+    "instant": {
+      "model": "gpt-6-luna",
+      "reasoning": "none",
+      "maxOutput": 400
+    },
+    "think": {
+      "model": "gpt-6.1-terra",
+      "reasoning": "low",
+      "maxOutput": 800
+    }
+  },
+  "request": {
+    "service_tier": "default",
+    "prompt_cache_options": {
+      "mode": "explicit",
+      "ttl": "30m"
+    },
+    "breakpoints": 0,
+    "tools": 0,
+    "store": false,
+    "stream": true
+  },
+  "conditionalCostCeilingsUsd": {
+    "assumptions": "Qualified exact-model Global/Standard, no cache or tools/premiums; input <=4000; max_output includes reasoning. Local UTF8+128 estimate remains unqualified for real billing. These values do not authorize dispatch.",
+    "instant": "0.00060000",
+    "think": "0.00800000",
+    "existingSqlInstantCertificateMinimum": "0.00080000",
+    "certificateNote": "Existing certificate max_output >=800 retained; no constraint change. A conservative larger authorization is valid; no real certificate installed."
+  },
+  "acceptance": {
+    "applicationTests": 42,
+    "applicationPassed": 42,
+    "sqlAssertions": 46,
+    "sqlPassed": 46,
+    "providerTransports": "mock only",
+    "sqlEnvironment": "New network-none furgo-wp096e-db / fresh template0 wp096e; read-only snapshot of synthetic retained WP094R fixture",
+    "sqlTransaction": "rolled back",
+    "temporaryContainerStopped": true,
+    "fixtureCorrections": "Initial default-database managed-object collision resolved with fresh template0 fixture; retained snapshot rollouts disabled, so existing enrolled Director configuration and FX RPCs restore only transaction-local synthetic prerequisites. No product or security-policy defect found.",
+    "reusedEvidence": [
+      "supabase/tests/wp092/concurrency-results.json",
+      "supabase/tests/wp092/additional-results.txt",
+      "supabase/tests/wp094r/application-results.json",
+      "supabase/tests/wp094r/financial-consent-results.txt",
+      "supabase/tests/wp094r/registration-control-results.txt"
+    ],
+    "concurrencyNotRepeated": "Original 110 attempts/16 workers, 100 admissions,10 denials and one-of-eight claims reused because SQL unchanged; new boundary and settlement assertions exercised affected no-cache usage.",
+    "unexpectedUsageDisposition": "Throw before safety-buffer terminal emission; no text disclosure/capture/settlement, mark unknown, no automatic retry, holds/exposure retained."
+  },
+  "stages": {
+    "stage1": "Standard text-only prioritized; local patch passed, deployment and real qualification blocked",
+    "stage2": {
+      "status": "DEFERRED;NOT PASSED",
+      "requirements": [
+        "Complete cache-write token parsing and durable usage tracking",
+        "Versioned cache-write pricing/profile locking",
+        "Financial reservation and settlement adjustments",
+        "Provider cost and invoice reconciliation",
+        "Separately approved additive migration and focused acceptance"
+      ]
+    },
+    "stage3": "All prior image/vision production qualification requirements retained; both controls disabled",
+    "accountDeletion": "Prior full-account deletion/balance/retention deferral preserved",
+    "originalAuthSecretRecovery": "Prior owner-accepted residual risk remains deferred;not verified"
+  },
+  "preservation": {
+    "migrationFiles": 196,
+    "allStartHashesUnchanged": true,
+    "migrationManifestSha256": "9b21a7c6cb4ec1e3c4fd72f825109cccd3312f1200264602a458d6068d19fcd6",
+    "hostedSqlSteps": 25,
+    "hostedEvidenceReused": true,
+    "hostedFunctionsTouched": 0,
+    "existingEightBundleEvidence": "Reused accepted WP096C/D integrity; no new hosted inspection/deploy",
+    "financialRulesChanged": false,
+    "uiChanged": false,
+    "imageImplementationChanged": false,
+    "retainedQaMutated": false,
+    "publicExecutionOrAcceptanceEnabled": false,
+    "automationEnabled": false,
+    "newMigration": false
+  },
+  "configuration": "Owner-operated Furgo company organization / Furgo AI project / USD5 / Auto Recharge OFF / USD75 Alert Only / separate restricted Responses keys handoff retained; actual setup not confirmed. Names only: FURGO_PET_ASSISTANT_OPENAI_KEY, FURGO_NUTRITIONIST_OPENAI_KEY. FURGO_AI_EXECUTION_ENABLED remains false under accepted evidence.",
+  "remainingStage1Blockers": [
+    "Owner project/billing/two-key setup and exact account model access",
+    "Separately approved individual redeployment of pet-assistant-chat and ai-nutritionist-chat from this patch, execution disabled",
+    "Reliable global/Standard/no-cache exact-model input/output and all-cost certificate qualification before dispatch; local bound is not tokenizer or invoice proof",
+    "Separately authorized controlled real-provider profile/streaming/Stop/uncertain-outcome/billing reconciliation and existing hosted Auth/consent/legal/privacy/ordinary wallet gates"
+  ],
+  "additionalSqlRequired": false,
+  "changedFiles": [
+    "supabase/functions/_shared/furgo-ai-provider.ts",
+    "supabase/tests/furgo-ai-engine.test.mjs",
+    "supabase/tests/furgo-ai-text-stage1.test.mjs",
+    "supabase/tests/wp096e/focused.sql",
+    "supabase/tests/wp096e/focused-results.txt",
+    "supabase/tests/wp096e/application-results.tap",
+    "supabase/tests/wp096e/acceptance.json",
+    "supabase/WP091_EXECUTION_ROADMAP.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.json",
+    "supabase/WP091_MASTER_GATE_REGISTER.md",
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md"
+  ],
+  "commitScope": "Only correction, focused local tests/results and WP096E-only additions to the three tracked roadmap/gate files. Pre-existing WP095/096 report/inventory changes remain unstaged.",
+  "officialSources": [
+    "https://developers.openai.com/api/docs/guides/prompt-caching",
+    "https://developers.openai.com/api/reference/resources/responses/methods/create",
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+  ],
+  "firstExplicitClockUtc": "2026-12-28T00:39:42+00:00",
+  "localAcceptanceRecordedUtc": "2026-12-28T00:48:40.688200+00:00",
+  "observedSecondsToLocalDocumentation": 539,
+  "timingScope": "Observed elapsed includes targeted documentation/network reads, local fixture setup, execution and documentation; not pure CPU. Final commit completion/time recorded in existing deployment report."
+}

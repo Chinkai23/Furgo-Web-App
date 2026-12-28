@@ -28,14 +28,60 @@ export function boundedPrompt(system: string, message: string, context: unknown,
   }
   return JSON.stringify({ system, message, context, history: selected });
 }
-function usageOf(v: any): Usage | null {
-  const i = v?.input_tokens, c = v?.input_tokens_details?.cached_tokens, o = v?.output_tokens;
-  return [i,c,o].every(n => Number.isSafeInteger(n) && n >= 0) && c <= i
-    ? { input: i, cached: c, output: o } : null;
+// Stage 1 only. Do not remove the shared cached-token contracts: Stage 2 will
+// add versioned write pricing/settlement before permitting any cache usage.
+export const STANDARD_TEXT_PROFILE = "furgo-text-standard-no-cache-v1";
+// Conditional ceiling for the documented global Standard text-only profile.
+// This arithmetic is NOT a provider/token-bound certificate. The existing SQL
+// real-provenance certificate + atomic permit gate must authorize live dispatch.
+export function standardTextCostBound(mode: ModelMode, input: number, output: number) {
+  if (!Object.hasOwn(MODELS, mode)) throw new Error("cost_bound_unavailable");
+  const m = MODELS[mode];
+  if (!Number.isSafeInteger(input) || input < 1 || input > 4000 ||
+      !Number.isSafeInteger(output) || output < m.min || output > m.max)
+    throw new Error("cost_bound_unavailable");
+  // USD/million rates in cents: Luna 0.10/0.50, Terra 1.00/5.00.
+  // Result in 10^-8 USD, exact integer arithmetic, no FX/Energy rule changes.
+  const units = BigInt(input) * (mode === "instant" ? 10n : 100n) +
+    BigInt(output) * (mode === "instant" ? 50n : 500n);
+  return { profile: STANDARD_TEXT_PROFILE, input, output,
+    maximumUsd: `${units / 100000000n}.${String(units % 100000000n).padStart(8, "0")}` };
+}
+function usageOf(response: any, mode: ModelMode, input: number, output: number): Usage {
+  const m = MODELS[mode], v = response?.usage, details = v?.input_tokens_details;
+  // Missing echoes/usage are uncertainty, never evidence that the profile or
+  // cache charges were zero. Fail before terminal text can leave the safety buffer.
+  if (response?.model !== m.model || response?.service_tier !== "default" ||
+      response?.reasoning?.effort !== m.effort ||
+      response?.prompt_cache_options?.mode !== "explicit" || response?.prompt_cache_options?.ttl !== "30m")
+    throw new Error("provider_profile_mismatch");
+  const i = v?.input_tokens, c = details?.cached_tokens, w = details?.cache_write_tokens, o = v?.output_tokens;
+  if (![i,c,w,o].every(n => Number.isSafeInteger(n) && n >= 0) || c !== 0 || w !== 0 || i > input || o > output)
+    throw new Error("provider_usage_unknown");
+  if (details.cache_write_tokens_details !== undefined) {
+    const writes = details.cache_write_tokens_details;
+    if (!writes || typeof writes !== "object" || Array.isArray(writes) ||
+        Object.values(writes).some(n => n !== 0)) throw new Error("provider_cache_usage_unexpected");
+  }
+  // Reject new input billing categories instead of quietly dropping their usage.
+  if (Object.keys(details).some(k => !["cached_tokens", "cache_write_tokens", "cache_write_tokens_details"].includes(k)))
+    throw new Error("provider_usage_unknown");
+  if (Object.keys(v).some(k => !["input_tokens", "input_tokens_details", "output_tokens", "output_tokens_details", "total_tokens"].includes(k)))
+    throw new Error("provider_usage_unknown");
+  if (v.total_tokens !== undefined && v.total_tokens !== i + o) throw new Error("provider_usage_unknown");
+  if (v.output_tokens_details !== undefined && (!v.output_tokens_details ||
+      Object.entries(v.output_tokens_details).some(([k,n]) => k !== "reasoning_tokens" ||
+        !Number.isSafeInteger(n) || (n as number) < 0 || (n as number) > o)))
+    throw new Error("provider_usage_unknown");
+  if (response.tool_usage != null || (Array.isArray(response.output) &&
+      response.output.some((item: any) => !["message", "reasoning"].includes(item?.type))))
+    throw new Error("provider_profile_mismatch");
+  return { input: i, cached: c, output: o };
 }
 export function responsesProvider(key: string, fetcher: typeof fetch = fetch): Provider {
   if (!key) throw new Error("provider_unconfigured");
   return { async *execute(mode, input, maxOutput, signal) {
+    const bound = standardTextCostBound(mode, inputBound(input), maxOutput);
     const m = MODELS[mode];
     if (!m || inputBound(input) > 4000 || !Number.isInteger(maxOutput) || maxOutput < m.min || maxOutput > m.max)
       throw new Error("invalid_budget");
@@ -44,6 +90,7 @@ export function responsesProvider(key: string, fetcher: typeof fetch = fetch): P
     const res = await fetcher("https://api.openai.com/v1/responses", {
       method: "POST", signal, headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
       body: JSON.stringify({ model: m.model, reasoning: { effort: m.effort }, max_output_tokens: maxOutput,
+        service_tier: "default", prompt_cache_options: { mode: "explicit", ttl: "30m" },
         store: false, stream: true, instructions: envelope.system, input: [{ role: "user", content: JSON.stringify({message:envelope.message,context:envelope.context,history:envelope.history}) }] }),
     });
     if (!res.ok || !res.body) throw new Error("provider_rejected");
@@ -65,7 +112,7 @@ export function responsesProvider(key: string, fetcher: typeof fetch = fetch): P
             terminal = true;
             yield { type: "terminal", status: e.type === "response.completed" ? "completed" :
               e.type === "response.incomplete" && e.response?.incomplete_details?.reason === "max_output_tokens" ? "limit" : "failed",
-              usage: usageOf(e.response?.usage) };
+              usage: usageOf(e.response, mode, bound.input, bound.output) };
             return;
           }
         }
