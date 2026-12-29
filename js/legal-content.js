@@ -1,12 +1,14 @@
 import privacyV1 from './legal/privacy-1.0.js';
 import termsV1 from './legal/terms-1.0.js';
+import privacyV11 from './legal/privacy-1.1.js';
+import termsV11 from './legal/terms-1.1.js';
 
 export const legalCompany = {
   name: 'Furgo Tech Sdn. Bhd.',
   ssmRegistrationNumber: '202601041959 (1704054-K)',
   email: 'support@furgo.app',
   incorporationDate: '2026-10-12',
-  telephone: '+6014-361 8699',
+  telephone: '+60 14-361 8699',
   telephoneHref: '+60143618699',
 };
 
@@ -15,12 +17,14 @@ export const policies = {
     currentVersion: '1.0',
     releases: {
       '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: privacyV1 },
+      '1.1': { effectiveDate: null, updatedDate: null, published: false, content: privacyV11 },
     },
   },
   terms: {
     currentVersion: '1.0',
     releases: {
       '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: termsV1 },
+      '1.1': { effectiveDate: null, updatedDate: null, published: false, content: termsV11 },
     },
   },
 };

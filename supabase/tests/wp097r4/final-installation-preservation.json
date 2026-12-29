@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "migrationSha256": "392102f3997b0a4054f04ad361ae8eb168b2e95668215c9f064ccc6bcfa9ab28",
+  "oldTableHashesUnchanged": {
+    "furgo_ai.acceptance_round": "a3c76d96dabd6e959c81124f2fdb56e9",
+    "furgo_ai.acceptance_test_scope": "689c772ca197c944a4de60c0b229c0b3",
+    "furgo_ai.acceptance_test_energy_events": "4d06e0d57f38d49fdfdc116c727b1478",
+    "furgo_ai.acceptance_continuation": "dc45d7620d501c50b47eff3141a42865",
+    "furgo_ai.continuation_energy_events": "8634b42715b5ced5477d9944ff032dad",
+    "furgo_ai.energy_wallets": "934384a00f76f0f2d1366c1bef3e8cfb",
+    "furgo_ai.executions": "771c42f8f14fe015a026e4a8af1c8440",
+    "furgo_ai.execution_entries": "e2536ca3106acad7d6138c4ef2fc04e5",
+    "furgo_ai.acceptance_permits": "9a56f256df6f91c0d2caaef238a97f9f",
+    "furgo_ai.text_count_attempts": "a33f93fcff99dc8ce56620290e27280f",
+    "furgo_ai.consent_events": "e84a14a1bbd910f7e3bdb62e346a6264",
+    "public.portal_access": "a267885c36675cb97603f0fb3994f9c3",
+    "public.furgo_coin_wallets": "f29c90dc01ba65bdd6d98a2069709c35",
+    "public.pet_assistant_energy_accounts": "85c41caaf9ca75d58ea4cad6436ece7b"
+  },
+  "oldFinancialAlgorithmBodiesUnchanged": {
+    "furgo_ai.counted_generation_base(uuid,uuid,integer,text)": "34d7cb73c885d93b9e19af68ae178e8d",
+    "public.furgo_ai_settle_execution(uuid)": "ea33480745ab89396e5fe7e7852051c8",
+    "public.furgo_ai_capture_response(uuid,text,jsonb,text)": "72662124e993d666baac5ded66c6d46e",
+    "public.furgo_ai_capture_usage(uuid,jsonb,text)": "480b6b4c6b43314845c69cd00a5b59b1",
+    "public.furgo_ai_text_count_claim(uuid,uuid,text,text,text)": "04b9511241bd47b33514d4a8069fd935",
+    "public.furgo_ai_acceptance_reserve_counted(uuid,uuid,text)": "a28a69857914fc852a9eb74477efd582",
+    "public.furgo_ai_acceptance_claim_counted(uuid,uuid,text)": "bab298d8e76e0099f3d2e075bc1d2cf4",
+    "furgo_ai.guard_text_count()": "42dc8ab039941de5bf6c7aad3feba8c1"
+  },
+  "existingOneActiveExecutionIndexUnchanged": "CREATE UNIQUE INDEX one_active_execution ON furgo_ai.executions USING btree (user_id, service_id) WHERE (state = ANY (ARRAY['dispatched'::text, 'captured'::text, 'unknown'::text]))",
+  "installedSessions": 0,
+  "installedEnergyEvents": 0,
+  "round": "disabled/4/.0016",
+  "unknownHold": "13.05240908",
+  "freshFinalInstall": true,
+  "productionOperations": 0,
+  "finalTimestampBoundaryRefinement": "Final start function uses one timestamp for created/expires; maximum60-minute case passed; all local validation transactions rolled back;inertdata unchanged"
+}

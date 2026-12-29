@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "eight racing transitions transfer exactly once",
+      "status": "PASS"
+    },
+    {
+      "test": "eight count claim races dispatch once",
+      "status": "PASS"
+    },
+    {
+      "test": "eight reserve races debit Energy once",
+      "status": "PASS"
+    },
+    {
+      "test": "eight final generation claim races dispatch once",
+      "status": "PASS"
+    },
+    {
+      "test": "races preserve historical lifetime/uncertain hold",
+      "status": "PASS"
+    }
+  ],
+  "focusedChecks": 5,
+  "workersPerRace": 8,
+  "providerCalls": 0,
+  "hostedOperations": 0,
+  "isolatedDatabaseClonesRetained": true
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "signature": "furgo_ai.allowed(uuid, text)",
+    "md5": "090c7ce95b55f2d580522616e4f0802d"
+  },
+  {
+    "signature": "furgo_ai.close_wp097r2_continuation()",
+    "md5": "61dedf7d4df7f0646fdca4580de070bf"
+  },
+  {
+    "signature": "furgo_ai.consent_allowed(uuid, text)",
+    "md5": "2a829586ac324565a76f22f74ee0f63f"
+  },
+  {
+    "signature": "furgo_ai.current_acceptance_scope(uuid)",
+    "md5": "3ac7507b5e7a16438acb5a348b3ce968"
+  },
+  {
+    "signature": "furgo_ai.guard_continuation()",
+    "md5": "a7d5de0589ed41f4b0005551668b50e6"
+  },
+  {
+    "signature": "furgo_ai.require_test_scope(uuid, uuid)",
+    "md5": "79004683f07b5918c1d0b0a1b7a5ea2f"
+  },
+  {
+    "signature": "furgo_ai.setup_wp097r2_continuation()",
+    "md5": "d26f6ad9316e94f1da00d363ed333ade"
+  },
+  {
+    "signature": "public.furgo_ai_consent_status(text)",
+    "md5": "9a4821bf1386894cf562e162f0c7c7e3"
+  },
+  {
+    "signature": "public.furgo_ai_set_consent(text, text, boolean, boolean)",
+    "md5": "36b93ca330f933efbe4426b7e4d8d30a"
+  }
+]

@@ -1,0 +1,753 @@
+{
+  "package": "WP09.7 consolidated single-account acceptance setup",
+  "status": "LOCAL PASS\u2014STOP AT OWNER-MANUAL HOSTED SQL BOUNDARY",
+  "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+  "ownerDecisions": "All three exact decisions approved in attachment7039a862-f584-4996-ba76-ecd94d34b083;no further approval package requested for this implementation",
+  "migration": {
+    "path": "supabase/migrations/20261228053000_wp097_single_account_acceptance.sql",
+    "sha256": "b67b58d2f33f2f593e48c3110d410496c0f2022147a4fecbc65687e6c061e414",
+    "oldHashesUnchanged": 197,
+    "total": 198,
+    "hostedExecuted": true,
+    "oldCanonicalManifestSha256": "d2aaa2950df6c64a8e6764b3e96f5c83061a80ce6dee295d8c6c6c0d0d5208de",
+    "hostedVerifiedByOwner": {
+      "source": "Owner supplied phase=consented verification;accepted without replay",
+      "migration": "20261228053000_wp097_single_account_acceptance.sql",
+      "sha256": "b67b58d2f33f2f593e48c3110d410496c0f2022147a4fecbc65687e6c061e414",
+      "hostedVerified": true,
+      "all19ContractsMatch": true,
+      "roleBoundariesMatch": true,
+      "newTablesRls": true,
+      "coinPreserved": true,
+      "legacyEnergyPreserved": true,
+      "cohortCount": 3,
+      "cohortFingerprint": "99b101ad972271dc5458b108292ce42c",
+      "publicPolicyIsNotTest": true,
+      "publicConsentUnpublished": true,
+      "roundZeroBaseline": true,
+      "databaseActivationControlsDisabled": true,
+      "consent": {
+        "pet_assistant": true,
+        "nutritionist": true
+      },
+      "configVersion": 2,
+      "pricingVersion": 1,
+      "fx": {
+        "version": 1,
+        "usdMyr": "4.159219",
+        "observedUtc": "2026-12-28T00:02:31Z"
+      },
+      "energy": {
+        "pet_assistant": "469.47184463",
+        "nutritionist": "563.36621355"
+      },
+      "countAttempts": 0,
+      "permitCount": 0,
+      "certificateCount": 0,
+      "requests": 0,
+      "authorizedUsd": 0,
+      "legacyCutover": false
+    }
+  },
+  "implementation": {
+    "scope": "Fixed customer e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8 and owned pet7c496927-3618-499d-8bc3-36523a23766d;private round-locked guards for count,reserve,claim;public rollouts unchanged;no portal membership change",
+    "consent": "Exact approved wp097-synthetic-v1 through existing public status/grant RPCs;explicit per-user grants only;global consent pointers untouched and trigger rejects making this version public",
+    "funding": "Only two fixed allocations469.47184463/563.36621355;idempotent under round lock;dedicated immutable synthetic-allocation/recovery financial journal plus existing settings_audit;no fabricated reward/exchange entries/generalcredit API",
+    "cleanup": "Scope+admission disabled without resetting counters;recover only fully reconciled unused synthetic balance;unresolved/mismatched wallet isolated and retained,repeat supported cleanup after resolution",
+    "installation": "Inert:private tables empty;no existing customer,financial,consent,rollout oracceptance data changes"
+  },
+  "tests": {
+    "focusedSqlPass": 75,
+    "concurrentSetupWorkers": 8,
+    "concurrentCleanupWorkers": 8,
+    "contractsVerified": 19,
+    "newTablesRls": true,
+    "roleBoundaries": true,
+    "existingTablesUnchangedOnFinalInstall": 12,
+    "wrappedAlgorithmBodiesUnchanged": 7,
+    "fourNewScopedSqlMockCases": "PASS;only direct account/funding/consent dependencies retested",
+    "applicationEvidence": "Reused accepted73 application tests,72 priorSQL assertions and v4 packaging;no fullsuite rerun",
+    "fixtures": "Local-only synthetic grandfathered account,existing auto-customer-role trigger respected;no hosted fixture copied",
+    "retainedQaModified": false
+  },
+  "edgeFunctions": {
+    "redeploymentRequired": false,
+    "reason": "No application/Edge source change;all14 accepted v4 source/config hashes unchanged",
+    "acceptedVersions": {
+      "pet-assistant-chat": 4,
+      "ai-nutritionist-chat": 4
+    },
+    "eightOtherFunctions": "Existing accepted preservation evidence reused;no deployments orsecret changes"
+  },
+  "manualSequence": [
+    "New migration only;no replay of197 old migrations or26 accepted hosted steps",
+    "VERIFY_WP097_SCOPE.sql phase installed",
+    "Existing HOSTED_INITIAL_FX_PRICING.sql with private actualDirector UUID substitution",
+    "HOSTED_SCOPED_SETUP.sql with private actualDirector UUID substitution",
+    "Same read-only query phase setup",
+    "Private designated-customer sign-in,each service AI Settings/AI Privacy & Consent/checkbox/Give Consent;no Agree & Claim",
+    "Same read-only query phase consented;return result for already-authorized bounded provider acceptance"
+  ],
+  "ownerManualInitialFxSql": "supabase/tests/wp097r/HOSTED_INITIAL_FX_PRICING.sql",
+  "liveResults": {
+    "fourCases": "NOT RUN\u2014OWNER SQL AND EXPLICIT CONSENT PENDING",
+    "countingAttempts": 0,
+    "generationAttempts": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "usdCost": 0,
+    "myrCost": 0,
+    "energyReserved": 0,
+    "energyCharged": 0,
+    "energyRefunded": 0,
+    "remainingAuthorizedUsd": 0.5,
+    "remainingProviderAttempts": 100,
+    "basis": "Last accepted hosted zero snapshot;no hosted mutations/provider calls this continuation"
+  },
+  "finalHostedControls": "Unchanged disabled execution/admission/publicrollouts/images/automation;new local scope/funding not hosted;no cleanup needed in production",
+  "remainingAcceptanceRequirements": [
+    "Owner executes/reports consolidated manual setup and explicit customer consent",
+    "Then existing authorized real-key counting/model/profile/all-cost certificate and financial qualification under shared USD0.50/100 before paid dispatch;no assumed provider PASS"
+  ],
+  "minimumPublicReleaseRequirements": [
+    "Approved public consent/Terms/privacy and actual privacy-request handling;synthetic consent is not public legal approval",
+    "Normal customer reward/conversion availability requires preservation-safe legacy transition;do not invoke existing reset or simply flip cutover",
+    "Production client deployment/cache-transition and final release configuration/owner approval after actual provider acceptance"
+  ],
+  "deferrals": [
+    "Stage2 caching/cache-write accounting",
+    "Stage3 images/vision qualification",
+    "FullAccountDeletion andbalance/retention policy",
+    "OriginalAuth-secret recovery"
+  ],
+  "changedFiles": [
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+    "supabase/WP091_EXECUTION_ROADMAP.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.json",
+    "supabase/wp096a/TARGET_CONFIRMATION.json",
+    "supabase/migrations/20261228053000_wp097_single_account_acceptance.sql",
+    "supabase/tests/wp097scope/HOSTED_SCOPED_CLEANUP.sql",
+    "supabase/tests/wp097scope/HOSTED_SCOPED_SETUP.sql",
+    "supabase/tests/wp097scope/VERIFY_WP097_SCOPE.sql",
+    "supabase/tests/wp097scope/concurrency-results.json",
+    "supabase/tests/wp097scope/concurrency.py",
+    "supabase/tests/wp097scope/fixture.sql",
+    "supabase/tests/wp097scope/focused-results.txt",
+    "supabase/tests/wp097scope/focused.sql",
+    "supabase/tests/wp097scope/function-contracts.json",
+    "supabase/tests/wp097scope/installation-preservation.json",
+    "supabase/tests/wp097scope/security-funding-results.txt",
+    "supabase/tests/wp097scope/security-funding.sql",
+    "supabase/tests/wp097scope/uncertain-isolation-results.txt",
+    "supabase/tests/wp097scope/uncertain-isolation.sql",
+    "supabase/tests/wp097scope/verification-local-installed.json",
+    "supabase/tests/wp097scope/acceptance.json"
+  ],
+  "elapsedSeconds": 975,
+  "startedUtc": "2026-12-28T05:29:13+00:00",
+  "recordedUtc": "2026-12-28T05:45:27.916057+00:00",
+  "noGitOperations": true,
+  "noHostedMutation": true,
+  "noProviderCalls": true,
+  "newIsolatedContainerStopped": true,
+  "focusedArtifactIntegrityAndCredentialCheck": "PASS",
+  "wp097RealWindowPreparation": {
+    "status": "HOSTED SETUP PASS;REAL ACCEPTANCE PENDING OWNER-OPERATED WINDOW SQL",
+    "hostedSetup": {
+      "source": "Owner supplied phase=consented verification;accepted without replay",
+      "migration": "20261228053000_wp097_single_account_acceptance.sql",
+      "sha256": "b67b58d2f33f2f593e48c3110d410496c0f2022147a4fecbc65687e6c061e414",
+      "hostedVerified": true,
+      "all19ContractsMatch": true,
+      "roleBoundariesMatch": true,
+      "newTablesRls": true,
+      "coinPreserved": true,
+      "legacyEnergyPreserved": true,
+      "cohortCount": 3,
+      "cohortFingerprint": "99b101ad972271dc5458b108292ce42c",
+      "publicPolicyIsNotTest": true,
+      "publicConsentUnpublished": true,
+      "roundZeroBaseline": true,
+      "databaseActivationControlsDisabled": true,
+      "consent": {
+        "pet_assistant": true,
+        "nutritionist": true
+      },
+      "configVersion": 2,
+      "pricingVersion": 1,
+      "fx": {
+        "version": 1,
+        "usdMyr": "4.159219",
+        "observedUtc": "2026-12-28T00:02:31Z"
+      },
+      "energy": {
+        "pet_assistant": "469.47184463",
+        "nutritionist": "563.36621355"
+      },
+      "countAttempts": 0,
+      "permitCount": 0,
+      "certificateCount": 0,
+      "requests": 0,
+      "authorizedUsd": 0,
+      "legacyCutover": false
+    },
+    "newManualSql": "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql",
+    "manualSqlSha256": "bf9fcd69fb557d5a5cba84bf1a5d2219766069dfd11504949703fe620dc04671",
+    "preDispatchBasis": {
+      "scope": "Documented cost authorization for exact outgoing v4 profile,not proof of past real-provider success",
+      "models": {
+        "gpt-6-luna": {
+          "effort": "none",
+          "inputUsdPerMillion": ".10",
+          "cached": ".01",
+          "output": ".50",
+          "certificateMaxUsd": ".0008"
+        },
+        "gpt-6.1-terra": {
+          "effort": "low",
+          "inputUsdPerMillion": "1",
+          "cached": ".05",
+          "output": "5",
+          "certificateMaxUsd": ".008"
+        }
+      },
+      "profile": "Global company project;service_tierdefault;explicit30m caching with zero breakpoints;no tools/images/background/regional routing;actualcount1..4000 bound toimmutablepayload before generation",
+      "inputCounting": "Official endpoint includes structural framing;actualaccount access untested;freecount increments durableattemptcounterbeforecall",
+      "cost": "max_input4000/max_output800 certificates preserve existing SQL floors;Instant actualoutput400;reasoning withinoutput;Standardtextonly;no longcontextpremium at4000. Four pairs plan8attempts/.0176USDnonrecycledauthorization under shared.50/100",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-luna",
+        "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "https://developers.openai.com/api/docs/guides/prompt-caching",
+        "https://developers.openai.com/api/docs/guides/token-counting"
+      ],
+      "actualProviderQualification": "Pending:actualkey/model/countendpoint/profile/zero-cache/usage and cost reconciliation;existing echo/usage guards retainuncertainty and stop"
+    },
+    "ownerOperation": "One guarded BEGIN/COMMIT with actual DirectorUUID:insert two expiring real-destination costcertificates and enable ONLY privateacceptanceround. No resets,prices,balances,roles,consent,rollouts,cutover orschema changes. Executionsecret staysfalse until assistant resumes. Return non-secret result;no additional approval requested.",
+    "nextAssistantAction": "After owner window result:existing authenticated CLI temporarily sets ONLYexecutioncontroltrue;compare bundle/JWT/oldsecretdigests under accepted numerical-version exception;run four sequential scoped realcases through authorized private customer session;stoponunexpectedresult;disableexecutionagain. Owner then executes already-prepared scopedcleanupSQL;retaincounts/holds/history.",
+    "cleanupSql": "supabase/tests/wp097scope/HOSTED_SCOPED_CLEANUP.sql",
+    "liveCases": [
+      {
+        "service": "pet_assistant",
+        "mode": "instant",
+        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "countingAttempts": 0,
+        "generationAttempts": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "recordedUsd": 0,
+        "recordedMyr": 0,
+        "energyReserved": 0,
+        "energyCharged": 0,
+        "energyRefunded": 0
+      },
+      {
+        "service": "pet_assistant",
+        "mode": "think",
+        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "countingAttempts": 0,
+        "generationAttempts": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "recordedUsd": 0,
+        "recordedMyr": 0,
+        "energyReserved": 0,
+        "energyCharged": 0,
+        "energyRefunded": 0
+      },
+      {
+        "service": "nutritionist",
+        "mode": "instant",
+        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "countingAttempts": 0,
+        "generationAttempts": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "recordedUsd": 0,
+        "recordedMyr": 0,
+        "energyReserved": 0,
+        "energyCharged": 0,
+        "energyRefunded": 0
+      },
+      {
+        "service": "nutritionist",
+        "mode": "think",
+        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "countingAttempts": 0,
+        "generationAttempts": 0,
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "recordedUsd": 0,
+        "recordedMyr": 0,
+        "energyReserved": 0,
+        "energyCharged": 0,
+        "energyRefunded": 0
+      }
+    ],
+    "allowance": {
+      "usd": 0.5,
+      "attempts": 100,
+      "basis": "Owner verifiedzero baseline;no provider orhostedmutation in this continuation"
+    },
+    "controls": "Executionfalse;admissionfalse;scopeenabled onlydesignatedaccount;publicrollouts/images/automationdisabled;no fundsrecovered/scopeclosedbeforetests",
+    "remainingReleaseGates": [
+      "Actual four-case provider qualification/reconciliation",
+      "Approved public consent/Terms/privacy and operational privacyrequesthandling",
+      "Preservation-safe ordinarycustomer rewards/conversion readiness without legacyreset orunreviewedcutoverflag",
+      "Productionclient/cachetransition andownerreleaseconfigurationapproval"
+    ],
+    "changedFiles": [
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/wp096a/TARGET_CONFIRMATION.json",
+      "supabase/tests/wp097scope/acceptance.json",
+      "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql"
+    ],
+    "startedUtc": "2026-12-28T06:13:50+00:00",
+    "recordedUtc": "2026-12-28T06:18:53.546769+00:00",
+    "elapsedSeconds": 304,
+    "hostedMutations": 0,
+    "providerCalls": 0,
+    "newMigrations": 0,
+    "functionDeployments": 0,
+    "gitOperations": 0,
+    "acceptedTestsRepeated": false,
+    "newManualSqlLocalGuardCheck": "PASS:DO syntax parsed;NULL Director rejected;transaction aborted without writes;isolated container stopped"
+  },
+  "wp097ActualAcceptance": {
+    "package": "WP09.7 actual controlled provider acceptance",
+    "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+    "target": "Furgo Dev/oefhrnzwyocslrtpgnia",
+    "hosted198Migration": "Owner-verified;not replayed",
+    "ownerWindow": {
+      "certificateUntil": "2026-12-28T06:57:24.973074+00:00",
+      "lunaUsd": ".0008",
+      "terraUsd": ".008",
+      "initialRoundRequests": 0,
+      "initialAuthorizedUsd": 0,
+      "account": "e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8",
+      "pet": "7c496927-3618-499d-8bc3-36523a23766d"
+    },
+    "cases": [
+      {
+        "service": "pet_assistant",
+        "mode": "instant",
+        "result": "BLOCKED\u2014recovery_pending;generation outcome/usage unknown",
+        "confirmedCountingAttempts": 1,
+        "admittedGenerationAttempts": 1,
+        "qualifiedInputCount": 362,
+        "generationInputTokens": null,
+        "generationOutputTokens": null,
+        "displayedTextLength": 0,
+        "actualCostUsd": null,
+        "actualCostMyr": null,
+        "energyReserved": "12.89409881",
+        "energySettledCharged": "0",
+        "energyRefunded": "0",
+        "requestId": "eea9a389-26af-44e4-8d89-5d8123ca0155"
+      },
+      {
+        "service": "pet_assistant",
+        "mode": "think",
+        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "confirmedCountingAttempts": 0,
+        "admittedGenerationAttempts": 0,
+        "actualCostUsd": 0,
+        "actualCostMyr": 0,
+        "energyReserved": "0",
+        "energySettledCharged": "0",
+        "energyRefunded": "0"
+      },
+      {
+        "service": "nutritionist",
+        "mode": "instant",
+        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "confirmedCountingAttempts": 0,
+        "admittedGenerationAttempts": 0,
+        "actualCostUsd": 0,
+        "actualCostMyr": 0,
+        "energyReserved": "0",
+        "energySettledCharged": "0",
+        "energyRefunded": "0"
+      },
+      {
+        "service": "nutritionist",
+        "mode": "think",
+        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "confirmedCountingAttempts": 0,
+        "admittedGenerationAttempts": 0,
+        "actualCostUsd": 0,
+        "actualCostMyr": 0,
+        "energyReserved": "0",
+        "energySettledCharged": "0",
+        "energyRefunded": "0"
+      }
+    ],
+    "rootCause": {
+      "confirmed": "Real official count succeeded362;qualified count matches immutable request identity and execution input_bound362. Generation authorization/claim committed;no accepted terminal usage,capture,settlement ortext returned;execution unknown.",
+      "notEstablished": "Existing handler collapses provider HTTP/transport/profile/usage exceptions into recovery_pending and retains no provider HTTP status,errorcode,request ID orrawterminal usage in this record. Existing narrow log query did not expose provider diagnostic details. Do not claim an invalid model,key,quota,cache mismatch orproviderbilling result without evidence.",
+      "nextEvidence": "Existing OpenAI request/usage evidence around2026-12-28T06:32:47Z in approved Furgo AI project;company session not signed in in connected browser. Read-only private sign-in required for that evidence,not another generation. No code/migration/financial-policy correction is inferred or authorized."
+    },
+    "totals": {
+      "durableCountingAttempts": 1,
+      "countEndpointSuccesses": 1,
+      "generationAdmissionsAndClaims": 1,
+      "combinedRoundAttempts": 2,
+      "qualifiedCountTokens": 362,
+      "generationInputOutputTokens": "UNKNOWN\u2014not zero",
+      "actualOpenAiCostUsd": null,
+      "actualOpenAiCostMyr": null,
+      "actualCostStatus": "UNKNOWN;no captured reliable usage or independent provider billing evidence. Free count zero charge;generation may have incurred cost.",
+      "authorizedExposureUsd": ".0008",
+      "authorizedExposureMyrEquivalent": ".0033273752",
+      "remainingAuthorizedUsd": ".4992",
+      "remainingAttemptSlots": 98,
+      "exposureNeverRecycled": true,
+      "reservationInput": 362,
+      "reservedEnergy": "12.89409881",
+      "settledEnergyCharged": "0",
+      "energyRefunded": "0",
+      "settlementEntryExists": false,
+      "reservationSnapshotWarning": "snapshot costUSD.0002362/MYR.0009824075278 is 362input+400output reservation calculation,NOT actual providercost/usage",
+      "latestProviderEvidence": "CSV confirms generationinput362/output60,total422/cache0;usage-derivedUSD.0000662/MYR.0002753402978. Furgo executionusage andsettlement remainNULL/unknown;hold retained."
+    },
+    "fundingCleanup": {
+      "ownerResult": {
+        "scope_enabled": false,
+        "admission_enabled": false,
+        "pending_financial_reconciliation": true
+      },
+      "postCleanupVerified": {
+        "coin": 1,
+        "round": {
+          "id": true,
+          "enabled": false,
+          "requests": 2,
+          "authorized_usd": 0.0008
+        },
+        "scope": {
+          "pet": "7c496927-3618-499d-8bc3-36523a23766d",
+          "user": "e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8",
+          "closed": true,
+          "enabled": false
+        },
+        "wallets": [
+          {
+            "balance": 456.57774582,
+            "service": "pet_assistant"
+          },
+          {
+            "balance": 0,
+            "service": "nutritionist"
+          }
+        ],
+        "execution": {
+          "state": "unknown",
+          "usage": null,
+          "charged": 0,
+          "reserved": 12.89409881,
+          "actual_myr": null
+        },
+        "cohort_count": 3,
+        "entry_exists": false,
+        "legacy_energy": 100,
+        "funding_events": [
+          {
+            "kind": "synthetic_allocation",
+            "after": 469.47184463,
+            "amount": 469.47184463,
+            "before": 0,
+            "service": "pet_assistant"
+          },
+          {
+            "kind": "synthetic_allocation",
+            "after": 563.36621355,
+            "amount": 563.36621355,
+            "before": 0,
+            "service": "nutritionist"
+          },
+          {
+            "kind": "unused_recovery",
+            "after": 0,
+            "amount": 563.36621355,
+            "before": 563.36621355,
+            "service": "nutritionist"
+          }
+        ],
+        "legacy_cutover": false,
+        "images_disabled": true,
+        "cohort_fingerprint": "99b101ad972271dc5458b108292ce42c",
+        "automation_disabled": true,
+        "public_rollouts_disabled": true,
+        "public_consent_unpublished": true
+      },
+      "nutritionistRecoveredEnergy": "563.36621355",
+      "petAssistantAvailableIsolatedEnergy": "456.57774582",
+      "petAssistantUnresolvedHeldEnergy": "12.89409881",
+      "petAssistantRecoveredEnergy": "0",
+      "petAssistantLegitimateCoin": 1,
+      "legacyEnergy": 100,
+      "recoveryPolicy": "Do not release/refund uncertain hold ordelete permits/counts. WholePetallocation remains isolated:available+held=469.47184463. Nutritionist exactunused allocation journalrecovered;wallet0. Existing scopedcleanup may be repeated after supported resolution,without reopening scope orresetting counters."
+    },
+    "finalControls": {
+      "execution": "false;digest verified",
+      "acceptanceAdmission": false,
+      "syntheticScopeEnabled": false,
+      "syntheticScopeClosed": true,
+      "publicRollouts": false,
+      "images": false,
+      "automation": false,
+      "legacyCutover": false,
+      "cohortCount": 3,
+      "cohortFingerprint": "99b101ad972271dc5458b108292ce42c",
+      "publicConsentUnpublished": true
+    },
+    "functions": {
+      "aiVersionsAfterExecutionOn": 5,
+      "aiVersionsAfterExecutionOff": 6,
+      "bothAiBundlesMatchAcceptedV4": true,
+      "allTenBundleJwtIntegrityUnchanged": true,
+      "allOtherSecretDigestsUnchanged": true,
+      "versionsAfter": {
+        "furgo-resend-webhook": 25,
+        "furgo-whatsapp-webhook": 9,
+        "ai-nutritionist-chat": 6,
+        "pet-assistant-chat": 6,
+        "furgo-send-auth-email": 26,
+        "notification-config": 11,
+        "notification-push": 11,
+        "furgo-registration": 27,
+        "furgo-send-whatsapp": 10,
+        "furgo-auth-usage-job": 26
+      },
+      "redeploymentPerformed": false,
+      "providerManagedVersionChanges": "Only metadata counters changed during twoexecutionsecretsettings;owner-accepted exception applies"
+    },
+    "preservation": {
+      "migrationCount": 198,
+      "migrationFilesModified": 0,
+      "applicationSourceFilesModified": 0,
+      "hostedSqlExecutedByAssistant": 0,
+      "ownerScopedCleanupRecorded": true,
+      "fullSuitesRepeated": false,
+      "otherAccountsOrQaWorkspacesTouched": false,
+      "gitOperations": 0
+    },
+    "remainingProductionBlockers": [
+      "Diagnose first real-generation failure and obtain reliable usage/billing evidence;resolve retained reservation with supported accounting before claiming settlement",
+      "Three remaining real service/mode cases and successful complete four-case provider/profile/zero-cache/Energy qualification remain unverified",
+      "Closed one-account scope cannot reopen through existing contract. Any future dispatch needs separately reviewed supported scope/window;never reset attempts/exposure ormodify immutable closure ad hoc. Diagnose without additional paidcalls first.",
+      "Public consent/Terms/privacy and operational privacyrequesthandling",
+      "Ordinary customer reward/conversion readiness through preservation-safe legacy transition;no legacyreset orunreviewed flagflip",
+      "Production client/cachetransition,finalreleaseconfiguration andownerpublicactivationapproval"
+    ],
+    "deferrals": [
+      "Stage2 promptcaching/cachewriteaccounting",
+      "Stage3 images/vision qualification",
+      "FullAccountDeletion/balance-retentionpolicy",
+      "OriginalAuthsecretrecovery"
+    ],
+    "changedWorkspaceFiles": [
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/wp096a/TARGET_CONFIRMATION.json",
+      "supabase/tests/wp097scope/acceptance.json"
+    ],
+    "privateOperationalArtifacts": [
+      "/private/tmp/wp097-live-runner.html",
+      "/private/tmp/wp097-consent-preview.py",
+      "/private/tmp/wp097-actual-metadata.py",
+      "/private/tmp/wp097-execution-control.py"
+    ],
+    "privateEvidenceDirectory": "/Users/CKdesign/Furgo_Backup/WP097-Actual-20261228T063059Z-54d11c",
+    "startedUtc": "2026-12-28T06:27:54+00:00",
+    "recordedUtc": "2026-12-28T06:39:29.639951+00:00",
+    "elapsedSeconds": 696,
+    "providerCaseRuntimeSeconds": 10.393,
+    "paidCallsAddedForDiagnostics": 0,
+    "providerEvidenceFollowup": {
+      "status": "Provider generation/usage confirmed;reproducible parser compatibility defect;exact live trigger not retained",
+      "projectId": "proj_ptHRhvxho6nDv6C2vEQmZ7YB",
+      "evidenceSource": "Authenticated Furgo company Dashboard;existing usage export,not a new provider request",
+      "observedUtc": "2026-12-28T06:56:00.796415+00:00",
+      "usageCsv": {
+        "privatePath": "/Users/CKdesign/Furgo_Backup/WP097-Actual-20261228T063059Z-54d11c/provider-completions-usage.csv",
+        "sha256": "437ae98500c0fcafe88d04971afef94874c90fc389445e014984ed720a2157ee",
+        "period": "2026-12-22 through2026-12-28 UTC;only one nonzero rowonDec28",
+        "granularity": "Daily aggregate,not request-level response",
+        "modelRequests": 1,
+        "model": "gpt-6-luna",
+        "serviceTier": "default",
+        "inputTokens": 362,
+        "outputTokens": 60,
+        "totalTokens": 422,
+        "inputUncachedTokens": 362,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 0,
+        "cacheWrite30m": 0,
+        "cacheWrite12h": 0,
+        "inputTextTokens": 362,
+        "outputTextTokens": 60,
+        "allAudioImageUsage": 0,
+        "apiKeyValuesExported": false
+      },
+      "attribution": "Approvedproject hadzero initialusage andexactlyone acceptedgenerationattempt;one recordedLunarequest/input362 matchesits officialcount. No per-responseID/HTTPstatus/text/terminalbody inCSV.",
+      "cost": {
+        "usageDerivedUsd": "0.0000662",
+        "usageDerivedMyrAtLockedFx": "0.0002753402978",
+        "dashboardSpendRoundedUsd": "0.000066",
+        "fullPrecisionProviderCostExport": false,
+        "basis": "Measuredproviderusage plusapprovedimmutableStandard/no-cachemodelrates andFX1;not a capturedFurgo settlement/invoice",
+        "conditionalEnergyAtExistingRule": "3.44175372",
+        "energyPosted": false,
+        "holdReleased": false
+      },
+      "providerRequestLogs": "Responses logs empty;outgoingstore=false. Existing raw response/SSE/header/requestID unavailable through this inspected surface. APIerroranalytics reported measurements unavailable,not a verifiedzeroerrorcount.",
+      "confirmedCodeDefect": {
+        "file": "supabase/functions/_shared/furgo-ai-provider.ts",
+        "line": 81,
+        "condition": "response.tool_usage != null",
+        "effect": "Rejects even known all-zero tool_usage counters with provider_profile_mismatch;buffer discards text;engine marks unknown and doesnotcapture/settle.",
+        "officialSchema": "https://developers.openai.com/api/reference/python/resources/responses/methods/create",
+        "oneOffLocalReproduction": [
+          {
+            "zeroToolUsageObject": false,
+            "result": "accepted"
+          },
+          {
+            "zeroToolUsageObject": true,
+            "result": "provider_profile_mismatch"
+          }
+        ],
+        "reproductionNetworkRequests": 0,
+        "reproductionCodeFilesWritten": 0,
+        "actualLiveTriggerProven": false,
+        "limitation": "CSV confirms tokens/cache/model/tier butnot rawresponseprofile/toolmetadata/streamreceipt. This is a concrete independentlyreproduced defect and plausible failure mechanism,not proof of exact firstfailedliveguard."
+      },
+      "minimumProposedCorrectionNotImplemented": "Validate known tool_usage structure and all-zero counters instead ofrejecting presencealone;continue rejectingnonzero/unknown categories andpreserve exact count/cache/cost/auth fences. Add minimal privacy-safe terminal/diagnostic evidence if separately approved. No financial-rulechange is established.",
+      "preservation": {
+        "execution": "unchangedfalse;lastverifieddigest reused",
+        "admission": false,
+        "scopeClosed": true,
+        "publicRolloutsImagesAutomation": false,
+        "counter": 2,
+        "authorizedUsd": ".0008",
+        "remainingAttemptSlots": 98,
+        "remainingAuthorizedUsd": ".4992",
+        "heldEnergy": "12.89409881",
+        "settledCharge": "0",
+        "refund": "0",
+        "availablePetEnergyIsolated": "456.57774582",
+        "nutritionistRecovered": "563.36621355",
+        "codeChanges": 0,
+        "migrationChanges": 0,
+        "hostedMutations": 0,
+        "newLiveCalls": 0,
+        "gitOperations": 0
+      },
+      "timing": "Browserinspection/export occurred before firstexplicitclock06:52:39Z;totalturnelapsednotfullyinstrumented,not invented.",
+      "changedWorkspaceFiles": [
+        "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+        "supabase/WP091_EXECUTION_ROADMAP.md",
+        "supabase/WP091_MASTER_GATE_REGISTER.md",
+        "supabase/WP091_MASTER_GATE_REGISTER.json",
+        "supabase/wp096a/TARGET_CONFIRMATION.json",
+        "supabase/tests/wp097scope/acceptance.json"
+      ]
+    }
+  },
+  "wp097ProviderEvidenceDiagnosis": {
+    "status": "Provider generation/usage confirmed;reproducible parser compatibility defect;exact live trigger not retained",
+    "projectId": "proj_ptHRhvxho6nDv6C2vEQmZ7YB",
+    "evidenceSource": "Authenticated Furgo company Dashboard;existing usage export,not a new provider request",
+    "observedUtc": "2026-12-28T06:56:00.796415+00:00",
+    "usageCsv": {
+      "privatePath": "/Users/CKdesign/Furgo_Backup/WP097-Actual-20261228T063059Z-54d11c/provider-completions-usage.csv",
+      "sha256": "437ae98500c0fcafe88d04971afef94874c90fc389445e014984ed720a2157ee",
+      "period": "2026-12-22 through2026-12-28 UTC;only one nonzero rowonDec28",
+      "granularity": "Daily aggregate,not request-level response",
+      "modelRequests": 1,
+      "model": "gpt-6-luna",
+      "serviceTier": "default",
+      "inputTokens": 362,
+      "outputTokens": 60,
+      "totalTokens": 422,
+      "inputUncachedTokens": 362,
+      "cacheReadTokens": 0,
+      "cacheWriteTokens": 0,
+      "cacheWrite30m": 0,
+      "cacheWrite12h": 0,
+      "inputTextTokens": 362,
+      "outputTextTokens": 60,
+      "allAudioImageUsage": 0,
+      "apiKeyValuesExported": false
+    },
+    "attribution": "Approvedproject hadzero initialusage andexactlyone acceptedgenerationattempt;one recordedLunarequest/input362 matchesits officialcount. No per-responseID/HTTPstatus/text/terminalbody inCSV.",
+    "cost": {
+      "usageDerivedUsd": "0.0000662",
+      "usageDerivedMyrAtLockedFx": "0.0002753402978",
+      "dashboardSpendRoundedUsd": "0.000066",
+      "fullPrecisionProviderCostExport": false,
+      "basis": "Measuredproviderusage plusapprovedimmutableStandard/no-cachemodelrates andFX1;not a capturedFurgo settlement/invoice",
+      "conditionalEnergyAtExistingRule": "3.44175372",
+      "energyPosted": false,
+      "holdReleased": false
+    },
+    "providerRequestLogs": "Responses logs empty;outgoingstore=false. Existing raw response/SSE/header/requestID unavailable through this inspected surface. APIerroranalytics reported measurements unavailable,not a verifiedzeroerrorcount.",
+    "confirmedCodeDefect": {
+      "file": "supabase/functions/_shared/furgo-ai-provider.ts",
+      "line": 81,
+      "condition": "response.tool_usage != null",
+      "effect": "Rejects even known all-zero tool_usage counters with provider_profile_mismatch;buffer discards text;engine marks unknown and doesnotcapture/settle.",
+      "officialSchema": "https://developers.openai.com/api/reference/python/resources/responses/methods/create",
+      "oneOffLocalReproduction": [
+        {
+          "zeroToolUsageObject": false,
+          "result": "accepted"
+        },
+        {
+          "zeroToolUsageObject": true,
+          "result": "provider_profile_mismatch"
+        }
+      ],
+      "reproductionNetworkRequests": 0,
+      "reproductionCodeFilesWritten": 0,
+      "actualLiveTriggerProven": false,
+      "limitation": "CSV confirms tokens/cache/model/tier butnot rawresponseprofile/toolmetadata/streamreceipt. This is a concrete independentlyreproduced defect and plausible failure mechanism,not proof of exact firstfailedliveguard."
+    },
+    "minimumProposedCorrectionNotImplemented": "Validate known tool_usage structure and all-zero counters instead ofrejecting presencealone;continue rejectingnonzero/unknown categories andpreserve exact count/cache/cost/auth fences. Add minimal privacy-safe terminal/diagnostic evidence if separately approved. No financial-rulechange is established.",
+    "preservation": {
+      "execution": "unchangedfalse;lastverifieddigest reused",
+      "admission": false,
+      "scopeClosed": true,
+      "publicRolloutsImagesAutomation": false,
+      "counter": 2,
+      "authorizedUsd": ".0008",
+      "remainingAttemptSlots": 98,
+      "remainingAuthorizedUsd": ".4992",
+      "heldEnergy": "12.89409881",
+      "settledCharge": "0",
+      "refund": "0",
+      "availablePetEnergyIsolated": "456.57774582",
+      "nutritionistRecovered": "563.36621355",
+      "codeChanges": 0,
+      "migrationChanges": 0,
+      "hostedMutations": 0,
+      "newLiveCalls": 0,
+      "gitOperations": 0
+    },
+    "timing": "Browserinspection/export occurred before firstexplicitclock06:52:39Z;totalturnelapsednotfullyinstrumented,not invented.",
+    "changedWorkspaceFiles": [
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/wp096a/TARGET_CONFIRMATION.json",
+      "supabase/tests/wp097scope/acceptance.json"
+    ]
+  }
+}

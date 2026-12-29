@@ -1,0 +1,8 @@
+NOTICE:  PASS failed delivery records provider usage with zero customer charge
+NOTICE:  PASS undelivered request is failed,never completed
+NOTICE:  PASS no invented response/delivery message
+NOTICE:  PASS existing supported settlement returns reservation
+NOTICE:  PASS audited financial entry reconciles full release
+NOTICE:  PASS provider cost recorded separately from failed customer charge
+NOTICE:  PASS reconciliation idempotent,no duplicate refund
+NOTICE:  PASS attempts/exposure never reset or recycled

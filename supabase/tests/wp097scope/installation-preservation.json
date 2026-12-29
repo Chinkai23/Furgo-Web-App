@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "finalMigrationFreshInstall": true,
+  "isolatedContainer": "furgo-wp097-scope-db",
+  "database": "wp097scope_final",
+  "network": "none",
+  "fixture": "Read-only existing synthetic WP094R +197 for consistency;no production backup or old chain replay",
+  "existingTableHashesUnchanged": {
+    "furgo_ai.acceptance_round": "4c2f3f690cdde20add36af35068f2bb9",
+    "furgo_ai.energy_wallets": "0254db0d40e7cc47ab420145d75f18b1",
+    "furgo_ai.executions": "18ad2ff79731b4f3c992dff5d2eefe5d",
+    "furgo_ai.execution_entries": "38c2c3a069a62d184703953d4c72d170",
+    "furgo_ai.financial_ledger": "d751713988987e9331980363e24189ce",
+    "furgo_ai.pricing_models": "db687da0b53f637dc785903a5aa1d713",
+    "furgo_ai.fx_rates": "1165acb737b54d62fab5a555fb0ed0c7",
+    "public.furgo_coin_wallets": "e2b53c983e6d3654cd6af28297422d8f",
+    "public.portal_access": "a267885c36675cb97603f0fb3994f9c3",
+    "furgo_ai.consent_required": "0be0098a3d920335142f90bc1e7fa82a",
+    "furgo_ai.consent_events": "4c0a96ee8f1da2bb95a6fd4033a6341a",
+    "furgo_ai.config_versions": "4d04b0599a5abec7b56799fd0e9584e4"
+  },
+  "sevenWrappedAlgorithmBodyHashesUnchanged": {
+    "furgo_ai.allowed(uuid,text)": "26b5b2e8285d8ed07feb79f10f0a8bb7",
+    "furgo_ai.consent_allowed(uuid,text)": "b09cf0353e8e5005405bfa26f73993fe",
+    "public.furgo_ai_consent_status(text)": "d15b4d6dba1f01b2e36791b964dc4872",
+    "public.furgo_ai_set_consent(text,text,boolean,boolean)": "b629b2b108bb25922bbeccee03136f89",
+    "public.furgo_ai_text_count_claim(uuid,uuid,text,text,text)": "db2936bd1377c2d9e37046889f2f54cc",
+    "public.furgo_ai_acceptance_reserve_counted(uuid,uuid,text)": "708133348a1cc88f3b4c0f6d5df1b0d6",
+    "public.furgo_ai_acceptance_claim_counted(uuid,uuid,text)": "08d78cf168aba5325cc9cf21098ee9b8"
+  },
+  "retainedQaModified": false
+}

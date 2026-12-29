@@ -1,0 +1,74 @@
+[
+  {
+    "service": "pet_assistant",
+    "state": "normal",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "service": "pet_assistant",
+    "state": "waiting",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "service": "nutritionist",
+    "state": "normal",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "service": "nutritionist",
+    "state": "waiting",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 320
+  },
+  {
+    "service": "pet_assistant",
+    "state": "normal",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 768
+  },
+  {
+    "service": "pet_assistant",
+    "state": "waiting",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 768
+  },
+  {
+    "service": "nutritionist",
+    "state": "normal",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 768
+  },
+  {
+    "service": "nutritionist",
+    "state": "waiting",
+    "buttonHeight": 36,
+    "buttonInsideComposer": true,
+    "buttonWidth": 34,
+    "overflow": false,
+    "width": 768
+  }
+]

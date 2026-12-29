@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "inertInstall": true,
+  "existing11TableHashesUnchanged": {
+    "furgo_ai.acceptance_round": "2def5be70efc0892a504a43fc7483496",
+    "furgo_ai.acceptance_test_scope": "57ad3e192ba6ec8a756223d048152efd",
+    "furgo_ai.acceptance_test_energy_events": "99faf18f1a7dc22dd80100528636b31c",
+    "furgo_ai.energy_wallets": "04ff20c8cde3b4de111e2bf902e57690",
+    "furgo_ai.execution_entries": "54f4311196d8d8f5e3887ea65a415588",
+    "furgo_ai.executions": "5250ce119087f4dc003ec553f87ed2ba",
+    "furgo_ai.acceptance_permits": "09cce0369a8d5af32767723ae08e8f0a",
+    "furgo_ai.text_count_attempts": "3dcbfe18be5f40d98629ae891a7d3e04",
+    "public.portal_access": "a267885c36675cb97603f0fb3994f9c3",
+    "furgo_ai.consent_required": "0be0098a3d920335142f90bc1e7fa82a",
+    "furgo_ai.consent_events": "a94b2c4f0a16302222f36168608270c8"
+  },
+  "originalClosedScopeAndJournalUntouched": true,
+  "fixtureCounts": "2 attempts/.0008 retained through real mocked count/generation/failed-delivery RPCs;not a reset after continuation",
+  "protectedQaReadOnly": true
+}

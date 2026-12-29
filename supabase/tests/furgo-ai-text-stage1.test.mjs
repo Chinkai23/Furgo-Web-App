@@ -1,10 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {responsesProvider, boundedPrompt, standardTextCostBound, MODELS} from '../functions/_shared/furgo-ai-provider.ts';
+import {responsesProvider as protectedResponsesProvider, boundedPrompt, standardTextCostBound, MODELS} from '../functions/_shared/furgo-ai-provider.ts';
 import {executeRequest, energyUnits} from '../functions/_shared/furgo-ai-engine.ts';
 import {executionStore} from '../functions/_shared/furgo-ai-execution-store.ts';
 import {handleAi} from '../functions/_shared/furgo-ai-handler.ts';
 import {imageCapability} from '../functions/_shared/furgo-ai-image-tokens.ts';
+// Unit-only adapter preserves these response/profile regression assertions.
+// The real provider rejects legacy execute; the durable protocol is exercised
+// separately by wp097r/counted-text.test.mjs and real local SQL/RPC fixtures.
+function responsesProvider(key,fetcher){
+ const p=protectedResponsesProvider(key,async(url,opt)=>url.endsWith('/input_tokens')
+  ?Response.json({object:'response.input_tokens',input_tokens:40}):fetcher(url,opt));
+ return {async *execute(mode,input,maxOutput,signal){const prepared=await p.prepareText(mode,input);await p.countText(prepared);yield* p.executeCounted(prepared,maxOutput,signal);}};
+}
 const prompt=boundedPrompt('Keep existing safety rules','Explain general pet care',{pet:'synthetic'},['prior text']);
 const terminal=(mode='instant')=>({model:MODELS[mode].model,service_tier:'default',reasoning:{effort:MODELS[mode].effort},
  prompt_cache_options:{mode:'explicit',ttl:'30m'},usage:{input_tokens:40,input_tokens_details:{cached_tokens:0,cache_write_tokens:0},output_tokens:20,
@@ -94,13 +102,13 @@ test('documented all-zero write detail is accepted without altering shared cache
  assert.equal(energyUnits({input:'0.10',cached:'0.01',output:'0.50',fx:'4.5',multiplier:'1.25',energyPerMyr:'10000',buffer:'1.05'},
   {input:20,cached:5,output:10}),36843750n);
 });
-test('missing real SQL certificate blocks reservation/claim/provider dispatch for both services',async()=>{
+test('legacy real SQL admission stays closed before provider dispatch for both services',async()=>{
  for(const service of ['pet_assistant','nutritionist']){
   let calls=0;const rpc=[];
   const client={async rpc(name,args){rpc.push({name,args});return {data:null,error:true};}};
-  await assert.rejects(executeRequest(service,prompt,executionStore(client,'synthetic-user','real'),
-   responsesProvider('synthetic',async()=>{calls++;throw Error('unexpected');})),/execution_unavailable/);
-  assert.equal(calls,0);assert.equal(rpc.length,1);assert.equal(rpc[0].name,'furgo_ai_acceptance_reserve');assert.equal(rpc[0].args.p_provenance,'real');
+  assert.equal(await executeRequest(service,prompt,executionStore(client,'synthetic-user','real'),
+   responsesProvider('synthetic',async()=>{calls++;throw Error('unexpected');})),'recovery_pending');
+  assert.equal(calls,0);assert.deepEqual(rpc.map(x=>x.name),['furgo_ai_acceptance_reserve','furgo_ai_mark_unknown']);assert.equal(rpc[0].name,'furgo_ai_acceptance_reserve');assert.equal(rpc[0].args.p_provenance,'real');
  }
 });
 test('both services remain disabled before auth/RPC/provider; local emergency and image protections retained',async()=>{

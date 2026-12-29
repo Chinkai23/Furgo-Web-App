@@ -11,7 +11,7 @@ test('decimal costs and affordable output',()=>{
 });
 test('budget and narrow quick replies',()=>{
   assert.throws(()=>boundedPrompt('system','x'.repeat(1201),{},[]));
-  assert.throws(()=>boundedPrompt('system','hi',{x:'x'.repeat(5000)},[]));
+  assert.throws(()=>boundedPrompt('system','hi',{x:'x'.repeat(33000)},[]));
   assert.equal(quickReply('hello what is the dosage?'),null);
 });
 test('mock dispatch once and capture before settlement',async()=>{
@@ -57,6 +57,7 @@ test('Responses streaming uses explicit parameters and parses terminal usage',as
   const {responsesProvider}=await import('../functions/_shared/furgo-ai-provider.ts');
   let body;
   const fake=async(_url,opts)=>{
+    if(_url.endsWith('/input_tokens'))return Response.json({object:'response.input_tokens',input_tokens:10});
     body=JSON.parse(opts.body);
     return new Response('data: '+JSON.stringify({type:'response.output_text.delta',delta:'hello'})+'\r\n\r\n'+
       'data: '+JSON.stringify({type:'response.completed',response:{model:'gpt-6-luna',service_tier:'default',reasoning:{effort:'none'},
@@ -64,7 +65,9 @@ test('Responses streaming uses explicit parameters and parses terminal usage',as
       input_tokens_details:{cached_tokens:0,cache_write_tokens:0},output_tokens:5}}})+'\r\n\r\n');
   };
   const events=[];
-  for await (const e of responsesProvider('synthetic',fake).execute('instant',boundedPrompt('system','hello',{},[]),128)) events.push(e);
+  const provider=responsesProvider('synthetic',fake);const prepared=await provider.prepareText('instant',boundedPrompt('system','hello',{},[]));
+  await provider.countText(prepared);
+  for await (const e of provider.executeCounted(prepared,128)) events.push(e);
   assert.equal(body.store,false); assert.equal(body.reasoning.effort,'none');
   assert.equal(body.service_tier,'default'); assert.deepEqual(body.prompt_cache_options,{mode:'explicit',ttl:'30m'});
   assert.equal(body.instructions,'system');

@@ -1,0 +1,96 @@
+{
+  "outcomes": [
+    {
+      "service": "pet_assistant",
+      "mode": "instant",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.0000237,
+        "myr": 0.00010665,
+        "energy": 1.333125,
+        "retainedExposure": 0.0008
+      }
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "think",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.000237,
+        "myr": 0.0010665,
+        "energy": 13.33125,
+        "retainedExposure": 0.008
+      }
+    },
+    {
+      "service": "nutritionist",
+      "mode": "instant",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.0000237,
+        "myr": 0.00010665,
+        "energy": 1.59975,
+        "retainedExposure": 0.0008
+      }
+    },
+    {
+      "service": "nutritionist",
+      "mode": "think",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.000237,
+        "myr": 0.0010665,
+        "energy": 15.9975,
+        "retainedExposure": 0.008
+      }
+    },
+    {
+      "case": "invalid count",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 0,
+      "energyCharged": 0
+    },
+    {
+      "case": "missing generation usage",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "retainedEnergyAndExposure": true
+    }
+  ],
+  "mockedProviderRequests": 11,
+  "realOpenaiRequests": 0,
+  "initial": {
+    "id": true,
+    "enabled": true,
+    "requests": 11,
+    "authorized_usd": 0.0256
+  },
+  "round": {
+    "id": true,
+    "enabled": true,
+    "requests": 22,
+    "authorized_usd": 0.0512
+  }
+}

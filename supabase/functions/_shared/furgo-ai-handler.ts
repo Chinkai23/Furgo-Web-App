@@ -180,7 +180,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     }
     const key=env(service==="pet_assistant" ? "FURGO_PET_ASSISTANT_OPENAI_KEY" : "FURGO_NUTRITIONIST_OPENAI_KEY");
     if (!key) return json(503,{error:"service_unavailable"});
-    const provider=safetyFilteredProvider(providerFactory(key));
+    const provider=safetyFilteredProvider(providerFactory(key,undefined,{service,requestId:receipt.id}));
     const store=executionStore(server,user,providerFactory===responsesProvider?"real":"mock");
     const encoder=new TextEncoder();
     let connected=true;
@@ -193,7 +193,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
             send({type:"request",id:receipt.id,conversationId:receipt.conversation_id});
             const metadata={safety:{readOnly:true,medicalScope:"education_only",emergencyDetection:"not_guaranteed"},actions:smartActions(input.message,petId||null)};
             send({type:"metadata",metadata});
-            const state=await executeRequest(receipt.id,prompt,store,provider,text=>send({type:"text",text}));
+            const state=await executeRequest(receipt.id,prompt,store,provider,text=>send({type:"text",text}),undefined,input.mode);
             await server.rpc("furgo_ai_store_response_metadata",{p_request:receipt.id,p_metadata:metadata});
             send({type:"state",state});
           } catch { send({type:"error",error:"request_unavailable"}); }

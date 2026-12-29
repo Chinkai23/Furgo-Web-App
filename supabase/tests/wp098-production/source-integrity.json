@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "previewUrl": "http://127.0.0.1:18977/#ai-nutritionist",
+  "previewSourceMatchesLocal": true,
+  "chatSha256": "441d615431c7b55849a0be918f00aed3274d6d361f1bc19838ba20fe1d391fdf",
+  "credentialPatternFindings": 0,
+  "sourceSyntax": "Changed JavaScript and focused Python scripts PASS",
+  "edgeFunctionSourceChanges": 0,
+  "hostedOperations": 0,
+  "providerCalls": 0,
+  "migrationSha256": "2cb023ce5ac24e58c787c8777fcf113a5318680ab9dc68206631cc1a6b35bf18",
+  "all200PreviousMigrationHashesPreserved": true,
+  "migrationCount": 201,
+  "branchMetadataMatches": true
+}

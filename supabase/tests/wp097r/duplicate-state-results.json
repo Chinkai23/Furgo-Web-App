@@ -1,0 +1,34 @@
+[
+  {
+    "service": "nutritionist",
+    "mode": "instant",
+    "duplicate": {
+      "state": "settled",
+      "dispatch": false
+    }
+  },
+  {
+    "service": "nutritionist",
+    "mode": "think",
+    "duplicate": {
+      "state": "settled",
+      "dispatch": false
+    }
+  },
+  {
+    "service": "pet_assistant",
+    "mode": "instant",
+    "duplicate": {
+      "state": "settled",
+      "dispatch": false
+    }
+  },
+  {
+    "service": "pet_assistant",
+    "mode": "think",
+    "duplicate": {
+      "state": "settled",
+      "dispatch": false
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "service": "pet_assistant",
+    "size": "mobile",
+    "normalComposerAndButtonUnchanged": true,
+    "stopSamePositionAndDimensions": true,
+    "waitingInputEmptyEditablePlaceholderRestored": true,
+    "singleUserThinkingNoPanel": true
+  },
+  {
+    "service": "pet_assistant",
+    "size": "desktop",
+    "normalComposerAndButtonUnchanged": true,
+    "stopSamePositionAndDimensions": true,
+    "waitingInputEmptyEditablePlaceholderRestored": true,
+    "singleUserThinkingNoPanel": true
+  },
+  {
+    "service": "nutritionist",
+    "size": "mobile",
+    "normalComposerAndButtonUnchanged": true,
+    "stopSamePositionAndDimensions": true,
+    "waitingInputEmptyEditablePlaceholderRestored": true,
+    "singleUserThinkingNoPanel": true
+  },
+  {
+    "service": "nutritionist",
+    "size": "desktop",
+    "normalComposerAndButtonUnchanged": true,
+    "stopSamePositionAndDimensions": true,
+    "waitingInputEmptyEditablePlaceholderRestored": true,
+    "singleUserThinkingNoPanel": true
+  }
+]

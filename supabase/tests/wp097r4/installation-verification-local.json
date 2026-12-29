@@ -1,0 +1,97 @@
+{
+  "verification": {
+    "flags": {
+      "rls": true,
+      "inert": true,
+      "immutable_guards": true,
+      "old_scopes_closed": true,
+      "single_open_index": true,
+      "all_contracts_match": true,
+      "role_boundaries_match": true,
+      "request_binding_trigger": true,
+      "lifetime_state_preserved": true,
+      "public_controls_disabled": true,
+      "financial_state_preserved": true
+    },
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 4,
+      "authorized_usd": 0.0016
+    },
+    "contracts": [
+      {
+        "matches": true,
+        "signature": "furgo_ai.acceptance_funding_state(text)",
+        "actual_md5": "197ac3e33bbc89d4b7ad9c947c5169d2",
+        "definition_md5": "197ac3e33bbc89d4b7ad9c947c5169d2"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.allowed(uuid, text)",
+        "actual_md5": "51f29f8c2306e7b10224330d96c3b2e4",
+        "definition_md5": "51f29f8c2306e7b10224330d96c3b2e4"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.bind_acceptance_session_request()",
+        "actual_md5": "0904dcd8f76c7c220cec73be4c7f1603",
+        "definition_md5": "0904dcd8f76c7c220cec73be4c7f1603"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.close_acceptance_session(uuid, text)",
+        "actual_md5": "2ff3a092dcab99b9a7c66cbf4206b208",
+        "definition_md5": "2ff3a092dcab99b9a7c66cbf4206b208"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.current_acceptance_scope(uuid)",
+        "actual_md5": "2e2cf8c602a297836743028ad7533bd4",
+        "definition_md5": "2e2cf8c602a297836743028ad7533bd4"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.execution_authorized_before_sessions(uuid)",
+        "actual_md5": "1b941c38e7f597eab12cbf070392acc0",
+        "definition_md5": "1b941c38e7f597eab12cbf070392acc0"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.guard_acceptance_session()",
+        "actual_md5": "6e50406365705a62c6f4ebd7d97a896d",
+        "definition_md5": "6e50406365705a62c6f4ebd7d97a896d"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.require_test_scope(uuid, uuid)",
+        "actual_md5": "991d82689a29834233d5f1a2d70b6525",
+        "definition_md5": "991d82689a29834233d5f1a2d70b6525"
+      },
+      {
+        "matches": true,
+        "signature": "furgo_ai.start_acceptance_session(uuid, integer)",
+        "actual_md5": "9fb7d8c5805450eae88e49da15b0c6f2",
+        "definition_md5": "9fb7d8c5805450eae88e49da15b0c6f2"
+      },
+      {
+        "matches": true,
+        "signature": "public.furgo_ai_execution_authorized(uuid)",
+        "actual_md5": "978d3852c7f795571c75a6e0e329b5ea",
+        "definition_md5": "978d3852c7f795571c75a6e0e329b5ea"
+      }
+    ],
+    "owner_director": "b8ef59f6-a404-4d5d-8538-b2591c295953",
+    "execution_secret": "must remain false; verified separately, not exposed in SQL",
+    "installation_pass": true,
+    "remaining_attempts": 96,
+    "uncertain_execution": {
+      "state": "unknown",
+      "usage": null,
+      "charged": 0.0,
+      "reserved": 13.05240908,
+      "actual_myr": null
+    },
+    "remaining_authorized_usd": 0.4984
+  }
+}

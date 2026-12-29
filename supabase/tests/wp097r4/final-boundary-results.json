@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "maximum duration exactly one hour uses a shared timestamp",
+      "status": "PASS"
+    },
+    {
+      "test": "different owned pet denied before counting or financial reservation",
+      "status": "PASS"
+    },
+    {
+      "test": "cross-service settlement attribution fails funding proof without changing funds",
+      "status": "PASS"
+    }
+  ],
+  "count": 3,
+  "allTransactionsRolledBack": true,
+  "providerCalls": 0
+}

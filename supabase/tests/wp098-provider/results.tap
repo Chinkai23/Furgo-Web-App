@@ -1,0 +1,454 @@
+TAP version 13
+# Subtest: pet_assistant/instant proven inactive tool cache omitted
+ok 1 - pet_assistant/instant proven inactive tool cache omitted
+  ---
+  duration_ms: 42.494667
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant proven inactive tool cache null
+ok 2 - pet_assistant/instant proven inactive tool cache null
+  ---
+  duration_ms: 0.930042
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant proven inactive tool cache zero
+ok 3 - pet_assistant/instant proven inactive tool cache zero
+  ---
+  duration_ms: 0.446375
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant tool choice auto retains hold
+ok 4 - pet_assistant/instant tool choice auto retains hold
+  ---
+  duration_ms: 0.781042
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant tool choice missing retains hold
+ok 5 - pet_assistant/instant tool choice missing retains hold
+  ---
+  duration_ms: 0.526042
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant tool list missing retains hold
+ok 6 - pet_assistant/instant tool list missing retains hold
+  ---
+  duration_ms: 0.548833
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant tool available retains hold
+ok 7 - pet_assistant/instant tool available retains hold
+  ---
+  duration_ms: 0.462875
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant tool output retains hold
+ok 8 - pet_assistant/instant tool output retains hold
+  ---
+  duration_ms: 0.397625
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant output missing retains hold
+ok 9 - pet_assistant/instant output missing retains hold
+  ---
+  duration_ms: 0.385958
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant nonzero tool input retains hold
+ok 10 - pet_assistant/instant nonzero tool input retains hold
+  ---
+  duration_ms: 0.427791
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant nonzero tool cache retains hold
+ok 11 - pet_assistant/instant nonzero tool cache retains hold
+  ---
+  duration_ms: 0.315666
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant malformed tool cache retains hold
+ok 12 - pet_assistant/instant malformed tool cache retains hold
+  ---
+  duration_ms: 0.31975
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant nonzero cache breakdown retains hold
+ok 13 - pet_assistant/instant nonzero cache breakdown retains hold
+  ---
+  duration_ms: 0.487583
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant unknown tool field retains hold
+ok 14 - pet_assistant/instant unknown tool field retains hold
+  ---
+  duration_ms: 0.456542
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant base cache write retains hold
+ok 15 - pet_assistant/instant base cache write retains hold
+  ---
+  duration_ms: 0.289375
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant missing terminal usage retains hold
+ok 16 - pet_assistant/instant missing terminal usage retains hold
+  ---
+  duration_ms: 0.259583
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant count mismatch retains hold
+ok 17 - pet_assistant/instant count mismatch retains hold
+  ---
+  duration_ms: 0.253542
+  type: 'test'
+  ...
+# Subtest: pet_assistant/instant output over bound retains hold
+ok 18 - pet_assistant/instant output over bound retains hold
+  ---
+  duration_ms: 0.238333
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think proven inactive tool cache omitted
+ok 19 - pet_assistant/think proven inactive tool cache omitted
+  ---
+  duration_ms: 0.2335
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think proven inactive tool cache null
+ok 20 - pet_assistant/think proven inactive tool cache null
+  ---
+  duration_ms: 0.20675
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think proven inactive tool cache zero
+ok 21 - pet_assistant/think proven inactive tool cache zero
+  ---
+  duration_ms: 0.198583
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think tool choice auto retains hold
+ok 22 - pet_assistant/think tool choice auto retains hold
+  ---
+  duration_ms: 0.219125
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think tool choice missing retains hold
+ok 23 - pet_assistant/think tool choice missing retains hold
+  ---
+  duration_ms: 0.216208
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think tool list missing retains hold
+ok 24 - pet_assistant/think tool list missing retains hold
+  ---
+  duration_ms: 0.6475
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think tool available retains hold
+ok 25 - pet_assistant/think tool available retains hold
+  ---
+  duration_ms: 0.338458
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think tool output retains hold
+ok 26 - pet_assistant/think tool output retains hold
+  ---
+  duration_ms: 0.253166
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think output missing retains hold
+ok 27 - pet_assistant/think output missing retains hold
+  ---
+  duration_ms: 0.235458
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think nonzero tool input retains hold
+ok 28 - pet_assistant/think nonzero tool input retains hold
+  ---
+  duration_ms: 0.246791
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think nonzero tool cache retains hold
+ok 29 - pet_assistant/think nonzero tool cache retains hold
+  ---
+  duration_ms: 0.235666
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think malformed tool cache retains hold
+ok 30 - pet_assistant/think malformed tool cache retains hold
+  ---
+  duration_ms: 0.220958
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think nonzero cache breakdown retains hold
+ok 31 - pet_assistant/think nonzero cache breakdown retains hold
+  ---
+  duration_ms: 0.226917
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think unknown tool field retains hold
+ok 32 - pet_assistant/think unknown tool field retains hold
+  ---
+  duration_ms: 0.214375
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think base cache write retains hold
+ok 33 - pet_assistant/think base cache write retains hold
+  ---
+  duration_ms: 0.194167
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think missing terminal usage retains hold
+ok 34 - pet_assistant/think missing terminal usage retains hold
+  ---
+  duration_ms: 0.197458
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think count mismatch retains hold
+ok 35 - pet_assistant/think count mismatch retains hold
+  ---
+  duration_ms: 0.1845
+  type: 'test'
+  ...
+# Subtest: pet_assistant/think output over bound retains hold
+ok 36 - pet_assistant/think output over bound retains hold
+  ---
+  duration_ms: 0.195625
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant proven inactive tool cache omitted
+ok 37 - nutritionist/instant proven inactive tool cache omitted
+  ---
+  duration_ms: 0.181125
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant proven inactive tool cache null
+ok 38 - nutritionist/instant proven inactive tool cache null
+  ---
+  duration_ms: 0.171791
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant proven inactive tool cache zero
+ok 39 - nutritionist/instant proven inactive tool cache zero
+  ---
+  duration_ms: 0.17125
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant tool choice auto retains hold
+ok 40 - nutritionist/instant tool choice auto retains hold
+  ---
+  duration_ms: 0.206666
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant tool choice missing retains hold
+ok 41 - nutritionist/instant tool choice missing retains hold
+  ---
+  duration_ms: 0.195583
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant tool list missing retains hold
+ok 42 - nutritionist/instant tool list missing retains hold
+  ---
+  duration_ms: 0.19725
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant tool available retains hold
+ok 43 - nutritionist/instant tool available retains hold
+  ---
+  duration_ms: 0.19175
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant tool output retains hold
+ok 44 - nutritionist/instant tool output retains hold
+  ---
+  duration_ms: 0.198416
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant output missing retains hold
+ok 45 - nutritionist/instant output missing retains hold
+  ---
+  duration_ms: 0.178541
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant nonzero tool input retains hold
+ok 46 - nutritionist/instant nonzero tool input retains hold
+  ---
+  duration_ms: 0.210125
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant nonzero tool cache retains hold
+ok 47 - nutritionist/instant nonzero tool cache retains hold
+  ---
+  duration_ms: 0.206042
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant malformed tool cache retains hold
+ok 48 - nutritionist/instant malformed tool cache retains hold
+  ---
+  duration_ms: 0.206666
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant nonzero cache breakdown retains hold
+ok 49 - nutritionist/instant nonzero cache breakdown retains hold
+  ---
+  duration_ms: 0.206
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant unknown tool field retains hold
+ok 50 - nutritionist/instant unknown tool field retains hold
+  ---
+  duration_ms: 0.187583
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant base cache write retains hold
+ok 51 - nutritionist/instant base cache write retains hold
+  ---
+  duration_ms: 0.552167
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant missing terminal usage retains hold
+ok 52 - nutritionist/instant missing terminal usage retains hold
+  ---
+  duration_ms: 1.198667
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant count mismatch retains hold
+ok 53 - nutritionist/instant count mismatch retains hold
+  ---
+  duration_ms: 0.87425
+  type: 'test'
+  ...
+# Subtest: nutritionist/instant output over bound retains hold
+ok 54 - nutritionist/instant output over bound retains hold
+  ---
+  duration_ms: 0.302583
+  type: 'test'
+  ...
+# Subtest: nutritionist/think proven inactive tool cache omitted
+ok 55 - nutritionist/think proven inactive tool cache omitted
+  ---
+  duration_ms: 1.134875
+  type: 'test'
+  ...
+# Subtest: nutritionist/think proven inactive tool cache null
+ok 56 - nutritionist/think proven inactive tool cache null
+  ---
+  duration_ms: 0.209375
+  type: 'test'
+  ...
+# Subtest: nutritionist/think proven inactive tool cache zero
+ok 57 - nutritionist/think proven inactive tool cache zero
+  ---
+  duration_ms: 0.405083
+  type: 'test'
+  ...
+# Subtest: nutritionist/think tool choice auto retains hold
+ok 58 - nutritionist/think tool choice auto retains hold
+  ---
+  duration_ms: 0.237459
+  type: 'test'
+  ...
+# Subtest: nutritionist/think tool choice missing retains hold
+ok 59 - nutritionist/think tool choice missing retains hold
+  ---
+  duration_ms: 0.208791
+  type: 'test'
+  ...
+# Subtest: nutritionist/think tool list missing retains hold
+ok 60 - nutritionist/think tool list missing retains hold
+  ---
+  duration_ms: 0.212125
+  type: 'test'
+  ...
+# Subtest: nutritionist/think tool available retains hold
+ok 61 - nutritionist/think tool available retains hold
+  ---
+  duration_ms: 0.185084
+  type: 'test'
+  ...
+# Subtest: nutritionist/think tool output retains hold
+ok 62 - nutritionist/think tool output retains hold
+  ---
+  duration_ms: 0.180958
+  type: 'test'
+  ...
+# Subtest: nutritionist/think output missing retains hold
+ok 63 - nutritionist/think output missing retains hold
+  ---
+  duration_ms: 0.242791
+  type: 'test'
+  ...
+# Subtest: nutritionist/think nonzero tool input retains hold
+ok 64 - nutritionist/think nonzero tool input retains hold
+  ---
+  duration_ms: 0.21525
+  type: 'test'
+  ...
+# Subtest: nutritionist/think nonzero tool cache retains hold
+ok 65 - nutritionist/think nonzero tool cache retains hold
+  ---
+  duration_ms: 0.208958
+  type: 'test'
+  ...
+# Subtest: nutritionist/think malformed tool cache retains hold
+ok 66 - nutritionist/think malformed tool cache retains hold
+  ---
+  duration_ms: 0.194875
+  type: 'test'
+  ...
+# Subtest: nutritionist/think nonzero cache breakdown retains hold
+ok 67 - nutritionist/think nonzero cache breakdown retains hold
+  ---
+  duration_ms: 0.191
+  type: 'test'
+  ...
+# Subtest: nutritionist/think unknown tool field retains hold
+ok 68 - nutritionist/think unknown tool field retains hold
+  ---
+  duration_ms: 0.198292
+  type: 'test'
+  ...
+# Subtest: nutritionist/think base cache write retains hold
+ok 69 - nutritionist/think base cache write retains hold
+  ---
+  duration_ms: 0.18075
+  type: 'test'
+  ...
+# Subtest: nutritionist/think missing terminal usage retains hold
+ok 70 - nutritionist/think missing terminal usage retains hold
+  ---
+  duration_ms: 0.169042
+  type: 'test'
+  ...
+# Subtest: nutritionist/think count mismatch retains hold
+ok 71 - nutritionist/think count mismatch retains hold
+  ---
+  duration_ms: 0.172209
+  type: 'test'
+  ...
+# Subtest: nutritionist/think output over bound retains hold
+ok 72 - nutritionist/think output over bound retains hold
+  ---
+  duration_ms: 0.180667
+  type: 'test'
+  ...
+# Subtest: new identity domain cannot claim old profile compatibility
+ok 73 - new identity domain cannot claim old profile compatibility
+  ---
+  duration_ms: 0.035208
+  type: 'test'
+  ...
+# Subtest: unproven legacy profile with omitted image cache is not retrospectively qualified
+ok 74 - unproven legacy profile with omitted image cache is not retrospectively qualified
+  ---
+  duration_ms: 0.238834
+  type: 'test'
+  ...
+1..74
+# tests 74
+# suites 0
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.742292

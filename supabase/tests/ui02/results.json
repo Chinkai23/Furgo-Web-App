@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "count": 50,
+  "checks": [
+    {
+      "name": "pet_assistant: immediate clear and original placeholder",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: immediate one optimistic message and Thinking",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: same-position button is Stop without form validation",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: duplicate submit ignored; normal waiting has no panel",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: terminal restores Send and preserves newer draft",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: history merge has one user and one assistant response",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: terminal removes Thinking and recovery panel",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: Think mode uses same clear/waiting flow and immutable mode",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: free local response retains one user/reply and restores Send",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: explicit continuation preserves parent identity, one user message and next draft",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: confirmed pre-admission failure restores exact original",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: late confirmed rejection does not overwrite new typing",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: ambiguous failure never restores or automatically resubmits",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: manual Check Response only after bounded recovery failure",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: Stop queues safely before request identity",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: queued Stop uses original request identity once",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: duplicate Stop does not duplicate server operation",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: interruption exposes manual recovery without retransmission",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: manual recovery merges persisted reply and preserves next draft",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: cross-device pending hydrates Thinking and Stop with no new send",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: cross-device Stop keeps original request/pet scope",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: cross-device completion restores Send with one stored user",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: IME composition cannot submit",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: over-limit submission blocked",
+      "pass": true
+    },
+    {
+      "name": "pet_assistant: auth boundary discards late response and private draft",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: immediate clear and original placeholder",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: immediate one optimistic message and Thinking",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: same-position button is Stop without form validation",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: duplicate submit ignored; normal waiting has no panel",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: terminal restores Send and preserves newer draft",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: history merge has one user and one assistant response",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: terminal removes Thinking and recovery panel",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: Think mode uses same clear/waiting flow and immutable mode",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: free local response retains one user/reply and restores Send",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: explicit continuation preserves parent identity, one user message and next draft",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: confirmed pre-admission failure restores exact original",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: late confirmed rejection does not overwrite new typing",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: ambiguous failure never restores or automatically resubmits",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: manual Check Response only after bounded recovery failure",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: Stop queues safely before request identity",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: queued Stop uses original request identity once",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: duplicate Stop does not duplicate server operation",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: interruption exposes manual recovery without retransmission",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: manual recovery merges persisted reply and preserves next draft",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: cross-device pending hydrates Thinking and Stop with no new send",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: cross-device Stop keeps original request/pet scope",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: cross-device completion restores Send with one stored user",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: IME composition cannot submit",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: over-limit submission blocked",
+      "pass": true
+    },
+    {
+      "name": "nutritionist: auth boundary discards late response and private draft",
+      "pass": true
+    }
+  ],
+  "providerCalls": 0,
+  "hostedOperations": 0
+}

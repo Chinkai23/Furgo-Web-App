@@ -1,0 +1,64 @@
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ setup_wp097_test 
+------------------
+ 
+(1 row)
+
+ enroll 
+--------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+NOTICE:  PASS other enrolled customer sees only original public policy
+NOTICE:  PASS denied:Explicit current consent required
+NOTICE:  PASS other enrolled customer denied
+NOTICE:  PASS denied:Consent and rollout required
+NOTICE:  PASS denied:Qualified count unavailable
+NOTICE:  PASS unknown execution cleanup reports pending
+NOTICE:  PASS unknown wallet funds isolated without alteration
+NOTICE:  PASS unknown reservation and state retained
+NOTICE:  PASS no false uncertain recovery event
+NOTICE:  PASS independent resolved wallet safely recovered
+NOTICE:  PASS unknown exposure and both attempts retained
+NOTICE:  PASS denied:Single-account acceptance scope denied
+NOTICE:  PASS denied:Single-account acceptance scope denied
+NOTICE:  PASS denied:Single-account acceptance scope denied

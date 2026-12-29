@@ -1,0 +1,11 @@
+{
+  "tables": 15,
+  "localColumns": 132,
+  "hostColumns": 134,
+  "missing": [],
+  "changed": [],
+  "hostExtras": [
+    "pet_profiles.care_logs",
+    "pet_profiles.care_reminders"
+  ]
+}

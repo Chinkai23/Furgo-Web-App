@@ -1,0 +1,102 @@
+[
+  {
+    "md5": "5e389a17a95f8cc9c6ca9a4eb71bf513",
+    "signature": "furgo_ai.acceptance_funding_state(text)"
+  },
+  {
+    "md5": "37ebb466affdaaa2525a76f4b02f31a8",
+    "signature": "furgo_ai.activate_legacy_cutover(text)"
+  },
+  {
+    "md5": "88624b32ce5b8d18fed6a90362c41964",
+    "signature": "furgo_ai.activate_legacy_cutover(text, integer, bigint)"
+  },
+  {
+    "md5": "1b22337c891cd5a031195920e91798fc",
+    "signature": "furgo_ai.allowed(uuid, text)"
+  },
+  {
+    "md5": "500116b0306932b86a9815d69af985f2",
+    "signature": "furgo_ai.allowed_acceptance_sessions(uuid, text)"
+  },
+  {
+    "md5": "7739eedd90954c52a2093fa4d5a0a2cc",
+    "signature": "furgo_ai.bind_text_channel()"
+  },
+  {
+    "md5": "2c5ed5674d68326b2cf60ea2065132bc",
+    "signature": "furgo_ai.claim_counted_acceptance(uuid, uuid, text)"
+  },
+  {
+    "md5": "dbf8025072a914adca82435ad9967195",
+    "signature": "furgo_ai.close_acceptance_session(uuid, text)"
+  },
+  {
+    "md5": "613ea1c6bb86b2f7fff5f0e3cb7620b1",
+    "signature": "furgo_ai.consent_allowed(uuid, text)"
+  },
+  {
+    "md5": "cdd8d7927ec8e9e9199f5c4140f08932",
+    "signature": "furgo_ai.consent_allowed_acceptance_sessions(uuid, text)"
+  },
+  {
+    "md5": "db7e95ce074b43adfff889728d16d68a",
+    "signature": "furgo_ai.execution_authorized_acceptance_sessions(uuid)"
+  },
+  {
+    "md5": "1073f3957fd375fae5ee0b2263615d84",
+    "signature": "furgo_ai.guard_production_permit()"
+  },
+  {
+    "md5": "f91b3b88e727a0149798336d127c653d",
+    "signature": "furgo_ai.legitimate_wallet_energy(uuid, text)"
+  },
+  {
+    "md5": "5e732db898f68b74a5d851de60f2019d",
+    "signature": "furgo_ai.qualified_text_certificate(uuid, text)"
+  },
+  {
+    "md5": "21e4191ea38be85a30b174e24c42a513",
+    "signature": "furgo_ai.reconcile_production_text()"
+  },
+  {
+    "md5": "ba80f2eebc8485c2f86d2cc4da1a59fa",
+    "signature": "furgo_ai.reserve_counted_acceptance(uuid, uuid, text)"
+  },
+  {
+    "md5": "f936f6f257732d072c75ddeae955f146",
+    "signature": "furgo_ai.set_text_production(boolean)"
+  },
+  {
+    "md5": "45393075bfcc87b9ac33c8ad74c5c754",
+    "signature": "furgo_ai.start_acceptance_session(uuid, integer)"
+  },
+  {
+    "md5": "d46663128bed2670e2b7b280a4586f55",
+    "signature": "furgo_ai.text_count_claim_acceptance(uuid, uuid, text, text, text)"
+  },
+  {
+    "md5": "5a6da767d44d173ff1a4dc072a4c5817",
+    "signature": "public.furgo_ai_acceptance_claim_counted(uuid, uuid, text)"
+  },
+  {
+    "md5": "2788748262d0e1bc084308ca50888b28",
+    "signature": "public.furgo_ai_acceptance_reserve_counted(uuid, uuid, text)"
+  },
+  {
+    "md5": "c11fd955e8d83d552b22caae862214bb",
+    "signature": "public.furgo_ai_customer_status(text)"
+  },
+  {
+    "md5": "29cb9e63e3f1b42b76d272b28dcc0f74",
+    "signature": "public.furgo_ai_execution_authorized(uuid)"
+  },
+  {
+    "md5": "030232c53518cc42c7edae1669b039c5",
+    "signature": "public.furgo_ai_statement(text, date, date, text, text, text, text, integer, integer, boolean, text)"
+  },
+  {
+    "md5": "b3bff49a560973e935731b4883383c2b",
+    "signature": "public.furgo_ai_text_count_claim(uuid, uuid, text, text, text)"
+  }
+]

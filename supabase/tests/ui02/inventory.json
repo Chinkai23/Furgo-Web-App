@@ -1,0 +1,158 @@
+{
+  "recordedUtc": "2026-12-29T10:52:20.425446+00:00",
+  "files": [
+    {
+      "path": "js/furgo-ai-chat.js",
+      "sha256": "8d8629def391d9943a916043b09d63cf2fef49f2b3cfaf7936789de48ad96661"
+    },
+    {
+      "path": "js/furgo-ai-client.js",
+      "sha256": "30db849316e9c82d905a3afe017f2f90c83599423ae09667f2db2e9acfdf6951"
+    },
+    {
+      "path": "styles.css",
+      "sha256": "67a267d813a5f2ae96c3b941f7b647336176c8eb608e6d829201aad955d12d95"
+    },
+    {
+      "path": "supabase/WP091_EXECUTION_ROADMAP.md",
+      "sha256": "7ef064a78d6bb5c429ace72ebbba60753350cfd100d317cf6c6e51c33c25e071"
+    },
+    {
+      "path": "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "sha256": "f43029fa8d255c3b38ad9ae2d099babf51373f76cbcd62ff1daba89f39169952"
+    },
+    {
+      "path": "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "sha256": "19b21719b473d478b46e938e7a5ff32fb18643a8f1001a64fc219a88a1c9489d"
+    },
+    {
+      "path": "supabase/tests/ui02/README.md",
+      "sha256": "7d9ff9a7b6904dfbb19b4c61c86baf4fcebe5ca534a9e74d5b88a9631d2935e0"
+    },
+    {
+      "path": "supabase/tests/ui02/fixture.html",
+      "sha256": "4efc68c17d4fcec522ae7d1e79a77bb6cbbc848e2c14f5b9fea7a097a3974333"
+    },
+    {
+      "path": "supabase/tests/ui02/interaction-tests.mjs",
+      "sha256": "df9039ce9e43319a9986735e9dd961be21274e8ade9f74d2ae805f8efae9863b"
+    },
+    {
+      "path": "supabase/tests/ui02/layout-comparisons.json",
+      "sha256": "e0feee199d96602dab5c57d798882a070e2835edaf0ec3ba40c2b70ca3676064"
+    },
+    {
+      "path": "supabase/tests/ui02/mock.mjs",
+      "sha256": "ff492a253e37ac7490f11e2f6eea9878e1f8520b1c361d9e19d8de7a2a84a33f"
+    },
+    {
+      "path": "supabase/tests/ui02/preservation.json",
+      "sha256": "4bfccf901c78e5b1cfe1d04e9441781f562fce6120d8f7b50d8d1124d66c1a23"
+    },
+    {
+      "path": "supabase/tests/ui02/responsive.json",
+      "sha256": "086b8eb7377c29b2818dbd13a4f5d751ee30e16a53f802dec796bce334ecfa45"
+    },
+    {
+      "path": "supabase/tests/ui02/results.json",
+      "sha256": "c2e5013e513a21f07feab3e06aebea04bdc9ea23067c5faeb11cd34db66652ee"
+    },
+    {
+      "path": "supabase/tests/ui02/review.html",
+      "sha256": "5b9773729768023b7412118f62ccef9c151a64be88a7ddc38bd2b0ccee0d7a8f"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-nutritionist-normal-desktop.jpg",
+      "sha256": "4c1e90a3f99460e13f81277f549e811ce9af95b1afa678bd7af61ab4b34f3ae7"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-nutritionist-normal-mobile.jpg",
+      "sha256": "97352adf2d71df41936dd7b20b9991a4e36c84f98874027f7e10dec1f3ee1a92"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-nutritionist-waiting-desktop.jpg",
+      "sha256": "a842a531442725a37332ef6df4188c3b33218a0cc1ea9f91c9c77ad6f6f449b6"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-nutritionist-waiting-mobile.jpg",
+      "sha256": "a6c596145d086a70141b9eafebde45c9e765cf7fac245b126f7d01a8df68f6d8"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-pet_assistant-normal-desktop.jpg",
+      "sha256": "28ca8cb0f7189a446854527e9162fd06a6535d316adf3c00c07663e8d85e28fd"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-pet_assistant-normal-mobile.jpg",
+      "sha256": "82b4cf77a87f6ce2df5c43311f3c96508f62019f50993dfa01fafbafd8312483"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-pet_assistant-waiting-desktop.jpg",
+      "sha256": "9cdfff6bc7195028b1d9d1b8fda06ebe38e94f04a558622b586233261c7ded73"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/after-pet_assistant-waiting-mobile.jpg",
+      "sha256": "58fab08c7dcc155a71f9980b6b62e516bb696c9b55c60dee6e193d15c4a0a585"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-nutritionist-normal-desktop.jpg",
+      "sha256": "eb2056cb630137cfe47f76e6e435b81cd3a07c1029fd067a764d9e10422d7451"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-nutritionist-normal-mobile.jpg",
+      "sha256": "9b3fc296cef7185a957784f6b41c4129fdb7bc1a11147fbb12d2655e33fd5321"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-nutritionist-waiting-desktop.jpg",
+      "sha256": "bb11da0492ead262a5d2f5cdd3c9b263d2611a14a15ea489f1df5131e90c2274"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-nutritionist-waiting-mobile.jpg",
+      "sha256": "1445bd33fdaea5ff1e945d727de9420511f76c809d33950067246ffa2615f271"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-pet_assistant-normal-desktop.jpg",
+      "sha256": "290bb7535e699ef5a7cd9550042ddf69450c63891255fc68b5060d7bde866634"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-pet_assistant-normal-mobile.jpg",
+      "sha256": "50526252f67c063279bb7962c8d083a317fa403851838c64609103c5dbd70745"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-pet_assistant-waiting-desktop.jpg",
+      "sha256": "c89466b5ea56f04b958446f1a98e8bd1bcda19bea431f06607d850caae755fdc"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/before-pet_assistant-waiting-mobile.jpg",
+      "sha256": "915d870f4b5829c1396520c104976de964293725ebddfc142b90678516204973"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/comparison-desktop.jpg",
+      "sha256": "08b13b36501fb0f4917258f75ab1d0d50d4b60d85b709cc2a1092f3f16e22ada"
+    },
+    {
+      "path": "supabase/tests/ui02/screenshots/comparison-mobile.jpg",
+      "sha256": "38f83bdda1559c2e5760b24a2ed910006225a34a938a598c395685ba71905612"
+    },
+    {
+      "path": "supabase/tests/ui02/server.py",
+      "sha256": "239c476bd5aef21bf574f4a7c0973a2bed9d1d16e9c3834799ac70c918a34349"
+    },
+    {
+      "path": "supabase/tests/ui02/visual-geometry.json",
+      "sha256": "f519bc383f256ee9646ff65066561cd3a95918011a42fb28d6413c944ae84e29"
+    }
+  ],
+  "inventoryFile": "supabase/tests/ui02/inventory.json",
+  "runtimeFileCount": 3,
+  "totalChangedFileCountIncludingInventory": 36,
+  "ownerVisualAcceptance": {
+    "status": "PASS",
+    "recordedUtc": "2026-12-29T11:02:37.457093+00:00"
+  },
+  "postApprovalDocumentationUpdates": [
+    "supabase/tests/ui02/README.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.json",
+    "supabase/WP091_MASTER_GATE_REGISTER.md",
+    "supabase/WP091_EXECUTION_ROADMAP.md"
+  ]
+}

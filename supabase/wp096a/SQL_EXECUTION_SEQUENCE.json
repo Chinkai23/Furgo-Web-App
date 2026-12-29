@@ -1,0 +1,566 @@
+[
+  {
+    "order": 1,
+    "filename": "20261215043717_furgo_ai_shared_foundation.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261215043717_furgo_ai_shared_foundation.sql",
+    "sha256": "443bb4e048cf85652e5ecad908e7b3d694f81398969b721052a88cf2b23e7400",
+    "dependency": "Verified existing public/auth/registration/Coin/legacy Energy/document/pet/notification baseline",
+    "verification": "supabase/wp096a/VERIFY_01.sql",
+    "expectedFunctions": [
+      "furgo_ai.allowed",
+      "furgo_ai.configuration",
+      "furgo_ai.immutable_record",
+      "furgo_ai.is_director",
+      "public.furgo_ai_access",
+      "public.furgo_ai_begin_request",
+      "public.furgo_ai_configure",
+      "public.furgo_ai_management",
+      "public.furgo_ai_transition_request"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.config_audit",
+      "furgo_ai.config_versions",
+      "furgo_ai.conversations",
+      "furgo_ai.mode_versions",
+      "furgo_ai.models",
+      "furgo_ai.pricing_versions",
+      "furgo_ai.requests",
+      "furgo_ai.services"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 2,
+    "filename": "20261215045943_furgo_ai_financial_foundation.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261215045943_furgo_ai_financial_foundation.sql",
+    "sha256": "7736e585d1275f25204be03b75841453ffc52d1b95fb250d69c680c2aa6cbe91",
+    "dependency": "20261215043717_furgo_ai_shared_foundation.sql",
+    "verification": "supabase/wp096a/VERIFY_02.sql",
+    "expectedFunctions": [
+      "furgo_ai.activate_legacy_cutover",
+      "furgo_ai.consent_allowed",
+      "furgo_ai.guard_legacy",
+      "furgo_ai.local_day",
+      "furgo_ai.lock_request_fx",
+      "furgo_ai.require_financial_access",
+      "furgo_ai.set_fx",
+      "furgo_ai.valid_decimal",
+      "furgo_ai.validate_priced_mode",
+      "public.furgo_ai_activate_pricing",
+      "public.furgo_ai_calculate_cost",
+      "public.furgo_ai_claim",
+      "public.furgo_ai_configure_reward",
+      "public.furgo_ai_exchange",
+      "public.furgo_ai_financial_configuration",
+      "public.furgo_ai_financial_summary",
+      "public.furgo_ai_override_fx",
+      "public.furgo_ai_publish_pricing",
+      "public.furgo_ai_record_fx",
+      "public.furgo_ai_wallet",
+      "public.get_furgo_coin_energy_balance"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.cutover_state",
+      "furgo_ai.energy_wallets",
+      "furgo_ai.financial_ledger",
+      "furgo_ai.first_claims",
+      "furgo_ai.fx_failures",
+      "furgo_ai.fx_rates",
+      "furgo_ai.fx_state",
+      "furgo_ai.legacy_reset_accounts",
+      "furgo_ai.legacy_reset_reservations",
+      "furgo_ai.pricing_models",
+      "furgo_ai.pricing_parameters",
+      "furgo_ai.reward_claims",
+      "furgo_ai.reward_versions"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 3,
+    "filename": "20261215053653_furgo_ai_consent_conversations.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261215053653_furgo_ai_consent_conversations.sql",
+    "sha256": "110b827cde7cd921802189ab674eef2cd7f0dc1607722a0b4d85e9e65f16be94",
+    "dependency": "20261215045943_furgo_ai_financial_foundation.sql",
+    "verification": "supabase/wp096a/VERIFY_03.sql",
+    "expectedFunctions": [
+      "furgo_ai.activate_legacy_chat",
+      "furgo_ai.consent_allowed",
+      "furgo_ai.consent_event_guard",
+      "furgo_ai.consent_lock",
+      "furgo_ai.conversation_for",
+      "furgo_ai.guard_legacy_chat",
+      "furgo_ai.owned_conversation",
+      "furgo_ai.pet_owned",
+      "furgo_ai.require_financial_access",
+      "furgo_ai.retire_pet_context",
+      "public.furgo_ai_begin_context_request",
+      "public.furgo_ai_clear_chat",
+      "public.furgo_ai_consent_status",
+      "public.furgo_ai_conversations",
+      "public.furgo_ai_history",
+      "public.furgo_ai_import_legacy",
+      "public.furgo_ai_pet_context",
+      "public.furgo_ai_publish_consent",
+      "public.furgo_ai_select_history",
+      "public.furgo_ai_set_consent",
+      "public.furgo_ai_write_message"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.consent_documents",
+      "furgo_ai.consent_events",
+      "furgo_ai.consent_required",
+      "furgo_ai.legacy_imports",
+      "furgo_ai.legacy_pet_tombstones",
+      "furgo_ai.legacy_state",
+      "furgo_ai.messages"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 4,
+    "filename": "20261215070000_furgo_ai_context_mappings.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261215070000_furgo_ai_context_mappings.sql",
+    "sha256": "afe0138f159e78ba553217912255bc1017a731b71f4d4189baaef2374cb5b75d",
+    "dependency": "20261215053653_furgo_ai_consent_conversations.sql",
+    "verification": "supabase/wp096a/VERIFY_04.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_pet_context"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 5,
+    "filename": "20261215070100_furgo_ai_execution.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261215070100_furgo_ai_execution.sql",
+    "sha256": "80ec143e47e9957422bcd65a12ab5ee4610580ece4b357a72c7a7fa9c1b3c362",
+    "dependency": "20261215070000_furgo_ai_context_mappings.sql",
+    "verification": "supabase/wp096a/VERIFY_05.sql",
+    "expectedFunctions": [
+      "furgo_ai.clear_stream_checkpoints",
+      "public.furgo_ai_begin_paused",
+      "public.furgo_ai_capture_response",
+      "public.furgo_ai_capture_usage",
+      "public.furgo_ai_checkpoint",
+      "public.furgo_ai_execution_authorized",
+      "public.furgo_ai_link_paused",
+      "public.furgo_ai_mark_unknown",
+      "public.furgo_ai_pending_requests",
+      "public.furgo_ai_quick_reply",
+      "public.furgo_ai_recovery_candidates",
+      "public.furgo_ai_release_stale",
+      "public.furgo_ai_request_status",
+      "public.furgo_ai_reserve_execution",
+      "public.furgo_ai_settle_execution",
+      "public.furgo_ai_stop_request",
+      "public.furgo_ai_worker_active"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.execution_entries",
+      "furgo_ai.executions",
+      "furgo_ai.quick_replies",
+      "furgo_ai.stream_checkpoints"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 6,
+    "filename": "20261216011415_wp05_ai_safety_nutrition_actions.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261216011415_wp05_ai_safety_nutrition_actions.sql",
+    "sha256": "205d4575153b4fe8f42f351a2cc6e0c377193771694db504d40fd15486aaffe4",
+    "dependency": "20261215070100_furgo_ai_execution.sql",
+    "verification": "supabase/wp096a/VERIFY_06.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_begin_context_request",
+      "public.furgo_ai_confirm_nutrition_pet",
+      "public.furgo_ai_local_response",
+      "public.furgo_ai_my_pets",
+      "public.furgo_ai_nutrition_context"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.local_responses"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 7,
+    "filename": "20261216093000_wp051_pet_switch_safety.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261216093000_wp051_pet_switch_safety.sql",
+    "sha256": "98ccf0747eb3d3cd79bb4be4c2941ed661b62bae1cc8a46630957499a4c32ffb",
+    "dependency": "20261216011415_wp05_ai_safety_nutrition_actions.sql",
+    "verification": "supabase/wp096a/VERIFY_07.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_begin_context_request",
+      "public.furgo_ai_confirm_nutrition_pet",
+      "public.furgo_ai_select_pet_history"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 8,
+    "filename": "20261216100000_furgo_ai_private_images.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261216100000_furgo_ai_private_images.sql",
+    "sha256": "61f5ce56bf320542bc967647a2d415bf1564a16e91fe45524c145d90ff71042d",
+    "dependency": "20261216093000_wp051_pet_switch_safety.sql",
+    "verification": "supabase/wp096a/VERIFY_08.sql",
+    "expectedFunctions": [
+      "furgo_ai.queue_image_cleanup",
+      "furgo_ai.queue_invalidated_images",
+      "furgo_ai.queue_marked_image",
+      "public.furgo_ai_bind_images",
+      "public.furgo_ai_image_authorize",
+      "public.furgo_ai_image_cleanup_ack",
+      "public.furgo_ai_image_cleanup_candidates",
+      "public.furgo_ai_image_cleanup_claim",
+      "public.furgo_ai_image_preflight",
+      "public.furgo_ai_image_provider_authorize",
+      "public.furgo_ai_image_register",
+      "public.furgo_ai_image_upload_outcome"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.image_attachments",
+      "furgo_ai.image_capacity",
+      "furgo_ai.image_cleanup_queue",
+      "furgo_ai.image_upload_attempts"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 9,
+    "filename": "20261216112348_furgo_ai_pet_image_isolation.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261216112348_furgo_ai_pet_image_isolation.sql",
+    "sha256": "fab288fff048965cfdea0da61804b9140fe9c52021e455d7586e788f59274796",
+    "dependency": "20261216100000_furgo_ai_private_images.sql",
+    "verification": "supabase/wp096a/VERIFY_09.sql",
+    "expectedFunctions": [
+      "furgo_ai.capture_image_pet_provenance",
+      "furgo_ai.queue_invalidated_images",
+      "furgo_ai.retire_pet_context",
+      "public.furgo_ai_image_authorize"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.image_retirement_context"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 10,
+    "filename": "20261216112751_furgo_ai_retirement_message_fencing.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261216112751_furgo_ai_retirement_message_fencing.sql",
+    "sha256": "95e0d6fc0b261515ac3f7a5ced7685d903c6b6527ffe5b91f2daa0e1d00d8913",
+    "dependency": "20261216112348_furgo_ai_pet_image_isolation.sql",
+    "verification": "supabase/wp096a/VERIFY_10.sql",
+    "expectedFunctions": [
+      "furgo_ai.retire_pet_context"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 11,
+    "filename": "20261217005529_furgo_ai_image_reconciliation_read.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261217005529_furgo_ai_image_reconciliation_read.sql",
+    "sha256": "5f1202513e450dc6a6404479cd1f955621dd4bed7ecd99b27443ad0619b794d2",
+    "dependency": "20261216112751_furgo_ai_retirement_message_fencing.sql",
+    "verification": "supabase/wp096a/VERIFY_11.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_reconciliation_read"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 12,
+    "filename": "20261217080000_furgo_ai_image_writer_provenance.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261217080000_furgo_ai_image_writer_provenance.sql",
+    "sha256": "789746fd742a469d56f66bfc6ef60b6efd333e4ee879498113173b77c8afe709",
+    "dependency": "20261217005529_furgo_ai_image_reconciliation_read.sql",
+    "verification": "supabase/wp096a/VERIFY_12.sql",
+    "expectedFunctions": [
+      "furgo_ai.image_writer_live",
+      "public.furgo_ai_image_terminal_receipt",
+      "public.furgo_ai_image_upload_outcome",
+      "public.furgo_ai_image_writer_dispatch",
+      "public.furgo_ai_image_writer_prepare"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.image_receipt_verifiers",
+      "furgo_ai.image_terminal_receipts",
+      "furgo_ai.image_writer_dispatches",
+      "furgo_ai.image_writers"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 13,
+    "filename": "20261217080100_furgo_ai_account_cascade_retirement_guard.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261217080100_furgo_ai_account_cascade_retirement_guard.sql",
+    "sha256": "9b1876cacdbffadf05b3ac95a9016e31b43c01a2adf79216fbdaf4eb9d01efb9",
+    "dependency": "20261217080000_furgo_ai_image_writer_provenance.sql",
+    "verification": "supabase/wp096a/VERIFY_13.sql",
+    "expectedFunctions": [
+      "furgo_ai.retire_pet_context"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 14,
+    "filename": "20261217160000_furgo_ai_image_accounting.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261217160000_furgo_ai_image_accounting.sql",
+    "sha256": "00ffbd3060b15aa249fac0c660f1a74daa8d76ad52ad86436a33ffd2d965303d",
+    "dependency": "20261217080100_furgo_ai_account_cascade_retirement_guard.sql",
+    "verification": "supabase/wp096a/VERIFY_14.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_image_accounting",
+      "public.furgo_ai_image_register"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 15,
+    "filename": "20261217180000_furgo_ai_image_lock_order_and_sweep_bound.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261217180000_furgo_ai_image_lock_order_and_sweep_bound.sql",
+    "sha256": "efec11e9141449d5da8cde51f1a189128a4e8df36f354c9845e51aa8622ff728",
+    "dependency": "20261217160000_furgo_ai_image_accounting.sql",
+    "verification": "supabase/wp096a/VERIFY_15.sql",
+    "expectedFunctions": [
+      "furgo_ai.image_writer_live",
+      "public.furgo_ai_image_authorize",
+      "public.furgo_ai_image_cleanup_candidates"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 16,
+    "filename": "20261218080000_furgo_ai_image_execution.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261218080000_furgo_ai_image_execution.sql",
+    "sha256": "dc37b33de396e80e2373a2d91bfc352251575885f5754bbf363d363772ee20ff",
+    "dependency": "20261217180000_furgo_ai_image_lock_order_and_sweep_bound.sql",
+    "verification": "supabase/wp096a/VERIFY_16.sql",
+    "expectedFunctions": [
+      "furgo_ai.claim_image_dispatch",
+      "furgo_ai.execution_authorized_base",
+      "furgo_ai.image_accounting_eligible",
+      "furgo_ai.image_execution_binding_guard",
+      "furgo_ai.image_execution_context",
+      "furgo_ai.record_image_count",
+      "furgo_ai.reserve_execution_base",
+      "furgo_ai.reserve_image_execution",
+      "public.furgo_ai_claim_image_dispatch",
+      "public.furgo_ai_execution_authorized",
+      "public.furgo_ai_image_count_context",
+      "public.furgo_ai_record_image_count",
+      "public.furgo_ai_reserve_execution",
+      "public.furgo_ai_reserve_image_execution"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.image_input_counts"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 17,
+    "filename": "20261219090000_furgo_ai_history_image_references.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261219090000_furgo_ai_history_image_references.sql",
+    "sha256": "0df3c1f32865aa4de244071890b2d3fefe2e8bb32dffa24608304a4c73c0107d",
+    "dependency": "20261218080000_furgo_ai_image_execution.sql",
+    "verification": "supabase/wp096a/VERIFY_17.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_history"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 18,
+    "filename": "20261221090000_furgo_ai_customer_interface.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261221090000_furgo_ai_customer_interface.sql",
+    "sha256": "3fdef27359d917bf03bc60f0c7b5b3dc0e446ce6638954f44e18a1a711355d34",
+    "dependency": "20261219090000_furgo_ai_history_image_references.sql",
+    "verification": "supabase/wp096a/VERIFY_18.sql",
+    "expectedFunctions": [
+      "furgo_ai.customer_exchange_state",
+      "furgo_ai.customer_owner",
+      "public.furgo_ai_ack_exchange",
+      "public.furgo_ai_customer_status",
+      "public.furgo_ai_exchange_status",
+      "public.furgo_ai_prepare_exchange",
+      "public.furgo_ai_set_mode_preference",
+      "public.furgo_ai_submit_exchange"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.customer_exchange_intents",
+      "furgo_ai.customer_mode_preferences"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 19,
+    "filename": "20261221093000_furgo_ai_chat_interface.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261221093000_furgo_ai_chat_interface.sql",
+    "sha256": "ba198fab8cdd29a611e643b39c3985816dd442b8421eab14e9fbd74a9e489435",
+    "dependency": "20261221090000_furgo_ai_customer_interface.sql",
+    "verification": "supabase/wp096a/VERIFY_19.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_chat_state",
+      "public.furgo_ai_history",
+      "public.furgo_ai_store_response_metadata"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 20,
+    "filename": "20261222150000_wp081_management_dashboard.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261222150000_wp081_management_dashboard.sql",
+    "sha256": "a295fd5ecb247c76c4f7c585735764a5f3c148e9d2ac249846121632ee134d69",
+    "dependency": "20261221093000_furgo_ai_chat_interface.sql",
+    "verification": "supabase/wp096a/VERIFY_20.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_management_dashboard"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.dashboard_budgets"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 21,
+    "filename": "20261222160000_wp082a_model_reward_fx_management.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261222160000_wp082a_model_reward_fx_management.sql",
+    "sha256": "f64fc27149a652c636621fccd6995a5fa501fb3702d4931b4d23074819fe4484",
+    "dependency": "20261222150000_wp081_management_dashboard.sql",
+    "verification": "supabase/wp096a/VERIFY_21.sql",
+    "expectedFunctions": [
+      "furgo_ai.audit_management_insert",
+      "furgo_ai.guard_model_activation",
+      "public.claim_furgo_coin_checkin",
+      "public.furgo_ai_manual_fx",
+      "public.furgo_ai_register_model",
+      "public.furgo_ai_save_model_settings",
+      "public.furgo_ai_settings_state",
+      "public.get_furgo_coin_checkin_state"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.model_candidates",
+      "furgo_ai.settings_audit"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 22,
+    "filename": "20261222170000_wp082b_management_controls.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261222170000_wp082b_management_controls.sql",
+    "sha256": "c7f7d90c4f8d4c9e41938962490b240913da1d116ed59f2bc51455c3e3fe2cdc",
+    "dependency": "20261222160000_wp082a_model_reward_fx_management.sql",
+    "verification": "supabase/wp096a/VERIFY_22.sql",
+    "expectedFunctions": [
+      "furgo_ai.audit_consent_requirement",
+      "furgo_ai.claim_cycle",
+      "furgo_ai.guard_approved_legal",
+      "public.furgo_ai_apply_privacy",
+      "public.furgo_ai_claim",
+      "public.furgo_ai_configure_reward",
+      "public.furgo_ai_consent_status",
+      "public.furgo_ai_controls_state",
+      "public.furgo_ai_customer_status",
+      "public.furgo_ai_evaluate_alerts",
+      "public.furgo_ai_management_dashboard",
+      "public.furgo_ai_notification_authorized",
+      "public.furgo_ai_privacy_draft",
+      "public.furgo_ai_review_consent",
+      "public.furgo_ai_save_budget",
+      "public.furgo_ai_set_rollout",
+      "public.furgo_ai_settings_state"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.alert_deliveries",
+      "furgo_ai.alert_events",
+      "furgo_ai.budget_versions",
+      "furgo_ai.consent_corrections",
+      "furgo_ai.consent_reviews",
+      "furgo_ai.legal_approvals",
+      "furgo_ai.privacy_drafts",
+      "furgo_ai.reward_cycles",
+      "furgo_ai.reward_intervals"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 23,
+    "filename": "20261222180000_wp083_statements.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261222180000_wp083_statements.sql",
+    "sha256": "289869a14fcbc335c7db8880f67bc356e5590198e8a6126aa551f08f3e6e8362",
+    "dependency": "20261222170000_wp082b_management_controls.sql",
+    "verification": "supabase/wp096a/VERIFY_23.sql",
+    "expectedFunctions": [
+      "public.furgo_ai_statement"
+    ],
+    "expectedNewTables": [],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 24,
+    "filename": "20261222190000_wp084_automation.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261222190000_wp084_automation.sql",
+    "sha256": "19cb9107e56e86c3322392ef7129793392289f82de7be66f32f231a87e6d0129",
+    "dependency": "20261222180000_wp083_statements.sql",
+    "verification": "supabase/wp096a/VERIFY_24.sql",
+    "expectedFunctions": [
+      "furgo_ai.automation_evaluate_alerts",
+      "furgo_ai.automation_fence",
+      "furgo_ai.automation_financial_dashboard",
+      "furgo_ai.automation_slot",
+      "furgo_ai.reference_median",
+      "furgo_ai.refresh_energy_references",
+      "public.furgo_ai_automation_checkpoint",
+      "public.furgo_ai_automation_claim",
+      "public.furgo_ai_automation_cleanup",
+      "public.furgo_ai_automation_complete",
+      "public.furgo_ai_automation_database",
+      "public.furgo_ai_automation_financial",
+      "public.furgo_ai_automation_fx",
+      "public.furgo_ai_automation_fx_failure",
+      "public.furgo_ai_automation_status",
+      "public.furgo_ai_energy_references"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.automation_alert_keys",
+      "furgo_ai.automation_effects",
+      "furgo_ai.automation_jobs",
+      "furgo_ai.automation_logs",
+      "furgo_ai.automation_state",
+      "furgo_ai.energy_reference_cache",
+      "furgo_ai.historical_provenance"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  },
+  {
+    "order": 25,
+    "filename": "20261226120000_wp092_pet_eligibility_acceptance.sql",
+    "path": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261226120000_wp092_pet_eligibility_acceptance.sql",
+    "sha256": "b7d4f1acf271c2176ff57ac3aa6c5dce001aa422fca5e4f2bfea80ea3c063577",
+    "dependency": "20261222190000_wp084_automation.sql",
+    "verification": "supabase/wp096a/VERIFY_25.sql",
+    "expectedFunctions": [
+      "furgo_ai.has_owned_pet",
+      "furgo_ai.reconcile_acceptance",
+      "furgo_ai.require_owned_pet",
+      "public.furgo_ai_acceptance_claim",
+      "public.furgo_ai_acceptance_reserve",
+      "public.furgo_ai_execution_authorized",
+      "public.furgo_ai_pet_eligibility"
+    ],
+    "expectedNewTables": [
+      "furgo_ai.acceptance_certificates",
+      "furgo_ai.acceptance_permits",
+      "furgo_ai.acceptance_round"
+    ],
+    "stopConditions": "Any SQL error/timeout or uncertain commit; expected object absent; ACL/RLS differs from approved source; unexpected balance/hold change. Do not retry blindly."
+  }
+]

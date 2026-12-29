@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "queryReadOnly": true,
+  "transactionRolledBack": true,
+  "localDirectorFixtureOnly": true,
+  "productionNotAccessed": true,
+  "cutoverExecuted": false,
+  "balancesOrReservationsChanged": false,
+  "reviewedCutoverFingerprintMatches": true
+}

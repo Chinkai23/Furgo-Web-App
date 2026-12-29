@@ -1,0 +1,77 @@
+91000000-0000-4000-8000-000000000002
+
+6
+6
+4
+NOTICE:  PASS pet_assistant instant count claimed free
+NOTICE:  PASS pet_assistant instant no counting Energy
+NOTICE:  PASS pet_assistant instant no count execution
+NOTICE:  PASS pet_assistant instant duplicate count denied
+NOTICE:  PASS pet_assistant instant generation admission
+NOTICE:  PASS pet_assistant instant qualified Energy input
+NOTICE:  PASS pet_assistant instant duplicate reserve denied
+NOTICE:  PASS pet_assistant instant wrong payload denied
+NOTICE:  PASS pet_assistant instant generation one shot
+NOTICE:  PASS pet_assistant instant duplicate generation denied
+NOTICE:  PASS pet_assistant instant actual Energy/refund
+NOTICE:  PASS pet_assistant instant actual provider cost
+NOTICE:  PASS pet_assistant instant settlement idempotent
+NOTICE:  PASS pet_assistant think count claimed free
+NOTICE:  PASS pet_assistant think no counting Energy
+NOTICE:  PASS pet_assistant think no count execution
+NOTICE:  PASS pet_assistant think duplicate count denied
+NOTICE:  PASS pet_assistant think generation admission
+NOTICE:  PASS pet_assistant think qualified Energy input
+NOTICE:  PASS pet_assistant think duplicate reserve denied
+NOTICE:  PASS pet_assistant think wrong payload denied
+NOTICE:  PASS pet_assistant think generation one shot
+NOTICE:  PASS pet_assistant think duplicate generation denied
+NOTICE:  PASS pet_assistant think actual Energy/refund
+NOTICE:  PASS pet_assistant think actual provider cost
+NOTICE:  PASS pet_assistant think settlement idempotent
+NOTICE:  PASS nutritionist instant count claimed free
+NOTICE:  PASS nutritionist instant no counting Energy
+NOTICE:  PASS nutritionist instant no count execution
+NOTICE:  PASS nutritionist instant duplicate count denied
+NOTICE:  PASS nutritionist instant generation admission
+NOTICE:  PASS nutritionist instant qualified Energy input
+NOTICE:  PASS nutritionist instant duplicate reserve denied
+NOTICE:  PASS nutritionist instant wrong payload denied
+NOTICE:  PASS nutritionist instant generation one shot
+NOTICE:  PASS nutritionist instant duplicate generation denied
+NOTICE:  PASS nutritionist instant actual Energy/refund
+NOTICE:  PASS nutritionist instant actual provider cost
+NOTICE:  PASS nutritionist instant settlement idempotent
+NOTICE:  PASS nutritionist think count claimed free
+NOTICE:  PASS nutritionist think no counting Energy
+NOTICE:  PASS nutritionist think no count execution
+NOTICE:  PASS nutritionist think duplicate count denied
+NOTICE:  PASS nutritionist think generation admission
+NOTICE:  PASS nutritionist think qualified Energy input
+NOTICE:  PASS nutritionist think duplicate reserve denied
+NOTICE:  PASS nutritionist think wrong payload denied
+NOTICE:  PASS nutritionist think generation one shot
+NOTICE:  PASS nutritionist think duplicate generation denied
+NOTICE:  PASS nutritionist think actual Energy/refund
+NOTICE:  PASS nutritionist think actual provider cost
+NOTICE:  PASS nutritionist think settlement idempotent
+NOTICE:  PASS four generations plus four counts share eight slots
+NOTICE:  PASS unknown counting attempt cannot retry
+NOTICE:  PASS unknown count has no Energy execution
+NOTICE:  PASS Stop during counting
+NOTICE:  PASS pre-count Stop never reserves Energy
+NOTICE:  PASS consent withdrawal between count and generation
+NOTICE:  PASS pet deletion between count and generation
+NOTICE:  PASS free count does not fabricate real generation certificate
+NOTICE:  PASS 100th request counting consumes last slot; generation denied
+NOTICE:  PASS USD boundary denies generation before Energy
+NOTICE:  PASS count ledger RLS enabled
+NOTICE:  PASS no direct count table privilege
+NOTICE:  PASS count RPC not customer callable
+NOTICE:  PASS no base generation bypass
+NOTICE:  PASS legacy uncounted reserve closed
+NOTICE:  PASS insufficient Energy pauses before generation
+NOTICE:  PASS paused request consumes only its free count attempt
+NOTICE:  PASS paused request has no generation permit
+NOTICE:  PASS no negative Energy or count charge
+NOTICE:  PASS expired proof cannot reserve Energy

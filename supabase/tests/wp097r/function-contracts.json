@@ -1,0 +1,50 @@
+[
+  {
+    "signature": "furgo_ai.guard_text_count()",
+    "md5": "42dc8ab039941de5bf6c7aad3feba8c1"
+  },
+  {
+    "signature": "public.furgo_ai_text_count_claim(uuid,uuid,text,text,text)",
+    "md5": "a8eff055633117b4ccc51b310e94670b"
+  },
+  {
+    "signature": "public.furgo_ai_text_count_record(uuid,uuid,text,integer,text)",
+    "md5": "835e7376a81d498e2265816073f51633"
+  },
+  {
+    "signature": "furgo_ai.counted_generation_base(uuid,uuid,integer,text)",
+    "md5": "34d7cb73c885d93b9e19af68ae178e8d"
+  },
+  {
+    "signature": "public.furgo_ai_acceptance_reserve(uuid,uuid,integer,text)",
+    "md5": "44b5f77f42e860b0c8f476cdb496b6a9"
+  },
+  {
+    "signature": "public.furgo_ai_acceptance_reserve_counted(uuid,uuid,text)",
+    "md5": "84e39086f86d00ad84791dc903c358aa"
+  },
+  {
+    "signature": "public.furgo_ai_acceptance_claim_counted(uuid,uuid,text)",
+    "md5": "4acae520aecbd460f2534111f3656984"
+  },
+  {
+    "signature": "furgo_ai.stop_request_generation_base(uuid,text,uuid,uuid)",
+    "md5": "c2db3c29b1a0ed23ea1587a4bfa4d2c1"
+  },
+  {
+    "signature": "public.furgo_ai_stop_request(uuid,text,uuid,uuid)",
+    "md5": "216b668c21b47dcebed7e1df75066b91"
+  },
+  {
+    "signature": "public.furgo_ai_calculate_cost(uuid,bigint,bigint,bigint)",
+    "md5": "83dd68eb0c4c26e6b8616b996a119393"
+  },
+  {
+    "signature": "public.furgo_ai_settle_execution(uuid)",
+    "md5": "ea33480745ab89396e5fe7e7852051c8"
+  },
+  {
+    "signature": "public.furgo_ai_capture_response(uuid,text,jsonb,text)",
+    "md5": "72662124e993d666baac5ded66c6d46e"
+  }
+]

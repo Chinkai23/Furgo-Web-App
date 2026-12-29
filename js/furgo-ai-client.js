@@ -4,7 +4,17 @@ export function createAiClient(supabase, service) {
   const endpoint = service === 'pet_assistant' ? 'pet-assistant-chat' : 'ai-nutritionist-chat';
   const owner = async () => { const {data,error}=await supabase.auth.getUser(); if(error||!data?.user?.id)throw new Error('Please sign in again.'); return data.user.id; };
   const isOwner = async id => {const {data}=await supabase.auth.getSession();return Boolean(id&&data?.session?.user?.id===id);};
-  const invoke = async body => {const {data,error}=await supabase.functions.invoke(endpoint,{body});if(error||data?.error)throw new Error('AI service is unavailable. Check the saved response before trying again.');return data;};
+  const invoke = async body => {
+    const {data,error}=await supabase.functions.invoke(endpoint,{body});
+    if(error||data?.error){
+      const failure=new Error('AI service is unavailable. Check the saved response before trying again.');
+      // Only explicit pre-admission rejections confirm that no request was submitted.
+      // Generic 400/request_unavailable and transport errors remain uncertain.
+      const response=error?.context;
+      if(response instanceof Response){try{const detail=await response.clone().json();failure.submissionRejected=(response.status===401&&detail?.error==='unauthorized')||(response.status===403&&detail?.error==='pet_profile_required')||(response.status===413&&detail?.error==='invalid_request')||(response.status===400&&detail?.error==='invalid_request')||(response.status===503&&['service_unavailable','image_execution_unavailable'].includes(detail?.error));}catch{/* No authoritative rejection proof. */}}
+      throw failure;
+    }return data;
+  };
   async function guarded(body){const session=captureCloudSession(),id=await owner();const data=await invoke(body);if(!session()||!await isOwner(id))throw new Error('The sign-in session changed.');return data;}
   async function control(name,requestId,conversationId,petId){const session=captureCloudSession(),id=await owner();const {data,error}=await supabase.rpc(name,{p_request:requestId,p_service:service,p_conversation:conversationId,p_pet:petId??null});if(error||!session()||!await isOwner(id))throw new Error('Saved response unavailable or no longer authorized.');return data;}
   function remember(id,pet,ref){try{sessionStorage.setItem(`furgo-ai-pending:${id}:${service}:${pet||'none'}`,JSON.stringify(ref));}catch{/* Server discovery is authoritative. */}}
@@ -14,7 +24,7 @@ export function createAiClient(supabase, service) {
     prepare:input=>guarded({...input,service,continuationAction:input.action,action:'prepare_images'}),
     resolveAction:(actionId,petId)=>guarded({action:'resolve_action',actionId,petId}),
     async send({petId,mode='instant',message,clientRequestId=crypto.randomUUID(),parentId,action,imageIds,preparedRequestId,preparedConversationId},onEvent){
-      const session=captureCloudSession(),id=await owner();const valid=async()=>session()&&await isOwner(id);
+      const session=captureCloudSession();let id;try{id=await owner();}catch{const error=new Error('Please sign in again.');error.submissionRejected=true;throw error;}const valid=async()=>session()&&await isOwner(id);
       const data=await invoke({service,petId,mode,message,clientRequestId,parentId,action,...(imageIds?.length?{imageIds,preparedRequestId,preparedConversationId}:{})});
       if(!await valid())throw new Error('The sign-in session changed.');
       const emit=async event=>{if(!await valid())throw new Error('The sign-in session changed.');if(event.type==='request')remember(id,petId,{requestId:event.id,conversationId:event.conversationId,petId});await onEvent?.(event);};

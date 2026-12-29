@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "inert": true,
+  "oldTableSnapshots": {
+    "furgo_ai.acceptance_round": "a3c76d96dabd6e959c81124f2fdb56e9",
+    "furgo_ai.acceptance_test_scope": "d584a84971476cd9e7c4e2f8f02149cf",
+    "furgo_ai.acceptance_test_energy_events": "0b35ebbf146b8bec4fe55587e6e60d6e",
+    "furgo_ai.acceptance_continuation": "131f4b6e08e105fcc2f47516fe06dc29",
+    "furgo_ai.continuation_energy_events": "fbc854f90be211973814e022bed0fe1b",
+    "furgo_ai.energy_wallets": "934384a00f76f0f2d1366c1bef3e8cfb",
+    "furgo_ai.executions": "78c9c666881ca8be2a1ad6b9c127e900",
+    "furgo_ai.execution_entries": "2e58b88551b07d53207c4d525b637823",
+    "furgo_ai.acceptance_permits": "9f12f5315f246b2eafca7afb797cca53",
+    "furgo_ai.text_count_attempts": "c32e7532f8a91e40cf640e4438b29798",
+    "furgo_ai.consent_events": "f57ec67f7403167dda37bf76ea98e705",
+    "public.portal_access": "a267885c36675cb97603f0fb3994f9c3",
+    "public.furgo_coin_wallets": "534e7034ac84a536f697603829b4fa2c",
+    "public.pet_assistant_energy_accounts": "85e171998ebac3380a83c4c92b746d47"
+  },
+  "tablesUnchanged": 14,
+  "productionNotAccessed": true,
+  "retainedQaReadOnly": true,
+  "fixture": "4 attempts/.0016;Pet unknown391/reserved13.05240908;Petwallet456.41943555;Nutwallet0/recovered563.36621355"
+}

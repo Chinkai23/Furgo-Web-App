@@ -1,0 +1,42 @@
+[
+  {
+    "md5": "197ac3e33bbc89d4b7ad9c947c5169d2",
+    "signature": "furgo_ai.acceptance_funding_state(text)"
+  },
+  {
+    "md5": "51f29f8c2306e7b10224330d96c3b2e4",
+    "signature": "furgo_ai.allowed(uuid, text)"
+  },
+  {
+    "md5": "0904dcd8f76c7c220cec73be4c7f1603",
+    "signature": "furgo_ai.bind_acceptance_session_request()"
+  },
+  {
+    "md5": "2ff3a092dcab99b9a7c66cbf4206b208",
+    "signature": "furgo_ai.close_acceptance_session(uuid, text)"
+  },
+  {
+    "md5": "2e2cf8c602a297836743028ad7533bd4",
+    "signature": "furgo_ai.current_acceptance_scope(uuid)"
+  },
+  {
+    "md5": "1b941c38e7f597eab12cbf070392acc0",
+    "signature": "furgo_ai.execution_authorized_before_sessions(uuid)"
+  },
+  {
+    "md5": "6e50406365705a62c6f4ebd7d97a896d",
+    "signature": "furgo_ai.guard_acceptance_session()"
+  },
+  {
+    "md5": "991d82689a29834233d5f1a2d70b6525",
+    "signature": "furgo_ai.require_test_scope(uuid, uuid)"
+  },
+  {
+    "md5": "9fb7d8c5805450eae88e49da15b0c6f2",
+    "signature": "furgo_ai.start_acceptance_session(uuid, integer)"
+  },
+  {
+    "md5": "978d3852c7f795571c75a6e0e329b5ea",
+    "signature": "public.furgo_ai_execution_authorized(uuid)"
+  }
+]

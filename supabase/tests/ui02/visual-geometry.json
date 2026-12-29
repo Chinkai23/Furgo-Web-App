@@ -1,0 +1,514 @@
+[
+  {
+    "version": "before",
+    "service": "pet_assistant",
+    "state": "normal",
+    "size": "mobile",
+    "file": "ui02-before-pet_assistant-normal-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "before",
+    "service": "pet_assistant",
+    "state": "waiting",
+    "size": "mobile",
+    "file": "ui02-before-pet_assistant-waiting-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 98,
+      "width": 328,
+      "x": 31,
+      "y": 647.03125
+    },
+    "inputEditable": false,
+    "inputEmpty": false,
+    "manualPanels": 1,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 1,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "before",
+    "service": "nutritionist",
+    "state": "normal",
+    "size": "mobile",
+    "file": "ui02-before-nutritionist-normal-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "before",
+    "service": "nutritionist",
+    "state": "waiting",
+    "size": "mobile",
+    "file": "ui02-before-nutritionist-waiting-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 98,
+      "width": 328,
+      "x": 31,
+      "y": 647.03125
+    },
+    "inputEditable": false,
+    "inputEmpty": false,
+    "manualPanels": 1,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 1,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "after",
+    "service": "pet_assistant",
+    "state": "normal",
+    "size": "mobile",
+    "file": "ui02-after-pet_assistant-normal-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "after",
+    "service": "pet_assistant",
+    "state": "waiting",
+    "size": "mobile",
+    "file": "ui02-after-pet_assistant-waiting-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Stop response",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 1,
+    "userMessages": 1,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "after",
+    "service": "nutritionist",
+    "state": "normal",
+    "size": "mobile",
+    "file": "ui02-after-nutritionist-normal-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "after",
+    "service": "nutritionist",
+    "state": "waiting",
+    "size": "mobile",
+    "file": "ui02-after-nutritionist-waiting-mobile.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 318,
+      "y": 702.03125
+    },
+    "buttonLabel": "Stop response",
+    "composer": {
+      "height": 54,
+      "width": 328,
+      "x": 31,
+      "y": 691.03125
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 1,
+    "userMessages": 1,
+    "viewport": {
+      "height": 844,
+      "width": 390
+    }
+  },
+  {
+    "version": "before",
+    "service": "pet_assistant",
+    "state": "normal",
+    "size": "desktop",
+    "file": "ui02-before-pet_assistant-normal-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "before",
+    "service": "pet_assistant",
+    "state": "waiting",
+    "size": "desktop",
+    "file": "ui02-before-pet_assistant-waiting-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": false,
+    "inputEmpty": false,
+    "manualPanels": 1,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 1,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "before",
+    "service": "nutritionist",
+    "state": "normal",
+    "size": "desktop",
+    "file": "ui02-before-nutritionist-normal-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "before",
+    "service": "nutritionist",
+    "state": "waiting",
+    "size": "desktop",
+    "file": "ui02-before-nutritionist-waiting-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": false,
+    "inputEmpty": false,
+    "manualPanels": 1,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 1,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "after",
+    "service": "pet_assistant",
+    "state": "normal",
+    "size": "desktop",
+    "file": "ui02-after-pet_assistant-normal-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "after",
+    "service": "pet_assistant",
+    "state": "waiting",
+    "size": "desktop",
+    "file": "ui02-after-pet_assistant-waiting-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Stop response",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 1,
+    "userMessages": 1,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "after",
+    "service": "nutritionist",
+    "state": "normal",
+    "size": "desktop",
+    "file": "ui02-after-nutritionist-normal-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Send message",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 0,
+    "userMessages": 0,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  },
+  {
+    "version": "after",
+    "service": "nutritionist",
+    "state": "waiting",
+    "size": "desktop",
+    "file": "ui02-after-nutritionist-waiting-desktop.jpg",
+    "brokenImages": 0,
+    "button": {
+      "height": 36,
+      "width": 34,
+      "x": 1068,
+      "y": 851.5
+    },
+    "buttonLabel": "Stop response",
+    "composer": {
+      "height": 54,
+      "width": 778,
+      "x": 331,
+      "y": 840.5
+    },
+    "inputEditable": true,
+    "inputEmpty": true,
+    "manualPanels": 0,
+    "overflow": false,
+    "placeholder": "Write a message…",
+    "thinking": 1,
+    "userMessages": 1,
+    "viewport": {
+      "height": 1000,
+      "width": 1440
+    }
+  }
+]

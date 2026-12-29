@@ -1,0 +1,12 @@
+{
+  "migrationCount": 201,
+  "allMigrationHashesUnchanged": true,
+  "acceptedFourRealCasesAndFinalCleanupUnchanged": true,
+  "paidCalls": 0,
+  "hostedOperations": 0,
+  "runtimeSourceFiles": [
+    "js/furgo-ai-chat.js",
+    "js/furgo-ai-client.js",
+    "styles.css"
+  ]
+}

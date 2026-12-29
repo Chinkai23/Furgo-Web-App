@@ -1,0 +1,258 @@
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ setup_wp097_test 
+------------------
+ 
+(1 row)
+
+ setup_wp097_test 
+------------------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8
+(1 row)
+
+ furgo_registration_pre_request 
+--------------------------------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+                                        close_wp097_test                                         
+-------------------------------------------------------------------------------------------------
+ {"scope_enabled": false, "admission_enabled": false, "pending_financial_reconciliation": false}
+(1 row)
+
+                                        close_wp097_test                                         
+-------------------------------------------------------------------------------------------------
+ {"scope_enabled": false, "admission_enabled": false, "pending_financial_reconciliation": false}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS one allocation per service;idempotent setup
+NOTICE:  PASS setup never grants consent
+NOTICE:  PASS setup preserves round counters and disabled admission
+NOTICE:  PASS three-account cohort/roles untouched
+NOTICE:  PASS global consent pointers unchanged
+NOTICE:  PASS no fabricated reward/exchange ledger
+NOTICE:  PASS legitimate Coin/legacy Energy preserved
+NOTICE:  PASS no legacy cutover
+NOTICE:  PASS denied:Synthetic consent cannot be public policy
+NOTICE:  PASS existing Director not admitted to synthetic round
+NOTICE:  PASS selected grandfathered customer allowed without portal privileges
+NOTICE:  PASS unknown customer denied
+NOTICE:  PASS supported customer consent status has test disclosure not grant
+NOTICE:  PASS denied:Explicit current consent required
+NOTICE:  PASS denied:Explicit current consent required
+NOTICE:  PASS explicit customer consent succeeds
+NOTICE:  PASS duplicate consent has no duplicate event
+NOTICE:  PASS denied:Financial access denied
+NOTICE:  PASS pet_assistant instant scoped count admitted
+NOTICE:  PASS pet_assistant instant counting free
+NOTICE:  PASS pet_assistant instant scoped generation admitted
+NOTICE:  PASS pet_assistant instant one generation dispatch
+NOTICE:  PASS pet_assistant instant existing Energy settlement and refunds
+NOTICE:  PASS pet_assistant think scoped count admitted
+NOTICE:  PASS pet_assistant think counting free
+NOTICE:  PASS pet_assistant think scoped generation admitted
+NOTICE:  PASS pet_assistant think one generation dispatch
+NOTICE:  PASS pet_assistant think existing Energy settlement and refunds
+NOTICE:  PASS nutritionist instant scoped count admitted
+NOTICE:  PASS nutritionist instant counting free
+NOTICE:  PASS nutritionist instant scoped generation admitted
+NOTICE:  PASS nutritionist instant one generation dispatch
+NOTICE:  PASS nutritionist instant existing Energy settlement and refunds
+NOTICE:  PASS nutritionist think scoped count admitted
+NOTICE:  PASS nutritionist think counting free
+NOTICE:  PASS nutritionist think scoped generation admitted
+NOTICE:  PASS nutritionist think one generation dispatch
+NOTICE:  PASS nutritionist think existing Energy settlement and refunds
+NOTICE:  PASS existing shared eight attempt/USD exposure accounting
+NOTICE:  PASS denied:Single-account acceptance scope denied
+NOTICE:  PASS normal withdrawal honored
+NOTICE:  PASS single recovery per wallet;cleanup idempotent
+NOTICE:  PASS unused synthetic Energy recovered
+NOTICE:  PASS allocation minus recovery equals actual charges
+NOTICE:  PASS cleanup retains counters/exposure
+NOTICE:  PASS cleanup removes synthetic eligibility
+NOTICE:  PASS denied:Acceptance test is closed
+NOTICE:  PASS original cohort still unchanged after cleanup
+NOTICE:  PASS cleanup retains consent history
+NOTICE:  PASS test document not exposed after closure
+NOTICE:  PASS independent image controls disabled
+NOTICE:  PASS no public/server general funding API
+NOTICE:  PASS private tables no direct role access

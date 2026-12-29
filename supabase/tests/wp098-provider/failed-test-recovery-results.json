@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "focusedChecks": [
+    "Both failed deliveries refund exact holds;zero charge;usage/provider costs NULL;legitimate balances and cumulative allowance preserved",
+    "Full handoff rerun idempotent: no duplicate credits, entries or owner audits",
+    "Concurrent reruns serialize and preserve same financial snapshot",
+    "Non-Director actor denied with no mutation (synthetic auth fixture)",
+    "Changed lifetime counters fail closed and rollback",
+    "Conflicting historical hold fails closed and rollback"
+  ],
+  "snapshot": {
+    "audit": 2,
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 6,
+      "authorized_usd": 0.0024
+    },
+    "entries": 2,
+    "funding": [
+      {
+        "held": 0,
+        "root": 1,
+        "balance": 13.05240908,
+        "charged": 0.0,
+        "allocation": 469.47184463,
+        "previous_event": null,
+        "recovered_pool": 456.41943555
+      },
+      {
+        "held": 0,
+        "root": 3,
+        "balance": 15.49100637,
+        "charged": 0.0,
+        "allocation": 563.36621355,
+        "previous_event": null,
+        "recovered_pool": 547.87520718
+      }
+    ],
+    "pending": 2,
+    "wallets": [
+      115.49100637,
+      113.05240908
+    ],
+    "permit_pending": 2
+  },
+  "scope": "Synthetic fixture;production RPC bodies reused;not a new full security/acceptance suite",
+  "guardCorrection": {
+    "recordedUtc": "2026-12-29T07:01:02.376838+00:00",
+    "cause": "Handoff guard incorrectly read services.rollout. Prior synthetic fixture had the same incorrect column placement;financial checks did not detect this schema mismatch.",
+    "fix": "Join services.active_version to config_versions.version/service_id and require exactly two disabled active configs;missing configs fail closed. Begin with ROLLBACK to clear any prior aborted editor transaction.",
+    "hostedReadonlyVerification": "Both active configs v2/disabled;recovery audits0;both unknown holds and6/.0024 counters unchanged. Error occurred before recovery mutations.",
+    "focusedGuardChecks": {
+      "passed": 6,
+      "cases": [
+        "both disabled",
+        "inactive enabled history ignored",
+        "missing active configuration denied",
+        "no services denied",
+        "one enabled denied",
+        "stale version denied"
+      ],
+      "method": "Read-only CTE fixtures plus actual hosted active-config query;no hosted mutations"
+    },
+    "previousFinancialChecks": "Reused six isolated settlement/idempotence/concurrency/rollback checks for unchanged operations;prior rollout-schema fixture limitation explicitly corrected here. Not a claim that the original full handoff worked hosted.",
+    "sqlSha256": "0d26a748f1c0704f21524aac0497e16f511263692590ec7301f724878183951d",
+    "hostedRecoveryStatus": "Not executed successfully;await updated owner transaction",
+    "nextOwnerAction": "Replace SQL Editor contents with the entire updated HOSTED_FAILED_TEST_RECOVERY.sql and run in Furgo Dev;return failed_test_recovery. Director prefilled;keep execution false."
+  }
+}

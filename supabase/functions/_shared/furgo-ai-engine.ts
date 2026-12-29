@@ -1,6 +1,6 @@
 import { safetyFilteredProvider } from "./furgo-ai-safety.ts";
 import { aggregateUsage } from "./furgo-ai-image-tokens.ts";
-import { MODELS, inputBound, type ModelMode, type Provider, type Usage } from "./furgo-ai-provider.ts";
+import { MODELS, inputBound, type ModelMode, type Provider, type Usage, type PreparedText } from "./furgo-ai-provider.ts";
 
 // Monetary values use fixed-point integer units. Rates have eight decimal places.
 export const SCALE = 100000000n;
@@ -40,12 +40,14 @@ export type Captured = { text: string; status: "completed" | "limit" | "failed" 
 // rate limits and snapshot, and returns dispatch=true to only one worker.
 // capture must preserve generation boundaries. settle and recover share a row lock.
 export interface ExecutionStore {
+  reserveCountedText?(id: string, input: PreparedText, provider: Provider): Promise<
+    {dispatch:false;state:string}|{dispatch:true;mode:ModelMode;maxOutput:number}>;
   reserveAndAuthorize(id: string, inputBound: number): Promise<
     { dispatch: false; state: string } | { dispatch: true; mode: ModelMode; maxOutput: number }>;
   reservePrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput): Promise<
     {dispatch:false;state:string}|{dispatch:true;mode:ModelMode;maxOutput:number;identity:string}>;
   claimPrepared?(input: import("./furgo-ai-image-input.ts").PreparedImageInput):Promise<boolean>;
-  claimTextDispatch?(id:string):Promise<boolean>;
+  claimTextDispatch?(id:string,identity?:string):Promise<boolean>;
   reauthorizeDisclosure(id: string): Promise<boolean>;
   checkpoint?(id: string, sequence: number, text: string): Promise<boolean>;
   capture(id: string, result: Captured): Promise<void>;
@@ -53,15 +55,30 @@ export interface ExecutionStore {
   markUnknown(id: string): Promise<void>;
 }
 export async function executeRequest(id: string, prompt: string | import("./furgo-ai-image-input.ts").PreparedImageInput, store: ExecutionStore,
-  provider: Provider, emit: (text: string) => void = () => {}, signal?: AbortSignal): Promise<string> {
+  provider: Provider, emit: (text: string) => void = () => {}, signal?: AbortSignal, mode?: ModelMode): Promise<string> {
   provider=safetyFilteredProvider(provider);
   const image=typeof prompt!=="string";
   if(image && (!store.reservePrepared || !store.claimPrepared || !provider.executePrepared)) throw new Error("image_reservation_unavailable");
-  if(!image && inputBound(prompt)>4000) throw new Error("input_budget_exceeded");
-  if(image && prompt.request.request!==id) throw new Error("input_identity_mismatch");
-  const grant = image ? await store.reservePrepared!(prompt) : await store.reserveAndAuthorize(id,inputBound(prompt));
+  let prepared: PreparedText | undefined;
+  if (image && prompt.request.request!==id) throw new Error("input_identity_mismatch");
+  let grant: {dispatch:false;state:string}|{dispatch:true;mode:ModelMode;maxOutput:number;identity?:string};
+  try {
+    if (!image && provider.prepareText) {
+      if (!mode || !store.reserveCountedText || !provider.countText || !provider.executeCounted) throw new Error("count_admission_unavailable");
+      prepared = await provider.prepareText(mode,prompt);
+      grant = await store.reserveCountedText(id,prepared,provider);
+    } else {
+      // Retained image and isolated legacy mock interfaces. The real Responses
+      // provider has prepareText and can never use this unqualified path.
+      if (!image && inputBound(prompt)>4000) throw new Error("input_budget_exceeded");
+      grant = image ? await store.reservePrepared!(prompt) : await store.reserveAndAuthorize(id,inputBound(prompt));
+    }
+  } catch {
+    try { await store.markUnknown(id); } catch { /* Preserve any committed hold. */ }
+    return "recovery_pending";
+  }
   if (!grant.dispatch) return grant.state;
-  if (!await store.reauthorizeDisclosure(id)) {
+  if ((prepared && prepared.mode!==grant.mode) || !await store.reauthorizeDisclosure(id)) {
     await store.markUnknown(id); // recovery releases without a new provider call
     return "authorization_expired";
   }
@@ -72,7 +89,7 @@ export async function executeRequest(id: string, prompt: string | import("./furg
       }
     } catch {await store.markUnknown(id);return "authorization_expired";}
   }
-  if(!image && store.claimTextDispatch && !await store.claimTextDispatch(id)){await store.markUnknown(id);return "authorization_expired";}
+  if(!image && store.claimTextDispatch && !await store.claimTextDispatch(id,prepared?.identity)){await store.markUnknown(id);return "authorization_expired";}
   const controller=new AbortController();
   const abort=()=>controller.abort();
   if (signal?.aborted) abort(); else signal?.addEventListener("abort",abort,{once:true});
@@ -85,7 +102,7 @@ export async function executeRequest(id: string, prompt: string | import("./furg
   let text="", terminal: Captured | undefined;
   let sequence=0, lastLength=0, lastTime=Date.now();
   try {
-    for await (const event of (image ? provider.executePrepared!(prompt,grant.maxOutput,controller.signal) : provider.execute(grant.mode,prompt,grant.maxOutput,controller.signal))) {
+    for await (const event of (image ? provider.executePrepared!(prompt,grant.maxOutput,controller.signal) : (prepared ? provider.executeCounted!(prepared,grant.maxOutput,controller.signal) : provider.execute(grant.mode,prompt,grant.maxOutput,controller.signal)))) {
       if (event.type==="text") {
         text+=event.text;
         if (text.length>16000) throw new Error("response_too_large");

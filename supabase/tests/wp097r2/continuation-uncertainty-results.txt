@@ -1,0 +1,39 @@
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+NOTICE:  PASS denied:Original financial recovery required
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS unresolved original prevents all continuation/funding
+                                        close_wp097_test                                         
+-------------------------------------------------------------------------------------------------
+ {"scope_enabled": false, "admission_enabled": false, "pending_financial_reconciliation": false}
+(1 row)
+
+ setup_wp097r2_continuation 
+----------------------------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8
+(1 row)
+
+NOTICE:  PASS continuation unknown reports pending financial recovery
+NOTICE:  PASS unknown continuation balance/hold preserved
+NOTICE:  PASS no invented uncertain refund or recovery
+NOTICE:  PASS independent resolved wallet recovered safely
+NOTICE:  PASS original plus new attempts/exposure retained
+NOTICE:  PASS denied:Single-account acceptance scope denied
+NOTICE:  PASS both closures retained

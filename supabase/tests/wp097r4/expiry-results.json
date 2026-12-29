@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "close disables access but does not recover unproven legitimate extra funds",
+      "status": "PASS"
+    },
+    {
+      "test": "expired request immediately loses authorization",
+      "status": "PASS"
+    },
+    {
+      "test": "expired counted input cannot reserve Energy or generation",
+      "status": "PASS"
+    },
+    {
+      "test": "next session auto-closes expired history permanently",
+      "status": "PASS"
+    },
+    {
+      "test": "auto-expiry cannot carry over old request",
+      "status": "PASS"
+    },
+    {
+      "test": "expiry and successor retain cumulative counters/exposure",
+      "status": "PASS"
+    },
+    {
+      "test": "unknown historical Pet hold remains unchanged through expiry",
+      "status": "PASS"
+    },
+    {
+      "test": "final local controls disabled",
+      "status": "PASS"
+    }
+  ],
+  "count": 8,
+  "realClockExpiry": true,
+  "clockOrGuardBypass": false,
+  "liveProviderCalls": 0
+}

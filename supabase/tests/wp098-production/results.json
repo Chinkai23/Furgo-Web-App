@@ -1,0 +1,187 @@
+{
+  "status": "PASS",
+  "focusedChecks": 44,
+  "checks": [
+    {
+      "test": "inert installation preserves lifetime, hold, wallet zero and disabled controls",
+      "status": "PASS"
+    },
+    {
+      "test": "new audit/control tables private RLS",
+      "status": "PASS"
+    },
+    {
+      "test": "old destructive confirmation rejected",
+      "status": "PASS"
+    },
+    {
+      "test": "changed total preflight fails atomically",
+      "status": "PASS"
+    },
+    {
+      "test": "active session blocks transition without touching balances",
+      "status": "PASS"
+    },
+    {
+      "test": "1:1 carryover is audited, once-only, history-preserving, independent of hold",
+      "status": "PASS"
+    },
+    {
+      "test": "legacy Energy writes fenced after transfer",
+      "status": "PASS"
+    },
+    {
+      "test": "Coin-only compatibility ledger remains writable",
+      "status": "PASS"
+    },
+    {
+      "test": "carryover audit immutable",
+      "status": "PASS"
+    },
+    {
+      "test": "reusable sessions after cutover preserve legitimate100, pools and hold",
+      "status": "PASS"
+    },
+    {
+      "test": "funded Nutritionist generation and both modes ready before cutover; exchange remains closed",
+      "status": "PASS"
+    },
+    {
+      "test": "Pet uncertain wallet cannot generate but does not block Nutritionist",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot enable production",
+      "status": "PASS"
+    },
+    {
+      "test": "active private session denies production switch",
+      "status": "PASS"
+    },
+    {
+      "test": "closed requests cannot be promoted to production",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot perform transition",
+      "status": "PASS"
+    },
+    {
+      "test": "pet_assistant instant counted production text/locked cost/settlement/refund; no acceptance consumption",
+      "status": "PASS"
+    },
+    {
+      "test": "pet_assistant think counted production text/locked cost/settlement/refund; no acceptance consumption",
+      "status": "PASS"
+    },
+    {
+      "test": "nutritionist instant counted production text/locked cost/settlement/refund; no acceptance consumption",
+      "status": "PASS"
+    },
+    {
+      "test": "nutritionist think counted production text/locked cost/settlement/refund; no acceptance consumption",
+      "status": "PASS"
+    },
+    {
+      "test": "failed production delivery refunds Energy without erasing provider cost",
+      "status": "PASS"
+    },
+    {
+      "test": "Emergency Stop invalidates production disclosure",
+      "status": "PASS"
+    },
+    {
+      "test": "Nutritionist instant acceptance still consumes count+generation independently",
+      "status": "PASS"
+    },
+    {
+      "test": "Nutritionist think acceptance still consumes count+generation independently",
+      "status": "PASS"
+    },
+    {
+      "test": "production remains independent when lifetime acceptance allowance is exhausted",
+      "status": "PASS"
+    },
+    {
+      "test": "production disabled on installation and owner switch cannot grant unpublished consent",
+      "status": "PASS"
+    },
+    {
+      "test": "real certificate absent fails before free production counting or Energy debit",
+      "status": "PASS"
+    },
+    {
+      "test": "new sessions after transition use same bounded Nutritionist execution path",
+      "status": "PASS"
+    },
+    {
+      "test": "production unknown counting is durable, uncharged and non-retryable",
+      "status": "PASS"
+    },
+    {
+      "test": "production rejected counting is durable, uncharged and non-retryable",
+      "status": "PASS"
+    },
+    {
+      "test": "production identity boundary fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "production input boundary fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "production cache boundary fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "production stop boundary fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "production uncertain boundary fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "normal rewards/exchange after preserving transition are idempotent and cannot be swept as synthetic",
+      "status": "PASS"
+    },
+    {
+      "test": "missing production terminal usage retains reservation and cannot settle",
+      "status": "PASS"
+    },
+    {
+      "test": "fresh inventory mismatch fails before transfer",
+      "status": "PASS"
+    },
+    {
+      "test": "new Coin-only ledger rows need fresh owner-approved counts, not another migration",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot supply fresh preflight counts to bypass Director",
+      "status": "PASS"
+    },
+    {
+      "test": "transition after legitimate acceptance progress preserves new counters and depleted synthetic pools without another migration",
+      "status": "PASS"
+    },
+    {
+      "test": "ordinary production customer rewards and exchange work after carryover with independent wallets",
+      "status": "PASS"
+    },
+    {
+      "test": "carryover appears exactly once in existing Energy statements and credit totals",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot access Director carryover statements",
+      "status": "PASS"
+    }
+  ],
+  "providerCalls": 0,
+  "hostedOperations": 0,
+  "protectedHistoricalHold": "13.05240908",
+  "originalLifetime": "4/.0016",
+  "allTestTransactionsRolledBack": true
+}

@@ -1,0 +1,287 @@
+{
+  "package": "WP09.7R approved count-migration implementation",
+  "status": "LOCAL ACCEPTANCE PASS;STOP AT OWNER MANUAL HOSTED SQL BOUNDARY",
+  "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+  "branch": "codex/furgo-ai-text-integration",
+  "migration": {
+    "path": "supabase/migrations/20261228023856_wp097r_counted_text_admission.sql",
+    "absolutePath": "/Users/CKdesign/.codex/worktrees/furgo-ai-text-integration/Furgo Web App/supabase/migrations/20261228023856_wp097r_counted_text_admission.sql",
+    "sha256": "7b53bc458e4f3f35d5f3e8e185dcffc069326443e3ccf192441b58e97fd5daaf",
+    "oldFilesUnchanged": 196,
+    "totalFiles": 197,
+    "oldManifestDigest": "9b21a7c6cb4ec1e3c4fd72f825109cccd3312f1200264602a458d6068d19fcd6",
+    "hostedExecuted": false
+  },
+  "implementation": {
+    "canonical": "Frozen object containing immutable countBody/generationBody strings and SHA256 profile/payload identity. Both endpoints share exact model/reasoning/instructions/input;generation-only tier/cache/stream/store/max-output not sent to count endpoint. Actual generation uses the counted object and input count,with in-process one-shot capabilities plus durable SQL claims.",
+    "qualification": "Official exact count must be integer1..4000;failure,missing data,HTTP403/429,timeouts or uncertainty never authorize generation. No retry. Old bytes+128 retained only for legacy image/mock/history packing,not production text admission/Energy. Base payload has a32000-byte transport safety cap,not a claimed token bound.",
+    "attempts": "Separate committed count and generation admissions increment the same lifetime requests counter. Free counting never reserves/charges Energy. Existing generation USD reservation and financial base are reused unchanged. Old unqualified admission RPC fails closed.",
+    "preservation": "Existing Stop extended to pre-Energy counting. Duplicates return existing execution state or recovery_pending,not new frontend state names. Only5 shared modules changed,no UI. Actual cost capture/settlement/refund implementations remain byte-identical;5affected retained function bodies verified."
+  },
+  "tests": {
+    "applicationUnitPassed": 73,
+    "applicationUnitTotal": 73,
+    "sqlPassAssertions": 72,
+    "additionalSqlRejectionAssertions": true,
+    "handlerRpcMockCases": [
+      {
+        "service": "pet_assistant",
+        "mode": "instant",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 1,
+        "qualifiedInput": 137,
+        "output": 20,
+        "syntheticFinancial": {
+          "matches": true,
+          "usd": 2.37e-05,
+          "myr": 0.00010665,
+          "energy": 1.333125,
+          "retainedExposure": 0.0008
+        }
+      },
+      {
+        "service": "pet_assistant",
+        "mode": "think",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 1,
+        "qualifiedInput": 137,
+        "output": 20,
+        "syntheticFinancial": {
+          "matches": true,
+          "usd": 0.000237,
+          "myr": 0.0010665,
+          "energy": 13.33125,
+          "retainedExposure": 0.008
+        }
+      },
+      {
+        "service": "nutritionist",
+        "mode": "instant",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 1,
+        "qualifiedInput": 137,
+        "output": 20,
+        "syntheticFinancial": {
+          "matches": true,
+          "usd": 2.37e-05,
+          "myr": 0.00010665,
+          "energy": 1.59975,
+          "retainedExposure": 0.0008
+        }
+      },
+      {
+        "service": "nutritionist",
+        "mode": "think",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 1,
+        "qualifiedInput": 137,
+        "output": 20,
+        "syntheticFinancial": {
+          "matches": true,
+          "usd": 0.000237,
+          "myr": 0.0010665,
+          "energy": 15.9975,
+          "retainedExposure": 0.008
+        }
+      },
+      {
+        "case": "invalid count",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 0,
+        "energyCharged": 0
+      },
+      {
+        "case": "missing generation usage",
+        "status": "PASS",
+        "countRequests": 1,
+        "generationRequests": 1,
+        "retainedEnergyAndExposure": true
+      }
+    ],
+    "handlerMockProviderAttempts": 11,
+    "realProviderCalls": 0,
+    "concurrency": {
+      "workers": 16,
+      "candidateWorkflows": 60,
+      "initial": {
+        "id": true,
+        "enabled": true,
+        "requests": 22,
+        "authorized_usd": 0.0512
+      },
+      "final": {
+        "id": true,
+        "enabled": true,
+        "requests": 100,
+        "authorized_usd": 0.2008
+      },
+      "newCountClaims": 44,
+      "newGenerationAdmissions": 34,
+      "newCombinedAttempts": 78,
+      "independentConcurrentGenerationClaims": 1,
+      "duplicateAtCapAddsNoAttempt": true,
+      "allUnknownExposureRetained": true,
+      "elapsedSeconds": 16.94,
+      "realProviderCalls": 0,
+      "ledgerReconciliation": {
+        "counter_equals_ledger": true,
+        "exposure_equals_permits": true,
+        "uncertain_permits": 36,
+        "count_attempts": 56,
+        "generation_admissions": 44
+      }
+    },
+    "duplicateStateCases": 4,
+    "freshInstall": {
+      "singleNewMigrationFreshInstall": "PASS",
+      "existingFinancialTablesUnchanged": {
+        "furgo_ai.acceptance_round": {
+          "rows": 1,
+          "digest": "4c2f3f690cdde20add36af35068f2bb9"
+        },
+        "furgo_ai.energy_wallets": {
+          "rows": 7,
+          "digest": "0254db0d40e7cc47ab420145d75f18b1"
+        },
+        "furgo_ai.executions": {
+          "rows": 12,
+          "digest": "18ad2ff79731b4f3c992dff5d2eefe5d"
+        },
+        "furgo_ai.execution_entries": {
+          "rows": 10,
+          "digest": "38c2c3a069a62d184703953d4c72d170"
+        },
+        "furgo_ai.financial_ledger": {
+          "rows": 0,
+          "digest": "d751713988987e9331980363e24189ce"
+        },
+        "furgo_ai.pricing_models": {
+          "rows": 4,
+          "digest": "db687da0b53f637dc785903a5aa1d713"
+        },
+        "furgo_ai.fx_rates": {
+          "rows": 1,
+          "digest": "1165acb737b54d62fab5a555fb0ed0c7"
+        },
+        "public.furgo_coin_wallets": {
+          "rows": 1,
+          "digest": "e2b53c983e6d3654cd6af28297422d8f"
+        }
+      },
+      "allSourceQaReadOnly": true
+    },
+    "readOnlyVerification": {
+      "contracts": 12,
+      "contractMatch": true,
+      "aclMatch": true,
+      "ledgerRls": true,
+      "ledgerTrigger": 1,
+      "newLedgerRows": 0,
+      "sqlControlsDisabled": true
+    },
+    "fixtureNotes": [
+      "Full handler run initially reached final assertion with an ambiguous joined state column;corrected the test only and reran with initial/final counters,without resetting mock history.",
+      "Directly affected prior text tests were adapted to explicit counted capability/new recovery return value;all73 passed. No unrelated historical suite rerun.",
+      "Local synthetic fixture has no cron.job catalog;consolidated query verifies relevant existing automation jobs and reuses prior hosted cron-disable evidence rather than modifying the fixture."
+    ]
+  },
+  "sourceSha256": {
+    "supabase/functions/_shared/furgo-ai-provider.ts": "b69655973edb7e3b2de30e036e2c73a51e80e0f7099f2f70b49c06e14d67132c",
+    "supabase/functions/_shared/furgo-ai-engine.ts": "c1348555350f9d63ba3c476e0518e9beba6c0130dbd9c0825ae1a6536f906b30",
+    "supabase/functions/_shared/furgo-ai-execution-store.ts": "8fd0289a84d0c163d142d1ef73b4291c6ff80ceaa531153f4e29bf00982c5634",
+    "supabase/functions/_shared/furgo-ai-safety.ts": "8c385929ce318f2d99f84fb8a023311a0b29c945dcf0d15ecaa45e94bc510cae",
+    "supabase/functions/_shared/furgo-ai-handler.ts": "150f4221e9817f52ed1ea1a200c2901b2883ab40b37930ba92d6641edfb531c2"
+  },
+  "hostedHandoff": {
+    "sqlEditor": "https://supabase.com/dashboard/project/oefhrnzwyocslrtpgnia/sql/new",
+    "execution": "Owner verifies target,opens exactly the single migration,copies complete BEGIN..COMMIT,executes once. No db push/whole-chain replay or test fixture SQL. Stop on any unexpected failure;do not rerun blindly.",
+    "verificationPath": "supabase/tests/wp097r/VERIFY_WP097R.sql",
+    "expected": {
+      "all_contracts_match": true,
+      "role_boundaries_match": true,
+      "ledger_rls": true,
+      "ledger_rows": 0,
+      "ledger_trigger": 1,
+      "all_activation_controls_disabled": true,
+      "acceptance_round": "enabledfalse;existing lifetime counters preserved. Last accepted hosted baseline0requests/USD0;do not reset different counters.",
+      "certificate_count": "unchanged;last accepted hosted0",
+      "permit_count": "unchanged;last accepted hosted0"
+    },
+    "localVerificationCounterNote": "Fresh synthetic QA had9requests/USD0.045,1certificate/9permits before migration;all preserved exactly. These are fixture values,not expected production counters or resets.",
+    "controls": "Do not enable execution/admission/rollouts/images/automation or install real certificates. No secrets need changing for this SQL.",
+    "nextPackage": "After owner supplies successful migration and consolidated verification results,deploy only both corrected text functions using recorded file hashes;retain JWT and unrelated bundles/secrets. Then current-key/model/GlobalStandard/no-cache/actual-usage qualification and separately controlled real acceptance withinUSD0.50/100 total calls."
+  },
+  "providerQualification": {
+    "pricing": "Official OpenAI count endpoint free;normal inference quota exemption documented. Count still uses one application attempt.",
+    "permissions": "Installed ResponsesWrite scopes retained;actual endpoint403/429/model access untested. Do not broaden automatically.",
+    "models": "gpt-6-luna/none andgpt-6.1-terra/low unchanged;Standard andexplicit no-breakpoint generation retained;actualprovider compatibility/premium/usage/billing still requires controlled qualification.",
+    "liveCases": "None performed;all4 service/mode cases remain pending hosted SQL/deployment and genuine prerequisites.",
+    "newActualCostUsd": 0,
+    "newActualCostMyr": 0,
+    "newEnergyCharge": 0,
+    "countingCalls": 0,
+    "generationCalls": 0,
+    "newProductionExposureUsd": 0,
+    "remainingAllowance": "Local work consumes none;USD0.50/100 caps preserved,current hosted lifetime balance not re-queried."
+  },
+  "controlsAndPreservation": {
+    "activation": "No hosted control mutation;execution false and other disabled states reuse preceding verified evidence. Fresh local SQL postflight disabled=true.",
+    "retainedQa": "Existing QA only read as synthetic fixture source;new network-none container stopped,not removed.",
+    "hostedSqlStepsPreserved": 25,
+    "migrationFilesPreserved": 196,
+    "sourceMainOrOriginalAiModified": false,
+    "backupRestoreAuditRepeated": false,
+    "secretValuesAccessed": false,
+    "gitOperations": false,
+    "commits": false,
+    "hostedSql": false,
+    "deployed": false,
+    "publicActivation": false,
+    "deferrals": [
+      "Stage2 cache-write parsing/versioned pricing/reservation/settlement/invoice qualification",
+      "Stage3 image/vision production qualification",
+      "Full Account Deletion/balance/retention policy",
+      "Original Auth-secret recovery copies"
+    ]
+  },
+  "changedFiles": [
+    "supabase/functions/_shared/furgo-ai-provider.ts",
+    "supabase/functions/_shared/furgo-ai-engine.ts",
+    "supabase/functions/_shared/furgo-ai-execution-store.ts",
+    "supabase/functions/_shared/furgo-ai-safety.ts",
+    "supabase/functions/_shared/furgo-ai-handler.ts",
+    "supabase/tests/furgo-ai-engine.test.mjs",
+    "supabase/tests/furgo-ai-text-stage1.test.mjs",
+    "supabase/migrations/20261228023856_wp097r_counted_text_admission.sql",
+    "supabase/tests/wp097r/VERIFY_WP097R.sql",
+    "supabase/tests/wp097r/application-results.json",
+    "supabase/tests/wp097r/application-unit-results.tap",
+    "supabase/tests/wp097r/application.mjs",
+    "supabase/tests/wp097r/concurrency-results.json",
+    "supabase/tests/wp097r/counted-text.test.mjs",
+    "supabase/tests/wp097r/duplicate-state-results.json",
+    "supabase/tests/wp097r/fixture.sql",
+    "supabase/tests/wp097r/focused-results.txt",
+    "supabase/tests/wp097r/focused.sql",
+    "supabase/tests/wp097r/fresh-install-preservation.json",
+    "supabase/tests/wp097r/function-contracts.json",
+    "supabase/tests/wp097r/verification-local.json",
+    "supabase/tests/wp097r/acceptance.json",
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+    "supabase/WP091_EXECUTION_ROADMAP.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.json",
+    "supabase/wp096a/TARGET_CONFIRMATION.json"
+  ],
+  "timing": {
+    "firstExplicitClockUtc": "2026-12-28T02:36:35+00:00",
+    "localCompletionUtc": "2026-12-28T02:57:40.680449+00:00",
+    "observedElapsedSeconds": 1266,
+    "scope": "Local implementation,single-migration fixture installation,focused tests,reconciliation and owner handoff;not CPU-only. No hosted/provider runtime."
+  }
+}

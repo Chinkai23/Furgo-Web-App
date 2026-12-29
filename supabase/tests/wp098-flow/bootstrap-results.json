@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "method": "Offline browser fixture loading actual modified chat module;CSP connect-src none;RPC/client/history mocked;no hosted account or provider request",
+  "checks": [
+    {
+      "test": "Choose pet offered before first conversation",
+      "status": "PASS"
+    },
+    {
+      "test": "Pre-conversation selection requires no confirmation RPC and no generation",
+      "status": "PASS"
+    },
+    {
+      "test": "Selected pet survives read-only discovery refresh",
+      "status": "PASS"
+    },
+    {
+      "test": "First mock Instant request carries approved pet UUID and delivers text",
+      "status": "PASS"
+    },
+    {
+      "test": "Existing conversation still invokes original confirmation RPC once",
+      "status": "PASS"
+    },
+    {
+      "test": "Generation-denied chooser/model/Send stay disabled",
+      "status": "PASS"
+    },
+    {
+      "test": "Pet Assistant existing chooser behavior unchanged",
+      "status": "PASS"
+    }
+  ],
+  "mockSends": 1,
+  "paidCalls": 0,
+  "hostedCalls": 0,
+  "newMigration": false,
+  "userOnlyRecovery": {
+    "status": "PASS",
+    "checks": [
+      {
+        "test": "User-only history retains existing Discuss another pet control",
+        "status": "PASS"
+      },
+      {
+        "test": "Selecting approved pet invokes original confirmation RPC once and sends zero messages",
+        "status": "PASS"
+      },
+      {
+        "test": "Saved user message remains after pet selection;no history clearing",
+        "status": "PASS"
+      },
+      {
+        "test": "Generation-denied user-only history keeps chooser/model/send disabled",
+        "status": "PASS"
+      }
+    ],
+    "method": "Actual local chat module in existing offline fixture;CSP connect-src none;no hosted/provider transport",
+    "mockSends": 0,
+    "confirmCalls": 1,
+    "sourceSha256": "547fa90b83641fdd47068d4bbd5035d6dd897f79b9fec98567e618c826c95e39",
+    "priorSevenChecksReused": true
+  }
+}

@@ -30,7 +30,7 @@ export function isUnsafeMedicalResponse(text: string): boolean {
 }
 // Buffer the complete bounded response before any chunk reaches a customer/checkpoint.
 // Pattern checks cover local contracts, not exhaustive semantic/vision safety.
-export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIterable<any>;executePrepared?:(...args:any[])=>AsyncIterable<any>}>(provider:T):T {
+export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIterable<any>;executePrepared?:(...args:any[])=>AsyncIterable<any>;executeCounted?:(...args:any[])=>AsyncIterable<any>}>(provider:T):T {
   const filtered=async function*(method:(...args:any[])=>AsyncIterable<any>,args:any[]) {
     let output="",terminal:any=null;
     for await(const event of method.apply(provider,args)) {
@@ -45,6 +45,7 @@ export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIt
   };
   const result={...provider,execute:(...args:any[])=>filtered(provider.execute,args)} as T;
   if(typeof provider.executePrepared==="function")result.executePrepared=(...args:any[])=>filtered(provider.executePrepared!,args);
+  if(typeof provider.executeCounted==="function")result.executeCounted=(...args:any[])=>filtered(provider.executeCounted!,args);
   return result;
 }
 

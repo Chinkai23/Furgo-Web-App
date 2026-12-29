@@ -1,0 +1,78 @@
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ setup_wp097_test 
+------------------
+ 
+(1 row)
+
+ set_config 
+------------
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": true}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+ denied 
+--------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS denied:Unexpected pre-existing synthetic financial state
+NOTICE:  PASS unexpected existing legitimate balance untouched;setup atomic
+NOTICE:  PASS denied:permission denied
+NOTICE:  PASS denied:permission denied
+NOTICE:  PASS normal account access ban remains enforced
+NOTICE:  PASS owned-pet deletion immediately revokes scoped eligibility
+NOTICE:  PASS denied:Consent and rollout required
+NOTICE:  PASS rejected no-pet never dispatches or reserves Energy

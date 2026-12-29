@@ -1,0 +1,227 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "baseline lifetime four attempts and .0016",
+      "status": "PASS"
+    },
+    {
+      "test": "all new tables RLS",
+      "status": "PASS"
+    },
+    {
+      "test": "private lifecycle and funding ACLs",
+      "status": "PASS"
+    },
+    {
+      "test": "no direct session or funding writes",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot start",
+      "status": "PASS"
+    },
+    {
+      "test": "customer cannot close",
+      "status": "PASS"
+    },
+    {
+      "test": "service role cannot bypass with Director claim",
+      "status": "PASS"
+    },
+    {
+      "test": "duration 0 denied",
+      "status": "PASS"
+    },
+    {
+      "test": "duration 61 denied",
+      "status": "PASS"
+    },
+    {
+      "test": "real expiry denies scope",
+      "status": "PASS"
+    },
+    {
+      "test": "expired idempotent retry closes without revival",
+      "status": "PASS"
+    },
+    {
+      "test": "expiry retained hold",
+      "status": "PASS"
+    },
+    {
+      "test": "new session can restore eligible funds with historical hold",
+      "status": "PASS"
+    },
+    {
+      "test": "only one open session",
+      "status": "PASS"
+    },
+    {
+      "test": "idempotent start no duplicate restores",
+      "status": "PASS"
+    },
+    {
+      "test": "concurrent distinct session prohibited",
+      "status": "PASS"
+    },
+    {
+      "test": "cannot extend session",
+      "status": "PASS"
+    },
+    {
+      "test": "cannot delete closed session",
+      "status": "PASS"
+    },
+    {
+      "test": "cannot reopen closed session",
+      "status": "PASS"
+    },
+    {
+      "test": "cannot rewrite restoration",
+      "status": "PASS"
+    },
+    {
+      "test": "original closed scopes unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "other account never allowed",
+      "status": "PASS"
+    },
+    {
+      "test": "test consent recognized without inserted grants",
+      "status": "PASS"
+    },
+    {
+      "test": "withdrawn consent prevents new session",
+      "status": "PASS"
+    },
+    {
+      "test": "legitimate extra wallet funds never reclassified as synthetic",
+      "status": "PASS"
+    },
+    {
+      "test": "failed funding start leaves normal balances untouched",
+      "status": "PASS"
+    },
+    {
+      "test": "new request bound at admission",
+      "status": "PASS"
+    },
+    {
+      "test": "new bound request preserves existing authorization",
+      "status": "PASS"
+    },
+    {
+      "test": "old uncertain request not revived by new scope",
+      "status": "PASS"
+    },
+    {
+      "test": "old count cannot redispatch in new session",
+      "status": "PASS"
+    },
+    {
+      "test": "duplicate count consumes only one new attempt",
+      "status": "PASS"
+    },
+    {
+      "test": "generation reservation separately advances attempt/exposure",
+      "status": "PASS"
+    },
+    {
+      "test": "generation claim single dispatch/idempotent",
+      "status": "PASS"
+    },
+    {
+      "test": "independent Nutritionist settlement succeeds with Pet hold",
+      "status": "PASS"
+    },
+    {
+      "test": "same-service uncertain execution retains wallet-busy guard",
+      "status": "PASS"
+    },
+    {
+      "test": "wallet-busy denial creates no second Pet hold",
+      "status": "PASS"
+    },
+    {
+      "test": "close disables admission",
+      "status": "PASS"
+    },
+    {
+      "test": "close preserves unknown hold, recovers only available Pet funds",
+      "status": "PASS"
+    },
+    {
+      "test": "old request no longer authorized",
+      "status": "PASS"
+    },
+    {
+      "test": "close idempotency no duplicate recovery",
+      "status": "PASS"
+    },
+    {
+      "test": "new session cannot authorize queued prior session request",
+      "status": "PASS"
+    },
+    {
+      "test": "prior queued count denied even with same account/pet",
+      "status": "PASS"
+    },
+    {
+      "test": "stale close cannot disable a later active session",
+      "status": "PASS"
+    },
+    {
+      "test": "stale start cannot revive old session or disable current",
+      "status": "PASS"
+    },
+    {
+      "test": "aggregate funding equation still exact",
+      "status": "PASS"
+    },
+    {
+      "test": "eight racing identical starts create one session",
+      "status": "PASS"
+    },
+    {
+      "test": "eight racing identical starts restore each pool once",
+      "status": "PASS"
+    },
+    {
+      "test": "eight racing closes recover each wallet once",
+      "status": "PASS"
+    },
+    {
+      "test": "races preserve full held principal",
+      "status": "PASS"
+    },
+    {
+      "test": "eight racing distinct starts exactly one active winner",
+      "status": "PASS"
+    },
+    {
+      "test": "original global counter/exposure never reset by lifecycle",
+      "status": "PASS"
+    },
+    {
+      "test": "coin and legacy balances unchanged",
+      "status": "PASS"
+    },
+    {
+      "test": "no image or automation/cutover activation",
+      "status": "PASS"
+    }
+  ],
+  "count": 53,
+  "mockProviderRpcAttemptsAdded": 3,
+  "newGenerationClaims": 1,
+  "lifetimeAttempts": 7,
+  "authorizedUsd": ".0024",
+  "unknownHoldPreserved": "13.05240908",
+  "concurrentStartWorkers": 8,
+  "concurrentCloseWorkers": 8,
+  "distinctStartWorkers": 8,
+  "liveProviderCalls": 0
+}

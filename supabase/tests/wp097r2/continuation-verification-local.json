@@ -1,0 +1,100 @@
+{
+  "rls": true,
+  "coin": 1,
+  "phase": "installed",
+  "wallets": [
+    {
+      "balance": 456.57774582,
+      "service": "pet_assistant"
+    },
+    {
+      "balance": 0.0,
+      "service": "nutritionist"
+    }
+  ],
+  "contracts": [
+    {
+      "sig": "furgo_ai.allowed(uuid, text)",
+      "matches": true,
+      "actual_md5": "090c7ce95b55f2d580522616e4f0802d",
+      "expected_hash": "090c7ce95b55f2d580522616e4f0802d"
+    },
+    {
+      "sig": "furgo_ai.close_wp097r2_continuation()",
+      "matches": true,
+      "actual_md5": "61dedf7d4df7f0646fdca4580de070bf",
+      "expected_hash": "61dedf7d4df7f0646fdca4580de070bf"
+    },
+    {
+      "sig": "furgo_ai.consent_allowed(uuid, text)",
+      "matches": true,
+      "actual_md5": "2a829586ac324565a76f22f74ee0f63f",
+      "expected_hash": "2a829586ac324565a76f22f74ee0f63f"
+    },
+    {
+      "sig": "furgo_ai.current_acceptance_scope(uuid)",
+      "matches": true,
+      "actual_md5": "3ac7507b5e7a16438acb5a348b3ce968",
+      "expected_hash": "3ac7507b5e7a16438acb5a348b3ce968"
+    },
+    {
+      "sig": "furgo_ai.guard_continuation()",
+      "matches": true,
+      "actual_md5": "a7d5de0589ed41f4b0005551668b50e6",
+      "expected_hash": "a7d5de0589ed41f4b0005551668b50e6"
+    },
+    {
+      "sig": "furgo_ai.require_test_scope(uuid, uuid)",
+      "matches": true,
+      "actual_md5": "79004683f07b5918c1d0b0a1b7a5ea2f",
+      "expected_hash": "79004683f07b5918c1d0b0a1b7a5ea2f"
+    },
+    {
+      "sig": "furgo_ai.setup_wp097r2_continuation()",
+      "matches": true,
+      "actual_md5": "d26f6ad9316e94f1da00d363ed333ade",
+      "expected_hash": "d26f6ad9316e94f1da00d363ed333ade"
+    },
+    {
+      "sig": "public.furgo_ai_consent_status(text)",
+      "matches": true,
+      "actual_md5": "9a4821bf1386894cf562e162f0c7c7e3",
+      "expected_hash": "9a4821bf1386894cf562e162f0c7c7e3"
+    },
+    {
+      "sig": "public.furgo_ai_set_consent(text, text, boolean, boolean)",
+      "matches": true,
+      "actual_md5": "36b93ca330f933efbe4426b7e4d8d30a",
+      "expected_hash": "36b93ca330f933efbe4426b7e4d8d30a"
+    }
+  ],
+  "certificates": [
+    {
+      "model": "gpt-6-luna",
+      "maximum_usd": 0.0008,
+      "valid_until": "2026-12-29T07:26:20.094694+00:00"
+    }
+  ],
+  "continuation": null,
+  "first_permit": null,
+  "legacy_energy": 100.0,
+  "original_round": {
+    "id": true,
+    "enabled": false,
+    "requests": 2,
+    "authorized_usd": 0.0008
+  },
+  "first_execution": null,
+  "images_disabled": true,
+  "role_boundaries": true,
+  "cohort_fingerprint": "a267885c36675cb97603f0fb3994f9c3",
+  "restoration_events": [],
+  "source_links_valid": true,
+  "automation_disabled": true,
+  "all9_contracts_match": true,
+  "original_scope_closed": true,
+  "legacy_cutover_disabled": true,
+  "phase_expectations_match": true,
+  "public_rollouts_disabled": true,
+  "public_consent_unpublished": false
+}

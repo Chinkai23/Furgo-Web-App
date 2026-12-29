@@ -1,0 +1,89 @@
+{
+  "outcomes": [
+    {
+      "service": "pet_assistant",
+      "mode": "instant",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.0000237,
+        "myr": 0.0000985734903,
+        "energy": 1.23216863,
+        "retainedExposure": 0.0008
+      }
+    },
+    {
+      "service": "pet_assistant",
+      "mode": "think",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.000237,
+        "myr": 0.000985734903,
+        "energy": 12.32168629,
+        "retainedExposure": 0.008
+      }
+    },
+    {
+      "service": "nutritionist",
+      "mode": "instant",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.0000237,
+        "myr": 0.0000985734903,
+        "energy": 1.47860235,
+        "retainedExposure": 0.0008
+      }
+    },
+    {
+      "service": "nutritionist",
+      "mode": "think",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "qualifiedInput": 137,
+      "output": 20,
+      "syntheticFinancial": {
+        "matches": true,
+        "usd": 0.000237,
+        "myr": 0.000985734903,
+        "energy": 14.78602355,
+        "retainedExposure": 0.008
+      }
+    },
+    {
+      "case": "missing generation usage",
+      "status": "PASS",
+      "countRequests": 1,
+      "generationRequests": 1,
+      "retainedEnergyAndExposure": true
+    }
+  ],
+  "mockedProviderRequests": 10,
+  "realOpenaiRequests": 0,
+  "initial": {
+    "id": true,
+    "enabled": true,
+    "requests": 0,
+    "authorized_usd": 0
+  },
+  "round": {
+    "id": true,
+    "enabled": true,
+    "requests": 10,
+    "authorized_usd": 0.0256
+  }
+}

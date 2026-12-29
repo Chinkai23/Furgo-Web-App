@@ -8919,7 +8919,7 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .pet-assistant-composer { align-items: flex-end; gap: 5px; padding: 6px; border-radius: 24px; }
 .pet-assistant-composer textarea { flex: 1 1 0; min-width: 0; padding: 9px 2px; font-size: 14px; }
 .pet-assistant-composer button.furgo-ai-add-images { display: grid; flex: 0 0 32px; width: 32px; height: 38px; border: 0; color: var(--ink); background: transparent; font: 400 28px/1 'Avenir Next',sans-serif; }
-.pet-assistant-composer button[type=submit] { display: grid; flex: 0 0 34px; width: 34px; height: 36px; font-size: 17px; }
+.pet-assistant-composer button[type=submit], .pet-assistant-composer button.furgo-ai-send { display: grid; flex: 0 0 34px; width: 34px; height: 36px; font-size: 17px; }
 .furgo-ai-mode-choice { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; min-height: 38px; max-width: 106px; }
 .furgo-ai-mode-choice::after { content: ''; position: absolute; right: 4px; top: 16px; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); pointer-events: none; }
 .pet-assistant-composer .furgo-ai-mode-choice select { appearance: none; -webkit-appearance: none; width: auto; max-width: 106px; padding: 8px 17px 8px 5px; border: 0; outline: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink); font: inherit; font-size: 12px; }
@@ -9139,3 +9139,9 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .admin-ai-page .ai-management-tabs a{min-height:38px;display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid #eddfd4;border-radius:22px;color:#675f5a;background:#fff;font-size:12px;font-weight:700;line-height:normal;text-decoration:none;white-space:nowrap;box-shadow:none}
 .admin-ai-page .ai-management-tabs a:hover{color:#675f5a;background:#fff}
 .admin-ai-page .ai-management-tabs a[aria-current],.admin-ai-page .ai-management-tabs a[aria-current]:hover{border-color:#FE7801;color:#fff;background:#FE7801;font-weight:700;box-shadow:none}
+
+/* UI-02: waiting stays in the existing transcript; Stop occupies the Send control. */
+[data-chat-message=thinking] .pet-assistant-message-bubble { color: #77685e; }
+[data-chat-message=thinking] .furgo-ai-message-text { font-style: italic; }
+[data-chat-message=thinking] { animation: none; }
+.pet-assistant-composer .furgo-ai-send svg { display: block; pointer-events: none; }

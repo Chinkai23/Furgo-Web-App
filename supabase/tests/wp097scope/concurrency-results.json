@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "setupWorkers": 8,
+  "cleanupWorkers": 8,
+  "afterSetup": {
+    "credits": 2,
+    "allocated": 1032.83805818,
+    "wallets": {
+      "nutritionist": 563.36621355,
+      "pet_assistant": 469.47184463
+    },
+    "consentEvents": 0,
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 0,
+      "authorized_usd": 0
+    }
+  },
+  "afterCleanup": {
+    "recoveries": 2,
+    "recovered": 1032.83805818,
+    "zeroWallets": true,
+    "closed": true
+  },
+  "elapsedSeconds": 0.94,
+  "realCalls": 0
+}

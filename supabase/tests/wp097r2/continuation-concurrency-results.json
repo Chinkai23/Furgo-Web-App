@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "setupWorkers": 8,
+  "cleanupWorkers": 8,
+  "afterSetup": {
+    "restorations": 2,
+    "amount": 1032.83805818,
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 2,
+      "authorized_usd": 0.0008
+    }
+  },
+  "afterCleanup": {
+    "recoveries": 2,
+    "restored": 1032.83805818,
+    "recovered": 1003.01957736,
+    "charged": 29.81848082,
+    "walletsZero": true,
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 10,
+      "authorized_usd": 0.0184
+    },
+    "originalScopeClosed": true,
+    "newScopeClosed": true
+  },
+  "fourContinuedServiceModeMockCases": "PASS",
+  "newProviderAttempts": 0,
+  "elapsedSeconds": 12.15
+}

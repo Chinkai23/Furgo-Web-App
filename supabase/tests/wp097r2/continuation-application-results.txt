@@ -1,0 +1,1 @@
+Handler/RPC mock integration PASS:four service/mode cases,duplicate replay,continued fixed-account scope;8 correctly recorded mocked provider attempts

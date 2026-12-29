@@ -1,0 +1,171 @@
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+ setup_wp097r2_continuation 
+----------------------------
+ 
+(1 row)
+
+ setup_wp097r2_continuation 
+----------------------------
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS exact one linked restoration per service
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS restoration linked to real original recovery records
+NOTICE:  PASS no new grant or consent event
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS existing unwithdrawn explicit scoped consent reused
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS only selected customer eligible
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS Director and unrelated customer not admitted
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS setup no count/exposure reset or activation
+NOTICE:  PASS denied:Test scope identity immutable
+ denied 
+--------
+ 
+(1 row)
+
+NOTICE:  PASS denied:Continuation identity/expiry immutable
+ denied 
+--------
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8
+(1 row)
+
+ furgo_registration_pre_request 
+--------------------------------
+ 
+(1 row)
+
+NOTICE:  PASS normal consent status returns retained private document
+ ok 
+----
+ 
+(1 row)
+
+ furgo_ai_set_consent 
+----------------------
+ {"valid": false}
+(1 row)
+
+NOTICE:  PASS explicit withdrawal still fences continuation
+ ok 
+----
+ 
+(1 row)
+
+              set_config              
+--------------------------------------
+ 91000000-0000-4000-8000-000000000002
+(1 row)
+
+                                   close_wp097r2_continuation                                    
+-------------------------------------------------------------------------------------------------
+ {"scope_enabled": false, "admission_enabled": false, "pending_financial_reconciliation": false}
+(1 row)
+
+                                   close_wp097r2_continuation                                    
+-------------------------------------------------------------------------------------------------
+ {"scope_enabled": false, "admission_enabled": false, "pending_financial_reconciliation": false}
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS idempotent cleanup recovers only restored test funds
+NOTICE:  PASS cleanup returns both test wallets0
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS denied:Continuation closed or expired
+ denied 
+--------
+ 
+(1 row)
+
+NOTICE:  PASS original closure hash unchanged
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS original financial journal hash unchanged
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS original cohort/roles hash unchanged
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS no public/service general funding or scope API
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS cleanup retains original counts/exposure
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS legitimate Coin/legacy Energy preserved
+ ok 
+----
+ 
+(1 row)
+
+ ok 
+----
+ 
+(1 row)
+
+NOTICE:  PASS expired session fails closed

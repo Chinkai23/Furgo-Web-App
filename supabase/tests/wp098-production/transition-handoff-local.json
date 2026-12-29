@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "exactOwnerSqlAndDirectorUuid": true,
+  "initial": {
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 4,
+      "authorized_usd": 0.0016
+    },
+    "project": "Furgo Dev / oefhrnzwyocslrtpgnia",
+    "transfer": {
+      "already_active": false,
+      "transferred_energy": 200.0,
+      "transferred_accounts": 2,
+      "held_energy_preserved": 13.05240908,
+      "protected_execution_state": "unknown"
+    },
+    "execution": "Must remain false;not read from secrets in SQL",
+    "protected_hold": {
+      "state": "unknown",
+      "usage": null,
+      "charged": 0.0,
+      "reserved": 13.05240908,
+      "actual_myr": null
+    },
+    "carryover_total": 200.0,
+    "carryover_accounts": 2,
+    "production_enabled": false,
+    "all_protected_snapshots_match": true,
+    "legacy_energy_retained_frozen": 200.0
+  },
+  "idempotentRetry": {
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 4,
+      "authorized_usd": 0.0016
+    },
+    "project": "Furgo Dev / oefhrnzwyocslrtpgnia",
+    "transfer": {
+      "already_active": true,
+      "transferred_energy": 200.0
+    },
+    "execution": "Must remain false;not read from secrets in SQL",
+    "protected_hold": {
+      "state": "unknown",
+      "usage": null,
+      "charged": 0.0,
+      "reserved": 13.05240908,
+      "actual_myr": null
+    },
+    "carryover_total": 200.0,
+    "carryover_accounts": 2,
+    "production_enabled": false,
+    "all_protected_snapshots_match": true,
+    "legacy_energy_retained_frozen": 200.0
+  },
+  "protectedSnapshotCount": 10,
+  "hostedOperations": 0,
+  "ownerApprovedCurrentGuardValidation": {
+    "status": "PASS",
+    "localOnly": true,
+    "freshGuards": "Exact mechanism fingerprint,4/.0016,unknown13.05240908,closed sessions/disabled controls",
+    "idempotentRetry": true,
+    "providerCalls": 0,
+    "hostedOperations": 0
+  }
+}

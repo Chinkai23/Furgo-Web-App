@@ -1,0 +1,448 @@
+TAP version 13
+# Subtest: decimal costs and affordable output
+ok 1 - decimal costs and affordable output
+  ---
+  duration_ms: 1.129791
+  type: 'test'
+  ...
+# Subtest: budget and narrow quick replies
+ok 2 - budget and narrow quick replies
+  ---
+  duration_ms: 0.630875
+  type: 'test'
+  ...
+# Subtest: mock dispatch once and capture before settlement
+ok 3 - mock dispatch once and capture before settlement
+  ---
+  duration_ms: 2.885333
+  type: 'test'
+  ...
+# Subtest: ambiguous dispatch is never retried
+ok 4 - ambiguous dispatch is never retried
+  ---
+  duration_ms: 0.39475
+  type: 'test'
+  ...
+# Subtest: settlement failure leaves captured result for recovery
+ok 5 - settlement failure leaves captured result for recovery
+  ---
+  duration_ms: 0.454917
+  type: 'test'
+  ...
+# Subtest: Responses streaming uses explicit parameters and parses terminal usage
+ok 6 - Responses streaming uses explicit parameters and parses terminal usage
+  ---
+  duration_ms: 30.645625
+  type: 'test'
+  ...
+# Subtest: stop before validated terminal prevents all checkpoint and client delivery
+ok 7 - stop before validated terminal prevents all checkpoint and client delivery
+  ---
+  duration_ms: 0.282792
+  type: 'test'
+  ...
+# Subtest: limit response preserves reliable usage for settlement
+ok 8 - limit response preserves reliable usage for settlement
+  ---
+  duration_ms: 0.131
+  type: 'test'
+  ...
+# Subtest: instant: explicit no-breakpoint Standard profile, context/history retained, zero-cache usage
+ok 9 - instant: explicit no-breakpoint Standard profile, context/history retained, zero-cache usage
+  ---
+  duration_ms: 38.179167
+  type: 'test'
+  ...
+# Subtest: think: explicit no-breakpoint Standard profile, context/history retained, zero-cache usage
+ok 10 - think: explicit no-breakpoint Standard profile, context/history retained, zero-cache usage
+  ---
+  duration_ms: 0.50025
+  type: 'test'
+  ...
+# Subtest: customer strings cannot add actual breakpoints or processing overrides
+ok 11 - customer strings cannot add actual breakpoints or processing overrides
+  ---
+  duration_ms: 0.375333
+  type: 'test'
+  ...
+# Subtest: exact conditional USD ceilings and unchanged Energy formula for both models
+ok 12 - exact conditional USD ceilings and unchanged Energy formula for both models
+  ---
+  duration_ms: 0.362583
+  type: 'test'
+  ...
+# Subtest: missing conservative bound rejects before any provider fetch
+ok 13 - missing conservative bound rejects before any provider fetch
+  ---
+  duration_ms: 0.771125
+  type: 'test'
+  ...
+# Subtest: unexpected cache read: no disclosure/settlement/retry, retain uncertainty
+ok 14 - unexpected cache read: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.94025
+  type: 'test'
+  ...
+# Subtest: unexpected cache write: no disclosure/settlement/retry, retain uncertainty
+ok 15 - unexpected cache write: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.543292
+  type: 'test'
+  ...
+# Subtest: unexpected missing cache write count: no disclosure/settlement/retry, retain uncertainty
+ok 16 - unexpected missing cache write count: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.514875
+  type: 'test'
+  ...
+# Subtest: unexpected malformed cache write: no disclosure/settlement/retry, retain uncertainty
+ok 17 - unexpected malformed cache write: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.305208
+  type: 'test'
+  ...
+# Subtest: unexpected negative cache write: no disclosure/settlement/retry, retain uncertainty
+ok 18 - unexpected negative cache write: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.541042
+  type: 'test'
+  ...
+# Subtest: unexpected 12h write detail: no disclosure/settlement/retry, retain uncertainty
+ok 19 - unexpected 12h write detail: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.321625
+  type: 'test'
+  ...
+# Subtest: unexpected 30m write detail: no disclosure/settlement/retry, retain uncertainty
+ok 20 - unexpected 30m write detail: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.244041
+  type: 'test'
+  ...
+# Subtest: unexpected malformed write detail: no disclosure/settlement/retry, retain uncertainty
+ok 21 - unexpected malformed write detail: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.241
+  type: 'test'
+  ...
+# Subtest: unexpected unknown total billing category: no disclosure/settlement/retry, retain uncertainty
+ok 22 - unexpected unknown total billing category: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.205708
+  type: 'test'
+  ...
+# Subtest: unexpected unknown input billing category: no disclosure/settlement/retry, retain uncertainty
+ok 23 - unexpected unknown input billing category: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.211292
+  type: 'test'
+  ...
+# Subtest: unexpected model substitution: no disclosure/settlement/retry, retain uncertainty
+ok 24 - unexpected model substitution: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.190875
+  type: 'test'
+  ...
+# Subtest: unexpected unexpected tier: no disclosure/settlement/retry, retain uncertainty
+ok 25 - unexpected unexpected tier: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.20175
+  type: 'test'
+  ...
+# Subtest: unexpected missing tier: no disclosure/settlement/retry, retain uncertainty
+ok 26 - unexpected missing tier: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.208875
+  type: 'test'
+  ...
+# Subtest: unexpected unexpected reasoning: no disclosure/settlement/retry, retain uncertainty
+ok 27 - unexpected unexpected reasoning: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.169917
+  type: 'test'
+  ...
+# Subtest: unexpected implicit caching: no disclosure/settlement/retry, retain uncertainty
+ok 28 - unexpected implicit caching: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.165292
+  type: 'test'
+  ...
+# Subtest: unexpected missing caching echo: no disclosure/settlement/retry, retain uncertainty
+ok 29 - unexpected missing caching echo: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.169625
+  type: 'test'
+  ...
+# Subtest: unexpected 12h profile: no disclosure/settlement/retry, retain uncertainty
+ok 30 - unexpected 12h profile: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.182833
+  type: 'test'
+  ...
+# Subtest: unexpected input overrun: no disclosure/settlement/retry, retain uncertainty
+ok 31 - unexpected input overrun: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.331334
+  type: 'test'
+  ...
+# Subtest: unexpected output overrun: no disclosure/settlement/retry, retain uncertainty
+ok 32 - unexpected output overrun: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.246083
+  type: 'test'
+  ...
+# Subtest: unexpected inconsistent total: no disclosure/settlement/retry, retain uncertainty
+ok 33 - unexpected inconsistent total: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.192209
+  type: 'test'
+  ...
+# Subtest: unexpected invalid reasoning usage: no disclosure/settlement/retry, retain uncertainty
+ok 34 - unexpected invalid reasoning usage: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.194417
+  type: 'test'
+  ...
+# Subtest: unexpected unknown output billing category: no disclosure/settlement/retry, retain uncertainty
+ok 35 - unexpected unknown output billing category: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.199625
+  type: 'test'
+  ...
+# Subtest: unexpected billable tool usage: no disclosure/settlement/retry, retain uncertainty
+ok 36 - unexpected billable tool usage: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.185667
+  type: 'test'
+  ...
+# Subtest: unexpected tool output: no disclosure/settlement/retry, retain uncertainty
+ok 37 - unexpected tool output: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.480792
+  type: 'test'
+  ...
+# Subtest: unexpected missing terminal usage: no disclosure/settlement/retry, retain uncertainty
+ok 38 - unexpected missing terminal usage: no disclosure/settlement/retry, retain uncertainty
+  ---
+  duration_ms: 0.226958
+  type: 'test'
+  ...
+# Subtest: documented all-zero write detail is accepted without altering shared cached architecture
+ok 39 - documented all-zero write detail is accepted without altering shared cached architecture
+  ---
+  duration_ms: 0.206291
+  type: 'test'
+  ...
+# Subtest: legacy real SQL admission stays closed before provider dispatch for both services
+ok 40 - legacy real SQL admission stays closed before provider dispatch for both services
+  ---
+  duration_ms: 0.177
+  type: 'test'
+  ...
+# Subtest: both services remain disabled before auth/RPC/provider; local emergency and image protections retained
+ok 41 - both services remain disabled before auth/RPC/provider; local emergency and image protections retained
+  ---
+  duration_ms: 2.428667
+  type: 'test'
+  ...
+# Subtest: valid no-cache response still passes through medical safety filtering
+ok 42 - valid no-cache response still passes through medical safety filtering
+  ---
+  duration_ms: 1.568334
+  type: 'test'
+  ...
+# Subtest: instant: immutable canonical fields match across supported endpoint projections
+ok 43 - instant: immutable canonical fields match across supported endpoint projections
+  ---
+  duration_ms: 39.906792
+  type: 'test'
+  ...
+# Subtest: think: immutable canonical fields match across supported endpoint projections
+ok 44 - think: immutable canonical fields match across supported endpoint projections
+  ---
+  duration_ms: 0.548458
+  type: 'test'
+  ...
+# Subtest: no generation before a valid count, no cross-provider proof, no legacy estimate dispatch
+ok 45 - no generation before a valid count, no cross-provider proof, no legacy estimate dispatch
+  ---
+  duration_ms: 0.32375
+  type: 'test'
+  ...
+# Subtest: invalid count undefined: no generation or automatic retry
+ok 46 - invalid count undefined: no generation or automatic retry
+  ---
+  duration_ms: 0.391292
+  type: 'test'
+  ...
+# Subtest: invalid count null: no generation or automatic retry
+ok 47 - invalid count null: no generation or automatic retry
+  ---
+  duration_ms: 0.227541
+  type: 'test'
+  ...
+# Subtest: invalid count 40: no generation or automatic retry
+ok 48 - invalid count 40: no generation or automatic retry
+  ---
+  duration_ms: 0.199125
+  type: 'test'
+  ...
+# Subtest: invalid count 0: no generation or automatic retry
+ok 49 - invalid count 0: no generation or automatic retry
+  ---
+  duration_ms: 0.358375
+  type: 'test'
+  ...
+# Subtest: invalid count -1: no generation or automatic retry
+ok 50 - invalid count -1: no generation or automatic retry
+  ---
+  duration_ms: 0.296542
+  type: 'test'
+  ...
+# Subtest: invalid count 1.1: no generation or automatic retry
+ok 51 - invalid count 1.1: no generation or automatic retry
+  ---
+  duration_ms: 0.347375
+  type: 'test'
+  ...
+# Subtest: invalid count 4001: no generation or automatic retry
+ok 52 - invalid count 4001: no generation or automatic retry
+  ---
+  duration_ms: 0.326541
+  type: 'test'
+  ...
+# Subtest: invalid count NaN: no generation or automatic retry
+ok 53 - invalid count NaN: no generation or automatic retry
+  ---
+  duration_ms: 0.203292
+  type: 'test'
+  ...
+# Subtest: count HTTP 400: one failed attempt, no generation
+ok 54 - count HTTP 400: one failed attempt, no generation
+  ---
+  duration_ms: 0.202708
+  type: 'test'
+  ...
+# Subtest: count HTTP 401: one failed attempt, no generation
+ok 55 - count HTTP 401: one failed attempt, no generation
+  ---
+  duration_ms: 0.136583
+  type: 'test'
+  ...
+# Subtest: count HTTP 403: one failed attempt, no generation
+ok 56 - count HTTP 403: one failed attempt, no generation
+  ---
+  duration_ms: 0.150875
+  type: 'test'
+  ...
+# Subtest: count HTTP 429: one failed attempt, no generation
+ok 57 - count HTTP 429: one failed attempt, no generation
+  ---
+  duration_ms: 0.127334
+  type: 'test'
+  ...
+# Subtest: count HTTP 500: one failed attempt, no generation
+ok 58 - count HTTP 500: one failed attempt, no generation
+  ---
+  duration_ms: 0.129667
+  type: 'test'
+  ...
+# Subtest: count network uncertainty cannot be retried
+ok 59 - count network uncertainty cannot be retried
+  ---
+  duration_ms: 0.185167
+  type: 'test'
+  ...
+# Subtest: qualified 4000 count accepted even when UTF8 envelope exceeds 4000 bytes
+ok 60 - qualified 4000 count accepted even when UTF8 envelope exceeds 4000 bytes
+  ---
+  duration_ms: 0.628
+  type: 'test'
+  ...
+# Subtest: different model/history/context/profile inputs change canonical identity
+ok 61 - different model/history/context/profile inputs change canonical identity
+  ---
+  duration_ms: 0.286084
+  type: 'test'
+  ...
+# Subtest: instant: engine orders count claim,count,qualified reserve,generation claim,settlement
+ok 62 - instant: engine orders count claim,count,qualified reserve,generation claim,settlement
+  ---
+  duration_ms: 1.389292
+  type: 'test'
+  ...
+# Subtest: think: engine orders count claim,count,qualified reserve,generation claim,settlement
+ok 63 - think: engine orders count claim,count,qualified reserve,generation claim,settlement
+  ---
+  duration_ms: 0.65
+  type: 'test'
+  ...
+# Subtest: durable admission error prevents even the free count call
+ok 64 - durable admission error prevents even the free count call
+  ---
+  duration_ms: 0.165917
+  type: 'test'
+  ...
+# Subtest: unexpected cache read retains generation uncertainty with no disclosure or settlement
+ok 65 - unexpected cache read retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.279708
+  type: 'test'
+  ...
+# Subtest: unexpected cache write retains generation uncertainty with no disclosure or settlement
+ok 66 - unexpected cache write retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.196625
+  type: 'test'
+  ...
+# Subtest: unexpected tier retains generation uncertainty with no disclosure or settlement
+ok 67 - unexpected tier retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.187917
+  type: 'test'
+  ...
+# Subtest: unexpected mismatched input count retains generation uncertainty with no disclosure or settlement
+ok 68 - unexpected mismatched input count retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.212375
+  type: 'test'
+  ...
+# Subtest: unexpected output overrun retains generation uncertainty with no disclosure or settlement
+ok 69 - unexpected output overrun retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.199375
+  type: 'test'
+  ...
+# Subtest: unexpected missing usage retains generation uncertainty with no disclosure or settlement
+ok 70 - unexpected missing usage retains generation uncertainty with no disclosure or settlement
+  ---
+  duration_ms: 0.189917
+  type: 'test'
+  ...
+# Subtest: real Responses provider cannot fall back to a legacy store or missing mode
+ok 71 - real Responses provider cannot fall back to a legacy store or missing mode
+  ---
+  duration_ms: 0.045959
+  type: 'test'
+  ...
+# Subtest: locked-price Energy calculation unchanged for qualified input
+ok 72 - locked-price Energy calculation unchanged for qualified input
+  ---
+  duration_ms: 0.164208
+  type: 'test'
+  ...
+# Subtest: both services keep execution/images disabled before any provider or database call
+ok 73 - both services keep execution/images disabled before any provider or database call
+  ---
+  duration_ms: 1.738875
+  type: 'test'
+  ...
+1..73
+# tests 73
+# suites 0
+# pass 73
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.64125

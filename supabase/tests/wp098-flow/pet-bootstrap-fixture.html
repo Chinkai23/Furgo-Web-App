@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><title>Offline Nutritionist bootstrap fixture</title>
+<h1>Offline pet-selection acceptance</h1><nav><a href="/?scenario=first">First conversation</a> <a href="/?scenario=existing">Existing conversation</a> <a href="/?scenario=denied">Generation denied</a> <a href="/?scenario=pet">Pet Assistant</a></nav>
+<pre id="summary">Preparing</pre><button id="reload">Reload read-only state</button>
+<section id="root"><div role="log"></div><form><select aria-label="AI mode state"><option value="instant">Instant</option><option value="think">Think</option></select><textarea></textarea><button type="submit">Send synthetic message</button></form></section>
+<script type="module">
+import {setupAiChat}from'/js/furgo-ai-chat.js';
+const scenario=new URL(location.href).searchParams.get('scenario')||'first';
+const existing=['existing','user-only','user-only-denied'].includes(scenario);
+const denied=['denied','user-only-denied'].includes(scenario);
+const q=window.__qa={scenario,sends:0,confirmCalls:0,pet:null,mode:null,conversation:existing?'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb':null,confirmed:existing?'cccccccc-cccc-4ccc-8ccc-cccccccccccc':null};
+q.render=()=>document.querySelector('#summary').textContent=JSON.stringify({scenario:q.scenario,sends:q.sends,confirmCalls:q.confirmCalls,pet:q.pet,mode:q.mode});q.render();
+const supabase={rpc:async(name,args)=>{
+ if(name==='furgo_ai_chat_state')return{data:{conversation_id:q.conversation,generation:'1',pet_id:q.confirmed,pending:[],images_available:false},error:null};
+ if(name==='furgo_ai_my_pets')return{data:[{id:'7c496927-3618-499d-8bc3-36523a23766d',name:'Approved synthetic pet'},{id:'cccccccc-cccc-4ccc-8ccc-cccccccccccc',name:'Other owned synthetic pet'}],error:null};
+ if(name==='furgo_ai_confirm_nutrition_pet'){q.confirmCalls++;q.confirmed=args.p_pet;q.render();return{data:true,error:null};}
+ throw Error('Unexpected mock RPC');},auth:{onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}})}};
+const aiInterface={canGenerate:()=>!denied,getSnapshot:()=>({modes:[{mode:'instant',available:!denied}]}),getMode:()=>document.querySelector('select').value,syncModel(){},refresh:async()=>{},openPopup(){},closePopup(){}};
+const chat=setupAiChat({root:document.querySelector('#root'),supabase,service:scenario==='pet'?'pet_assistant':'nutritionist',aiInterface,getPet:()=> '7c496927-3618-499d-8bc3-36523a23766d',getAvatar:()=>'',getName:()=> 'Synthetic pet'});
+document.querySelector('#reload').onclick=()=>chat.reload();
+</script>

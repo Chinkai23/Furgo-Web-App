@@ -19,12 +19,23 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
   input.addEventListener('keydown',event=>{
     if(event.key!=='Enter'||event.shiftKey||event.isComposing||composing||event.keyCode===229)return;
     event.preventDefault();
-    if(!send.disabled)form.requestSubmit(send);
+    if(send.type!=='button'&&!send.disabled)form.requestSubmit(send);
   });
   const send=form.querySelector('[type="submit"]'),mode=form.querySelector('[aria-label="AI mode state"]');
   let epoch=0,owner=null,busy=false,conversation=null,chatState=null,selectedPet=null,rows=[],before=null,more=false,loadingHistory=false;
   let uncertain=null,current=null,pending=[],draft=null,files=[],localReply=null,timer=null,clearing=false,follow=true;
   let disposed=false,authSubscription=null,choosingPets=false;
+  let optimistic=null,streamReply=null,inputRevision=0,stopQueued=false,stopping=false,recovering=false,sending=false;
+  const manualChecks=new Set(),recoveryAttempts=new Map();
+  const sendIcon=send.innerHTML,sendLabel=send.getAttribute('aria-label')||'Send message';
+  send.classList.add('furgo-ai-send');
+  const terminal=state=>['settled','released','completed','failed','paused'].includes(state);
+  const activeRef=()=>pending.find(ref=>['created','processing','dispatched','unknown','captured'].includes(ref.state));
+  const waiting=()=>Boolean(uncertain||activeRef()||(sending&&!terminal(current?.state?.state)));
+  function clearPrepared(){for(const file of files)URL.revokeObjectURL(file.preview);files=[];draft=null;}
+  function clearComposer(){input.value='';input.style.height='auto';input.dispatchEvent(new Event('input',{bubbles:true}));}
+  function restoreComposer(submission){if(inputRevision===submission.clearedRevision&&!input.value){input.value=submission.originalInput;input.dispatchEvent(new Event('input',{bubbles:true}));}}
+
   const active=()=>!disposed&&session()&&root.isConnected;
   const pet=()=>service==='pet_assistant'?getPet():selectedPet||undefined;
   const valid=async revision=>active()&&revision===epoch&&await client.isOwner(owner);
@@ -64,35 +75,44 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
   function messageMarkup(row,petAction=false){
     const user=['user','legacy_user'].includes(row.role),meta=row.response_metadata||{};
     const links=Array.isArray(meta.actions)?meta.actions.filter(a=>a&&Object.hasOwn(actionLabels,a.id)):[];
-    return `<article class="pet-assistant-message ${user?'is-user':'is-assistant'}" data-chat-message="${escapeHTML(row.id)}">${user?'':`<img class="pet-assistant-message-avatar" src="${escapeHTML(getAvatar())}" alt=""/>`}<div class="pet-assistant-message-content">${user?'':`<span class="pet-assistant-message-name">${escapeHTML(getName())}</span>`}<div class="pet-assistant-message-bubble"><div class="furgo-ai-message-text" dir="auto">${textMarkup(row.content||'')}</div>${row.image_ids?.length?`<div class="furgo-ai-history-images">${row.image_ids.map(id=>`<button type="button" class="furgo-ai-image-view" data-ai-view="${escapeHTML(id)}">View image</button><button type="button" class="furgo-ai-image-view" data-ai-delete-image="${escapeHTML(id)}">Delete image</button>`).join('')}</div>`:''}</div>${user||row.id==='greeting'||!String(row.content||'').trim()?'':`<button type="button" class="furgo-ai-copy" data-ai-copy="${escapeHTML(row.id)}">Copy</button>`}${meta.safety?.disclaimer?`<p class="furgo-ai-safety">${escapeHTML(meta.safety.disclaimer)}</p>`:''}${links.length?`<div class="furgo-ai-smart-actions">${links.map(a=>`<button type="button" class="furgo-ai-text-button" data-ai-action="${escapeHTML(a.id)}" data-ai-action-pet="${escapeHTML(row.pet_id||'')}">${actionLabels[a.id]}</button>`).join('')}</div>`:''}${petAction?`<div class="furgo-ai-pet-actions"><button type="button" class="furgo-ai-text-button" data-ai-pets aria-expanded="false">${selectedPet?'Discuss another pet':'Choose a pet'}</button></div>`:''}</div></article>`;
+    return `<article class="pet-assistant-message ${user?'is-user':'is-assistant'}" data-chat-message="${escapeHTML(row.id)}">${user?'':`<img class="pet-assistant-message-avatar" src="${escapeHTML(getAvatar())}" alt=""/>`}<div class="pet-assistant-message-content">${user?'':`<span class="pet-assistant-message-name">${escapeHTML(getName())}</span>`}<div class="pet-assistant-message-bubble"><div class="furgo-ai-message-text" dir="auto">${textMarkup(row.content||'')}</div>${row.image_ids?.length?`<div class="furgo-ai-history-images">${row.image_ids.map(id=>`<button type="button" class="furgo-ai-image-view" data-ai-view="${escapeHTML(id)}">View image</button><button type="button" class="furgo-ai-image-view" data-ai-delete-image="${escapeHTML(id)}">Delete image</button>`).join('')}</div>`:''}</div>${user||['greeting','thinking'].includes(row.id)||!String(row.content||'').trim()?'':`<button type="button" class="furgo-ai-copy" data-ai-copy="${escapeHTML(row.id)}">Copy</button>`}${meta.safety?.disclaimer?`<p class="furgo-ai-safety">${escapeHTML(meta.safety.disclaimer)}</p>`:''}${links.length?`<div class="furgo-ai-smart-actions">${links.map(a=>`<button type="button" class="furgo-ai-text-button" data-ai-action="${escapeHTML(a.id)}" data-ai-action-pet="${escapeHTML(row.pet_id||'')}">${actionLabels[a.id]}</button>`).join('')}</div>`:''}${petAction?`<div class="furgo-ai-pet-actions"><button type="button" class="furgo-ai-text-button" data-ai-pets aria-expanded="false">${selectedPet?'Discuss another pet':'Choose a pet'}</button></div>`:''}</div></article>`;
   }
   function renderMessages(){
     const oldTop=log.scrollTop,pinned=follow;
     const visible=rows.filter(row=>String(row.content||'').trim()||row.image_ids?.length);
     if(!visible.length)visible.push(greeting());
+    if(optimistic&&!visible.some(row=>row.role==='user'&&row.request_id&&row.request_id===optimistic.requestId))visible.push({id:optimistic.id,role:'user',content:optimistic.message});
     if(localReply)visible.push(localReply);
+    const responseRequestId=streamReply?.request_id||activeRef()?.request_id||(busy?optimistic?.requestId:null);
+    const hasSavedReply=responseRequestId&&visible.some(row=>row.role==='assistant'&&row.request_id===responseRequestId);
+    if(streamReply?.content&&!hasSavedReply)visible.push(streamReply);
+    else if(waiting()&&!manualChecks.has(uncertain?'delivery':activeRef()?.request_id)&&!hasSavedReply)visible.push({id:'thinking',role:'assistant',content:'Thinking...'});
     const latestAssistant=visible.reduce((last,row,index)=>['user','legacy_user'].includes(row.role)?last:index,-1);
-    list.innerHTML=visible.map((row,index)=>messageMarkup(row,service==='nutritionist'&&Boolean(conversation)&&index===latestAssistant)).join('');
+    // Keep the existing pet action reachable after a first request has no assistant reply.
+    const petActionIndex=latestAssistant>=0?latestAssistant:visible.length-1;
+    list.innerHTML=visible.map((row,index)=>messageMarkup(row,service==='nutritionist'&&index===petActionIndex&&!['thinking','streaming'].includes(row.id))).join('');
     older.hidden=!more;if(!pinned)log.scrollTop=oldTop;scroll(pinned);
   }
   function sync(){
     const length=Array.from(input.value).length;count.textContent=length?`${length}/1200`:'';tools.hidden=!files.length&&!length;addImages.disabled=busy||clearing||Boolean(uncertain);
     const allowed=aiInterface.canGenerate();const unresolved=files.some(f=>f.state!=='ready');
-    send.disabled=!owner||busy||clearing||Boolean(uncertain)||pending.some(r=>['dispatched','unknown','captured'].includes(r.state))||!allowed||!input.value.trim()||length>1200||unresolved;
+    const stopMode=waiting();send.type=stopMode?'button':'submit';send.setAttribute('aria-label',stopMode?'Stop response':sendLabel);send.title=stopMode?(stopQueued?'Stopping response…':'Stop response'):sendLabel;
+    send.dataset.aiState=stopMode?'stop':'send';const icon=stopMode?'<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5" fill="currentColor"/></svg>':sendIcon;if(send.innerHTML!==icon)send.innerHTML=icon;
+    send.disabled=stopMode?(!owner||clearing||stopping||stopQueued):!owner||busy||clearing||Boolean(uncertain)||pending.some(r=>['dispatched','unknown','captured'].includes(r.state))||!allowed||!input.value.trim()||length>1200||unresolved;
     form.classList.toggle('has-message',Boolean(input.value.trim()));form.setAttribute('aria-busy',String(busy));
-    input.readOnly=Boolean(draft)||busy||Boolean(uncertain);mode.disabled=Boolean(draft)||busy||Boolean(uncertain)||!aiInterface.getSnapshot()?.modes?.some(m=>m.available);aiInterface.syncModel();
+    input.readOnly=Boolean(draft)&&!waiting()&&!optimistic;mode.disabled=Boolean(draft)||busy||Boolean(uncertain)||Boolean(activeRef())||!aiInterface.getSnapshot()?.modes?.some(m=>m.available);aiInterface.syncModel();
     chooser.disabled=busy||clearing||Boolean(uncertain)||!chatState?.images_available||!allowed||files.length>=3;
     for(const button of list.querySelectorAll('[data-ai-pets]'))button.disabled=busy||clearing||Boolean(uncertain)||files.length>0||!allowed;
     prepare.hidden=!files.length||files.every(f=>f.state==='ready');prepare.disabled=busy||!allowed||!input.value.trim()||length>1200||files.some(f=>['uploading','removing','failed'].includes(f.state));
     attachments.innerHTML=files.map(f=>`<div class="furgo-ai-attachment" data-ai-file="${f.id}"><img src="${f.preview}" alt="Selected image"><span>${escapeHTML(f.file.name)} · ${(f.file.size/1048576).toFixed(2)} MiB</span><span role="status">${escapeHTML(f.label)}</span>${f.state==='uploading'?'<progress aria-label="Uploading image"></progress>':''}<button type="button" data-ai-remove="${f.id}" ${busy||uncertain?'disabled':''}>Remove</button></div>`).join('');
   }
-  input.addEventListener('input',()=>{input.style.height='auto';const line=parseFloat(getComputedStyle(input).lineHeight)||22;input.style.height=Math.min(input.scrollHeight,line*5+20)+'px';input.style.overflowY=input.scrollHeight>line*5+20?'auto':'hidden';sync();});
+  input.addEventListener('input',()=>{inputRevision++;input.style.height='auto';const line=parseFloat(getComputedStyle(input).lineHeight)||22;input.style.height=Math.min(input.scrollHeight,line*5+20)+'px';input.style.overflowY=input.scrollHeight>line*5+20?'auto':'hidden';sync();});
   root.addEventListener('furgo-ai-availability',sync);mode.addEventListener('change',sync);
   async function discover(){
     const revision=epoch;const {data,error}=await supabase.rpc('furgo_ai_chat_state',{p_service:service,p_pet:service==='pet_assistant'?pet():null});
     if(error)throw error;if(!await valid(revision))return;
-    if(conversation && (data.conversation_id!==conversation || (chatState?.generation && data.generation!==chatState.generation))){epoch++;rows=[];before=null;more=false;localReply=null;current=null;uncertain=null;busy=false;files.forEach(f=>URL.revokeObjectURL(f.preview));files=[];draft=null;renderMessages();}
-    chatState=data;conversation=data.conversation_id;selectedPet=data.pet_id||null;pending=data.pending||[];
+    if(conversation && (data.conversation_id!==conversation || (chatState?.generation && data.generation!==chatState.generation))){epoch++;rows=[];before=null;more=false;localReply=null;current=null;uncertain=null;busy=false;sending=false;optimistic=null;streamReply=null;stopQueued=false;manualChecks.clear();recoveryAttempts.clear();files.forEach(f=>URL.revokeObjectURL(f.preview));files=[];draft=null;renderMessages();}
+    chatState=data;conversation=data.conversation_id;selectedPet=data.pet_id||(!conversation?selectedPet:null);pending=data.pending||[];
     sync();renderRequests();return {revision:epoch};
   }
   async function loadHistory(append=false){
@@ -138,7 +158,7 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
   });
   async function choosePets(article){
     if(!aiInterface.canGenerate()){tell('Current consent and an available mode are required to select a pet.');return;}
-    if(busy||uncertain||files.length){tell('Finish the response or remove attachments before changing pets.');return;}
+    if(busy||uncertain||activeRef()||files.length){tell('Finish the response or remove attachments before changing pets.');return;}
     const trigger=article?.querySelector('[data-ai-pets]');
     if(choosingPets||!trigger||!article.isConnected||service!=='nutritionist')return;
     const existing=article.querySelector('[data-ai-pet-choices]');
@@ -151,11 +171,16 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
       for(const item of data){
         const button=document.createElement('button');button.type='button';button.className='furgo-ai-text-button';button.textContent=item.name;
         button.addEventListener('click',async()=>{
-          if(busy||uncertain||files.length||!aiInterface.canGenerate())return;
+          if(busy||uncertain||activeRef()||files.length||!aiInterface.canGenerate())return;
           for(const choice of options.querySelectorAll('button'))choice.disabled=true;
           try{
-            const result=await supabase.rpc('furgo_ai_confirm_nutrition_pet',{p_conversation:conversation,p_pet:item.id});
-            if(result.error)throw result.error;if(!await valid(revision))return;
+            // First-use selection needs no conversation. The normal request RPC
+            // validates ownership and pins this pet when it creates the conversation.
+            if(conversation){
+              const result=await supabase.rpc('furgo_ai_confirm_nutrition_pet',{p_conversation:conversation,p_pet:item.id});
+              if(result.error)throw result.error;
+            }
+            if(!await valid(revision))return;
             selectedPet=item.id;await discover();renderMessages();sync();
             tell(`Selected ${item.name} for new Nutritionist requests. Earlier requests keep their original pet.`);
           }catch{tell('Pet selection is unavailable. Refresh and try again.');for(const choice of options.querySelectorAll('button'))choice.disabled=false;}
@@ -168,18 +193,48 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
     }catch{tell('Owned pets are unavailable.');}
     finally{choosingPets=false;if(trigger.isConnected)trigger.disabled=false;}
   }
+  async function stopResponse(){
+    if(stopping||stopQueued||!waiting())return;
+    stopQueued=true;sync();
+    const ref=activeRef();
+    if(!ref){tell('Stop requested. Waiting for the saved request identity…');return;}
+    await dispatchStop(ref);
+  }
+  async function dispatchStop(ref){
+    if(stopping)return;const revision=epoch;stopping=true;sync();
+    try{const stopped=await client.stop(ref.request_id,conversation,ref.pet_id||undefined);if(!await valid(revision))return;tell(stopped?'Stop requested. Checking the authoritative outcome…':'Checking the authoritative outcome…');await recover(ref);}
+    catch{if(active()&&revision===epoch){manualChecks.add(ref.request_id);tell('Could not confirm Stop. Check Response; no new request was submitted.');}}
+    finally{if(active()&&revision===epoch){stopping=false;sync();renderRequests();renderMessages();}}
+  }
+  send.addEventListener('click',event=>{if(send.type==='button'){event.preventDefault();void stopResponse();}});
   function renderRequests(){
     requests.replaceChildren();
-    if(uncertain){const card=document.createElement('div');card.className='furgo-ai-recovery-card';card.innerHTML='<p>Delivery is not confirmed. Check the server before sending anything new.</p><button type="button" class="furgo-ai-text-button" data-ai-check-delivery>Check Delivery</button><button type="button" class="furgo-ai-text-button" data-ai-retry-delivery>Retry Same Request</button>';
-      card.querySelector('[data-ai-check-delivery]').addEventListener('click',async()=>{const revision=epoch;try{const {data,error}=await supabase.rpc('furgo_ai_chat_state',{p_service:service,p_pet:service==='pet_assistant'?uncertain.petId:null,p_client_request_id:uncertain.clientRequestId});if(error)throw error;if(!await valid(revision))return;if(!data.lookup){tell('No matching request is visible yet. Only Retry Same Request may be used for this unresolved delivery.');return;}uncertain=null;input.value='';files.forEach(f=>URL.revokeObjectURL(f.preview));files=[];draft=null;await loadHistory();await aiInterface.refresh();tell('Saved response recovered. No new message was sent.');sync();}catch{tell('Delivery status is unavailable. No new request was submitted.');}});
-      card.querySelector('[data-ai-retry-delivery]').addEventListener('click',()=>void submit(null,uncertain));requests.append(card);}
-
-    for(const ref of pending){const card=document.createElement('div');card.className='furgo-ai-recovery-card';card.dataset.aiRequestId=ref.request_id;const label=document.createElement('p');label.textContent=ref.state==='paused'?'Response paused: additional Energy is needed.':ref.outcome==='limit'?'Response reached its limit. Continue explicitly to request more.':ref.state==='unknown'?'The response outcome is being checked. Some Energy remains reserved until settlement is complete.':'Your response is processing. Check Response for updates.';label.append(document.createTextNode(` ${aiInterface.getSnapshot()?.modes?.find(m=>m.mode===ref.mode)?.display_name||ref.mode} · This response keeps its original pet selection.`));card.append(label);
+    if(uncertain&&manualChecks.has('delivery')){
+      const card=document.createElement('div');card.className='furgo-ai-recovery-card';
+      card.innerHTML='<p>Delivery is not confirmed. Automatic checking could not resolve it. Check Response before sending anything new.</p><button type="button" class="furgo-ai-text-button">Check Response</button>';
+      card.querySelector('button').addEventListener('click',()=>void checkDelivery(true));requests.append(card);
+    }
+    for(const ref of pending){
+      const paused=ref.state==='paused'||ref.outcome==='limit';
+      if(!paused&&!manualChecks.has(ref.request_id))continue;
+      const card=document.createElement('div');card.className='furgo-ai-recovery-card';card.dataset.aiRequestId=ref.request_id;
+      const label=document.createElement('p');label.textContent=paused?(ref.state==='paused'?'Response paused: additional Energy is needed.':'Response reached its limit. Continue explicitly to request more.'):'Automatic checking could not confirm this response. Some Energy may remain reserved. Check Response; no new request will be sent automatically.';card.append(label);
       const inspect=document.createElement('button');inspect.type='button';inspect.className='furgo-ai-text-button';inspect.textContent='Check Response';inspect.addEventListener('click',()=>void recover(ref));card.append(inspect);
-      if(['dispatched','unknown'].includes(ref.state)){const stop=document.createElement('button');stop.type='button';stop.className='furgo-ai-text-button';stop.textContent='Stop Response';stop.addEventListener('click',async()=>{stop.disabled=true;try{const stopped=await client.stop(ref.request_id,conversation,ref.pet_id||undefined);tell(stopped?'Stop requested. Checking the authoritative outcome…':'No active response was stopped. Checking the authoritative state…');await recover(ref);}catch{tell('Could not confirm Stop. Check Response; no new request was submitted.');}finally{stop.disabled=false;}});card.append(stop);}
-      if(ref.state==='paused'||ref.outcome==='limit'){const resume=document.createElement('button');resume.type='button';resume.className='furgo-ai-text-button';resume.textContent='Continue Response';resume.disabled=busy||!aiInterface.canGenerate(ref.mode);resume.addEventListener('click',async()=>{if(busy)return;try{const state=await client.status(ref.request_id,conversation,ref.pet_id||undefined);if(ref.requires_fresh_images&&!files.length){tell('Select and prepare fresh images for this continuation. Historical images cannot be reused.');current={ref,state};input.value=state.message||'';mode.value=state.mode;input.dispatchEvent(new Event('input',{bubbles:true}));sync();return;}await submit({ref,state});}catch{tell('Continuation is unavailable. Check the saved response.');}});card.append(resume);}
+      if(paused){const resume=document.createElement('button');resume.type='button';resume.className='furgo-ai-text-button';resume.textContent='Continue Response';resume.disabled=busy||!aiInterface.canGenerate(ref.mode);resume.addEventListener('click',async()=>{if(busy)return;try{const state=await client.status(ref.request_id,conversation,ref.pet_id||undefined);if(ref.requires_fresh_images&&!files.length){tell('Select and prepare fresh images for this continuation. Historical images cannot be reused.');current={ref,state};input.value=state.message||'';mode.value=state.mode;input.dispatchEvent(new Event('input',{bubbles:true}));sync();return;}await submit({ref,state});}catch{tell('Continuation is unavailable. Check the saved response.');}});card.append(resume);}
       requests.append(card);
     }
+  }
+  async function checkDelivery(manual=false){
+    if(!uncertain||recovering)return;const revision=epoch,body=uncertain;recovering=true;
+    try{
+      const {data,error}=await supabase.rpc('furgo_ai_chat_state',{p_service:service,p_pet:service==='pet_assistant'?body.petId:null,p_client_request_id:body.clientRequestId});
+      if(error)throw error;if(!await valid(revision)||uncertain!==body)return;
+      if(!data.lookup)throw Error('No authoritative request visible');
+      const ref=data.lookup;conversation=data.conversation_id||conversation;if(optimistic)optimistic.requestId=ref.request_id;
+      uncertain=null;manualChecks.delete('delivery');pending=terminal(ref.state)?[]:[ref];clearPrepared();
+      recovering=false;await recover(ref);
+    }catch{if(active()&&revision===epoch){const n=(recoveryAttempts.get('delivery')||0)+1;recoveryAttempts.set('delivery',n);if(manual||n>=3)manualChecks.add('delivery');tell(manualChecks.has('delivery')?'Delivery is not confirmed. Check Response; no new request was submitted.':'Checking delivery automatically. No new request will be sent.');}}
+    finally{if(active()&&revision===epoch){recovering=false;sync();renderRequests();renderMessages();}}
   }
   function responseNotice(state){
     if(state?.state==='paused')return 'Response paused. Add or claim Energy, then choose Continue Response.';
@@ -193,12 +248,27 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
     return 'Your response is still being checked. No new response will be sent automatically.';
   }
   async function recover(ref){
-    const revision=epoch;try{const state=await client.status(ref.request_id,conversation,ref.pet_id||undefined);if(!await valid(revision))return;current={ref,state};
+    const revision=epoch;
+    try{let state=await client.status(ref.request_id,conversation,ref.pet_id||undefined);if(!await valid(revision))return;
+      current={ref,state};Object.assign(ref,{state:state.state,outcome:state.outcome});
+      if(terminal(state.state)){manualChecks.delete(ref.request_id);recoveryAttempts.delete(ref.request_id);streamReply=null;stopQueued=false;clearPrepared();}
+      else if(!busy&&['unknown','captured'].includes(state.state)){const n=(recoveryAttempts.get(ref.request_id)||0)+1;recoveryAttempts.set(ref.request_id,n);if(n>=3)manualChecks.add(ref.request_id);}
       await loadHistory();
-      if(await valid(revision)&&['settled','released'].includes(state.state))await aiInterface.refresh();
-      if(await valid(revision))tell(state.additional_energy?`More Energy is needed. Claim eligible Energy or use Add Energy, then choose Continue Response.`:responseNotice(state));
-      if(await valid(revision)&&state.partial&&!state.response){localReply={id:'checkpoint',role:'assistant',content:state.partial};renderMessages();}
-    }catch{if(active()&&revision===epoch)tell('Saved response unavailable or no longer authorized. History remains available where permitted.');}
+      if(!await valid(revision))return;
+      if(!terminal(state.state)&&!pending.some(r=>r.request_id===ref.request_id)){
+        // History discovery may be newer than the first status response. Never
+        // resurrect its stale in-flight state after completion on another device.
+        state=await client.status(ref.request_id,conversation,ref.pet_id||undefined);if(!await valid(revision))return;
+        current={ref,state};Object.assign(ref,{state:state.state,outcome:state.outcome});
+        if(terminal(state.state)){manualChecks.delete(ref.request_id);recoveryAttempts.delete(ref.request_id);streamReply=null;stopQueued=false;clearPrepared();}
+        else pending.push(ref);
+      }
+      if(['settled','released'].includes(state.state))await aiInterface.refresh();
+      if(!await valid(revision))return;
+      tell(state.additional_energy?'More Energy is needed. Claim eligible Energy or use Add Energy, then choose Continue Response.':terminal(state.state)||manualChecks.has(ref.request_id)?responseNotice(state):'');
+      if(state.partial&&!state.response){localReply={id:'checkpoint',role:'assistant',content:state.partial};}
+    }catch{if(active()&&revision===epoch){const n=(recoveryAttempts.get(ref.request_id)||0)+1;recoveryAttempts.set(ref.request_id,n);if(n>=3||stopQueued)manualChecks.add(ref.request_id);tell(manualChecks.has(ref.request_id)?'Saved response unavailable. Check Response; no new request was submitted.':'Checking the saved response automatically…');}}
+    finally{if(active()&&revision===epoch){sync();renderRequests();renderMessages();}}
   }
   chooser.addEventListener('change',()=>{
     const selected=[...chooser.files];chooser.value='';
@@ -223,57 +293,60 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
     try{if(draft?.receipt&&file.attempted)await client.image('delete',file.id);if(!await valid(revision))return;URL.revokeObjectURL(file.preview);files=files.filter(f=>f!==file);if(!files.length)draft=null;sync();}
     catch{if(!await valid(revision))return;URL.revokeObjectURL(file.preview);files=files.filter(f=>f!==file);if(!files.length)draft=null;tell('Preview removed. Uploaded image removal could not be confirmed. No message was sent.');sync();}
   });
-  async function observeRequest(ref,revision,convo){
-    try{const state=await client.status(ref.request_id,convo,ref.pet_id||undefined);if(!await valid(revision)||!pending.some(item=>item.request_id===ref.request_id))return;
-      if(['created','processing'].includes(state.state)&&busy){setTimeout(()=>void observeRequest(ref,revision,convo),350);return;}
-      Object.assign(ref,{state:state.state,outcome:state.outcome});renderRequests();
-    }catch{/* Discovery and Check Response remain available; never redispatch. */}
-  }
-  async function submit(parent=null,retryBody=null){
-    if(busy||clearing||(!retryBody&&(uncertain||pending.some(r=>['dispatched','unknown','captured'].includes(r.state)))))return;const revision=epoch,selectedMode=retryBody?.mode||parent?.state.mode||aiInterface.getMode(),message=retryBody?.message||parent?.state.message||input.value.trim(),petId=retryBody?retryBody.petId:parent?(parent.ref.pet_id??undefined):pet();
+  async function submit(parent=null){
+    if(busy||clearing||uncertain||activeRef())return;
+    const revision=epoch,selectedMode=parent?.state.mode||aiInterface.getMode(),message=parent?.state.message||input.value.trim(),petId=parent?(parent.ref.pet_id??undefined):pet();
     if(!aiInterface.canGenerate(selectedMode)||!message||Array.from(message).length>1200||files.some(f=>f.state!=='ready'))return;
     if(parent?.ref.requires_fresh_images&&(!draft?.receipt||!files.length)){tell('Fresh prepared images are required.');return;}
     if(draft&&(draft.message!==message||draft.mode!==selectedMode||draft.petId!==petId||draft.parentId!==parent?.ref.request_id)){tell('The prepared request changed. Remove its images and prepare a new request.');return;}
-    busy=true;sync();const node=document.createElement('div');let output='',metadata={};
-    if(!parent){list.insertAdjacentHTML('beforeend',messageMarkup({id:'sending-user',role:'user',content:message}));}
-    node.innerHTML=messageMarkup({id:'streaming',role:'assistant',content:''});list.append(node);scroll(follow);
-    const body=retryBody||(draft?{...draft,preparedRequestId:draft.receipt.id,preparedConversationId:draft.receipt.conversationId,imageIds:files.map(f=>f.id)}:{petId,mode:selectedMode,message,clientRequestId:crypto.randomUUID(),parentId:parent?.ref.request_id,action:parent?.state.state==='paused'?'continue_paused':undefined});
-    let requestRef=null;
+    const body=draft?{...draft,preparedRequestId:draft.receipt.id,preparedConversationId:draft.receipt.conversationId,imageIds:files.map(f=>f.id)}:{petId,mode:selectedMode,message,clientRequestId:crypto.randomUUID(),parentId:parent?.ref.request_id,action:parent?.state.state==='paused'?'continue_paused':undefined};
+    const submission={originalInput:input.value,clearedRevision:0};
+    busy=true;sending=true;current=null;localReply=null;streamReply=null;stopQueued=false;manualChecks.clear();recoveryAttempts.clear();
+    if(!parent)optimistic={id:'sending-'+body.clientRequestId,message,requestId:null};
+    if(!parent)clearComposer();submission.clearedRevision=inputRevision;sync();renderMessages();
+    let output='',metadata={},requestRef=null;
     try{
-      tell('Waiting for the server response…');
+      tell('');
       const result=await client.send(body,async event=>{
         if(!await valid(revision))return;
-        if(event.type==='request'){requestRef={request_id:event.id,pet_id:petId,mode:selectedMode,state:'created'};conversation=event.conversationId||conversation;pending=[requestRef];renderRequests();void observeRequest(requestRef,revision,conversation);}
+        if(event.type==='request'){
+          requestRef={request_id:event.id,pet_id:petId,mode:selectedMode,state:'created'};conversation=event.conversationId||conversation;
+          if(optimistic&&!parent)optimistic.requestId=event.id;pending=[requestRef];renderRequests();sync();
+          if(stopQueued)void dispatchStop(requestRef);
+        }
         if(event.type==='metadata')metadata=event.metadata||{};
-        if(event.type==='text'){const pinned=follow;output+=event.text;node.innerHTML=messageMarkup({id:'streaming',role:'assistant',content:output,response_metadata:metadata,pet_id:petId});scroll(pinned);tell('Receiving response…');}
+        if(event.type==='text'){output+=event.text;streamReply={id:'streaming',request_id:requestRef?.request_id,role:'assistant',content:output,response_metadata:metadata,pet_id:petId};renderMessages();}
+        if(event.type==='state'&&event.state?.state){current={ref:requestRef,state:event.state};if(requestRef)Object.assign(requestRef,{state:event.state.state,outcome:event.state.outcome});sync();}
         if(event.type==='error')throw Error('Request unavailable');
       });
       if(!await valid(revision))return;
-      uncertain=null;for(const file of files)URL.revokeObjectURL(file.preview);files=[];draft=null;input.value='';input.style.height='auto';
-      if(result?.local&&!result.request_id){localReply={id:'local',role:'assistant',content:output,response_metadata:metadata};renderMessages();}
-      else {await loadHistory();if(!rows.some(r=>r.request_id===requestRef?.request_id)&&output){localReply={id:'delivered',role:'assistant',content:output,response_metadata:metadata,pet_id:petId};renderMessages();}}
-      const finalState=requestRef?await client.status(requestRef.request_id,conversation,petId).catch(()=>null):null;
-      if(!await valid(revision))return;
-      tell(result?.local&&!finalState?'Response complete.':responseNotice(finalState));
+      uncertain=null;clearPrepared();
+      if(result?.local&&!result.request_id){current={ref:null,state:{state:'completed'}};if(optimistic)rows.push({id:optimistic.id,role:'user',content:message});optimistic=null;streamReply=null;localReply={id:'local',role:'assistant',content:output,response_metadata:metadata};renderMessages();tell('Response complete.');}
+      else{
+        await loadHistory();if(!rows.some(r=>r.role==='assistant'&&r.request_id===requestRef?.request_id)&&output){localReply={id:'delivered',role:'assistant',content:output,response_metadata:metadata,pet_id:petId};}
+        if(requestRef)await recover(requestRef);
+      }
       await aiInterface.refresh();await discover();
-    }catch(error){if(active()&&revision===epoch){uncertain=body;tell(error.message||'Response unavailable. Check the saved response before retrying.');await discover().catch(()=>{});}}
-    finally{if(active()&&revision===epoch){busy=false;sync();renderRequests();}}
+    }catch(error){if(active()&&revision===epoch){
+      if(error.submissionRejected===true&&!requestRef){optimistic=null;streamReply=null;stopQueued=false;restoreComposer(submission);tell('Message was not submitted. Your draft is available to edit and send.');}
+      else{uncertain=body;streamReply=null;tell('Checking delivery automatically. No new request will be sent.');await checkDelivery();}
+    }}finally{if(active()&&revision===epoch){busy=false;sending=false;sync();renderRequests();renderMessages();}}
   }
-  form.addEventListener('submit',event=>{event.preventDefault();if(!composing)void submit();});
+  form.addEventListener('submit',event=>{event.preventDefault();if(!composing&&send.type==='submit')void submit();});
   async function clearHistory(){
-    if(clearing)return;clearing=true;epoch++;busy=false;uncertain=null;pending=[];current=null;sync();
+    if(clearing)return;clearing=true;epoch++;busy=false;sending=false;uncertain=null;pending=[];current=null;optimistic=null;streamReply=null;stopQueued=false;manualChecks.clear();recoveryAttempts.clear();sync();
     try{if(conversation)await history.clear(conversation);rows=[];localReply=null;for(const f of files)URL.revokeObjectURL(f.preview);files=[];draft=null;input.value='';await client.forget(pet());renderMessages();await discover();tell('Chat history cleared.');}
     finally{clearing=false;sync();}
   }
   async function switchPet(){
-    if(busy||uncertain||files.length){tell('Finish the response or remove attachments before switching pets.');return false;}
-    epoch++;uncertain=null;current=null;pending=[];rows=[];before=null;localReply=null;conversation=null;follow=true;renderMessages();await loadHistory();return true;
+    if(busy||uncertain||activeRef()||files.length){tell('Finish the response or remove attachments before switching pets.');return false;}
+    epoch++;uncertain=null;current=null;pending=[];optimistic=null;streamReply=null;stopQueued=false;manualChecks.clear();recoveryAttempts.clear();rows=[];before=null;localReply=null;conversation=null;follow=true;renderMessages();await loadHistory();return true;
   }
   root.addEventListener('furgo-ai-availability',renderRequests);
   async function start(){try{owner=await client.owner();if(!active())return;await loadHistory();await discover();for(const ref of pending.slice(0,1))await recover(ref);}catch{tell('Sign in again or refresh to load the private chat.');}finally{sync();}}
   authSubscription=supabase.auth.onAuthStateChange?.((_event,next)=>{if(owner&&next?.user?.id!==owner){disposed=true;disclaimerResize.disconnect();epoch++;busy=false;files.forEach(f=>URL.revokeObjectURL(f.preview));files=[];rows=[];localReply=null;root.replaceChildren(Object.assign(document.createElement('p'),{textContent:'The sign-in session changed. Reload to view your private chat.'}));if(timer)clearInterval(timer);queueMicrotask(()=>authSubscription?.data?.subscription?.unsubscribe());}});
   renderMessages();sync();void start();
   // Read-only status polling never sends or continues a request.
-  timer=setInterval(()=>{if(!active()){clearInterval(timer);disclaimerResize.disconnect();files.forEach(f=>URL.revokeObjectURL(f.preview));authSubscription?.data?.subscription?.unsubscribe();return;}if(document.visibilityState==='visible'&&pending.some(r=>['dispatched','unknown','captured'].includes(r.state))){const prior=pending.slice(),revision=epoch;void discover().then(()=>{if(!active()||revision!==epoch)return;const resolved=prior.find(ref=>!pending.some(r=>r.request_id===ref.request_id));if(resolved)return recover(resolved);}).catch(()=>{});}},8000);
-  return {clearHistory,switchPet,canSwitch:()=>!busy&&!uncertain&&!files.length,reload:()=>loadHistory()};
+  timer=setInterval(()=>{if(!active()){clearInterval(timer);disclaimerResize.disconnect();files.forEach(f=>URL.revokeObjectURL(f.preview));authSubscription?.data?.subscription?.unsubscribe();return;}if(document.visibilityState==='visible'&&!recovering){if(uncertain&&!manualChecks.has('delivery'))void checkDelivery();else{const ref=activeRef();if(ref&&!manualChecks.has(ref.request_id))void recover(ref);}}},8000);
+  return {clearHistory,switchPet,canSwitch:()=>!busy&&!uncertain&&!activeRef()&&!files.length,reload:()=>loadHistory()};
 }

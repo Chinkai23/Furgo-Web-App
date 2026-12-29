@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>UI-02 — Offline mock preview</title><link id="css" rel="stylesheet" href="/styles.css"><div id="app"></div><pre id="test-results" hidden></pre><script type="module">
+import{boot,q}from'/mock.mjs';
+const params=new URLSearchParams(location.search),version=params.get('version')==='before'?'before':'after';
+if(version==='before')document.querySelector('#css').href='/before/styles.css';
+await boot(params.get('service')||'pet_assistant',version,params.get('scenario')||'normal');
+if(location.pathname==='/run'){document.querySelector('#test-results').hidden=false;await import('/interaction-tests.mjs');}
+</script>

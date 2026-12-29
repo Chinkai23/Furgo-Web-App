@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "test": "request cap fixture advanced from7 to98 without reset",
+      "status": "PASS"
+    },
+    {
+      "test": "free count consumes slot99",
+      "status": "PASS"
+    },
+    {
+      "test": "generation admission consumes slot100 separately",
+      "status": "PASS"
+    },
+    {
+      "test": "attempt101 denied before provider or Energy",
+      "status": "PASS"
+    },
+    {
+      "test": "cap failure preserves count and original unknown hold",
+      "status": "PASS"
+    },
+    {
+      "test": "new session denied at lifetime request ceiling",
+      "status": "PASS"
+    },
+    {
+      "test": "unclaimed generation slot recognized by restarted session",
+      "status": "PASS"
+    },
+    {
+      "test": "generation cost exceeding remaining .0004 fails closed",
+      "status": "PASS"
+    },
+    {
+      "test": "rejected generation has no Energy execution or permit",
+      "status": "PASS"
+    },
+    {
+      "test": "new session never replenishes spending exposure",
+      "status": "PASS"
+    },
+    {
+      "test": "unknown Pet hold still protected through boundary tests",
+      "status": "PASS"
+    }
+  ],
+  "count": 11,
+  "requestLimit": 100,
+  "spendingBoundary": ".4996 + .0008 rejected",
+  "fixtureOnly": true,
+  "hostedOperations": 0,
+  "liveProviderCalls": 0
+}
