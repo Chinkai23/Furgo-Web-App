@@ -1,0 +1,18 @@
+✔ pet_assistant/instant complete handler uses authorized dynamic identity and counted path (36.044458ms)
+✔ pet_assistant/think complete handler uses authorized dynamic identity and counted path (1.29725ms)
+✔ nutritionist/instant complete handler uses authorized dynamic identity and counted path (0.876458ms)
+✔ nutritionist/think complete handler uses authorized dynamic identity and counted path (0.759542ms)
+✔ forged context stops before message/count/Energy/provider creation (0.489916ms)
+✔ pet_assistant mock Test Instructions works with execution off and never creates a provider (0.586208ms)
+✔ nutritionist mock Test Instructions works with execution off and never creates a provider (0.405167ms)
+✔ instruction tests reject paid provider selection (0.195792ms)
+✔ instruction mock test rejects customer even for emergency prompt (0.176333ms)
+✔ instruction test service mismatch rejected (0.187541ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 153.421291

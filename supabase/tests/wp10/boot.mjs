@@ -1,0 +1,1 @@
+import {q,debug}from'./mock.mjs';import {setupAdminAIInstructions}from'/js/pages/admin-ai-instructions.js';location.hash='admin-ai?tab=9';await setupAdminAIInstructions(document.querySelector('#fixture-root'),()=>q.director);debug();

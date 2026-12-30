@@ -244,7 +244,7 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
     if(state?.state==='captured')return 'Response received. Energy settlement is pending. Check Response for updates.';
     if(state?.outcome==='limit')return 'Response reached its limit. Choose Continue Response if you want more.';
     if(state?.outcome==='failed')return 'Response failed. Check the saved response and Energy balance.';
-    if(['settled','completed'].includes(state?.state))return 'Response complete.';
+    if(['settled','completed'].includes(state?.state))return '';
     return 'Your response is still being checked. No new response will be sent automatically.';
   }
   async function recover(ref){
@@ -321,7 +321,7 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
       });
       if(!await valid(revision))return;
       uncertain=null;clearPrepared();
-      if(result?.local&&!result.request_id){current={ref:null,state:{state:'completed'}};if(optimistic)rows.push({id:optimistic.id,role:'user',content:message});optimistic=null;streamReply=null;localReply={id:'local',role:'assistant',content:output,response_metadata:metadata};renderMessages();tell('Response complete.');}
+      if(result?.local&&!result.request_id){current={ref:null,state:{state:'completed'}};if(optimistic)rows.push({id:optimistic.id,role:'user',content:message});optimistic=null;streamReply=null;localReply={id:'local',role:'assistant',content:output,response_metadata:metadata};renderMessages();tell('');}
       else{
         await loadHistory();if(!rows.some(r=>r.role==='assistant'&&r.request_id===requestRef?.request_id)&&output){localReply={id:'delivered',role:'assistant',content:output,response_metadata:metadata,pet_id:petId};}
         if(requestRef)await recover(requestRef);

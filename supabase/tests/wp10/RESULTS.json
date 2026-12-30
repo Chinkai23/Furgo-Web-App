@@ -1,0 +1,121 @@
+{
+  "package": "WP10",
+  "status": "LOCAL PASS; hosted migration and deployment pending",
+  "recordedUtc": "2026-12-30T04:36:23.104384+00:00",
+  "measuredImplementationWindow": {
+    "fromFirstRetainedMigrationArtifactUtc": "2026-12-30T04:06:03.275096+00:00",
+    "toUtc": "2026-12-30T04:36:23.104384+00:00",
+    "elapsedSeconds": 1820,
+    "limitation": "Earlier investigation start was not retained;this is a measured lower bound,not invented total task duration."
+  },
+  "sql": {
+    "checks": [
+      "CJK relevant retrieval",
+      "Coal identity uses stored name species and calculated age",
+      "Director API denies anon",
+      "Nutritionist knowledge independent plus shared",
+      "all new tables private RLS",
+      "custom identity override rejected",
+      "custom security override rejected",
+      "customer cannot mock-test draft",
+      "customer cannot publish",
+      "customer cannot read Director instructions",
+      "customer cannot rollback",
+      "customer cannot save draft",
+      "data access cannot expand ownership",
+      "duplicate knowledge IDs rejected",
+      "forged customer cannot read identity",
+      "idempotent publication avoids duplicates",
+      "in-flight request keeps old published knowledge",
+      "independent Nutritionist remains default",
+      "instruction audit immutable",
+      "knowledge create saves draft only",
+      "knowledge delete retained in audit",
+      "knowledge edit stamps and invalidates old test",
+      "knowledge enable/disable supported",
+      "mandatory safety cannot be edited",
+      "mandatory safety readonly supplied",
+      "mock test free and relevant only",
+      "new requests pin both published versions",
+      "no count generation reservation charge",
+      "no entire knowledge injection",
+      "pet conversations remain isolated",
+      "publication creates immutable v2",
+      "published Data Access reduces optional context but retains canonical identity",
+      "published history retained",
+      "published instruction immutable",
+      "request instruction binding immutable",
+      "rollback creates new published version",
+      "rollback preserves saved draft",
+      "server assigns last updated",
+      "service context is server role only",
+      "shared knowledge cannot change role",
+      "shared knowledge create",
+      "shared mock uses shared scope",
+      "shared publication",
+      "stale draft save denied",
+      "stale rollback rejected",
+      "switch pet uses separate conversation identity",
+      "three initial independent heads",
+      "title/category relevance excludes unrelated",
+      "untested draft cannot publish"
+    ],
+    "failed": 0,
+    "passed": 49,
+    "providerCalls": 0
+  },
+  "application": {
+    "passed": 25,
+    "failed": 0,
+    "evidence": "application-results.tap"
+  },
+  "handler": {
+    "passed": 10,
+    "failed": 0,
+    "evidence": "handler-results.tap"
+  },
+  "concurrency": {
+    "passed": 7,
+    "failed": 0,
+    "checks": [
+      "concurrent draft updates commit once",
+      "stale concurrent draft rejected",
+      "publication linearizes with request version binding",
+      "rollback linearizes with request version binding",
+      "old request version preserved across rollback",
+      "rollback preserves concurrent saved draft",
+      "isolated fixture restored to disabled production without financial dispatch"
+    ],
+    "providerCalls": 0,
+    "scope": "isolated synthetic local database only"
+  },
+  "browser": {
+    "passed": 12,
+    "failed": 0,
+    "checks": [
+      "five sections and independent scope picker render",
+      "mandatory Safety has no editable controls",
+      "initial Publish disabled",
+      "knowledge create/edit and server updated date render",
+      "Save Draft leaves published version unchanged",
+      "Publish requires mock test",
+      "Mock Test uses zero provider requests; publication cancellation leaves active version unchanged",
+      "Publish confirmation creates immutable v2 and shows history",
+      "Historical document viewer loads saved version",
+      "Rollback confirms a new version while retaining saved draft",
+      "Knowledge disable and delete save only to draft; published history retained",
+      "Nutritionist settings independent; shared scope limits editing to knowledge"
+    ],
+    "method": "Actual Admin AI Instructions component with existing review dialog,offline synthetic SDK,CSP connect-src none;not hosted RPC evidence"
+  },
+  "totalFocusedChecks": 103,
+  "providerCalls": 0,
+  "newPostflightCheck": {
+    "all_contracts_match": true,
+    "role_boundaries_match": true,
+    "new_tables_rls": true,
+    "request_version_trigger": 1,
+    "old_context_unchanged": true
+  },
+  "databaseEnvironment": "Isolated native PostgreSQL16.16 clone;hosted Supabase PostgreSQL17 postflight remains owner boundary. Retained original local/QA databases preserved. No historical migration-chain rerun."
+}

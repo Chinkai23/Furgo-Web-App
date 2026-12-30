@@ -1,10 +1,11 @@
+import {composeInstructions,identityFilteredProvider,mockInstructionTest,type InstructionContext} from './furgo-ai-instructions.ts';
 import {imageCapability} from './furgo-ai-image-tokens.ts';
 import {MODELS} from './furgo-ai-provider.ts';
 import { beginAiRequest, validateEnvelope, requestFingerprint, type AiService, type UserClient } from "./furgo-ai-foundation.ts";
 import { boundedPrompt, responsesProvider } from "./furgo-ai-provider.ts";
 import { executeRequest, quickReply } from "./furgo-ai-engine.ts";
 import { executionStore } from "./furgo-ai-execution-store.ts";
-import { detectLocalEmergency, isUnsafeMedicalRequest, sharedSafetyInstructions, unsafeMedicalReply, safetyFilteredProvider } from "./furgo-ai-safety.ts";
+import { detectLocalEmergency, isUnsafeMedicalRequest, unsafeMedicalReply, safetyFilteredProvider } from "./furgo-ai-safety.ts";
 import { calculateNutritionEstimate, isNutritionEstimateRequest, nutritionRequestNeedsPet } from "./furgo-ai-nutrition.ts";
 import { smartActions, resolveSmartAction } from "./furgo-ai-actions.ts";
 
@@ -36,12 +37,12 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
   // Image-aware reservation is not accepted until WP06B.3. Never silently discard selections.
   if (body && (Object.hasOwn(body,"imageIds") || Object.hasOwn(body,"images") || Object.hasOwn(body,"attachments")))
     return json(503,{error:"image_execution_unavailable"});
-  const emergency=typeof body?.message==="string"&&Array.from(body.message).length<=1200
+  const emergency=body?.action!=='test_instructions'&&typeof body?.message==="string"&&Array.from(body.message).length<=1200
     ? detectLocalEmergency(body.message) : null;
   if(emergency)return json(200,{local:true,reply:emergency.reply,metadata:{safety:{kind:"possible_emergency",local:true,guaranteed:false,disclaimer:emergency.disclaimer},actions:smartActions("vet clinic emergency",null)}});
   if(body?.action==='emergency_check')return json(200,{local:true,reply:'Automated detection can miss emergencies. This is not a diagnosis. Contact a veterinarian directly for urgent concerns.',metadata:{safety:{local:true,disclaimer:'Automated detection can miss emergencies. This is not a diagnosis.'},actions:smartActions('vet clinic emergency',null)}});
   // Explicit server deployment gate in addition to database rollout and consent.
-  if (env("FURGO_AI_EXECUTION_ENABLED")!=="true" && body?.action!=="resolve_action") return json(503,{error:"service_unavailable"});
+  if (env("FURGO_AI_EXECUTION_ENABLED")!=="true" && !["resolve_action","test_instructions"].includes(body?.action)) return json(503,{error:"service_unavailable"});
   const url=env("SUPABASE_URL"), anon=env("SUPABASE_ANON_KEY"), secret=env("SUPABASE_SERVICE_ROLE_KEY");
   const auth=req.headers.get("authorization") ?? "";
   if (!url || !anon || !secret || !/^Bearer [^\s]+$/i.test(auth)) return json(401,{error:"unauthorized"});
@@ -66,6 +67,13 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     const identity=await userClient.auth.getUser();
     if (identity.error || !identity.data.user) return json(401,{error:"unauthorized"});
     const user=identity.data.user.id;
+    if(body?.action==='test_instructions'){
+      if(body.scope!==service&&body.scope!=='shared')return json(400,{error:'instruction_scope_mismatch'});
+      if(body.provider&&body.provider!=='mock')return json(400,{error:'paid_instruction_tests_require_separate_approval'});
+      const result=await userClient.rpc('furgo_ai_test_instructions',{p_scope:body.scope,p_expected:body.revision,p_message:body.message||'Who are you?'});
+      if(result.error||!result.data)return json(403,{error:'instruction_test_unavailable'});
+      return json(200,await mockInstructionTest(service,result.data,body.message||'Who are you?'));
+    }
     if(body?.action==='resolve_action') {
       const access=await userClient.rpc('furgo_ai_customer_status',{p_service:service});
       if(access.error)return json(403,{error:'action_unavailable'});
@@ -141,26 +149,17 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       if(completed.error)return json(403,{error:"request_unavailable"});
       return json(200,{local:true,request_id:receipt.id,reply,metadata});
     }
-    const topics: string[]=["profile"];
-    if (/\b(medicine|medication|dose|dosage)\b/i.test(input.message)) topics.push("medicine");
-    if (/\b(grooming|groom|booking|appointment)\b/i.test(input.message)) topics.push("bookings");
-    if (/\b(health|vaccination|checkup|vet)\b/i.test(input.message)) topics.push("health");
-    if (/\b(food|water|diet|nutrition|weight)\b/i.test(input.message)) topics.push("daily");
-    if (/\b(reminder|due)\b/i.test(input.message)) topics.push("reminders");
-    const ctx=await server.rpc("furgo_ai_pet_context",{p_user:user,p_service:service,p_pet:petId ?? null,
-      p_topics:topics,p_request:receipt.id});
-    if (ctx.error) return json(403,{error:"context_unavailable"});
-    const instruction=service==="pet_assistant"
-      ? "Speak in the selected pet's voice. Offer general pet care information. Avoid diagnosis and treatment instructions. Recommend a veterinarian for medical concerns."
-      : "Use a professional nutritionist tone. Provide general pet nutrition information. Avoid diagnosis and prescribed diets. Refer medical concerns to a veterinarian.";
-    const fullInstruction=instruction+" "+sharedSafetyInstructions(service);
+    const ctx=await server.rpc("furgo_ai_instruction_context",{p_user:user,p_service:service,p_request:receipt.id,p_message:input.message});
+    if(ctx.error||!ctx.data)return json(403,{error:"context_unavailable"});
+    const instructionContext=ctx.data as InstructionContext;
     const history=service==="nutritionist"&&petId
       ? await server.rpc("furgo_ai_select_pet_history",{p_user:user,p_request:receipt.id,p_pet:petId,p_terms:null})
       : await server.rpc("furgo_ai_select_history",{p_user:user,p_request:receipt.id,p_terms:null,p_date:null});
     if (history.error) return json(403,{error:"history_unavailable"});
     const items=Array.isArray(history.data) ? history.data.filter(x=>x && (x.role==="user" || x.role==="assistant")
       && typeof x.content==="string").map(x=>JSON.stringify({role:x.role,content:x.content})) : [];
-    const prompt=boundedPrompt(fullInstruction,input.message,ctx.data,items);
+    const assembled=composeInstructions(service,petId??null,instructionContext,items);
+    const prompt=boundedPrompt(assembled.system,input.message,assembled.context,assembled.history);
     let nutritionReply:string|undefined, nutritionMetadata:Record<string,unknown>|undefined;
     if(service==="nutritionist"&&isNutritionEstimateRequest(input.message)){
       const source=await server.rpc("furgo_ai_nutrition_context",{p_user:user,p_request:receipt.id,p_pet:petId});
@@ -180,7 +179,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     }
     const key=env(service==="pet_assistant" ? "FURGO_PET_ASSISTANT_OPENAI_KEY" : "FURGO_NUTRITIONIST_OPENAI_KEY");
     if (!key) return json(503,{error:"service_unavailable"});
-    const provider=safetyFilteredProvider(providerFactory(key,undefined,{service,requestId:receipt.id}));
+    const provider=safetyFilteredProvider(identityFilteredProvider(providerFactory(key,undefined,{service,requestId:receipt.id}),service,instructionContext.identity));
     const store=executionStore(server,user,providerFactory===responsesProvider?"real":"mock");
     const encoder=new TextEncoder();
     let connected=true;

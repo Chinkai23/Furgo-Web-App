@@ -1,0 +1,367 @@
+{
+  "package": "WP10",
+  "status": "HOSTED_MIGRATION_AND_TWO_FUNCTION_DEPLOYMENTS_PASS;FRONTEND_OWNER_PUSH_PENDING",
+  "recordedUtc": "2026-12-30T06:57:15.754431+00:00",
+  "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+  "hostedMigration203": {
+    "source": "Owner-supplied wp10_installation receipt;accepted without replay or repeated ten-contract validation",
+    "recordedUtc": "2026-12-30T06:57:15.754431+00:00",
+    "installed": true,
+    "all_contracts_match": true,
+    "role_boundaries_match": true,
+    "new_tables_rls": true,
+    "old_context_unchanged": true,
+    "request_version_trigger": 1,
+    "knowledge_entries": 0,
+    "live_state_and_financial_history_preserved": true,
+    "heads": [
+      {
+        "scope": "nutritionist",
+        "active_version": 1,
+        "draft_revision": 0
+      },
+      {
+        "scope": "pet_assistant",
+        "active_version": 1,
+        "draft_revision": 0
+      },
+      {
+        "scope": "shared",
+        "active_version": 1,
+        "draft_revision": 0
+      }
+    ],
+    "production_enabled": true,
+    "acceptance_round": {
+      "id": true,
+      "enabled": false,
+      "requests": 14,
+      "authorized_usd": 0.02
+    },
+    "execution_secret": "Not read or changed by migration;existing true digest matched before and after deployment"
+  },
+  "functions": [
+    {
+      "name": "ai-nutritionist-chat",
+      "versionBefore": 26,
+      "versionAfter": 27,
+      "bundleSha256": "dbe2c64fd7bdab87fd59aeea83cc0af904aaaea268300e935ac696a992bdf313",
+      "jwt": true,
+      "status": "ACTIVE",
+      "unchanged": false
+    },
+    {
+      "name": "furgo-ai-automation",
+      "versionBefore": 5,
+      "versionAfter": 5,
+      "bundleSha256": "048a81742e915f7abba7f7c76ca540ca52ec6c50dc0860303ac27ce4b072e1d8",
+      "jwt": true,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-auth-usage-job",
+      "versionBefore": 42,
+      "versionAfter": 42,
+      "bundleSha256": "d0299a1c72a29f6e5989295afd32776489a269cc447d484e2572ef6bd19cd4a5",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-registration",
+      "versionBefore": 43,
+      "versionAfter": 43,
+      "bundleSha256": "3463db8e12bfa119c16b94023637ad5d0aa76872b976e311e5a0bcc2f087309f",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-resend-webhook",
+      "versionBefore": 41,
+      "versionAfter": 41,
+      "bundleSha256": "420675dc785c1613920b311f9e7096c4e4dfd2359976621146f09f854f3c2c13",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-send-auth-email",
+      "versionBefore": 42,
+      "versionAfter": 42,
+      "bundleSha256": "4afc4be7d58e33bc649b6897bc39132221121adaf1dc515e1acf521f1cbfbb83",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-send-whatsapp",
+      "versionBefore": 26,
+      "versionAfter": 26,
+      "bundleSha256": "b2d5a3e355994d62c666237a5e99b1fa5cc05dde82bcd787752a4915e474542c",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "furgo-whatsapp-webhook",
+      "versionBefore": 25,
+      "versionAfter": 25,
+      "bundleSha256": "cdb823e2a1f63026f136e0fafd338dce53fd36bb00e4d11cfad979c29980aa5f",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "notification-config",
+      "versionBefore": 27,
+      "versionAfter": 27,
+      "bundleSha256": "7eef8e27b40c3f5f7ab6c72232b065536a931cb7244edab2664d9a33b16b30d1",
+      "jwt": true,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "notification-push",
+      "versionBefore": 27,
+      "versionAfter": 27,
+      "bundleSha256": "b306688cf84b9848cfbf9393f56c1d674a38f926b58d731f17b26f138d32e017",
+      "jwt": false,
+      "status": "ACTIVE",
+      "unchanged": true
+    },
+    {
+      "name": "pet-assistant-chat",
+      "versionBefore": 26,
+      "versionAfter": 27,
+      "bundleSha256": "b5e7ed6d2aaec6a794d7cc22f6856ded27c7d0e878c28af7f079018ef20e01cf",
+      "jwt": true,
+      "status": "ACTIVE",
+      "unchanged": false
+    }
+  ],
+  "packaging": [
+    {
+      "path": "supabase/functions/_shared/furgo-ai-actions.ts",
+      "sha256": "f205e18ef0ceb53009bb44d5f3ee5d85293cbb36991f7db2dc53ef4f9f140550",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-engine.ts",
+      "sha256": "c1348555350f9d63ba3c476e0518e9beba6c0130dbd9c0825ae1a6536f906b30",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-execution-store.ts",
+      "sha256": "8fd0289a84d0c163d142d1ef73b4291c6ff80ceaa531153f4e29bf00982c5634",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-foundation.ts",
+      "sha256": "66833a7947f9da0b5c59997a2bf5f236468725afb8f8e1c951633a69dbb29c0d",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-handler.ts",
+      "sha256": "26d5ec97a5f1677789c640ce413b6cccc73746e76d4a88f3305bdd54658ca8ea",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-input.ts",
+      "sha256": "958744e00d8ffc87c200128ceb873120ee774a4c31b9e6d11601e128178be2ba",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-processing.ts",
+      "sha256": "b2180420c4980f1233e3f74e975268ce43e4353f74fee50b9e0cc53a449014df",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-image-tokens.ts",
+      "sha256": "bf65a2b34e6e37b5d9e5498a0075a94ea1136d1a52c99c2634a79a61c7927048",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-instructions.ts",
+      "sha256": "77372e580d354c27d9697d72f6afecaa97095ea0e71481e1a19d5494df54fe5e",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-nutrition.ts",
+      "sha256": "faddb44a4b9048b3541dcd525e45f28412e93862b0ca9c3b2236377be24dffad",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-provider.ts",
+      "sha256": "901e9ced3a71896fd4c7bab018bd10be04fb0eb505b4d239afe86521784598c0",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/_shared/furgo-ai-safety.ts",
+      "sha256": "8c385929ce318f2d99f84fb8a023311a0b29c945dcf0d15ecaa45e94bc510cae",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/ai-nutritionist-chat/index.ts",
+      "sha256": "c701018988d80b88e2287502fb45edd99e54d8525dfeca304fdfcc90cd7c3064",
+      "matchesLocal": true
+    },
+    {
+      "path": "supabase/functions/pet-assistant-chat/index.ts",
+      "sha256": "885736adaaa43378edffb222b565a10b46966f7922c8610f2cdccbe2ada69f06",
+      "matchesLocal": true
+    }
+  ],
+  "gatewayChecks": [
+    {
+      "function": "pet-assistant-chat",
+      "case": "no-auth",
+      "http": 401
+    },
+    {
+      "function": "pet-assistant-chat",
+      "case": "invalid-jwt",
+      "http": 401
+    },
+    {
+      "function": "ai-nutritionist-chat",
+      "case": "no-auth",
+      "http": 401
+    },
+    {
+      "function": "ai-nutritionist-chat",
+      "case": "invalid-jwt",
+      "http": 401
+    }
+  ],
+  "corsChecks": [
+    {
+      "function": "pet-assistant-chat",
+      "http": 200,
+      "allowMethods": "POST,OPTIONS",
+      "allowHeaders": "authorization,apikey,content-type,x-client-info"
+    },
+    {
+      "function": "ai-nutritionist-chat",
+      "http": 200,
+      "allowMethods": "POST,OPTIONS",
+      "allowHeaders": "authorization,apikey,content-type,x-client-info"
+    }
+  ],
+  "secretPreservation": {
+    "count": 39,
+    "allDigestsUnchanged": true,
+    "secretValuesRead": false,
+    "executionTrueDigestMatches": true
+  },
+  "runtimeReadiness": {
+    "acceptance_round": {
+      "authorized_usd": 0.02,
+      "enabled": false,
+      "id": true,
+      "requests": 14
+    },
+    "images_disabled": true,
+    "instruction_scopes": [
+      {
+        "active_version": 1,
+        "draft_revision": 0,
+        "scope": "nutritionist"
+      },
+      {
+        "active_version": 1,
+        "draft_revision": 0,
+        "scope": "pet_assistant"
+      },
+      {
+        "active_version": 1,
+        "draft_revision": 0,
+        "scope": "shared"
+      }
+    ],
+    "jobs": [
+      {
+        "enabled": true,
+        "frequency": "every_5_minutes",
+        "name": "budget"
+      },
+      {
+        "enabled": false,
+        "frequency": "monday_0045_myt",
+        "name": "estimates"
+      },
+      {
+        "enabled": true,
+        "frequency": "daily_0030_myt",
+        "name": "financial"
+      },
+      {
+        "enabled": true,
+        "frequency": "daily_0800_myt",
+        "name": "fx"
+      },
+      {
+        "enabled": true,
+        "frequency": "every_minute",
+        "name": "recovery"
+      },
+      {
+        "enabled": false,
+        "frequency": "daily_0015_myt",
+        "name": "retention"
+      },
+      {
+        "enabled": false,
+        "frequency": "every_5_minutes",
+        "name": "storage"
+      },
+      {
+        "enabled": true,
+        "frequency": "daily_0100_myt",
+        "name": "technical"
+      }
+    ],
+    "observed_at": "2026-12-30T06:55:18.108116+00:00",
+    "pricing_qualifications": 4,
+    "pricing_revocations": 0,
+    "production_enabled": true,
+    "required_consent": [
+      {
+        "published": true,
+        "service": "nutritionist",
+        "version": "ai-text-v1"
+      },
+      {
+        "published": true,
+        "service": "pet_assistant",
+        "version": "ai-text-v1"
+      }
+    ],
+    "services": [
+      {
+        "configuration_version": 3,
+        "rollout": "all",
+        "service": "nutritionist"
+      },
+      {
+        "configuration_version": 3,
+        "rollout": "all",
+        "service": "pet_assistant"
+      }
+    ],
+    "verification_role": "supabase_read_only_user"
+  },
+  "providerCallsInitiatedByCodex": 0,
+  "paidTests": 0,
+  "hostedSqlMutationsByCodex": 0,
+  "acceptedSuitesRerun": 0,
+  "verificationLimitation": "No authenticated Director browser session or paid WP10 semantic generation was used for deployment verification. Prior four-case provider evidence reused;new handler/identity/lifecycle tested locally. Initial read-only readiness query correctly denied a private function;follow-up used table reads only without permission changes.",
+  "timing": {
+    "deploymentPhaseStartedUtc": "2026-12-30T04:40:26.876596+00:00",
+    "recordedUtc": "2026-12-30T06:57:15.754431+00:00",
+    "wallSecondsIncludingResumeInterruption": 8209,
+    "activeExecutionSeconds": "Not continuously measured;do not interpret wall time including the owner pause as active execution."
+  },
+  "remainingBoundary": "Focused local release commit,then one owner Git Push and production frontend verification;no new activation necessary."
+}

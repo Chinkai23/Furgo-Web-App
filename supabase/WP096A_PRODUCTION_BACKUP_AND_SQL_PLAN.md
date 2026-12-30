@@ -1957,3 +1957,68 @@ Full allowlist/hashes and function preservation are in existing RELEASE_INVENTOR
 **Exactly ONE next owner action:** Approve the focused final local release-candidate commit from the finalized RELEASE_INVENTORY.json. This authorizes local staging/commit only;no push,merge,legal publication or public AI activation.
 
 Measured preparation window 2026-12-30T02:21:37.794487+00:00→2026-12-30T02:35:17.657894+00:00:**819s**;earlier initial scoped inspection was not separately timed,so no precise full-turn wall time is invented. Credential transition independently measured above.
+
+
+## WP09.10 — owner push and served frontend verification PASS (2026-12-30T03:23:02.632686+00:00)
+
+Owner personally pushed reviewed commit `722d4ebd481babef677959a5cc9ece81542180a1` to GitHub main;remote independently matches that exact SHA. The reported credential-helper warning did not prevent the completed push. No assistant push/merge/commit or credential change in this receipt step.
+
+Production `https://furgo.app/` now serves exact committed bytes for6focused files:legal metadata,service worker,Manage AI settings,and3approved AI/legal modules. Browser-read verification confirmed Privacy1.1/Terms1.1 in English andBahasaMelayu,30December2026/30Disember2026 effectiveness/update dates,AI sections/Energy restrictions and no draft-preview banner. Cache code is `furgo-pages-v4-ai-text-20261230`. This is actual served frontend/public Privacy/Terms publication on the confirmed date,not a claim that the still-pending hosted AI registry was published. No Cloudflare deployment ID was queried;served hashes andrendering are the evidence.
+
+Focused read-only hosted state:registration Terms/Privacy remain1.0,required_terms_version NULL;bothAIrequired versions NULL,ai-text-v1publicdocuments0. Production/admission/rollouts/images remain disabled;round14/USD.02 unchanged. Existing execution=false secret digest verified without reading/exposing its value. No provider request,hosted mutation,new migration,paid test or repeated historical suite. Accepted202migration/UI/realchat/credential-remediation evidence preserved.
+
+The publicfrontend/hosted-registration mismatch now needs prompt coordinated synchronization;new registration intentionally fails closed until versions match. The prepared transaction uses only already-approved legal drafts andsettings/audit mechanisms,grants no customer consent,preserveshistorical records/financials and leavesAIoff. It must execute on30December2026MYT;otherwise stop for a revised date. No replay ofMigration202or earlierSQL.
+
+**Exactly ONE next owner action:** Approve the prepared hosted legal/registration synchronization transaction in Furgo Dev (oefhrnzwyocslrtpgnia),using HOSTED_COORDINATED_LEGAL_PUBLICATION.sql;no AI activation or paid calls. The transaction remains unexecuted pending this separate approval.
+
+After separate approval and successful owner execution of that one guarded transaction,only final owner production admission/rollout/execution approval remains. Do not repeat paid acceptance simply to release. All approved deferrals and2unverified historical provider costs remain retained. Existing reports/register updated with this receipt;postcommit documentation is not staged/committed/pushed.
+
+
+## WP09.10 — hosted legal/registration synchronization verified PASS (2026-12-30T03:30:00.883963+00:00)
+
+With explicit owner authorization,executed the exact reviewed `wp0910/HOSTED_COORDINATED_LEGAL_PUBLICATION.sql` once on Furgo Dev/oefhrnzwyocslrtpgnia (SHA25604d78ce858f4343eb69d9b74be637fa7d44d3a53792cec49daf9e63fb435f079). Complete guarded transaction committed;no schema/migration execution,deployment or paid provider call. Publicfrontend was already verified at722d4eb.
+
+Registration Privacy/Terms/internalpolicy versions now1.1,URLs pointto1.1,effective/update dates30December2026;policy_published=true,required_terms_version remainsNULL. Existing customers were not forced into a new global acceptance rule. New registration nowmatches deployed1.1frontend metadata. Both service consent documents are published asai-text-v1 with approved exactdisclosure MD5 9402f78d76215e06469b93bbf926fb7e and matchingrequired versions. One coordinated publication audit record. No customer consent granted.
+
+Independent read-only postflight:all2existing consent events preserve exact MD5 e03241f5fcba5ed49795f54cdcb8686c;all2historical documents preserve98af0969c563385f42d9a5850d455328;corrections remain0. Financial preservation passed inside the reviewed transaction. Existing202migration hashes unchanged. Bothnewdocuments approved/requiredversionmatches=true,published30December2026MYT.
+
+Execution=false digest verified without reading the secret value;production_enabled=false,bothrolloutsdisabled,acceptance=false,imagesdisabled. Lifetime14attempts/USD.02 unchanged;remaining86/USD.48. No history reset,no activation,no liveAIcall,no Git staging/commit/push. Maintenance and all approved deferrals untouched;2unknown historical provider costs staypending. Structured result/baseline/postflight recorded inexisting RELEASE_INVENTORY.json,LEGAL_PREPARATION.json andgate registry.
+
+**STOPPED before final AI activation.** Separate final owner approval for AI production admission,public rollouts and execution. Stop here;no activation,acceptance dispatch,image activation or paid testing authorized by this synchronization.
+
+
+## Furgo AI Stage1 production activation PASS (2026-12-30T03:37:30.077859+00:00)
+
+Explicit owner-approved activation completed in Furgo Dev/oefhrnzwyocslrtpgnia at **30December2026,11:37:30MYT**. Existing execution flag istrue;existing audited production setter and both rollout RPCs atomically enabled normal production and `all` customer rollout. Pet Assistant/AI Nutritionist eachconfigurationv3,pricingv1;Instant(gpt-6-luna/none)andThink(gpt-6.1-terra/low)enabled. No additional migration,Edge code deployment,source change orGit staging/commit/merge/push. Only these existing deployment records updated to reflect launch.
+
+Public Privacy/Terms1.1 and eachservice'sai-text-v1remainrequired. Read-only access check under the approved registered owned-pet customer found both modes available/eligible. Without fresh public ai-text-v1consent,can_generate/can_exchange/rewardclaimremainfalse asrequired;historicalsyntheticconsentdoesnot satisfypublicconsent. No customer consent granted byCodex. Existing100Energy manual per-service reward/interval rules,1Coin→100Energy,independentwallets andreservation/settlement/refund/recovery preserved. Existing Director emergency Stop RPC/authorization remains;accepted Stop andconcurrency tests reused,not repeated on liveproduction.
+
+Activation transaction financial/consent snapshots matched. Initial postflight unchanged:3wallets/300Energy/1Coin/7executionentries/2consentevents. Existing202migrationhashes and722d4eb releasecommit/source/approvedUI/legalwording preserved. Durableproductionpricing qualifications4,no calendar-expiry reintroduced;existing production request/rate/cost/profile safeguards retained. Production budget behavior remainsAlertOnly(overallMYR10/day300/month,Pet6/180,Nutritionist4/120);no accidental acceptance cap applied to normal production.
+
+Acceptance remainsdisabled14attempts/USD.02,remaining86/USD.48;no reset. Images remainoff inbothapplicationandSQLeligibility,capacity0,imagejobsdisabled. Standard/global explicit-no-breakpoint no-cache-write/no-tools profile unchanged;unexpectedusage/profile stillfailsclosed. All5approvedtextmaintenancejobshealthy/enabled;optionalestimates/imagejobsstilloff.
+
+Both Edge endpoints ACTIVE/JWTtrue **v26** and unauthenticatedPOSTs rejected401 beforeproviderdispatch. All11functionbundles/JWTsettings unchanged;provider-managed numerical counters increased1 withtheexecution secret configuration (automationv5,etc.),not a code redeploy. Other38secretdigests unchanged. No credentials printed. No paid/provider requests initiated;initial productioncountattempts0/permits0. Fouractualservice/modeacceptance results and allfocusedfinancial/security/UI/pricing evidence reused.
+
+**Stage1activationblockers:none identified.** Customers must giveexplicitconsent andmeetordinaryowned-pet/Energy eligibility;this isrequired access behavior,not a launchblocker. Allapprovedfeature/recoverydeferrals retained;2historicalprovider costs remainpendingwithout inventedreconciliation. Fullactualpostflight/function/customer-access evidence is recorded inexisting RELEASE_INVENTORY.json.stage1ProductionActivation,LEGAL_PREPARATION.json andgate registry. No further owner action required to complete activation.
+
+
+## WP10 — identity and Director instructions: local PASS,hosted release pending
+
+Canonical selected-pet identity fixes missing name/species and birthday/adoption age qualification. Shared mandatory safety remains authoritative;custom settings and retrieved knowledge cannot grant data/financial permissions. Three private RLS tables/ten restricted RPCs and immutable per-request versions are indispensable because existing prompt functionality had no draft/publication/history store. No historical migration or financial/activation record is modified. New Migration203: `20261230040603_wp10_ai_instructions_identity.sql`,SHA256`2d2c8e9037dfdc3117aa3566c5af012c2d039ef86a7b5f1b04c8269d01d4d26b`. All202historical hashes and accepted four-case provider evidence match. Original Main protected hashes match.
+
+Independent Pet Assistant/Nutritionist identity/rules/data-access drafts;shared/service relevant knowledge CRUD with audit;mock Test,Publish and new-version rollback implemented. Runtime publication applies to subsequent requests without redeployment;in-flight versions remain pinned. Existing nine Manage AI tabs retained plus AI Instructions. Customer layout/Thinking/Stop/recovery preserved;only “Response complete.” success notices removed.
+
+Focused local acceptance:49SQL+25application+10handler+7concurrency+12browser=103PASS,0fail,0provider calls. Complete migration installed in isolated PostgreSQL16.16 clone;hosted17 verification remains pending. No full suites/backups/provider acceptance repeated. Detailed exact file inventory/results in existing RELEASE_INVENTORY.json.wp10Instructions and tests/wp10/RESULTS.json. Measured retained implementation window at this record:1820seconds from 2026-12-30T04:06:03.275096+00:00;earlier investigation start not retained,so this is a lower bound rather than a fabricated total.
+
+**Exactly one current owner action:**run the complete guarded Migration203 once in Furgo Dev/oefhrnzwyocslrtpgnia SQL Editor(actual Director UUID prefilled),return`wp10_installation`. Embedded ten fingerprints/role boundaries/RLS/seed heads/preservation must pass. Production remains on accepted Stage1 until this receipt;no hosted mutation,deployment,commit,push or paid call performed by WP10. Then release only two compatible AI bundles,prepare focused commit/owner push,and verify live served frontend/access. Keep live rollout and text maintenance as accepted;images/cache writes/acceptance disabled. All approved deferrals and pending historical provider costs retained.
+
+
+## WP10 — Migration203 hosted verified;two AI functions deployed PASS (2026-12-30T06:57:15.754431+00:00)
+
+Owner installation receipt accepted:all10contracts/role boundaries match,RLS=true,threev1/revision0heads,knowledge0,requestbindingtrigger1,oldcontextunchanged,live/financialpreservation=true. No replay or repeated migration validation. OnlytwoAIfunctions deployed individually asv27/JWTtrue. Bundles:Pet`b5e7ed6d2aaec6a794d7cc22f6856ded27c7d0e878c28af7f079018ef20e01cf`,Nutritionist`dbe2c64fd7bdab87fd59aeea83cc0af904aaaea268300e935ac696a992bdf313`. Fourteen downloaded entrypoint/shared sourcefiles match accepted local bytes. Nineunrelated functionbundles/JWT/settings/versions/status and39secretdigests unchanged. Executionremainedtrue;no new secret or activationchange.
+
+Fourmissing/invalidJWTchecks401;twoCORSpreflights200. Focusedread-only hostedstatus retainsproduction=true,bothallrollouts/config3,publicai-text-v1required,fourdurablequalifications/no revocations,acceptance=false14attempts/USD.02,imagesoff,fivetextjobson. Aprivatefunction was correctlydenied totheread-onlyDBrole;usedtable-readstatuswithoutchangingpermissions. No authenticatedpaidWP10semanticbehavior claimed;103localchecks andacceptedfourcaserealproviderevidence reused. Providerdispatches/paidtests/hostedSQLmutationsbyCodex=0.
+
+Detailedreceipt,versions/hashes,sourcepackaging,focusedchecks,timing andlimitations:tests/wp10/HOSTED_RELEASE.json. Deploymentphasewalltimeatthisrecord:8209seconds,includingownerresumeinterruption;activeexecutionnotcontinuouslymeasured. Localimplementationwindowpreviously1820secondsisretained.
+
+Remainingboundary:focusedlocalreleasecommit,oneowner-operatedguardedGitPush,thenproductionfrontendverification. NoadditionalSQL,activation,paidtestorconsentpublicationrequired. KeepStage1liveandallapproveddeferrals/images/cachewrites/acceptancedisablementunchanged.

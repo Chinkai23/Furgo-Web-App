@@ -1,10 +1,11 @@
+import {setupAdminAIInstructions} from './admin-ai-instructions.js';
 import {safe,readable,timeMarkup,kpi,table,badge} from '../ai-management-ui.js';
 import { setupAdminAIStatements } from './admin-ai-statements.js';
 import { setupAdminAIControls } from './admin-ai-controls.js';
 import { setupAdminAISettings } from './admin-ai-settings.js';
 import { escapeHTML } from '../shared.js';
 import { supabase } from '../supabase.js';
-export const aiTabs = ['Financial Dashboard', 'Dynamic Model Settings', 'Rewards Management', 'Manual FX Update', 'Budget Management', 'Budget Notifications', 'Statements', 'Privacy Management', 'Emergency Stop'];
+export const aiTabs = ['Financial Dashboard', 'Dynamic Model Settings', 'Rewards Management', 'Manual FX Update', 'Budget Management', 'Budget Notifications', 'Statements', 'Privacy Management', 'Emergency Stop', 'AI Instructions'];
 const director = () => ['director', 'admin'].includes(sessionStorage.getItem('furgo-demo-user-role'));
 export function adminAIPage() {
   if (!director()) return '<main><h1>Director access required</h1></main>';
@@ -36,6 +37,7 @@ export async function setupAdminAI() {
   if(nav&&active){const item=active.getBoundingClientRect(),box=nav.getBoundingClientRect();nav.scrollLeft+=item.left-box.left-(nav.clientWidth-active.clientWidth)/2;}
   // Every tab verifies server authority before rendering management content.
   try {
+    if(tab===9){await setupAdminAIInstructions(root,director);return;}
     if(tab===6){await setupAdminAIStatements(root,director);return;}
     if([4,5,7,8].includes(tab)){await setupAdminAIControls(root,tab,director);return;}
     if([1,2,3].includes(tab)){await setupAdminAISettings(root,tab,director);return;}

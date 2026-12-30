@@ -1,0 +1,33 @@
+✔ server identity contains only canonical actual facts and first-person policy (1.435125ms)
+✔ forged selected identity rejected before counting (0.180541ms)
+✔ Pet Assistant cannot lose selected identity (0.044958ms)
+✔ Nutritionist general context does not invent pet identity (0.041625ms)
+✔ custom instructions remain subordinate data and cannot change transport (0.054125ms)
+✔ contradictory old assistant introductions excluded without deleting stored history (3.420417ms)
+✔ pet switch changes identity and request payload (10.077125ms)
+✔ unknown name gender breed age remain unknown (0.101333ms)
+✔ identity response guard rejects My name is Fluffy. (0.172542ms)
+✔ identity response guard rejects I am Milo. (0.070333ms)
+✔ identity response guard rejects 我叫咪咪。 (0.240833ms)
+✔ identity response guard rejects Nama saya Bobo. (0.041416ms)
+✔ correct descriptive introduction retained (0.03575ms)
+✔ missing terminal retains uncertainty without disclosing text (0.450459ms)
+✔ no canonical name is fabricated by response guard (0.041209ms)
+✔ pet_assistant/instant immutable counted payload and actual Energy settlement (27.089583ms)
+✔ pet_assistant/think immutable counted payload and actual Energy settlement (0.864334ms)
+✔ nutritionist/instant immutable counted payload and actual Energy settlement (0.863208ms)
+✔ nutritionist/think immutable counted payload and actual Energy settlement (0.547167ms)
+✔ published configuration is immutable once the count payload is prepared (0.212167ms)
+✔ knowledge byte overflow fails before provider transport (0.306958ms)
+✔ mock instruction previews compile both modes without provider calls (1.252916ms)
+✔ mock safety previews preserve emergency and medical protections (0.421041ms)
+✔ normal completion notice removed in shared chat UI (0.051708ms)
+✔ Stop uncertain recovery and genuine status feedback preserved (0.041459ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.212792
