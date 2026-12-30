@@ -1,3 +1,4 @@
+import {validZone,planPetData,resolveNutritionPet,summarizeData,featureIntent,preferenceIntent,compactPersonalization,boundRecordDetails,localDay} from './furgo-ai-data.ts';
 import {composeInstructions,identityFilteredProvider,mockInstructionTest,type InstructionContext} from './furgo-ai-instructions.ts';
 import {imageCapability} from './furgo-ai-image-tokens.ts';
 import {MODELS} from './furgo-ai-provider.ts';
@@ -78,9 +79,13 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       const access=await userClient.rpc('furgo_ai_customer_status',{p_service:service});
       if(access.error)return json(403,{error:'action_unavailable'});
       const pet=typeof body.petId==='string'?body.petId:null;
-      const resolved=resolveSmartAction(String(body.actionId||''),pet);
+      const resolved=resolveSmartAction(String(body.actionId||''),pet,body.targetId,body.category);
+      if(body.actionId==='local_finder_place'){
+        const verified=await userClient.rpc('furgo_ai_find_places',{p_service:service,p_category:body.category,p_area:null,p_lat:null,p_lng:null,p_id:body.targetId});
+        if(verified.error||!(verified.data as any)?.listings?.some((x:any)=>x.id===body.targetId))return json(404,{error:'action_unavailable'});
+      }
       if(!resolved)return json(400,{error:'action_unavailable'});
-      if(resolved.requiresPet){const owned=await userClient.rpc('furgo_ai_my_pets',{});
+      if(pet){const owned=await userClient.rpc('furgo_ai_my_pets',{});
         if(owned.error||!Array.isArray(owned.data)||!owned.data.some((p:any)=>p.id===pet))return json(403,{error:'action_unavailable'});}
       return json(200,resolved);
     }
@@ -109,6 +114,16 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     const pets=await userClient.rpc('furgo_ai_pet_eligibility',{});
     if(pets.error || pets.data!==true)return json(403,{error:'pet_profile_required'});
     const input=validateEnvelope(body);
+    let zone:string,plan:ReturnType<typeof planPetData>;
+    try{zone=validZone(input.timeZone??body.timeZone);plan=planPetData(input.message,new Date().toISOString(),zone);}catch{return json(400,{error:"invalid_request"});}
+    let nutritionClarify=false;
+    if(service==="nutritionist"&&!input.parentId&&body.action!=="continue_paused"){
+      const owned=await userClient.rpc("furgo_ai_my_pets",{});const state=await userClient.rpc("furgo_ai_chat_state",{p_service:service,p_pet:null});
+      if(owned.error||state.error||!Array.isArray(owned.data))return json(403,{error:"pet_context_unavailable"});
+      const pets=owned.data.filter((p:any)=>p&&typeof p.id==="string"&&typeof p.name==="string");
+      const resolved=resolveNutritionPet(input.message,pets,input.petId||null,(state.data as any)?.pet_id||null);
+      if(resolved.petId)input.petId=resolved.petId;else delete input.petId;nutritionClarify=resolved.clarify;
+    }
     if (input.service!==service) return json(400,{error:"invalid_request"});
     const pausedParent=body.action==="continue_paused" ? body.parentId as string : undefined;
     let receipt;
@@ -121,13 +136,22 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       receipt=result.data as Awaited<ReturnType<typeof beginAiRequest>>;
     } else receipt=await beginAiRequest(input,userClient,server);
     const petId=input.petId ?? receipt.selected_pet_id ?? undefined;
+    if(receipt.created_at)plan=planPetData(input.message,receipt.created_at,zone);
+    if(plan.needs_range||(service==='pet_assistant'&&preferenceIntent(input.message))){
+      const reply=plan.needs_range?'Please choose explicit dates or a period of at most366days so I can check the actual saved records.':'Open saved personality preferences to review and confirm what you want me to remember. Nothing is saved from this message automatically.';
+      const metadata={safety:{readOnly:true},preferences:{review:!plan.needs_range},actions:plan.needs_range?[]:[{id:'pet_preferences',label:'Review saved preferences'}]};
+      const saved=await server.rpc('furgo_ai_write_message',{p_user:user,p_request:receipt.id,p_role:'user',p_content:input.message,p_pet:petId});
+      if(saved.error)return json(403,{error:'request_unavailable'});
+      const completed=await server.rpc('furgo_ai_local_response',{p_user:user,p_request:receipt.id,p_reply:reply,p_metadata:metadata});
+      return completed.error?json(403,{error:'request_unavailable'}):json(200,{local:true,request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply,metadata});
+    }
     if(isUnsafeMedicalRequest(input.message)){
       const metadata={safety:{kind:"medical_boundary",local:true,guaranteed:false},actions:smartActions("health record vet clinic",petId||null)};
       const saved=await server.rpc("furgo_ai_write_message",{p_user:user,p_request:receipt.id,p_role:"user",p_content:input.message,p_pet:petId});
       if(saved.error)return json(403,{error:"request_unavailable"});
       const completed=await server.rpc("furgo_ai_local_response",{p_user:user,p_request:receipt.id,p_reply:unsafeMedicalReply,p_metadata:metadata});
       if(completed.error)return json(403,{error:"request_unavailable"});
-      return json(200,{local:true,request_id:receipt.id,reply:unsafeMedicalReply,metadata});
+      return json(200,{local:true,request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply:unsafeMedicalReply,metadata});
     }
     const quick=pausedParent || input.parentId ? null : quickReply(input.message);
     if (quick) {
@@ -135,9 +159,9 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       if(saved.error)return json(403,{error:"request_unavailable"});
       const reply=await server.rpc("furgo_ai_quick_reply",{p_user:user,p_request:receipt.id,p_reply:quick});
       if (reply.error) return json(429,{error:"request_unavailable"});
-      return json(200,{request_id:receipt.id,reply:quick,local:true});
+      return json(200,{request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply:quick,local:true});
     }
-    if (service==="nutritionist" && !petId && nutritionRequestNeedsPet(input.message)) {
+    if (service==="nutritionist" && !petId && nutritionClarify) {
       const petsResult=await userClient.rpc("furgo_ai_my_pets",{});
       const pets=Array.isArray(petsResult.data)?petsResult.data.filter((p:any)=>p&&typeof p.id==="string"&&typeof p.name==="string").slice(0,20):[];
       const names=pets.map((p:any)=>p.name);
@@ -147,11 +171,22 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
       if(saved.error)return json(403,{error:"request_unavailable"});
       const completed=await server.rpc("furgo_ai_local_response",{p_user:user,p_request:receipt.id,p_reply:reply,p_metadata:metadata});
       if(completed.error)return json(403,{error:"request_unavailable"});
-      return json(200,{local:true,request_id:receipt.id,reply,metadata});
+      return json(200,{local:true,request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply,metadata});
     }
-    const ctx=await server.rpc("furgo_ai_instruction_context",{p_user:user,p_service:service,p_request:receipt.id,p_message:input.message});
+    const ctx=await server.rpc("furgo_ai_instruction_context",{p_user:user,p_service:service,p_request:receipt.id,p_message:input.message,p_zone:zone,p_plan:plan});
     if(ctx.error||!ctx.data)return json(403,{error:"context_unavailable"});
     const instructionContext=ctx.data as InstructionContext;
+    instructionContext.context=boundRecordDetails(summarizeData(instructionContext.context));
+    instructionContext.personalization=compactPersonalization(instructionContext.personalization,input.message);
+    const requestedFeature=featureIntent(input.message);let featureActions:any[]=[];
+    if(requestedFeature.category){
+      const location=body.location;const safeLocation=location&&Number.isFinite(location.latitude)&&Number.isFinite(location.longitude)&&Math.abs(location.latitude)<=90&&Math.abs(location.longitude)<=180?location:null;
+      const listings=await userClient.rpc('furgo_ai_find_places',{p_service:service,p_category:requestedFeature.category,p_area:requestedFeature.area,p_lat:safeLocation?.latitude??null,p_lng:safeLocation?.longitude??null,p_id:null});
+      if(listings.error)instructionContext.features={status:'unavailable',message:'Local Finder listings could not be verified. Use the validated Local Finder action;do not invent results.'};
+      else{instructionContext.features=listings.data;const rows=(listings.data as any)?.listings;if(Array.isArray(rows))featureActions=rows.slice(0,5).map((x:any)=>({id:'local_finder_place',targetId:x.id,category:x.category,label:x.name}));}
+    }
+    const serviceKinds=['grooming','hotel','daycare'].filter(kind=>new RegExp(({grooming:'groom|美容|dandanan',hotel:'hotel|boarding|寄养|旅馆',daycare:'daycare|日托|幼托'}as Record<string,string>)[kind],'i').test(input.message));
+    if(serviceKinds.length){const catalog=await userClient.rpc('furgo_ai_service_options',{p_service:service,p_kinds:serviceKinds});instructionContext.features={...(instructionContext.features as any||{}),services:catalog.error?{status:'unavailable'}:catalog.data};}
     const history=service==="nutritionist"&&petId
       ? await server.rpc("furgo_ai_select_pet_history",{p_user:user,p_request:receipt.id,p_pet:petId,p_terms:null})
       : await server.rpc("furgo_ai_select_history",{p_user:user,p_request:receipt.id,p_terms:null,p_date:null});
@@ -159,13 +194,22 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     const items=Array.isArray(history.data) ? history.data.filter(x=>x && (x.role==="user" || x.role==="assistant")
       && typeof x.content==="string").map(x=>JSON.stringify({role:x.role,content:x.content})) : [];
     const assembled=composeInstructions(service,petId??null,instructionContext,items);
-    const prompt=boundedPrompt(assembled.system,input.message,assembled.context,assembled.history);
+    let prompt:string;
+    try{if((instructionContext.context as any)?.periods?.some((x:any)=>x.records?.daily_too_large))throw Error('prompt_too_large');prompt=boundedPrompt(assembled.system,input.message,assembled.context,assembled.history);}catch(error){
+      if(!(error instanceof Error)||error.message!=='prompt_too_large')throw error;
+      const reply='The relevant records exceed the safe input limit. Please choose a shorter date range or a more specific question. No AI generation or Energy charge was made.';
+      const metadata={safety:{readOnly:true},actions:smartActions(input.message,petId||null)};
+      const saved=await server.rpc('furgo_ai_write_message',{p_user:user,p_request:receipt.id,p_role:'user',p_content:input.message,p_pet:petId});
+      if(saved.error)return json(403,{error:'request_unavailable'});
+      const completed=await server.rpc('furgo_ai_local_response',{p_user:user,p_request:receipt.id,p_reply:reply,p_metadata:metadata});
+      return completed.error?json(403,{error:'request_unavailable'}):json(200,{local:true,request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply,metadata});
+    }
     let nutritionReply:string|undefined, nutritionMetadata:Record<string,unknown>|undefined;
-    if(service==="nutritionist"&&isNutritionEstimateRequest(input.message)){
+    if(service==="nutritionist"&&petId&&isNutritionEstimateRequest(input.message)){
       const source=await server.rpc("furgo_ai_nutrition_context",{p_user:user,p_request:receipt.id,p_pet:petId});
       if(source.error)return json(403,{error:"context_unavailable"});
       const d=source.data as Record<string,unknown>;
-      const estimate=calculateNutritionEstimate({species:d?.species,weightKg:d?.weight_kg,birthDate:d?.birth_date,birthDateType:d?.birth_date_type,neutered:d?.neutered});
+      const estimate=calculateNutritionEstimate({species:d?.species,weightKg:d?.weight_kg,birthDate:d?.birth_date,birthDateType:d?.birth_date_type,neutered:d?.neutered},localDay(receipt.created_at||new Date().toISOString(),zone));
       nutritionReply=estimate.ok?`For a healthy adult ${estimate.species} weighing ${estimate.weightKg} kg, the estimated resting energy requirement is about ${estimate.rerKcal} kcal/day. A general maintenance starting estimate is about ${estimate.merKcal} kcal/day (${estimate.factor} × RER). This is a starting estimate, not a feeding prescription. Use the food label's kcal information and monitor weight and body condition with your veterinarian. Medical conditions, growth, pregnancy, and weight-loss plans need veterinary guidance.`:"I need a complete current adult pet profile with species, weight, birth date and neuter status before I can calculate a general maintenance estimate. Please update the profile. For a growing pet or a pet with a medical condition, ask your veterinarian for an individualized plan.";
       nutritionMetadata={nutrition:estimate.ok?{status:"estimate",...estimate,units:"kcal/day",source:"Merck Veterinary Manual: Nutritional Requirements of Small Animals",medicalPlan:false}:{status:"needs_information",reason:estimate.reason},safety:{readOnly:true,medicalPlan:false},actions:estimate.ok?[]:smartActions("edit pet profile weight",petId||null)};
     }
@@ -175,7 +219,7 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
     if(nutritionReply&&nutritionMetadata){
       const result=await server.rpc("furgo_ai_local_response",{p_user:user,p_request:receipt.id,p_reply:nutritionReply,p_metadata:nutritionMetadata});
       if(result.error)return json(403,{error:"request_unavailable"});
-      return json(200,{local:true,request_id:receipt.id,reply:nutritionReply,metadata:nutritionMetadata});
+      return json(200,{local:true,request_id:receipt.id,pet_id:petId??null,conversation_id:receipt.conversation_id,reply:nutritionReply,metadata:nutritionMetadata});
     }
     const key=env(service==="pet_assistant" ? "FURGO_PET_ASSISTANT_OPENAI_KEY" : "FURGO_NUTRITIONIST_OPENAI_KEY");
     if (!key) return json(503,{error:"service_unavailable"});
@@ -189,8 +233,8 @@ export async function handleAi(req: Request, service: AiService, env: Env, provi
         // Continue accounting after a client disconnect. Runtime termination is handled by recovery.
         const task=(async()=>{
           try {
-            send({type:"request",id:receipt.id,conversationId:receipt.conversation_id});
-            const metadata={safety:{readOnly:true,medicalScope:"education_only",emergencyDetection:"not_guaranteed"},actions:smartActions(input.message,petId||null)};
+            send({type:"request",id:receipt.id,conversationId:receipt.conversation_id,petId:petId??null});
+            const metadata={safety:{readOnly:true,medicalScope:"education_only",emergencyDetection:"not_guaranteed"},actions:[...smartActions(input.message,petId||null),...featureActions]};
             send({type:"metadata",metadata});
             const state=await executeRequest(receipt.id,prompt,store,provider,text=>send({type:"text",text}),undefined,input.mode);
             await server.rpc("furgo_ai_store_response_metadata",{p_request:receipt.id,p_metadata:metadata});

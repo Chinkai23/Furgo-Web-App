@@ -16,7 +16,7 @@ export type RequestEnvelope = {
   mode: AiMode;
   clientRequestId: string;
   message: string;
-  parentId?: string; petId?: string;
+  parentId?: string; petId?: string; timeZone?: string;
 };
 export type RequestReceipt = {
   id: string;
@@ -27,6 +27,7 @@ export type RequestReceipt = {
   config_version: number;
   pricing_version: number | null;
   configuration: unknown;
+  created_at?: string;
 };
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -40,6 +41,7 @@ export function validateEnvelope(value: unknown): RequestEnvelope {
     || typeof v.message !== "string" || !v.message.trim() || Array.from(v.message).length > 1200
     || (v.petId !== undefined && (typeof v.petId !== "string" || !uuid.test(v.petId)))
     || (v.service === "pet_assistant" && !v.petId)
+    || (v.timeZone !== undefined && (typeof v.timeZone !== 'string' || v.timeZone.length > 64))
     || (v.parentId !== undefined && (typeof v.parentId !== "string" || !uuid.test(v.parentId)))) {
     throw new Error("invalid_request");
   }
@@ -47,6 +49,7 @@ export function validateEnvelope(value: unknown): RequestEnvelope {
     service: v.service as AiService, mode: v.mode as AiMode,
     clientRequestId: v.clientRequestId.toLowerCase(), message: v.message,
     ...(v.petId ? { petId: (v.petId as string).toLowerCase() } : {}),
+    ...(v.timeZone ? { timeZone: v.timeZone as string } : {}),
     ...(v.parentId ? { parentId: (v.parentId as string).toLowerCase() } : {}),
   };
 }
@@ -54,6 +57,7 @@ export function validateEnvelope(value: unknown): RequestEnvelope {
 export async function requestFingerprint(input: RequestEnvelope): Promise<string> {
   const bytes = new TextEncoder().encode(JSON.stringify([
     input.service, input.mode, input.parentId ?? null, input.petId ?? null, input.message,
+    ...(input.timeZone === undefined ? [] : [input.timeZone]),
   ]));
   const hash = await crypto.subtle.digest("SHA-256", bytes);
   return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");

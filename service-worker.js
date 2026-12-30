@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furgo-pages-v5-wp10-instructions';
+const CACHE_NAME = 'furgo-pages-v6-wp11-personalization';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

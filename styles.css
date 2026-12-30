@@ -9145,3 +9145,20 @@ body.seller-allocation-modal-open { overflow: hidden; }
 [data-chat-message=thinking] .furgo-ai-message-text { font-style: italic; }
 [data-chat-message=thinking] { animation: none; }
 .pet-assistant-composer .furgo-ai-send svg { display: block; pointer-events: none; }
+
+/* WP11: preserve card geometry;reclaim persistent-disclaimer space for chat. */
+.furgo-ai-thinking > span { display:inline-flex; }
+.furgo-ai-thinking > span > span { display:inline-block;animation:furgo-ai-thinking-wave 1.25s ease-in-out infinite; }
+.furgo-ai-thinking > span > span:nth-child(2) { animation-delay:.15s; }
+.furgo-ai-thinking > span > span:nth-child(3) { animation-delay:.3s; }
+@keyframes furgo-ai-thinking-wave { 0%,60%,100% { transform:translateY(0);opacity:.55; } 30% { transform:translateY(-.28em);opacity:1; } }
+@media(prefers-reduced-motion:reduce) { .furgo-ai-thinking > span > span { animation:none;opacity:1; } }
+.pet-assistant-chat { gap:8px;padding-bottom:10px; }
+.pet-assistant-chat .furgo-ai-chat-notice { margin:0;padding:2px 0 0;gap:0; }
+.pet-assistant-chat .furgo-ai-safety-actions { gap:4px 12px; }
+.pet-assistant-chat .furgo-ai-smart-actions .furgo-ai-edit-action { background:#FE7801;color:#fff;border:0;border-radius:12px;padding:8px 12px; }
+
+[data-personality-form] { display:grid;gap:12px; }
+[data-personality-form] > label { display:grid;gap:5px; }
+[data-personality-form] fieldset { display:flex;flex-wrap:wrap;gap:8px; }
+[data-personality-form] input:not([type=checkbox]),[data-personality-form] textarea { max-width:100%;width:100%;padding:8px;border:1px solid #ddd;border-radius:8px; }

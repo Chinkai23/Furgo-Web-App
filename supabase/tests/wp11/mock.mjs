@@ -1,0 +1,30 @@
+export const pet='11000000-0000-4000-8000-000000000001';const second='11000000-0000-4000-8000-000000000002';const owner='11000000-0000-4000-8000-000000000003';
+export const q={owner,service:new URLSearchParams(location.search).get('service')||'pet_assistant',calls:[],sends:0,energy:100,callbacks:[],messages:[],pending:null,confirmed:null};
+const storeKey=()=>`wp11-fixture-prefs:${q.owner}:${pet}`;
+function preferences(){return JSON.parse(localStorage.getItem(storeKey())||'null')||{pet_id:pet,revision:0,status:'unset',document:{traits:[],favourite_activities:[],likes:[],dislikes:[],owner_title:'',tone:'',custom_preferences:''}};}
+export function debug(){const p=preferences();document.querySelector('#fixture-debug').textContent=JSON.stringify({sends:q.sends,energy:q.energy,preferenceRevision:p.revision,preferenceStatus:p.status,defaultMode:localStorage.getItem('wp11-fixture-mode:'+q.service),pending:q.pending?.state||null,lastRequestKeys:q.lastRequestKeys||[],rpcCalls:q.calls.slice(-8)});}
+const sequence=()=>String(q.messages.length+1);
+export function finish(stopped=false){const p=q.pending;if(!p||p.state==='settled')return;p.state='settled';p.outcome=stopped?'cancelled':'completed';
+ if(!stopped){const row={id:crypto.randomUUID(),request_id:p.id,role:'assistant',content:q.service==='pet_assistant'?"I’m Coal. I have2logged meals today;the amount in grams is not recorded.":'There are2logged meals today. This is a count,not an amount in grams.',sequence:sequence(),pet_id:p.pet,response_metadata:{actions:[{id:'daily_care',label:'Click Here to Edit'}]}};q.messages.push(row);q.energy-=2;p.controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify({type:'metadata',metadata:row.response_metadata})+'\n\n'));p.controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify({type:'text',text:row.content})+'\n\n'));}
+ p.controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify({type:'state',state:{state:'settled',outcome:p.outcome}})+'\n\n'));p.controller.close();debug();}
+export const sdk={auth:{getUser:async()=>({data:{user:{id:q.owner}},error:null}),getSession:async()=>({data:{session:{user:{id:q.owner}}}}),onAuthStateChange(fn){q.callbacks.push(fn);return{data:{subscription:{unsubscribe(){}}}};}},async rpc(name,args={}){q.calls.push(name);let data;
+ switch(name){
+ case'furgo_ai_customer_status':data={service:q.service,energy:String(q.energy),coins:'1',consent:{valid:true,version:'ai-text-v1'},config_version:'3',default_mode:localStorage.getItem('wp11-fixture-mode:'+q.service),can_generate:true,can_exchange:true,modes:[{mode:'instant',display_name:'Instant',available:true},{mode:'think',display_name:'Think',available:true}],reward:{day:'2026-12-30',amount:'100',claimed:true,first_claim:true,claim_eligible:false,welcome_eligible:false}};break;
+ case'furgo_ai_exchange_status':data={state:'none',available:true};break;
+ case'furgo_ai_energy_references':data={groups:[]};break;
+ case'furgo_ai_pet_eligibility':data=true;break;
+ case'furgo_ai_set_mode_preference':localStorage.setItem('wp11-fixture-mode:'+q.service,args.p_mode);data={default_mode:args.p_mode};break;
+ case'furgo_ai_chat_state':data={conversation_id:q.messages.length?'11000000-0000-4000-8000-000000000011':null,generation:'1',pet_id:q.confirmed,images_available:false,pending:q.pending&&q.pending.state!=='settled'?[{request_id:q.pending.id,pet_id:q.pending.pet,mode:q.pending.mode,state:'processing'}]:[]};break;
+ case'furgo_ai_history':data=q.messages;break;
+ case'furgo_ai_request_status':data={state:q.pending?.state||'settled',outcome:q.pending?.outcome,message:'Synthetic message',mode:q.pending?.mode||'instant',response:q.messages.find(x=>x.request_id===q.pending?.id&&x.role==='assistant')?.content};break;
+ case'furgo_ai_stop_request':finish(true);data=true;break;
+ case'furgo_ai_pet_preferences':data=preferences();break;
+ case'furgo_ai_set_pet_preferences':{const old=preferences();if(args.p_expected!==old.revision)return{error:{code:'40001'}};data={pet_id:pet,revision:old.revision+1,status:args.p_action==='save'?'active':args.p_action==='skip'?'skipped':'unset',document:args.p_action==='save'?args.p_document:{traits:[],favourite_activities:[],likes:[],dislikes:[],owner_title:'',tone:'',custom_preferences:''}};localStorage.setItem(storeKey(),JSON.stringify(data));break;}
+ case'furgo_ai_my_pets':data=[{id:pet,name:'Coal'},{id:second,name:'小白'}];break;
+ case'furgo_ai_confirm_nutrition_pet':q.confirmed=args.p_pet;data=true;break;
+ default:throw Error('Unexpected offline RPC '+name);
+ }debug();return{data,error:null};},functions:{async invoke(name,{body}){
+ if(body.action==='resolve_action')return{data:{id:body.actionId,href:'#pet-record?id='+body.petId+'&section=intake',requiresPet:true},error:null};
+ q.lastRequestKeys=Object.keys(body);q.sends++;const id=crypto.randomUUID(),bound=q.service==='pet_assistant'?pet:/Coal|my cat/.test(body.message)?pet:null;if(bound)q.confirmed=bound;q.messages.push({id:crypto.randomUUID(),request_id:id,role:'user',content:body.message,sequence:sequence(),pet_id:bound});
+ if(q.service==='pet_assistant'&&/^Remember/i.test(body.message)){const metadata={preferences:{review:true},actions:[{id:'pet_preferences'}]};const reply='Review and explicitly confirm your requested preference change.';q.messages.push({id:crypto.randomUUID(),request_id:id,role:'assistant',content:reply,sequence:sequence(),pet_id:pet,response_metadata:metadata});q.pending={id,pet,mode:body.mode,state:'settled',outcome:'completed'};debug();return{data:{local:true,request_id:id,conversation_id:'11000000-0000-4000-8000-000000000011',pet_id:pet,reply,metadata},error:null};}
+ const stream=new ReadableStream({start(controller){q.pending={id,pet:bound,mode:body.mode,state:'processing',controller};controller.enqueue(new TextEncoder().encode('data: '+JSON.stringify({type:'request',id,petId:bound,conversationId:'11000000-0000-4000-8000-000000000011'})+'\n\n'));}});debug();return{data:new Response(stream,{headers:{'content-type':'text/event-stream'}}),error:null};}}};

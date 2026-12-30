@@ -1,0 +1,47 @@
+[
+  {
+    "signature": "furgo_ai.personalization_document(jsonb)",
+    "fingerprint": "fbb88f5093286b9c933a3ff3467a7e7b",
+    "client_role": null
+  },
+  {
+    "signature": "public.furgo_ai_begin_context_request(uuid,text,uuid,uuid,text,text,uuid)",
+    "fingerprint": "7d5bb3f34910f86397fa3274daa4a6c2",
+    "client_role": "service_role"
+  },
+  {
+    "signature": "public.furgo_ai_find_places(text,text,text,double precision,double precision,uuid)",
+    "fingerprint": "f3c999f48bb1556fe02127dd5af7f3b4",
+    "client_role": "authenticated"
+  },
+  {
+    "signature": "public.furgo_ai_instruction_context(uuid,text,uuid,text)",
+    "fingerprint": "2c29cac45d84384e291b7c60838a0b93",
+    "client_role": "service_role"
+  },
+  {
+    "signature": "public.furgo_ai_instruction_context(uuid,text,uuid,text,text,jsonb)",
+    "fingerprint": "8588546ab1f447503756ffe26bc67fdb",
+    "client_role": "service_role"
+  },
+  {
+    "signature": "public.furgo_ai_pet_preferences(uuid)",
+    "fingerprint": "7bb88569926a9cd8c7a0bff05eca0553",
+    "client_role": "authenticated"
+  },
+  {
+    "signature": "public.furgo_ai_select_history(uuid,uuid,text[],date)",
+    "fingerprint": "ef3c053db11bc6a61b63fcb14e83ea3c",
+    "client_role": "service_role"
+  },
+  {
+    "signature": "public.furgo_ai_service_options(text,text[])",
+    "fingerprint": "dd1b1703278e473da2cb0d3b9c781b72",
+    "client_role": "authenticated"
+  },
+  {
+    "signature": "public.furgo_ai_set_pet_preferences(uuid,bigint,text,jsonb,boolean)",
+    "fingerprint": "4db8b54830153d5cb490c9da6bb9f668",
+    "client_role": "authenticated"
+  }
+]

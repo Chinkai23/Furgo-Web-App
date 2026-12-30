@@ -1,0 +1,13 @@
+{
+  "passed": 5,
+  "failed": 0,
+  "checks": [
+    "concurrent first saves create exactly one revision;stale contender rejected",
+    "concurrent reset/save serialize with optimistic revision protection",
+    "normal pet-deletion RPC and preference save cannot resurrect deleted pet preferences",
+    "wallets,financial ledger,executions and lifetime acceptance counters unchanged",
+    "isolated fixture returned to disabled production;retained QA databases untouched"
+  ],
+  "providerCalls": 0,
+  "scope": "new isolated WP11 database only"
+}

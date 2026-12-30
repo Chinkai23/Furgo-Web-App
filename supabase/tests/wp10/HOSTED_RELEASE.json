@@ -1,6 +1,6 @@
 {
   "package": "WP10",
-  "status": "HOSTED_MIGRATION_AND_TWO_FUNCTION_DEPLOYMENTS_PASS;FRONTEND_OWNER_PUSH_PENDING",
+  "status": "WP10_PRODUCTION_RELEASE_VERIFIED_PASS",
   "recordedUtc": "2026-12-30T06:57:15.754431+00:00",
   "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
   "hostedMigration203": {
@@ -363,5 +363,79 @@
     "wallSecondsIncludingResumeInterruption": 8209,
     "activeExecutionSeconds": "Not continuously measured;do not interpret wall time including the owner pause as active execution."
   },
-  "remainingBoundary": "Focused local release commit,then one owner Git Push and production frontend verification;no new activation necessary."
+  "remainingBoundary": "None required for deployment completion",
+  "productionPublication": {
+    "status": "PRODUCTION_RELEASE_VERIFICATION_PASS",
+    "recordedUtc": "2026-12-30T07:42:13.307401+00:00",
+    "verifiedServedUtc": "2026-12-30T07:34:46.970344+00:00",
+    "commit": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+    "committedFileCount": 29,
+    "pushExecutor": "owner",
+    "remoteMainConfirmed": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+    "productionUrl": "https://furgo.app/",
+    "servedFiles": [
+      {
+        "path": "js/furgo-ai-chat.js",
+        "http": 200,
+        "sha256": "bca30b00c7bb7e6b4687d01601524c8c06c4c55e3c5fc08c8d2ba2ef2dd78054",
+        "matchesLocal": true
+      },
+      {
+        "path": "js/pages/admin-ai.js",
+        "http": 200,
+        "sha256": "9c6fa414c26d047382616c53b24e019ea0155a3dc3fb6438a76172ffd2b5bc6b",
+        "matchesLocal": true
+      },
+      {
+        "path": "js/pages/admin-ai-instructions.js",
+        "http": 200,
+        "sha256": "f3294b2b838cc89c0fb1d5ec0d19a8d6b00c7a1e962320cfd4cdd0a3ae658c2e",
+        "matchesLocal": true
+      },
+      {
+        "path": "service-worker.js",
+        "http": 200,
+        "sha256": "a71e7aa23e550955f39f020914a546a007daff07731e5f8ff152abad14e2fc76",
+        "matchesLocal": true
+      },
+      {
+        "path": "js/legal/ai-text-v1.js",
+        "http": 200,
+        "sha256": "3058539f8b92afffc1e8f1e18ffc4c46cd5f7ad413b4ba2a6ad3eb34eebee047",
+        "matchesLocal": true
+      },
+      {
+        "path": "js/legal/privacy-1.1.js",
+        "http": 200,
+        "sha256": "bda1ef97a6130ba9b4b18e0b6f346b9e15dd3611633b76e5c6f1104b0a7fa49f",
+        "matchesLocal": true
+      },
+      {
+        "path": "js/legal/terms-1.1.js",
+        "http": 200,
+        "sha256": "6b9c691fee21b09f552b46acc763cf57800f06891b36019aa110f71b2c9e21e7",
+        "matchesLocal": true
+      }
+    ],
+    "cacheVersion": "furgo-pages-v5-wp10-instructions",
+    "browser": {
+      "productionRendered": true,
+      "pageTitle": "Log in \u2014 Furgo",
+      "signedOutDirectorInstructionsRouteRedirect": "https://furgo.app/#login",
+      "consoleErrorsObserved": 0,
+      "authenticatedDirectorWalkthrough": false,
+      "paidGeneration": false
+    },
+    "previousVerificationReused": "Hosted owner Migration203 receipt,twoAIv27/JWTtrue deployment,14packaged source matches,nineunrelated bundles/versions and39secret digests preserved,103focused local checks,accepted four real service/mode cases. No redundant hosted suite or paid test.",
+    "limitations": [
+      "No newly paid WP10 semantic identity generation;no authenticated Director browser walkthrough was performed. Authorization/lifecycle behavior is supported by focused SQL/handler/browser fixtures,owner hosted contract receipt and signed-out production route check.",
+      "Bare Python web client initially received403;normal web User-Agent returned200 for all seven exact source checks and the browser rendered successfully. No security setting was changed."
+    ],
+    "outstandingDeploymentBlockers": [],
+    "activationChanges": 0,
+    "newProviderCalls": 0,
+    "acceptanceSuitesRepeated": 0,
+    "nextOwnerAction": "None required for WP10 deployment completion.",
+    "documentationDisposition": "Final production receipt updates existing local reports only;no further stage/commit/push or runtime modification."
+  }
 }

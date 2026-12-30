@@ -1,6 +1,6 @@
 # WP10 focused local acceptance and release handoff
 
-Status: local PASS;owner-installed Migration203 verified;both AI Edge Functions deployed asv27. Production stays live. Frontend owner push remains pending. No paid provider request or Git push by Codex.
+Status: local PASS;owner-installed Migration203 verified;both AI Edge Functions deployed asv27. Production stays live. Owner push completed;production serves the exact WP10 source and cache version. No paid provider request or Git push by Codex.
 
 The selected-pet projection omitted name/species and did not qualify birth dates as birthday versus adoption. Canonical authorized identity now supplies name, species, breed, gender and SQL-calculated calendar age only for a valid recorded birthday. Missing facts remain unknown. Pet-specific conversation boundaries and history persistence are retained. Contradictory old assistant introductions are excluded from model context,not erased from stored history. Exact response-name checks preserve terminal usage and do not redispatch; these are targeted guards,not a claim that all model hallucinations can be formally eliminated.
 
@@ -21,3 +21,7 @@ Only pet-assistant-chat and ai-nutritionist-chat were deployed individually usin
 Focused read-only runtime status:bothallcustomer rollouts/configuration3,publicai-text-v1required per service,four durable pricing qualifications/no revocations,five text jobs enabled,images/acceptance disabled. The read-only database role correctly denies private function invocation;verification used table reads without widening permissions. Prior real-provider and authorization evidence is reused;no authenticated paid WP10 semantic test is claimed.
 
 Next boundary:focused local commit,then exactly one owner-operated guarded Git Push. The assistant’s handoff supplies the final exact SHA. After the owner returns the push result,verify production served frontend/cache and Director/customer access without paid generation. No additional SQL,activation or consent publication is needed. Detailed receipt,bundle hashes,checks and measured wall time(including the resume interruption)are in HOSTED_RELEASE.json.
+
+## Production release completed
+
+Owner pushed `188cf11d10c506aef19d58a6b1555d9007ebd9b2` (29files);remote Main matches. Production returned200/exactbytehashes for allfourWP10frontend/cachefiles andthree unchanged legal modules at 2026-12-30T07:34:46.970344+00:00. Browser renders login without observed consoleerrors;the Director instruction route redirects signed-out visitors to login. No authenticated Director walkthrough or new paid identity generation is claimed. All earlier focused/hosted evidence is retained. No deployment blocker identified. Existing local reports updated after publication;no additional commit or push.

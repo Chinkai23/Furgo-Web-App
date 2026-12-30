@@ -17,6 +17,7 @@ function petAssistantMessageMarkup(message, pet) {
 }
 
 export function petAssistantPage(selectedPetId = '') {
+  selectedPetId=selectedPetId||new URLSearchParams(window.location.hash.split('?')[1]||'').get('pet')||'';
   const pets = loadPetProfiles();
   const selectedPet = pets.find((pet) => String(pet.id) === String(selectedPetId))
     || pets.find((pet) => String(pet.id) === String(selectedPetAssistantId()))
@@ -41,7 +42,8 @@ export function setupPetAssistant(supabase) {
   const messagesElement = root.querySelector('[data-pet-assistant-messages]');
   const form = root.querySelector('[data-pet-assistant-form]');
   const input = form?.elements.message;
-  let selectedPetId = root.dataset.selectedPet;
+  const requestedPet=new URLSearchParams(location.hash.split('?')[1]||'').get('pet');
+  let selectedPetId = requestedPet&&loadPetProfiles().some(p=>String(p.id)===requestedPet)?requestedPet:root.dataset.selectedPet;
   const getSelectedPet = () => loadPetProfiles().find(p => String(p.id) === String(selectedPetId));
   let chat;
   const aiInterface = setupAiInterface({root,supabase,service:'pet_assistant',prefix:'pet-assistant',clearHistory:()=>chat.clearHistory()});

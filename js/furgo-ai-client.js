@@ -11,7 +11,7 @@ export function createAiClient(supabase, service) {
       // Only explicit pre-admission rejections confirm that no request was submitted.
       // Generic 400/request_unavailable and transport errors remain uncertain.
       const response=error?.context;
-      if(response instanceof Response){try{const detail=await response.clone().json();failure.submissionRejected=(response.status===401&&detail?.error==='unauthorized')||(response.status===403&&detail?.error==='pet_profile_required')||(response.status===413&&detail?.error==='invalid_request')||(response.status===400&&detail?.error==='invalid_request')||(response.status===503&&['service_unavailable','image_execution_unavailable'].includes(detail?.error));}catch{/* No authoritative rejection proof. */}}
+      if(response instanceof Response){try{const detail=await response.clone().json();failure.submissionRejected=(response.status===401&&detail?.error==='unauthorized')||(response.status===403&&['pet_profile_required','pet_context_unavailable'].includes(detail?.error))||(response.status===413&&detail?.error==='invalid_request')||(response.status===400&&detail?.error==='invalid_request')||(response.status===503&&['service_unavailable','image_execution_unavailable'].includes(detail?.error));}catch{/* No authoritative rejection proof. */}}
       throw failure;
     }return data;
   };
@@ -22,14 +22,14 @@ export function createAiClient(supabase, service) {
     owner,isOwner,
     emergency:message=>guarded({action:'emergency_check',message}),
     prepare:input=>guarded({...input,service,continuationAction:input.action,action:'prepare_images'}),
-    resolveAction:(actionId,petId)=>guarded({action:'resolve_action',actionId,petId}),
-    async send({petId,mode='instant',message,clientRequestId=crypto.randomUUID(),parentId,action,imageIds,preparedRequestId,preparedConversationId},onEvent){
+    resolveAction:(actionId,petId,targetId,category)=>guarded({action:'resolve_action',actionId,petId,targetId,category}),
+    async send({petId,mode='instant',message,clientRequestId=crypto.randomUUID(),parentId,action,imageIds,preparedRequestId,preparedConversationId,timeZone,location},onEvent){
       const session=captureCloudSession();let id;try{id=await owner();}catch{const error=new Error('Please sign in again.');error.submissionRejected=true;throw error;}const valid=async()=>session()&&await isOwner(id);
-      const data=await invoke({service,petId,mode,message,clientRequestId,parentId,action,...(imageIds?.length?{imageIds,preparedRequestId,preparedConversationId}:{})});
+      const data=await invoke({service,petId,mode,message,clientRequestId,parentId,action,...(timeZone?{timeZone}:{}),...(location?{location}:{}),...(imageIds?.length?{imageIds,preparedRequestId,preparedConversationId}:{})});
       if(!await valid())throw new Error('The sign-in session changed.');
-      const emit=async event=>{if(!await valid())throw new Error('The sign-in session changed.');if(event.type==='request')remember(id,petId,{requestId:event.id,conversationId:event.conversationId,petId});await onEvent?.(event);};
+      const emit=async event=>{if(!await valid())throw new Error('The sign-in session changed.');if(event.type==='request'){if(Object.hasOwn(event,'petId'))petId=event.petId||undefined;remember(id,petId,{requestId:event.id,conversationId:event.conversationId,petId});}await onEvent?.(event);};
       if(!(data instanceof Response)){
-        if(data?.request_id)await emit({type:'request',id:data.request_id,conversationId:data.conversation_id});
+        if(data?.request_id)await emit({type:'request',id:data.request_id,conversationId:data.conversation_id,...(Object.hasOwn(data,'pet_id')?{petId:data.pet_id}:{})});
         if(data?.metadata)await emit({type:'metadata',metadata:data.metadata});
         if(data?.reply)await emit({type:'text',text:data.reply});return data;
       }

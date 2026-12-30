@@ -1983,7 +1983,7 @@
           "status": "ACTIVE"
         }
       ],
-      "secretPreservation": "Only execution flag false\u2192true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
+      "secretPreservation": "Only execution flag false→true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
       "cacheWriteProtection": "Unchanged qualified furgo-text-standard-no-cache-no-tools-v2;global/default(Standard),explicit caching without breakpoints,tools disabled;unexpected cache/profile/unknown-cost usage fails closed. No caching optimization enabled.",
       "imageProtection": "Existing TypeScript imageCapability eligible=false and SQL image accounting eligibility=false for both models;capacity0 andimage jobs disabled;full implementation retained.",
       "energy": "Approved100Energy per service perMYTclaim day/locked interval,first claim is welcome claim,1Coin=100Energy,independent wallets;existing consent/eligibility/duplicate/reservation/settlement/refund/recovery contracts retained. No new grants,debits or financial history edits.",
@@ -2764,7 +2764,7 @@
         "status": "ACTIVE"
       }
     ],
-    "secretPreservation": "Only execution flag false\u2192true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
+    "secretPreservation": "Only execution flag false→true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
     "cacheWriteProtection": "Unchanged qualified furgo-text-standard-no-cache-no-tools-v2;global/default(Standard),explicit caching without breakpoints,tools disabled;unexpected cache/profile/unknown-cost usage fails closed. No caching optimization enabled.",
     "imageProtection": "Existing TypeScript imageCapability eligible=false and SQL image accounting eligibility=false for both models;capacity0 andimage jobs disabled;full implementation retained.",
     "energy": "Approved100Energy per service perMYTclaim day/locked interval,first claim is welcome claim,1Coin=100Energy,independent wallets;existing consent/eligibility/duplicate/reservation/settlement/refund/recovery contracts retained. No new grants,debits or financial history edits.",
@@ -2795,7 +2795,7 @@
     "nextOwnerAction": "None required to complete Stage1 activation. Eligible customers give explicit ai-text-v1 consent separately in each service before use."
   },
   "wp10Instructions": {
-    "status": "HOSTED_MIGRATION_AND_TWO_FUNCTION_DEPLOYMENTS_PASS;FRONTEND_OWNER_PUSH_PENDING",
+    "status": "WP10_PRODUCTION_RELEASE_VERIFIED_PASS",
     "recordedUtc": "2026-12-30T04:36:23.104384+00:00",
     "baselineHead": "722d4ebd481babef677959a5cc9ece81542180a1",
     "rootCause": "Authorized pet profile prompt projection omitted name/species and birthday/adoption age qualification. Generic selected-pet voice did not anchor identity.",
@@ -2899,12 +2899,8 @@
       "elapsedSeconds": 1820,
       "limitation": "Earlier investigation start was not retained;this is a measured lower bound,not invented total task duration."
     },
-    "remainingReleaseBoundaries": [
-      "Create prepared focused local commit",
-      "One owner Git Push",
-      "Verify served production frontend/cache and access without paid tests"
-    ],
-    "nextOwnerAction": "After focused commit:owner runs one guarded Git Push to main;exact commit SHA supplied in handoff",
+    "remainingReleaseBoundaries": [],
+    "nextOwnerAction": "None required for WP10 deployment completion.",
     "deferrals": "Cache-write optimization,images,expanded memory,Marketplace,Account Deletion and original Auth-secret recovery retained;two historical provider costs remain pending.",
     "hostedMigration203": {
       "source": "Owner-supplied wp10_installation receipt;accepted without replay or repeated ten-contract validation",
@@ -2961,6 +2957,232 @@
       "fourCaseEvidenceUnchanged": true,
       "pushExecutor": "owner",
       "nextOwnerAction": "Run the single guarded Git Push command supplied with the final local commit SHA;no SQL or activation action required."
+    },
+    "productionPublication": {
+      "status": "PRODUCTION_RELEASE_VERIFICATION_PASS",
+      "recordedUtc": "2026-12-30T07:42:13.307401+00:00",
+      "verifiedServedUtc": "2026-12-30T07:34:46.970344+00:00",
+      "commit": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "committedFileCount": 29,
+      "pushExecutor": "owner",
+      "remoteMainConfirmed": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "productionUrl": "https://furgo.app/",
+      "servedFiles": [
+        {
+          "path": "js/furgo-ai-chat.js",
+          "http": 200,
+          "sha256": "bca30b00c7bb7e6b4687d01601524c8c06c4c55e3c5fc08c8d2ba2ef2dd78054",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/pages/admin-ai.js",
+          "http": 200,
+          "sha256": "9c6fa414c26d047382616c53b24e019ea0155a3dc3fb6438a76172ffd2b5bc6b",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/pages/admin-ai-instructions.js",
+          "http": 200,
+          "sha256": "f3294b2b838cc89c0fb1d5ec0d19a8d6b00c7a1e962320cfd4cdd0a3ae658c2e",
+          "matchesLocal": true
+        },
+        {
+          "path": "service-worker.js",
+          "http": 200,
+          "sha256": "a71e7aa23e550955f39f020914a546a007daff07731e5f8ff152abad14e2fc76",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/ai-text-v1.js",
+          "http": 200,
+          "sha256": "3058539f8b92afffc1e8f1e18ffc4c46cd5f7ad413b4ba2a6ad3eb34eebee047",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/privacy-1.1.js",
+          "http": 200,
+          "sha256": "bda1ef97a6130ba9b4b18e0b6f346b9e15dd3611633b76e5c6f1104b0a7fa49f",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/terms-1.1.js",
+          "http": 200,
+          "sha256": "6b9c691fee21b09f552b46acc763cf57800f06891b36019aa110f71b2c9e21e7",
+          "matchesLocal": true
+        }
+      ],
+      "cacheVersion": "furgo-pages-v5-wp10-instructions",
+      "browser": {
+        "productionRendered": true,
+        "pageTitle": "Log in — Furgo",
+        "signedOutDirectorInstructionsRouteRedirect": "https://furgo.app/#login",
+        "consoleErrorsObserved": 0,
+        "authenticatedDirectorWalkthrough": false,
+        "paidGeneration": false
+      },
+      "previousVerificationReused": "Hosted owner Migration203 receipt,twoAIv27/JWTtrue deployment,14packaged source matches,nineunrelated bundles/versions and39secret digests preserved,103focused local checks,accepted four real service/mode cases. No redundant hosted suite or paid test.",
+      "limitations": [
+        "No newly paid WP10 semantic identity generation;no authenticated Director browser walkthrough was performed. Authorization/lifecycle behavior is supported by focused SQL/handler/browser fixtures,owner hosted contract receipt and signed-out production route check.",
+        "Bare Python web client initially received403;normal web User-Agent returned200 for all seven exact source checks and the browser rendered successfully. No security setting was changed."
+      ],
+      "outstandingDeploymentBlockers": [],
+      "activationChanges": 0,
+      "newProviderCalls": 0,
+      "acceptanceSuitesRepeated": 0,
+      "nextOwnerAction": "None required for WP10 deployment completion.",
+      "documentationDisposition": "Final production receipt updates existing local reports only;no further stage/commit/push or runtime modification."
+    }
+  },
+  "wp11Personalization": {
+    "status": "WP11_HOSTED_BACKEND_PASS_FRONTEND_RELEASE_PENDING",
+    "recordedUtc": "2026-12-30T12:41:28.656134+00:00",
+    "baselineHead": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+    "migration": {
+      "path": "supabase/migrations/20261230075620_wp11_personalization_data_context.sql",
+      "sha256": "efcaed559b137d136cfe2cf98308565a48483aa714510daa6133f4f5091015bd",
+      "previousCount": 203,
+      "localCount": 204,
+      "all203HistoricalHashesMatch": true,
+      "hostedStatus": "HOSTED VERIFIED by owner receipt;all nine contracts/roles and preservation checks pass",
+      "installation": "inert;zero personalization rows;live production/control state retained"
+    },
+    "confirmedSubmissionDefect": "updateModes lacked Instant fallback when neither current nor saved mode existed;empty mode blocked canGenerate. Fixed shared frontend;no claim of a newer live provider failure.",
+    "functionality": [
+      "Instant fallback preserving explicitly saved mode",
+      "wave Thinking;same card dimensions and lower composer/links",
+      "authorized relevant dated context and bounded exact summaries",
+      "general/pet-specific Nutritionist context and history isolation",
+      "optional confirmed per-owned-pet personality with CAS/reset/deletion cleanup",
+      "validated actual Local Finder listings and configured service navigation",
+      "no automatic memory extraction;explicit chat updates require review/confirmation"
+    ],
+    "focusedResults": {
+      "status": "LOCAL_ACCEPTANCE_PASS_HOSTED_INSTALLATION_PENDING",
+      "application": {
+        "passed": 103,
+        "failed": 0,
+        "evidence": "application-results.tap"
+      },
+      "sql": {
+        "passed": 52,
+        "failed": 0,
+        "evidence": "SQL_RESULTS.json"
+      },
+      "concurrency": {
+        "passed": 5,
+        "failed": 0,
+        "evidence": "CONCURRENCY_RESULTS.json"
+      },
+      "browser": {
+        "passed": 20,
+        "failed": 0,
+        "evidence": "BROWSER_RESULTS.json"
+      },
+      "totalPassed": 180,
+      "failed": 0,
+      "freshInstallation": "PASS;9 fingerprints/role boundaries,private RLS,cascade,inert install,existing snapshots preserved",
+      "providerCalls": 0,
+      "hostedMutations": 0,
+      "historicalAcceptanceSuitesRepeated": 0
+    },
+    "elapsed": {
+      "measuredWallSecondsSinceRetainedBaseline": 3344.888,
+      "baselineUtc": "2026-12-30T07:57:06.452502+00:00",
+      "includes": "tool/approval waits;earlier investigation before retained baseline is not included;not asserted as active coding time"
+    },
+    "productionChangesThisPhase": 0,
+    "deployment": {
+      "status": "PASS",
+      "evidence": "supabase/tests/wp11/HOSTED_RELEASE.json",
+      "twoAiVersions": 28,
+      "packagedFilesPerFunction": 14,
+      "unrelatedFunctionsUnchanged": 9,
+      "secretDigestsUnchanged": 39,
+      "executionRemainedTrue": true,
+      "providerCalls": 0
+    },
+    "liveControls": "Not modified;existing text production remains live;acceptance,images and cache writes remain disabled",
+    "financialImplementation": "Counting,provider validation,execution store,Energy engine,pricing,settlement and refund modules reused unchanged",
+    "limitations": [
+      "Food/water sources record intake counts/times,not grams/ml;missing quantities remain unknown.",
+      "Calendar-only historical entries have no original timezone;preserve their calendar dates;convert precise timestamps using validated customer IANA zone.",
+      "Context date window is bounded366days per comparison period;exact totals computed before bounded detail display.",
+      "No paid WP11 provider test or new authenticated production walkthrough performed. Existing four-case real-provider evidence is reused.",
+      "Native local PostgreSQL16.16;hosted17 acceptance remains owner contract receipt.",
+      "Optional preferences are functional service data with explicit review/save/reset notice;published legal versions and consent requirements unchanged."
+    ],
+    "preservedDeferrals": [
+      "production images",
+      "cache-write optimization",
+      "live Marketplace recommendations",
+      "automatic expanded long-term memory",
+      "Account Deletion",
+      "original Auth-secret recovery"
+    ],
+    "nextOwnerAction": "Run single guarded Git Push after prepared local commit;then production frontend verification.",
+    "exactWorkingFileInventory": [
+      "js/app.js",
+      "js/furgo-ai-chat.js",
+      "js/furgo-ai-client.js",
+      "js/furgo-ai-interface.js",
+      "js/furgo-ai-personality.js",
+      "js/furgo-ai-preference-policy.js",
+      "js/pages/pet-assistant.js",
+      "service-worker.js",
+      "styles.css",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/functions/_shared/furgo-ai-actions.ts",
+      "supabase/functions/_shared/furgo-ai-data.ts",
+      "supabase/functions/_shared/furgo-ai-foundation.ts",
+      "supabase/functions/_shared/furgo-ai-handler.ts",
+      "supabase/functions/_shared/furgo-ai-instructions.ts",
+      "supabase/migrations/20261230075620_wp11_personalization_data_context.sql",
+      "supabase/tests/wp10/FILE_HASHES.json",
+      "supabase/tests/wp10/HOSTED_RELEASE.json",
+      "supabase/tests/wp10/README.md",
+      "supabase/tests/wp11/BASELINE.json",
+      "supabase/tests/wp11/BROWSER_RESULTS.json",
+      "supabase/tests/wp11/CONCURRENCY_RESULTS.json",
+      "supabase/tests/wp11/CONTRACTS.json",
+      "supabase/tests/wp11/FILE_HASHES.json",
+      "supabase/tests/wp11/HOSTED_RELEASE.json",
+      "supabase/tests/wp11/LOCAL_INSTALLATION.json",
+      "supabase/tests/wp11/README.md",
+      "supabase/tests/wp11/RESULTS.json",
+      "supabase/tests/wp11/SQL_RESULTS.json",
+      "supabase/tests/wp11/VERIFY_INSTALLATION.sql",
+      "supabase/tests/wp11/application-results.tap",
+      "supabase/tests/wp11/boot.mjs",
+      "supabase/tests/wp11/concurrency.py",
+      "supabase/tests/wp11/data.test.mjs",
+      "supabase/tests/wp11/fixture.html",
+      "supabase/tests/wp11/handler.test.mjs",
+      "supabase/tests/wp11/lifecycle.sql",
+      "supabase/tests/wp11/mock.mjs",
+      "supabase/tests/wp11/preferences.test.mjs",
+      "supabase/tests/wp11/server.py",
+      "supabase/wp0910/RELEASE_INVENTORY.json"
+    ],
+    "preExistingPostWp10EvidencePreserved": [
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/tests/wp10/FILE_HASHES.json",
+      "supabase/tests/wp10/HOSTED_RELEASE.json",
+      "supabase/tests/wp10/README.md",
+      "supabase/wp0910/RELEASE_INVENTORY.json"
+    ],
+    "releaseCommitPreparation": {
+      "message": "Complete WP11 AI personalization, authorized pet data and chat experience",
+      "expectedParent": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "expectedRemoteMain": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "fileCount": 44,
+      "pushExecutor": "owner",
+      "noPaidProviderRequests": true
     }
   }
 }

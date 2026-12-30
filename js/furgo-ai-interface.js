@@ -84,7 +84,7 @@ export function setupAiInterface({ root, supabase, service, prefix, clearHistory
   const canGenerate = () => Boolean(hasPet && !loading && customer?.can_generate && consent?.valid && customer.modes?.some(m => m.mode === mode.value && m.available));
   mode.addEventListener('change', () => {render();syncModel();});
   const updateModes = () => {
-    const selection = mode.value || customer?.default_mode || '';
+    const selection = mode.value || customer?.default_mode || (customer?.modes?.some(m => m.mode === 'instant') ? 'instant' : '');
     mode.replaceChildren();
     const placeholder = new Option(customer?.modes?.some(m => m.available) ? 'Choose a mode' : 'Modes unavailable', '');
     mode.add(placeholder);

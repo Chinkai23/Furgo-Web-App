@@ -7,7 +7,7 @@
   "supabase/functions/_shared/furgo-ai-instructions.ts": "77372e580d354c27d9697d72f6afecaa97095ea0e71481e1a19d5494df54fe5e",
   "supabase/migrations/20261230040603_wp10_ai_instructions_identity.sql": "2d2c8e9037dfdc3117aa3566c5af012c2d039ef86a7b5f1b04c8269d01d4d26b",
   "supabase/tests/wp10/CONTRACTS.json": "33550e6d56871d853b0fdfd47548394bd2ec089b36ae1e601e0e611648bb4e80",
-  "supabase/tests/wp10/README.md": "98e759a163cef3e96f682dc7bf9050b23da05ed78355e32aa31764cd964865d6",
+  "supabase/tests/wp10/README.md": "4a9c7712baaa7af83fd93b3bb40f8818b646ebff468cec6f263fb807fd19c708",
   "supabase/tests/wp10/RESULTS.json": "747358fb8656733cc87f4c1ed0058eaaf915a171070f46e465409c4016ee6f66",
   "supabase/tests/wp10/VERIFY_INSTALLATION.sql": "f74109f10587d0fff54ddd7f5e0ff3f2d33f1dd1575e329ca3cb35f22f52a419",
   "supabase/tests/wp10/application-results.tap": "35bcea628aa294d87cc375a776fd12f0728ae5f50463a4c2094f3e8bef74ace5",
@@ -20,5 +20,5 @@
   "supabase/tests/wp10/instructions.test.mjs": "c3fd1ea74aea428e4aa2fa1433116297152dd0d60155a05d2673f6aeeccc5242",
   "supabase/tests/wp10/mock.mjs": "e3501397d7267d2ae5378d07f4c07aebe67a089d3fcd3567a8f8ff841d412630",
   "supabase/tests/wp10/server.py": "5cd92767cb6ec520e7a4b9e8532d895d1ef2757954e59d85544d3f06530e214a",
-  "supabase/tests/wp10/HOSTED_RELEASE.json": "6e653bd6d3274ff9dbe48ef085e5834fdac783a310c0f562d2bb9037c3440ebb"
+  "supabase/tests/wp10/HOSTED_RELEASE.json": "0db1e903b789328928224e00b14f11d4e14e4527dffda0d762ab9a54ff8466c7"
 }

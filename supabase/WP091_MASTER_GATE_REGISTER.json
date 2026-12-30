@@ -1,5 +1,5 @@
 {
-  "status": "CURRENT: Stage1 live;WP10 local/hosted backend PASS;frontend owner push pending. Historical gate evidence and deferrals retained.",
+  "status": "CURRENT: Stage1 live;WP10 production release verified PASS. Historical evidence and approved deferrals retained.",
   "counts": {
     "status": {
       "OPEN": 12,
@@ -41,7 +41,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "5\u201312d"
+      "estimated_effort": "5–12d"
     },
     {
       "id": "09-02",
@@ -67,7 +67,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "09-03",
@@ -93,7 +93,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d"
+      "estimated_effort": "2–4d"
     },
     {
       "id": "09-04",
@@ -119,11 +119,11 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "09-05",
-      "description": "Full application account deletion and account-specific financial retention \u2014 owner-deferred",
+      "description": "Full application account deletion and account-specific financial retention — owner-deferred",
       "status": "DEFERRED",
       "severity": "critical",
       "original_source": "supabase/WP06A7_ACCOUNT_CASCADE.md",
@@ -179,7 +179,7 @@
       "dependencies": [],
       "qualification": "local+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "5\u201310d",
+      "estimated_effort": "5–10d",
       "wp096b_execution_checkpoint": {
         "completedFiles": 25,
         "verifiedFiles": 25,
@@ -274,7 +274,7 @@
             "receivedUtc": "2026-12-27T12:17:27.244573+00:00"
           },
           "migration02Executed": false,
-          "overallStepStatus": "PASS \u2014 owner-reported execution and supplied catalog/function/RLS results reconciled",
+          "overallStepStatus": "PASS — owner-reported execution and supplied catalog/function/RLS results reconciled",
           "verifiedPassedFiles": 1
         },
         "currentStep": null,
@@ -284,7 +284,7 @@
         "migration02": {
           "step": 2,
           "recordedUtc": "2026-12-27T12:25:10.639959+00:00",
-          "status": "PASS \u2014 supplied hosted function/table/RLS/control results reconciled",
+          "status": "PASS — supplied hosted function/table/RLS/control results reconciled",
           "executionOutcome": "Migration02 installed, established by supplied hosted source-matching functions, tables and seeded control state",
           "functions": [
             {
@@ -3042,7 +3042,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20135d"
+      "estimated_effort": "3–5d"
     },
     {
       "id": "09-08",
@@ -3068,7 +3068,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20137d"
+      "estimated_effort": "3–7d"
     },
     {
       "id": "09-09",
@@ -3094,7 +3094,7 @@
       "dependencies": [],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "09-10",
@@ -3124,7 +3124,7 @@
       ],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "09-11",
@@ -3153,7 +3153,7 @@
       ],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "09-12",
@@ -3184,7 +3184,7 @@
       ],
       "qualification": "local+hosted+real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "5\u201310d"
+      "estimated_effort": "5–10d"
     },
     {
       "id": "09-13",
@@ -3210,7 +3210,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "4\u20138d"
+      "estimated_effort": "4–8d"
     },
     {
       "id": "09-14",
@@ -3236,7 +3236,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d"
+      "estimated_effort": "2–4d"
     },
     {
       "id": "09-15",
@@ -3262,11 +3262,11 @@
       "dependencies": [],
       "qualification": "local+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20135d"
+      "estimated_effort": "2–5d"
     },
     {
       "id": "T-01",
-      "description": "Owned-pet admission for both services and Nutritionist null-pet RPC argument \u2014 locally corrected",
+      "description": "Owned-pet admission for both services and Nutritionist null-pet RPC argument — locally corrected",
       "status": "CLOSED",
       "severity": "high",
       "original_source": "supabase/WP07_FINAL_CONSOLIDATED_REVIEW.md",
@@ -3318,7 +3318,7 @@
       "dependencies": [],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "1\u20132d",
+      "estimated_effort": "1–2d",
       "wp096dModelConfiguration": {
         "officialModels": [
           {
@@ -3404,7 +3404,7 @@
       "dependencies": [],
       "qualification": "real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "wp096dPricingGap": {
         "status": "CONFIRMED CODE/DOCUMENTATION GAP;OWNER DECISION REQUIRED",
         "detail": "Confirmed loss of cache_write_tokens and absence of write-rate accounting in provider/JS/SQL paths. Documented write rate replaces ordinary input rate for written tokens; no actual provider undercharge observed.",
@@ -4495,7 +4495,7 @@
           {
             "service": "pet_assistant",
             "mode": "instant",
-            "status": "NOT RUN\u2014CONFIGURATION/ACCOUNT PREREQUISITES",
+            "status": "NOT RUN—CONFIGURATION/ACCOUNT PREREQUISITES",
             "countingRequests": 0,
             "generationRequests": 0,
             "inputTokens": 0,
@@ -4509,7 +4509,7 @@
           {
             "service": "pet_assistant",
             "mode": "think",
-            "status": "NOT RUN\u2014CONFIGURATION/ACCOUNT PREREQUISITES",
+            "status": "NOT RUN—CONFIGURATION/ACCOUNT PREREQUISITES",
             "countingRequests": 0,
             "generationRequests": 0,
             "inputTokens": 0,
@@ -4523,7 +4523,7 @@
           {
             "service": "nutritionist",
             "mode": "instant",
-            "status": "NOT RUN\u2014CONFIGURATION/ACCOUNT PREREQUISITES",
+            "status": "NOT RUN—CONFIGURATION/ACCOUNT PREREQUISITES",
             "countingRequests": 0,
             "generationRequests": 0,
             "inputTokens": 0,
@@ -4537,7 +4537,7 @@
           {
             "service": "nutritionist",
             "mode": "think",
-            "status": "NOT RUN\u2014CONFIGURATION/ACCOUNT PREREQUISITES",
+            "status": "NOT RUN—CONFIGURATION/ACCOUNT PREREQUISITES",
             "countingRequests": 0,
             "generationRequests": 0,
             "inputTokens": 0,
@@ -4593,10 +4593,10 @@
         }
       },
       "wp097InitialConfiguration": {
-        "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+        "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
         "report": "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
         "ownerActions": [
-          "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+          "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
           "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
           "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
         ],
@@ -4619,7 +4619,7 @@
         "nextOwnerOperation": "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql"
       },
       "wp097ActualAcceptance": {
-        "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+        "status": "BLOCKED—first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
         "request": "eea9a389-26af-44e4-8d89-5d8123ca0155",
         "counter": 2,
         "exposureUsd": ".0008",
@@ -4710,7 +4710,7 @@
       "dependencies": [],
       "qualification": "local+hosted+real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "wp097r4": "Migration200 hosted verified by owner:all10 contracts/roles/RLS/inert/financial/control checks pass. Reusable lifecycle local75checks PASS. Provider metadata qualification,Pet hold reconciliation and live four-case acceptance remain open;no session activation.",
       "wp098ProductionPath": "Owner-approved Migration201 locally verified and inert;preservingcarryover+permanentreadiness+immutableproduction/acceptancerouting;normalrewards/exchange andstatements localPASS. Hostedinstallation/transition andrealproviderqualification pending;noholdrelease.",
       "wp098Migration201": {
@@ -4916,10 +4916,10 @@
         "testSetupPending": true
       },
       "wp097InitialConfiguration": {
-        "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+        "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
         "report": "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
         "ownerActions": [
-          "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+          "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
           "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
           "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
         ],
@@ -4942,7 +4942,7 @@
         "nextOwnerOperation": "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql"
       },
       "wp097ActualAcceptance": {
-        "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+        "status": "BLOCKED—first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
         "request": "eea9a389-26af-44e4-8d89-5d8123ca0155",
         "counter": 2,
         "exposureUsd": ".0008",
@@ -5030,7 +5030,7 @@
       ],
       "qualification": "local+hosted+real-provider",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20135d",
+      "estimated_effort": "3–5d",
       "wp0910": {
         "recordedUtc": "2026-12-29T11:22:43.297683+00:00",
         "disposition": "Real text provenance/terminal usage accepted for delivered cases. P50 estimates remain unavailable until100 verified exact-group samples; optional estimates and image provenance are not a Stage1 launch prerequisite.",
@@ -5062,7 +5062,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d"
+      "estimated_effort": "3–6d"
     },
     {
       "id": "S-02",
@@ -5088,7 +5088,7 @@
       "dependencies": [],
       "qualification": "local+hosted+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d"
+      "estimated_effort": "2–4d"
     },
     {
       "id": "L-01",
@@ -5115,7 +5115,7 @@
       "dependencies": [],
       "qualification": "owner+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20135d",
+      "estimated_effort": "2–5d",
       "wp097TestConsentConfiguration": {
         "published": false,
         "testDraftVersion": "wp097-synthetic-v1",
@@ -5124,10 +5124,10 @@
         "publicReleaseGateUnchanged": true
       },
       "wp097InitialConfiguration": {
-        "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+        "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
         "report": "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
         "ownerActions": [
-          "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+          "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
           "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
           "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
         ],
@@ -5193,7 +5193,7 @@
       ],
       "qualification": "local+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d",
+      "estimated_effort": "2–4d",
       "wp0910": {
         "recordedUtc": "2026-12-29T11:22:43.297683+00:00",
         "disposition": "Reuse accepted document/pet lifecycle, ownership/isolated history and matching hosted dependency contracts. No current pet-deletion defect identified. Full account/image cleanup deferred; existing pet deletion contract remains mandatory.",
@@ -5228,13 +5228,13 @@
       "dependencies": [],
       "qualification": "local+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "wp097TestFundingBoundary": "Designatedsyntheticwalletnotprovided;no fundingassumed.Legacycutoverinactiveanddestructiveresetnotauthorized;preserveallbalances/holds.No unexplainedEnergyorfalseCoin/rewardentries.",
       "wp097InitialConfiguration": {
-        "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+        "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
         "report": "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
         "ownerActions": [
-          "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+          "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
           "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
           "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
         ],
@@ -5257,7 +5257,7 @@
         "nextOwnerOperation": "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql"
       },
       "wp097ActualAcceptance": {
-        "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+        "status": "BLOCKED—first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
         "request": "eea9a389-26af-44e4-8d89-5d8123ca0155",
         "counter": 2,
         "exposureUsd": ".0008",
@@ -5329,7 +5329,7 @@
       "dependencies": [],
       "qualification": "hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d",
+      "estimated_effort": "2–4d",
       "wp0910": {
         "recordedUtc": "2026-12-29T11:22:43.297683+00:00",
         "disposition": "Reuse accepted Director nine-tab/role/session and real owner-scoped authorization evidence. No new role change. Preserve unavailable historical/invoice/estimate labels; no broad repeated hosted role suite required.",
@@ -5363,7 +5363,7 @@
       "dependencies": [],
       "qualification": "hosted+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "deferred_recovery_limitation": {
         "status": "DEFERRED",
         "scope": "Original Auth secret backup copies and actual real-secret recovery remain unverified",
@@ -5415,7 +5415,7 @@
       "dependencies": [],
       "qualification": "local+hosted",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "2\u20134d",
+      "estimated_effort": "2–4d",
       "wp098ProductionPath": "Owner-approved Migration201 locally verified and inert;preservingcarryover+permanentreadiness+immutableproduction/acceptancerouting;normalrewards/exchange andstatements localPASS. Hostedinstallation/transition andrealproviderqualification pending;noholdrelease.",
       "wp098Migration201": {
         "local": "PASS/44focusedSQL+5racechecks;7priorUIchecks reused",
@@ -5429,7 +5429,7 @@
           "Request-specific verifiedall-cost evidence for historicalPet13.05240908 hold before that wallet can generate;no text-only estimate used as proof",
           "Approved public consent and owner release configuration/client deployment;normal rewards/exchange now localPASS,pending hosted preserving transition and controlled qualification"
         ],
-        "nextAction": "OwnerapprovedonefreshInstantwith\u5c0f\u767d;executiontrue/originalexpiry;waitingownerSend;0providerrequestsbyCodex"
+        "nextAction": "OwnerapprovedonefreshInstantwith小白;executiontrue/originalexpiry;waitingownerSend;0providerrequestsbyCodex"
       },
       "wp0910": {
         "recordedUtc": "2026-12-29T11:22:43.297683+00:00",
@@ -5463,7 +5463,7 @@
       "dependencies": [],
       "qualification": "hosted+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "wp096cDeployment": {
         "status": "FINALIZED WITH OWNER-ACCEPTED VERSION METADATA EXCEPTION;INTEGRITY AND MINIMAL AVAILABILITY CONFIRMED",
         "project": "Furgo Dev",
@@ -6330,7 +6330,7 @@
           }
         ],
         "configuration": {
-          "ownerReported": "Not started\u2014I\u2019ll follow the setup guide",
+          "ownerReported": "Not started—I’ll follow the setup guide",
           "organizationName": "Furgo",
           "organizationId": null,
           "projectName": "Furgo AI",
@@ -6691,10 +6691,10 @@
         "nextAction": "Owner concrete testsetup;no furtherEdge redeploymentrequiredunlessmaterialdefectfound."
       },
       "wp097InitialConfiguration": {
-        "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+        "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
         "report": "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
         "ownerActions": [
-          "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+          "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
           "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
           "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
         ],
@@ -6717,7 +6717,7 @@
         "nextOwnerOperation": "supabase/tests/wp097scope/HOSTED_AUTHORIZE_REAL_WINDOW.sql"
       },
       "wp097ActualAcceptance": {
-        "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+        "status": "BLOCKED—first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
         "request": "eea9a389-26af-44e4-8d89-5d8123ca0155",
         "counter": 2,
         "exposureUsd": ".0008",
@@ -6776,7 +6776,7 @@
       ],
       "qualification": "hosted+owner",
       "owner_approval": "Required for hosted, paid, policy, release and any separately scoped implementation; see roadmap",
-      "estimated_effort": "3\u20136d",
+      "estimated_effort": "3–6d",
       "wp096b_selected_sql": {
         "status": "COMPLETE",
         "filesVerified": 25,
@@ -6967,7 +6967,7 @@
   ],
   "wp097InitialConfiguration": {
     "recordedUtc": "2026-12-28T03:46:13.269328+00:00",
-    "status": "BLOCKED\u2014separate narrow migration, disclosure and test-funding approval required",
+    "status": "BLOCKED—separate narrow migration, disclosure and test-funding approval required",
     "account": {
       "uuid": "e6509eaf-93b5-4d3d-8e2c-1d34db8aa2a8",
       "authExists": true,
@@ -7053,7 +7053,7 @@
       }
     },
     "requiredApproval": [
-      "One narrow additional migration (197\u2192198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
+      "One narrow additional migration (197→198) for single-account acceptance enforcement and account-scoped normal test-consent resolution;no role changes or public consent policy change",
       "Exact wp097-synthetic-v1 disclosure;customer must subsequently grant through normal consent mechanism",
       "One-off audited non-monetary synthetic Energy allocation:pet_assistant469.47184463,nutritionist563.36621355;no fabricated reward/exchange ledger entries"
     ],
@@ -7085,7 +7085,7 @@
   },
   "wp097ConsolidatedSetup": {
     "package": "WP09.7 consolidated single-account acceptance setup",
-    "status": "LOCAL PASS\u2014STOP AT OWNER-MANUAL HOSTED SQL BOUNDARY",
+    "status": "LOCAL PASS—STOP AT OWNER-MANUAL HOSTED SQL BOUNDARY",
     "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
     "ownerDecisions": "All three exact decisions approved in attachment7039a862-f584-4996-ba76-ecd94d34b083;no further approval package requested for this implementation",
     "migration": {
@@ -7137,7 +7137,7 @@
     ],
     "ownerManualInitialFxSql": "supabase/tests/wp097r/HOSTED_INITIAL_FX_PRICING.sql",
     "liveResults": {
-      "fourCases": "NOT RUN\u2014OWNER SQL AND EXPLICIT CONSENT PENDING",
+      "fourCases": "NOT RUN—OWNER SQL AND EXPLICIT CONSENT PENDING",
       "countingAttempts": 0,
       "generationAttempts": 0,
       "inputTokens": 0,
@@ -7278,7 +7278,7 @@
       {
         "service": "pet_assistant",
         "mode": "instant",
-        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "status": "NOT RUN—OWNER WINDOW SQL PENDING",
         "countingAttempts": 0,
         "generationAttempts": 0,
         "inputTokens": 0,
@@ -7292,7 +7292,7 @@
       {
         "service": "pet_assistant",
         "mode": "think",
-        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "status": "NOT RUN—OWNER WINDOW SQL PENDING",
         "countingAttempts": 0,
         "generationAttempts": 0,
         "inputTokens": 0,
@@ -7306,7 +7306,7 @@
       {
         "service": "nutritionist",
         "mode": "instant",
-        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "status": "NOT RUN—OWNER WINDOW SQL PENDING",
         "countingAttempts": 0,
         "generationAttempts": 0,
         "inputTokens": 0,
@@ -7320,7 +7320,7 @@
       {
         "service": "nutritionist",
         "mode": "think",
-        "status": "NOT RUN\u2014OWNER WINDOW SQL PENDING",
+        "status": "NOT RUN—OWNER WINDOW SQL PENDING",
         "countingAttempts": 0,
         "generationAttempts": 0,
         "inputTokens": 0,
@@ -7366,7 +7366,7 @@
   },
   "wp097ActualAcceptance": {
     "package": "WP09.7 actual controlled provider acceptance",
-    "status": "BLOCKED\u2014first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
+    "status": "BLOCKED—first generation uncertain;all execution/admission/scope controls disabled;remaining three cases not run",
     "target": "Furgo Dev/oefhrnzwyocslrtpgnia",
     "hosted198Migration": "Owner-verified;not replayed",
     "ownerWindow": {
@@ -7382,7 +7382,7 @@
       {
         "service": "pet_assistant",
         "mode": "instant",
-        "result": "BLOCKED\u2014recovery_pending;generation outcome/usage unknown",
+        "result": "BLOCKED—recovery_pending;generation outcome/usage unknown",
         "confirmedCountingAttempts": 1,
         "admittedGenerationAttempts": 1,
         "qualifiedInputCount": 362,
@@ -7399,7 +7399,7 @@
       {
         "service": "pet_assistant",
         "mode": "think",
-        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "result": "NOT RUN—mandatory stop after first unexpected outcome",
         "confirmedCountingAttempts": 0,
         "admittedGenerationAttempts": 0,
         "actualCostUsd": 0,
@@ -7411,7 +7411,7 @@
       {
         "service": "nutritionist",
         "mode": "instant",
-        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "result": "NOT RUN—mandatory stop after first unexpected outcome",
         "confirmedCountingAttempts": 0,
         "admittedGenerationAttempts": 0,
         "actualCostUsd": 0,
@@ -7423,7 +7423,7 @@
       {
         "service": "nutritionist",
         "mode": "think",
-        "result": "NOT RUN\u2014mandatory stop after first unexpected outcome",
+        "result": "NOT RUN—mandatory stop after first unexpected outcome",
         "confirmedCountingAttempts": 0,
         "admittedGenerationAttempts": 0,
         "actualCostUsd": 0,
@@ -7444,7 +7444,7 @@
       "generationAdmissionsAndClaims": 1,
       "combinedRoundAttempts": 2,
       "qualifiedCountTokens": 362,
-      "generationInputOutputTokens": "UNKNOWN\u2014not zero",
+      "generationInputOutputTokens": "UNKNOWN—not zero",
       "actualOpenAiCostUsd": null,
       "actualOpenAiCostMyr": null,
       "actualCostStatus": "UNKNOWN;no captured reliable usage or independent provider billing evidence. Free count zero charge;generation may have incurred cost.",
@@ -9282,7 +9282,7 @@
       "all200MigrationHashesPreserved": true,
       "fxObservation": "2026-12-28T00:02:31Z; refresh requires owner-reviewed source and existing freshness checks before paid dispatch",
       "implementationStatus": "No migration201 created; request explicit approval for the concrete preserving transition and permanent readiness/admission correction before implementing changed financial contracts",
-      "nextOwnerAction": "Approve one inert additive migration200\u2192201 and directly related code/focused tests: audited once-only1:1 legacy-to-Pet carryover, preserve holds/history/Coin/Credit, permanent generation-vs-reward/exchange readiness separation, server-owned production-vs-acceptance admission separation with existing financial guards; no hosted execution or activation authorized",
+      "nextOwnerAction": "Approve one inert additive migration200→201 and directly related code/focused tests: audited once-only1:1 legacy-to-Pet carryover, preserve holds/history/Coin/Credit, permanent generation-vs-reward/exchange readiness separation, server-owned production-vs-acceptance admission separation with existing financial guards; no hosted execution or activation authorized",
       "elapsedSeconds": 115
     },
     "migration201": {
@@ -9560,7 +9560,7 @@
         "selectedPet": "af392fbe-b30a-443a-a344-2522a779afce",
         "selectedPetName": "Coal",
         "scopeApprovedPet": "7c496927-3618-499d-8bc3-36523a23766d",
-        "scopeApprovedPetName": "\u5c0f\u767d",
+        "scopeApprovedPetName": "小白",
         "sessionBinding": null,
         "countAttempt": null,
         "execution": null,
@@ -9620,15 +9620,15 @@
         "result": "REJECTED;not executed",
         "reason": "Reviewerrequiresfresh explicit approval beyondpriorone-messageauthorization afterunexpectedresult",
         "workaroundAttempted": false,
-        "singlePendingQuestion": "Approve re-enabling current privatewindow and one fresh NutritionistInstant message using\u5c0f\u767d?",
-        "state": "RESOLVED:owner explicitly approved onefreshInstantwith\u5c0f\u767d;executionreenabled withinoriginalwindow"
+        "singlePendingQuestion": "Approve re-enabling current privatewindow and one fresh NutritionistInstant message using小白?",
+        "state": "RESOLVED:owner explicitly approved onefreshInstantwith小白;executionreenabled withinoriginalwindow"
       },
       "preservation": "No201migrationchange;allfinancialcontracts/hold/lifetime/cohort/images/publicrollout/hostedautomation preserved",
       "providerCalls": 0,
       "hostedSqlWritesByCodex": 0,
       "normalUiMutation": "Approved ownedpet selection through existingconfirmationRPC only",
       "freshAttemptApproval": {
-        "ownerApproval": "Approve one fresh Instant attempt with \u5c0f\u767d",
+        "ownerApproval": "Approve one fresh Instant attempt with 小白",
         "executionReenabled": {
           "execution": "true",
           "verifiedUtc": "2026-12-29T02:38:07.675296+00:00",
@@ -9653,7 +9653,7 @@
         "sameCertificateExpiry": "2026-12-29T02:48:35.371125Z",
         "automaticOffGuard": "Still running;02:48:05.371125UTC;no hostedcron",
         "providerCallsByCodex": 0,
-        "nextOwnerAction": "Click Send once for the approved prepared prompt using\u5c0f\u767d/Instant;report outcome,noThink/no extra retry",
+        "nextOwnerAction": "Click Send once for the approved prepared prompt using小白/Instant;report outcome,noThink/no extra retry",
         "preservation": "No counterreset,holdrelease,APIkey/bundle/JWTchange;oldcontrol evidencearchivedbefore latestsnapshot;all201migrationsunchanged"
       }
     },
@@ -9740,7 +9740,7 @@
       },
       "implementation": "No provider/parser,SQLschema,EdgeFunction orUIchangeinthisdiagnosticturn;no live API retry,settlement orholdrelease. Existing documentedunknown-cache protection retained.",
       "evidence": "Existingv11sanitizedmetadataonly;no prompt/response/petdata/providerbody/credentials loggedorqueried",
-      "logsAccess": "Targetedruntimewindow02:44\u201302:47UTC;actualevent_messagecolumn;no providerlogs pollingloop",
+      "logsAccess": "Targetedruntimewindow02:44–02:47UTC;actualevent_messagecolumn;no providerlogs pollingloop",
       "actualCases": {
         "nutritionistInstant": "BLOCKED:counting PASS,providerHTTP200/completed,financialparserreject/no visibletext",
         "nutritionistThink": "NOT RUN",
@@ -10080,7 +10080,7 @@
       },
       "recoveryInvestigation": {
         "providerProject": "Furgo AI / proj_ptHRhvxho6nDv6C2vEQmZ7YB",
-        "dashboardUsage": "Dec23\u201329:2 Luna generations,753input/120output/873total. Prior Pet output mismatch resolved in current display; Nutritionist360/44 generation absent.",
+        "dashboardUsage": "Dec23–29:2 Luna generations,753input/120output/873total. Prior Pet output mismatch resolved in current display; Nutritionist360/44 generation absent.",
         "spend": "Displayed total USD0.00014; input0.000075/output0.00006; cached/cache-write rows displayed0. Aggregated/rounded, not request-linked all-cost proof.",
         "responsesLogs": "No retained Responses available in current project logs. No raw response recovered.",
         "export": "CSV export UI operation timed out; no file accepted as evidence.",
@@ -10338,7 +10338,7 @@
       },
       "automaticOffGuard": "Running;turns execution false07:41UTC beforecert expiry;processsession79599",
       "preview": "http://127.0.0.1:18977/#ai-nutritionist;loopbackserver restarted;HTTP200 index/chat source match integration worktree",
-      "uiPreparation": "Normal Customer Portal UI:explicitlyselectedInstant andowned\u5c0f\u767d;visible Selected\u5c0f\u767dconfirmation;modelbuttontextInstant;95-character approvedsyntheticprompt entered;Sendenabled;notclicked",
+      "uiPreparation": "Normal Customer Portal UI:explicitlyselectedInstant andowned小白;visible Selected小白confirmation;modelbuttontextInstant;95-character approvedsyntheticprompt entered;Sendenabled;notclicked",
       "prompt": "Give two brief general feeding tips for my selected pet. Do not invent missing profile details.",
       "nextOwnerAction": "None for acceptance/cleanup. Stop for owner review of remaining text-release preparation;no public activation.",
       "safety": "Public production/rollouts,images,automationdisabled;both oldfailed executionssettledzerocharge withcostspending;no funding/countersreset;noSQLmutationbyassistant",
@@ -10593,9 +10593,9 @@
     "v19PetInstantHandoff": {
       "status": "PET ASSISTANT INSTANT PREPARED;NOT SENT",
       "url": "http://127.0.0.1:18977/#pet-assistant",
-      "pet": "\u5c0f\u767d /7c496927-3618-499d-8bc3-36523a23766d",
+      "pet": "小白 /7c496927-3618-499d-8bc3-36523a23766d",
       "mode": "Instant",
-      "normalUiActions": "SwitchedHomePetfromCoal to\u5c0f\u767d usingexistingnext-petcontrol;openedPetChat;closednormalfreeEnergywelcomeprompt WITHOUTclaiming;selectedInstant;typed129-character approvedsyntheticenrichmentprompt;Sendenabled/notclicked",
+      "normalUiActions": "SwitchedHomePetfromCoal to小白 usingexistingnext-petcontrol;openedPetChat;closednormalfreeEnergywelcomeprompt WITHOUTclaiming;selectedInstant;typed129-character approvedsyntheticenrichmentprompt;Sendenabled/notclicked",
       "prompt": "Suggest two gentle indoor enrichment games for my selected pet. Keep it under 40 words and do not invent missing profile details.",
       "nextOwnerAction": "Click Send once in prepared Pet Assistant Instant;report response/error;do not retry/send Think yet.",
       "temporaryControl": "Privateexecutionstillenabled;allpublic/image/automationdisablement retained;running automaticoffguardverified viaexistingprocesssession79599,deadline07:41UTC",
@@ -10605,7 +10605,7 @@
     "v19PetThinkHandoff": {
       "status": "PET ASSISTANT THINK PREPARED;NOT SENT",
       "url": "http://127.0.0.1:18977/#pet-assistant",
-      "pet": "\u5c0f\u767d /7c496927-3618-499d-8bc3-36523a23766d",
+      "pet": "小白 /7c496927-3618-499d-8bc3-36523a23766d",
       "mode": "Think",
       "normalUiActions": "SelectedThink,typed146-character syntheticindoorenrichmentroutineprompt;Sendenabled/notclicked;nofreeEnergyclaim",
       "prompt": "Suggest a brief gentle indoor enrichment routine for my selected pet, explaining how to avoid overexertion. Do not invent missing profile details.",
@@ -11651,7 +11651,7 @@
             "status": "ACTIVE"
           }
         ],
-        "secretPreservation": "Only execution flag false\u2192true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
+        "secretPreservation": "Only execution flag false→true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
         "cacheWriteProtection": "Unchanged qualified furgo-text-standard-no-cache-no-tools-v2;global/default(Standard),explicit caching without breakpoints,tools disabled;unexpected cache/profile/unknown-cost usage fails closed. No caching optimization enabled.",
         "imageProtection": "Existing TypeScript imageCapability eligible=false and SQL image accounting eligibility=false for both models;capacity0 andimage jobs disabled;full implementation retained.",
         "energy": "Approved100Energy per service perMYTclaim day/locked interval,first claim is welcome claim,1Coin=100Energy,independent wallets;existing consent/eligibility/duplicate/reservation/settlement/refund/recovery contracts retained. No new grants,debits or financial history edits.",
@@ -12342,7 +12342,7 @@
           "status": "ACTIVE"
         }
       ],
-      "secretPreservation": "Only execution flag false\u2192true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
+      "secretPreservation": "Only execution flag false→true;other38digests/names unchanged,including OpenAI/Auth/Vault-related/notification keys. Secret values not exposed.",
       "cacheWriteProtection": "Unchanged qualified furgo-text-standard-no-cache-no-tools-v2;global/default(Standard),explicit caching without breakpoints,tools disabled;unexpected cache/profile/unknown-cost usage fails closed. No caching optimization enabled.",
       "imageProtection": "Existing TypeScript imageCapability eligible=false and SQL image accounting eligibility=false for both models;capacity0 andimage jobs disabled;full implementation retained.",
       "energy": "Approved100Energy per service perMYTclaim day/locked interval,first claim is welcome claim,1Coin=100Energy,independent wallets;existing consent/eligibility/duplicate/reservation/settlement/refund/recovery contracts retained. No new grants,debits or financial history edits.",
@@ -12374,7 +12374,7 @@
     }
   },
   "wp10Instructions": {
-    "status": "HOSTED_MIGRATION_AND_TWO_FUNCTION_DEPLOYMENTS_PASS;FRONTEND_OWNER_PUSH_PENDING",
+    "status": "WP10_PRODUCTION_RELEASE_VERIFIED_PASS",
     "recordedUtc": "2026-12-30T04:36:23.104384+00:00",
     "baselineHead": "722d4ebd481babef677959a5cc9ece81542180a1",
     "rootCause": "Authorized pet profile prompt projection omitted name/species and birthday/adoption age qualification. Generic selected-pet voice did not anchor identity.",
@@ -12478,12 +12478,8 @@
       "elapsedSeconds": 1820,
       "limitation": "Earlier investigation start was not retained;this is a measured lower bound,not invented total task duration."
     },
-    "remainingReleaseBoundaries": [
-      "Create prepared focused local commit",
-      "One owner Git Push",
-      "Verify served production frontend/cache and access without paid tests"
-    ],
-    "nextOwnerAction": "After focused commit:owner runs one guarded Git Push to main;exact commit SHA supplied in handoff",
+    "remainingReleaseBoundaries": [],
+    "nextOwnerAction": "None required for WP10 deployment completion.",
     "deferrals": "Cache-write optimization,images,expanded memory,Marketplace,Account Deletion and original Auth-secret recovery retained;two historical provider costs remain pending.",
     "hostedMigration203": {
       "source": "Owner-supplied wp10_installation receipt;accepted without replay or repeated ten-contract validation",
@@ -12540,6 +12536,232 @@
       "fourCaseEvidenceUnchanged": true,
       "pushExecutor": "owner",
       "nextOwnerAction": "Run the single guarded Git Push command supplied with the final local commit SHA;no SQL or activation action required."
+    },
+    "productionPublication": {
+      "status": "PRODUCTION_RELEASE_VERIFICATION_PASS",
+      "recordedUtc": "2026-12-30T07:42:13.307401+00:00",
+      "verifiedServedUtc": "2026-12-30T07:34:46.970344+00:00",
+      "commit": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "committedFileCount": 29,
+      "pushExecutor": "owner",
+      "remoteMainConfirmed": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "productionUrl": "https://furgo.app/",
+      "servedFiles": [
+        {
+          "path": "js/furgo-ai-chat.js",
+          "http": 200,
+          "sha256": "bca30b00c7bb7e6b4687d01601524c8c06c4c55e3c5fc08c8d2ba2ef2dd78054",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/pages/admin-ai.js",
+          "http": 200,
+          "sha256": "9c6fa414c26d047382616c53b24e019ea0155a3dc3fb6438a76172ffd2b5bc6b",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/pages/admin-ai-instructions.js",
+          "http": 200,
+          "sha256": "f3294b2b838cc89c0fb1d5ec0d19a8d6b00c7a1e962320cfd4cdd0a3ae658c2e",
+          "matchesLocal": true
+        },
+        {
+          "path": "service-worker.js",
+          "http": 200,
+          "sha256": "a71e7aa23e550955f39f020914a546a007daff07731e5f8ff152abad14e2fc76",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/ai-text-v1.js",
+          "http": 200,
+          "sha256": "3058539f8b92afffc1e8f1e18ffc4c46cd5f7ad413b4ba2a6ad3eb34eebee047",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/privacy-1.1.js",
+          "http": 200,
+          "sha256": "bda1ef97a6130ba9b4b18e0b6f346b9e15dd3611633b76e5c6f1104b0a7fa49f",
+          "matchesLocal": true
+        },
+        {
+          "path": "js/legal/terms-1.1.js",
+          "http": 200,
+          "sha256": "6b9c691fee21b09f552b46acc763cf57800f06891b36019aa110f71b2c9e21e7",
+          "matchesLocal": true
+        }
+      ],
+      "cacheVersion": "furgo-pages-v5-wp10-instructions",
+      "browser": {
+        "productionRendered": true,
+        "pageTitle": "Log in — Furgo",
+        "signedOutDirectorInstructionsRouteRedirect": "https://furgo.app/#login",
+        "consoleErrorsObserved": 0,
+        "authenticatedDirectorWalkthrough": false,
+        "paidGeneration": false
+      },
+      "previousVerificationReused": "Hosted owner Migration203 receipt,twoAIv27/JWTtrue deployment,14packaged source matches,nineunrelated bundles/versions and39secret digests preserved,103focused local checks,accepted four real service/mode cases. No redundant hosted suite or paid test.",
+      "limitations": [
+        "No newly paid WP10 semantic identity generation;no authenticated Director browser walkthrough was performed. Authorization/lifecycle behavior is supported by focused SQL/handler/browser fixtures,owner hosted contract receipt and signed-out production route check.",
+        "Bare Python web client initially received403;normal web User-Agent returned200 for all seven exact source checks and the browser rendered successfully. No security setting was changed."
+      ],
+      "outstandingDeploymentBlockers": [],
+      "activationChanges": 0,
+      "newProviderCalls": 0,
+      "acceptanceSuitesRepeated": 0,
+      "nextOwnerAction": "None required for WP10 deployment completion.",
+      "documentationDisposition": "Final production receipt updates existing local reports only;no further stage/commit/push or runtime modification."
+    }
+  },
+  "wp11Personalization": {
+    "status": "WP11_HOSTED_BACKEND_PASS_FRONTEND_RELEASE_PENDING",
+    "recordedUtc": "2026-12-30T12:41:28.656134+00:00",
+    "baselineHead": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+    "migration": {
+      "path": "supabase/migrations/20261230075620_wp11_personalization_data_context.sql",
+      "sha256": "efcaed559b137d136cfe2cf98308565a48483aa714510daa6133f4f5091015bd",
+      "previousCount": 203,
+      "localCount": 204,
+      "all203HistoricalHashesMatch": true,
+      "hostedStatus": "HOSTED VERIFIED by owner receipt;all nine contracts/roles and preservation checks pass",
+      "installation": "inert;zero personalization rows;live production/control state retained"
+    },
+    "confirmedSubmissionDefect": "updateModes lacked Instant fallback when neither current nor saved mode existed;empty mode blocked canGenerate. Fixed shared frontend;no claim of a newer live provider failure.",
+    "functionality": [
+      "Instant fallback preserving explicitly saved mode",
+      "wave Thinking;same card dimensions and lower composer/links",
+      "authorized relevant dated context and bounded exact summaries",
+      "general/pet-specific Nutritionist context and history isolation",
+      "optional confirmed per-owned-pet personality with CAS/reset/deletion cleanup",
+      "validated actual Local Finder listings and configured service navigation",
+      "no automatic memory extraction;explicit chat updates require review/confirmation"
+    ],
+    "focusedResults": {
+      "status": "LOCAL_ACCEPTANCE_PASS_HOSTED_INSTALLATION_PENDING",
+      "application": {
+        "passed": 103,
+        "failed": 0,
+        "evidence": "application-results.tap"
+      },
+      "sql": {
+        "passed": 52,
+        "failed": 0,
+        "evidence": "SQL_RESULTS.json"
+      },
+      "concurrency": {
+        "passed": 5,
+        "failed": 0,
+        "evidence": "CONCURRENCY_RESULTS.json"
+      },
+      "browser": {
+        "passed": 20,
+        "failed": 0,
+        "evidence": "BROWSER_RESULTS.json"
+      },
+      "totalPassed": 180,
+      "failed": 0,
+      "freshInstallation": "PASS;9 fingerprints/role boundaries,private RLS,cascade,inert install,existing snapshots preserved",
+      "providerCalls": 0,
+      "hostedMutations": 0,
+      "historicalAcceptanceSuitesRepeated": 0
+    },
+    "elapsed": {
+      "measuredWallSecondsSinceRetainedBaseline": 3344.888,
+      "baselineUtc": "2026-12-30T07:57:06.452502+00:00",
+      "includes": "tool/approval waits;earlier investigation before retained baseline is not included;not asserted as active coding time"
+    },
+    "productionChangesThisPhase": 0,
+    "deployment": {
+      "status": "PASS",
+      "evidence": "supabase/tests/wp11/HOSTED_RELEASE.json",
+      "twoAiVersions": 28,
+      "packagedFilesPerFunction": 14,
+      "unrelatedFunctionsUnchanged": 9,
+      "secretDigestsUnchanged": 39,
+      "executionRemainedTrue": true,
+      "providerCalls": 0
+    },
+    "liveControls": "Not modified;existing text production remains live;acceptance,images and cache writes remain disabled",
+    "financialImplementation": "Counting,provider validation,execution store,Energy engine,pricing,settlement and refund modules reused unchanged",
+    "limitations": [
+      "Food/water sources record intake counts/times,not grams/ml;missing quantities remain unknown.",
+      "Calendar-only historical entries have no original timezone;preserve their calendar dates;convert precise timestamps using validated customer IANA zone.",
+      "Context date window is bounded366days per comparison period;exact totals computed before bounded detail display.",
+      "No paid WP11 provider test or new authenticated production walkthrough performed. Existing four-case real-provider evidence is reused.",
+      "Native local PostgreSQL16.16;hosted17 acceptance remains owner contract receipt.",
+      "Optional preferences are functional service data with explicit review/save/reset notice;published legal versions and consent requirements unchanged."
+    ],
+    "preservedDeferrals": [
+      "production images",
+      "cache-write optimization",
+      "live Marketplace recommendations",
+      "automatic expanded long-term memory",
+      "Account Deletion",
+      "original Auth-secret recovery"
+    ],
+    "nextOwnerAction": "Run single guarded Git Push after prepared local commit;then production frontend verification.",
+    "exactWorkingFileInventory": [
+      "js/app.js",
+      "js/furgo-ai-chat.js",
+      "js/furgo-ai-client.js",
+      "js/furgo-ai-interface.js",
+      "js/furgo-ai-personality.js",
+      "js/furgo-ai-preference-policy.js",
+      "js/pages/pet-assistant.js",
+      "service-worker.js",
+      "styles.css",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/functions/_shared/furgo-ai-actions.ts",
+      "supabase/functions/_shared/furgo-ai-data.ts",
+      "supabase/functions/_shared/furgo-ai-foundation.ts",
+      "supabase/functions/_shared/furgo-ai-handler.ts",
+      "supabase/functions/_shared/furgo-ai-instructions.ts",
+      "supabase/migrations/20261230075620_wp11_personalization_data_context.sql",
+      "supabase/tests/wp10/FILE_HASHES.json",
+      "supabase/tests/wp10/HOSTED_RELEASE.json",
+      "supabase/tests/wp10/README.md",
+      "supabase/tests/wp11/BASELINE.json",
+      "supabase/tests/wp11/BROWSER_RESULTS.json",
+      "supabase/tests/wp11/CONCURRENCY_RESULTS.json",
+      "supabase/tests/wp11/CONTRACTS.json",
+      "supabase/tests/wp11/FILE_HASHES.json",
+      "supabase/tests/wp11/HOSTED_RELEASE.json",
+      "supabase/tests/wp11/LOCAL_INSTALLATION.json",
+      "supabase/tests/wp11/README.md",
+      "supabase/tests/wp11/RESULTS.json",
+      "supabase/tests/wp11/SQL_RESULTS.json",
+      "supabase/tests/wp11/VERIFY_INSTALLATION.sql",
+      "supabase/tests/wp11/application-results.tap",
+      "supabase/tests/wp11/boot.mjs",
+      "supabase/tests/wp11/concurrency.py",
+      "supabase/tests/wp11/data.test.mjs",
+      "supabase/tests/wp11/fixture.html",
+      "supabase/tests/wp11/handler.test.mjs",
+      "supabase/tests/wp11/lifecycle.sql",
+      "supabase/tests/wp11/mock.mjs",
+      "supabase/tests/wp11/preferences.test.mjs",
+      "supabase/tests/wp11/server.py",
+      "supabase/wp0910/RELEASE_INVENTORY.json"
+    ],
+    "preExistingPostWp10EvidencePreserved": [
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/tests/wp10/FILE_HASHES.json",
+      "supabase/tests/wp10/HOSTED_RELEASE.json",
+      "supabase/tests/wp10/README.md",
+      "supabase/wp0910/RELEASE_INVENTORY.json"
+    ],
+    "releaseCommitPreparation": {
+      "message": "Complete WP11 AI personalization, authorized pet data and chat experience",
+      "expectedParent": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "expectedRemoteMain": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "fileCount": 44,
+      "pushExecutor": "owner",
+      "noPaidProviderRequests": true
     }
   }
 }

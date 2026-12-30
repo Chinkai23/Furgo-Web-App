@@ -1,0 +1,93 @@
+{
+  "environment": "isolated native PostgreSQL16.16 clone wp11_final;hosted is17;these disabled/zero fixture flags are NOT current production state",
+  "result": {
+    "contracts": [
+      {
+        "signature": "furgo_ai.personalization_document(jsonb)",
+        "actual_md5": "fbb88f5093286b9c933a3ff3467a7e7b",
+        "fingerprint": "fbb88f5093286b9c933a3ff3467a7e7b",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_begin_context_request(uuid,text,uuid,uuid,text,text,uuid)",
+        "actual_md5": "7d5bb3f34910f86397fa3274daa4a6c2",
+        "fingerprint": "7d5bb3f34910f86397fa3274daa4a6c2",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_find_places(text,text,text,double precision,double precision,uuid)",
+        "actual_md5": "f3c999f48bb1556fe02127dd5af7f3b4",
+        "fingerprint": "f3c999f48bb1556fe02127dd5af7f3b4",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_instruction_context(uuid,text,uuid,text)",
+        "actual_md5": "2c29cac45d84384e291b7c60838a0b93",
+        "fingerprint": "2c29cac45d84384e291b7c60838a0b93",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_instruction_context(uuid,text,uuid,text,text,jsonb)",
+        "actual_md5": "8588546ab1f447503756ffe26bc67fdb",
+        "fingerprint": "8588546ab1f447503756ffe26bc67fdb",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_pet_preferences(uuid)",
+        "actual_md5": "7bb88569926a9cd8c7a0bff05eca0553",
+        "fingerprint": "7bb88569926a9cd8c7a0bff05eca0553",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_select_history(uuid,uuid,text[],date)",
+        "actual_md5": "ef3c053db11bc6a61b63fcb14e83ea3c",
+        "fingerprint": "ef3c053db11bc6a61b63fcb14e83ea3c",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_service_options(text,text[])",
+        "actual_md5": "dd1b1703278e473da2cb0d3b9c781b72",
+        "fingerprint": "dd1b1703278e473da2cb0d3b9c781b72",
+        "roles_match": true
+      },
+      {
+        "signature": "public.furgo_ai_set_pet_preferences(uuid,bigint,text,jsonb,boolean)",
+        "actual_md5": "4db8b54830153d5cb490c9da6bb9f668",
+        "fingerprint": "4db8b54830153d5cb490c9da6bb9f668",
+        "roles_match": true
+      }
+    ],
+    "installed": true,
+    "images_disabled": true,
+    "preference_rows": 0,
+    "acceptance_round": {
+      "id": true,
+      "enabled": false,
+      "requests": 0,
+      "authorized_usd": 0
+    },
+    "execution_secret": "Not read or changed;existing production control preserved",
+    "service_rollouts": [
+      {
+        "rollout": "disabled",
+        "service": "nutritionist",
+        "configuration_version": 4
+      },
+      {
+        "rollout": "disabled",
+        "service": "pet_assistant",
+        "configuration_version": 3
+      }
+    ],
+    "installation_inert": true,
+    "production_enabled": false,
+    "all_contracts_match": true,
+    "pet_deletion_cascade": true,
+    "role_boundaries_match": true,
+    "wp10_context_preserved": true,
+    "private_preferences_rls": true,
+    "direct_client_table_access_denied": true,
+    "instruction_version_binding_preserved": true,
+    "financial_consent_activation_snapshots_preserved": true
+  }
+}

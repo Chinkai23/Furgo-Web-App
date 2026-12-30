@@ -2022,3 +2022,30 @@ Fourmissing/invalidJWTchecks401;twoCORSpreflights200. Focusedread-only hostedsta
 Detailedreceipt,versions/hashes,sourcepackaging,focusedchecks,timing andlimitations:tests/wp10/HOSTED_RELEASE.json. Deploymentphasewalltimeatthisrecord:8209seconds,includingownerresumeinterruption;activeexecutionnotcontinuouslymeasured. Localimplementationwindowpreviously1820secondsisretained.
 
 Remainingboundary:focusedlocalreleasecommit,oneowner-operatedguardedGitPush,thenproductionfrontendverification. NoadditionalSQL,activation,paidtestorconsentpublicationrequired. KeepStage1liveandallapproveddeferrals/images/cachewrites/acceptancedisablementunchanged.
+
+
+## WP10 — production release verification PASS (2026-12-30T07:34:46.970344+00:00)
+
+Owner pushed `188cf11d10c506aef19d58a6b1555d9007ebd9b2` to Main;remote ref verified. Commit29files. Production exactbytechecks returned200for`js/furgo-ai-chat.js`,`js/pages/admin-ai.js`,`js/pages/admin-ai-instructions.js`,`service-worker.js`;cache`furgo-pages-v5-wp10-instructions`. Allthreeapproved legalmodulesalso200/unchangedhashes. Productionbrowserrendersloginwithnoobservedconsoleerrors;directAIInstructionsroutecorrectlyredirectssigned-outvisitorstologin. NormalwebclientretrievalpassedafterbarePythonUserAgent403;nohosting/securitysettingchange.
+
+Migration203ownerreceiptandAIv27/JWTtruebackenddeploymentalreadyverified;reuse14packagedsourcechecks,nineunrelatedfunction/39secretdigestpreservation,103focusedlocalchecksandfourpreviousrealchatcases. NoadditionalSQL/deployment/activation/providerrequest/fullsuite. NormalStage1livecontrols/maintenance remainasaccepted;acceptance/images/cachewritesoff;allfinancial/consent/pricing/historyanddeferralsretained. NoauthenticatedDirectorwalkthroughornewpaidWP10identitysemanticgenerationclaimed. Nooutstandingdeploymentblockeridentified.
+
+Fullpostpublicationevidenceinexistingtests/wp10/HOSTED_RELEASE.json,RELEASE_INVENTORY.json.wp10Instructions andgateregister. Finalreceiptupdatesarelocaldocumentationonly;noadditionalstage/commit/push. Originalreleasedcommitandall203migrationfilesremainunchanged. Activeexecutiontimewasnotcontinuouslymeasured;retainedimplementationwindow1820secondsanddeploymentwallwindowincludingresumeinterruptionremainrecordedwithoutmisstatingownerwaitingasactivework. **WP10complete;no furtherowneractionrequiredfordeployment.**
+
+
+## WP11 — local acceptance complete; Migration204 owner boundary (2026-12-30T08:52:51.340807+00:00)
+
+Single approved additive migration: `supabase/migrations/20261230075620_wp11_personalization_data_context.sql`; SHA-256 `efcaed559b137d136cfe2cf98308565a48483aa714510daa6133f4f5091015bd`. All203 historical migration hashes match; local total204. Installation remains inert and preserves existing live text controls, financial/consent history, request instruction versions and acceptance counters. No hosted SQL or provider calls have occurred in WP11.
+
+Confirmed missing Instant fallback corrected for both services. Completed authorized dated data/aggregation, generic-versus-owned-pet Nutritionist context, optional confirmed per-pet preferences with revision/reset/deletion protection, validated existing-feature/Local Finder navigation and responsive chat refinements. Existing exact counting, Energy and provider safeguards reused unchanged. Food/water quantities remain unknown where sources record only intake counts; no fabricated unit conversion. Optional preferences require explicit confirmation and notice; legal/consent versions unchanged.
+
+Focused local PASS:103application +52SQL +5concurrency +20browser =180checks; final isolated fresh install and nine contracts pass. PostgreSQL16local/17hosted caveat; no new paid semantic or authenticated production walkthrough claimed. Evidence/inventory: `supabase/tests/wp11/README.md`, `RESULTS.json`, `FILE_HASHES.json`, and existing release inventory `wp11Personalization`. Historical accepted real-provider cases and old QA remain preserved.
+
+Only current owner action: execute complete Migration204 once in Furgo Dev and return `wp11_installation`; Director UUID prefilled. Stop on error. Compatible two-function deployment and frontend release follow only after receipt. All approved image/cache-write/Marketplace/automatic-expanded-memory/Account Deletion/Auth-secret-recovery deferrals remain open. Measured wall time since retained baseline: 55.7minutes, including waits; earlier investigation is not included in that lower-bound measurement.
+
+
+### WP11 hosted backend verified — 2026-12-30T12:41:28.656134+00:00
+
+Owner Migration204 receipt accepted:9contracts/roles match,private RLS/cascade/inert install and protected snapshots pass;production/all rollouts retained,acceptance disabled14/USD0.02,images disabled. No replay. Both AI functions deployed individually asv28/JWTtrue;all14packaged files per function match tested local source. All9unrelated function records preserved and39secret digests unchanged;7Supabase-managed timestamps changed only. Both unauthenticated POSTs401 and production CORS200. Read-only controls confirm published ai-text-v1,4durable qualifications/0revocations and existing5text maintenance schedules;image jobs off. No provider calls or hosted SQL mutations by Codex.
+
+Frontend awaits focused local commit and one owner Git Push from parent188cf11;remote main still188cf11. No additional SQL or activation action required. Existing test/result/historical evidence retained. Exact44-file inventory and deployment evidence are in the existing release inventory and `supabase/tests/wp11/HOSTED_RELEASE.json`. Paid WP11 semantic and authenticated production UI tests are not claimed. Next boundary:owner Git Push,then served-byte/cache/access verification.

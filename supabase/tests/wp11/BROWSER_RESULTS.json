@@ -1,0 +1,75 @@
+{
+  "passed": 20,
+  "failed": 0,
+  "checks": [
+    "Optional multi-trait onboarding and storage/reset notice",
+    "Skip persists without blocking chat;Instant default",
+    "Immediate message display,input clearing and placeholder",
+    "Three staggered wave dots;no manual waiting panel",
+    "Stop button retained;clinic and urgent help retained;permanent disclaimer removed",
+    "Enter while waiting does not duplicate;Stop preserves new draft",
+    "Terminal Send restoration and exact orange edit action",
+    "Explicit saved Think default survives reload and switching",
+    "No preference write without explicit confirmation",
+    "Confirmed multi-trait,owner title,tone and likes survive reload",
+    "Confirmed reset clears preferences without altering profile/history",
+    "Pet Assistant mobile/tablet/desktop without horizontal overflow",
+    "Short focused viewport keeps composer visible;existing energy collapse",
+    "Nutritionist independent Instant;general question without mandatory chooser",
+    "Account switch clears private chat",
+    "Nutritionist three responsive breakpoints without horizontal overflow",
+    "Explicit chat preference update opens review after busy clears;no automatic write or Energy charge",
+    "Client forwards customer timezone",
+    "Outer card geometry unchanged;composer8px lower,links4px lower,transcript16px taller",
+    "Recognized preference command prefilled for review;confirmation unchecked and revision unchanged"
+  ],
+  "method": "Offline localhost fixture uses actual shared interface/chat/personality components and synthetic SDK;CSP connect-src none;no provider/network dispatch. DOM geometry checks,not a paid semantic test.",
+  "viewports": [
+    {
+      "width": 390,
+      "height": 844,
+      "card": [
+        16,
+        225.8125,
+        358,
+        600.1875
+      ],
+      "composerBottom": 769,
+      "footerBottom": 815,
+      "transcriptHeight": 422.1875
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "card": [
+        24,
+        267.0703125,
+        720,
+        732.9296875
+      ],
+      "composerBottom": 943,
+      "footerBottom": 989,
+      "transcriptHeight": 548.9296875
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "card": [
+        310,
+        310.796875,
+        820,
+        565.203125
+      ],
+      "composerBottom": 819,
+      "footerBottom": 865,
+      "transcriptHeight": 381.203125
+    }
+  ],
+  "focusedShortViewport": {
+    "width": 390,
+    "height": 500,
+    "composerBottom": 417
+  },
+  "outerCardDimensionsUnchanged": true,
+  "providerCalls": 0
+}

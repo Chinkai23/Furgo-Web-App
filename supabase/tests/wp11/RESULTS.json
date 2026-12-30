@@ -1,0 +1,29 @@
+{
+  "status": "LOCAL_ACCEPTANCE_PASS_HOSTED_INSTALLATION_PENDING",
+  "application": {
+    "passed": 103,
+    "failed": 0,
+    "evidence": "application-results.tap"
+  },
+  "sql": {
+    "passed": 52,
+    "failed": 0,
+    "evidence": "SQL_RESULTS.json"
+  },
+  "concurrency": {
+    "passed": 5,
+    "failed": 0,
+    "evidence": "CONCURRENCY_RESULTS.json"
+  },
+  "browser": {
+    "passed": 20,
+    "failed": 0,
+    "evidence": "BROWSER_RESULTS.json"
+  },
+  "totalPassed": 180,
+  "failed": 0,
+  "freshInstallation": "PASS;9 fingerprints/role boundaries,private RLS,cascade,inert install,existing snapshots preserved",
+  "providerCalls": 0,
+  "hostedMutations": 0,
+  "historicalAcceptanceSuitesRepeated": 0
+}

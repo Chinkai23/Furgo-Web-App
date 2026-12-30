@@ -7669,6 +7669,7 @@ async function render({ preserveScroll = false } = {}) {
   if (page === 'pet-profile' && routeParams.get('section') === 'settings') {
     window.requestAnimationFrame(() => document.querySelector('[data-pet-deck-active] [data-pet-feature-carousel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
   }
+  if(page==='pet-profile-edit'&&routeParams.get('section')==='remarks')requestAnimationFrame(()=>document.querySelector('[data-remark-draft]')?.focus());
   if (page === 'pet-profile-edit' && routeParams.get('section') === 'weight') {
     window.requestAnimationFrame(() => document.getElementById('pet-weight-field')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
   }
