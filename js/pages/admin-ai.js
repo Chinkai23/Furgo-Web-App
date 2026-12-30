@@ -5,7 +5,8 @@ import { setupAdminAIControls } from './admin-ai-controls.js';
 import { setupAdminAISettings } from './admin-ai-settings.js';
 import { escapeHTML } from '../shared.js';
 import { supabase } from '../supabase.js';
-export const aiTabs = ['Financial Dashboard', 'Dynamic Model Settings', 'Rewards Management', 'Manual FX Update', 'Budget Management', 'Budget Notifications', 'Statements', 'Privacy Management', 'Emergency Stop', 'AI Instructions'];
+export const aiTabs = ['Financial Dashboard', 'AI Instructions', 'Dynamic Model Settings', 'Rewards Management', 'Manual FX Update', 'Budget Management', 'Budget Notifications', 'Statements', 'Privacy Management', 'Emergency Stop'];
+export const aiTabContentMap = Object.freeze([0,9,1,2,3,4,5,6,7,8]);
 const director = () => ['director', 'admin'].includes(sessionStorage.getItem('furgo-demo-user-role'));
 export function adminAIPage() {
   if (!director()) return '<main><h1>Director access required</h1></main>';
@@ -28,10 +29,12 @@ export function dashboardMarkup(data) {
 export async function setupAdminAI() {
   const root=document.querySelector('[data-ai-dashboard]');
   if (!root || !director()) return;
-  const tab=Number(new URLSearchParams(location.hash.split('?')[1] || '').get('tab') || 0);
-  document.querySelectorAll('.ai-management-tabs a').forEach((a,i)=>{ if(i===tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  const requestedTab=Number(new URLSearchParams(location.hash.split('?')[1] || '').get('tab') || 0);
+  const displayTab=Number.isInteger(requestedTab)&&requestedTab>=0&&requestedTab<aiTabs.length?requestedTab:0;
+  const tab=aiTabContentMap[displayTab];
+  document.querySelectorAll('.ai-management-tabs a').forEach((a,i)=>{ if(i===displayTab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   root.setAttribute('aria-busy','true');
-  root.textContent=tab===0?'Loading financial dashboard…':'Loading '+(aiTabs[tab]||'Manage AI')+'…';
+  root.textContent=tab===0?'Loading financial dashboard…':'Loading '+(aiTabs[displayTab]||'Manage AI')+'…';
   if(!root.dataset.aiTableKeyboard){root.dataset.aiTableKeyboard='true';root.addEventListener('keydown',event=>{if(event.target.matches('.ai-table-scroll')&&!event.altKey&&!event.ctrlKey&&!event.metaKey&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();event.target.scrollLeft+=event.key==='ArrowRight'?80:-80;}});}
   const nav=root.parentElement.querySelector('.ai-management-tabs'),active=nav?.querySelector('[aria-current]');
   if(nav&&active){const item=active.getBoundingClientRect(),box=nav.getBoundingClientRect();nav.scrollLeft+=item.left-box.left-(nav.clientWidth-active.clientWidth)/2;}
@@ -44,9 +47,9 @@ export async function setupAdminAI() {
     const {data,error}=await supabase.rpc('furgo_ai_management_dashboard');
     if (error || !data) throw new Error('Dashboard unavailable');
     if (!root.isConnected || !director()) return;
-    root.innerHTML=tab===0 ? dashboardMarkup(data) : `<h2>${val(aiTabs[tab] || 'Unavailable')}</h2><p>This feature is unavailable pending its assigned WP08 stage.</p>`;
+    root.innerHTML=tab===0 ? dashboardMarkup(data) : `<h2>${val(aiTabs[displayTab] || 'Unavailable')}</h2><p>This feature is unavailable pending its assigned WP08 stage.</p>`;
   } catch {
-    if(root.isConnected) root.innerHTML=tab===0?'<h2>Financial dashboard unavailable</h2><p>Director authorization and a working financial connection are required. No financial totals have been substituted.</p><button class="button button-primary" data-ai-retry>Retry</button>':`<h2>${val(aiTabs[tab]||'Manage AI')} unavailable</h2><p>Director authorization and a working management connection are required. No data have been substituted.</p><button class="button button-primary" data-ai-retry>Retry</button>`;
+    if(root.isConnected) root.innerHTML=tab===0?'<h2>Financial dashboard unavailable</h2><p>Director authorization and a working financial connection are required. No financial totals have been substituted.</p><button class="button button-primary" data-ai-retry>Retry</button>':`<h2>${val(aiTabs[displayTab]||'Manage AI')} unavailable</h2><p>Director authorization and a working management connection are required. No data have been substituted.</p><button class="button button-primary" data-ai-retry>Retry</button>`;
     root.querySelector('[data-ai-retry]')?.addEventListener('click',()=>setupAdminAI());
   } finally { root.setAttribute('aria-busy','false'); }
 }

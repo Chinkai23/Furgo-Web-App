@@ -1,0 +1,32 @@
+{
+  "recordedUtc": "2026-12-30T13:06:18.236466+00:00",
+  "parentCommit": "3886aab6e4088155432a62c0cdb609a9618069c4",
+  "files": {
+    "js/furgo-ai-chat.js": "8fdd2d9d96059d905166ed9ab367af59da559f600afb962efe02cffcee893a04",
+    "js/furgo-ai-language.js": "5cb44ae0a8474e382e09c641f7ad8a8912c6c466e2b8889fd15ae7bd50434adc",
+    "js/furgo-ai-personality.js": "694d2962590ab46f5b42b8d262fb000eb117af9b72d6bdc37dddb39a3a9ad3cd",
+    "js/pages/admin-ai.js": "af5b62f5bdf690de1ff339639cf1b058279318e289929ae40d3b603e93ef6817",
+    "js/portal-notifications.js": "a74c33cf3b813c264815ec5aab98a4833c1b61883e8cd55d444eba185ff360b5",
+    "service-worker.js": "9d287bc517d587a92cb1b66807d68853b682ac9f9072a795589216b7ac294b9a",
+    "styles.css": "615d544f8aa16e2f35820b45da1653cbda527d685dffa73743e1e59b9929b2db",
+    "supabase/WP091_EXECUTION_ROADMAP.md": "8b448fe6aa7d3bb6ea8159207e97b733f9b436fdbf8dbe378db63512ad05ab91",
+    "supabase/WP091_MASTER_GATE_REGISTER.json": "36f8b72e02860cd698bcd32deeb495f51821a769c3fc6b957424f94975143b0d",
+    "supabase/WP091_MASTER_GATE_REGISTER.md": "2644f051e116b6a215dcebccb0f9011738976a571c4656d4ee3f683547c0db5e",
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md": "30b26348b360eb679d65d300316a66c6d2df3c8c9a6e26d8415a261b4f52388d",
+    "supabase/functions/_shared/furgo-ai-handler.ts": "36078ffa34abd13b0bbe3a294f910bf0a3a5784712e93723fe421e7cb50d40a0",
+    "supabase/functions/_shared/furgo-ai-instructions.ts": "ec81bb5772c9bfed0cbdbb0b01e64192835e77031197926fa6807bcf1dfe0de9",
+    "supabase/functions/_shared/furgo-ai-language.js": "7a60083b93241a5f195e95b5b67fbb1e08cb2c6da3e8a9ec2858e550b4c1937a",
+    "supabase/functions/_shared/furgo-ai-safety.ts": "96b2d6b4e741f0e3c053b7b3b287f76eb55694348ee38037a32347b70f0b09f3",
+    "supabase/tests/wp11/AMENDMENTS.json": "955e43bd8980e168e488f1646f5ec7797ebe7a351231d482a76403375ae03136",
+    "supabase/tests/wp11/HOSTED_RELEASE.json": "9f4fd52d955f244f53be7951c8aff15e21312f5708f4710ac908e848dccd623d",
+    "supabase/tests/wp11/README.md": "2b54209abb3f211a3603db0cc857e2af7556a51e7a3169c89a0b19d9963351f8",
+    "supabase/tests/wp11/amendments-fixture.mjs": "c5c18dbad68f8708e6261b19d8d358a05ad346b429b1659bf71803bae3d821fe",
+    "supabase/tests/wp11/amendments-results.tap": "46ab8908cde85c1c0089470765685632eb24a34bfde756a318c4fee71fed0077",
+    "supabase/tests/wp11/amendments-tabs-results.tap": "68535b09ebf069cb4e4c3519f05e1d00f97591656deb9ea701c8997be4e6f112",
+    "supabase/tests/wp11/amendments-tabs.test.mjs": "aad4d17caab0f597ba90ab7b10103f2476cc665e2b4d32edcea14e055b3ec2c1",
+    "supabase/tests/wp11/amendments.test.mjs": "a3da462f44903d295b9ea85e4d4f2507369e8b3977b6cf46086a464a5e3b089a",
+    "supabase/wp0910/RELEASE_INVENTORY.json": "0b4101bc419a50818e74d14095ad7344e282856cbcf86d7c818c64ac9ae11424"
+  },
+  "historicalManifest": "Original FILE_HASHES.json and RESULTS.json retain the accepted pre-amendment WP11 snapshot;not overwritten.",
+  "excluded": "supabase/.temp/,private downloads/credentials,backups,unrelated changes"
+}

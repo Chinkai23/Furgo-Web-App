@@ -1,3 +1,4 @@
+import {languageText} from './furgo-ai-language.js';
 export type Emergency = { language: "en" | "ms" | "zh"; reply: string; disclaimer: string };
 export const unsafeMedicalReply = "I can’t diagnose, prescribe, change medication, or recommend a personalized dose. I can help you review existing records or explain general health information. Please contact a veterinarian for treatment advice.";
 const unsafeMedicalRequestPatterns = [
@@ -30,7 +31,7 @@ export function isUnsafeMedicalResponse(text: string): boolean {
 }
 // Buffer the complete bounded response before any chunk reaches a customer/checkpoint.
 // Pattern checks cover local contracts, not exhaustive semantic/vision safety.
-export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIterable<any>;executePrepared?:(...args:any[])=>AsyncIterable<any>;executeCounted?:(...args:any[])=>AsyncIterable<any>}>(provider:T):T {
+export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIterable<any>;executePrepared?:(...args:any[])=>AsyncIterable<any>;executeCounted?:(...args:any[])=>AsyncIterable<any>}>(provider:T,language:string='en'):T {
   const filtered=async function*(method:(...args:any[])=>AsyncIterable<any>,args:any[]) {
     let output="",terminal:any=null;
     for await(const event of method.apply(provider,args)) {
@@ -39,7 +40,7 @@ export function safetyFilteredProvider<T extends {execute(...args:any[]):AsyncIt
     }
     if(!terminal)return; // engine retains unknown-outcome recovery; emit no unvalidated text
     if(["completed","limit","cancelled"].includes(terminal.status)&&output) {
-      yield {type:"text",text:isUnsafeMedicalResponse(output)?unsafeMedicalReply:output};
+      yield {type:"text",text:isUnsafeMedicalResponse(output)?languageText('medical',language):output};
     }
     yield terminal; // preserve reliable usage and the existing partial/failed settlement policy
   };

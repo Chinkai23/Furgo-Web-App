@@ -8853,8 +8853,6 @@ body.seller-allocation-modal-open { overflow: hidden; }
 /* WP07.2 conversation controls reuse the approved AI page and bubble treatment. */
 [data-ai-message-list] { width: 100%; display: flex; flex-direction: column; gap: 16px; }
 .furgo-ai-message-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
-.furgo-ai-copy { align-self: flex-start; margin-top: 6px; padding: 5px 9px; border: 0; border-radius: 10px; color: #77685e; background: transparent; cursor: pointer; font: inherit; font-size: 11px; }
-.furgo-ai-copy:hover { background: #fff5ed; }
 .furgo-ai-smart-actions, .furgo-ai-pet-choices, .furgo-ai-request-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; width: 100%; }
 .furgo-ai-text-button { padding: 8px 10px; min-height: 36px; border: 1px solid #eadfd7; border-radius: 16px; color: var(--ink); background: #fff; cursor: pointer; font: inherit; font-size: 12px; }
 .furgo-ai-text-button[hidden], [data-ai-older][hidden], [data-ai-new][hidden] { display: none; }

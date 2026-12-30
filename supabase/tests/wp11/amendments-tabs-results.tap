@@ -1,0 +1,27 @@
+(node:31367) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ AI Instructions is second and remaining tabs preserve relative order (3.414167ms)
+✔ display tab0 dispatches correct existing protected renderer (1.161166ms)
+✔ display tab1 dispatches correct existing protected renderer (0.517625ms)
+✔ display tab2 dispatches correct existing protected renderer (0.764375ms)
+✔ display tab3 dispatches correct existing protected renderer (0.441958ms)
+✔ display tab4 dispatches correct existing protected renderer (0.771666ms)
+✔ display tab5 dispatches correct existing protected renderer (0.4695ms)
+✔ display tab6 dispatches correct existing protected renderer (0.448417ms)
+✔ display tab7 dispatches correct existing protected renderer (0.477125ms)
+✔ display tab8 dispatches correct existing protected renderer (0.507625ms)
+✔ display tab9 dispatches correct existing protected renderer (0.4295ms)
+✔ non-Director cannot render or initialize any management tab (3.948416ms)
+✔ invalid index safely selects Financial Dashboard (2.275625ms)
+✔ ai_automation notification still opens its correct management panel (2.808333ms)
+✔ ai_budget notification still opens its correct management panel (0.168708ms)
+✔ ai_fx_failure notification still opens its correct management panel (0.137792ms)
+✔ ai_provider_availability notification still opens its correct management panel (0.125125ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 79.980667

@@ -515,5 +515,11 @@
   "limitations": [
     "No paid WP11 semantic generation or authenticated production frontend walkthrough;new frontend is not published yet. Existing real-provider acceptance reused."
   ],
-  "nextBoundary": "One guarded owner Git Push after focused local commit;then verify served frontend/cache and access."
+  "nextBoundary": "One guarded owner Git Push after focused local commit;then verify served frontend/cache and access.",
+  "amendments": {
+    "status": "PASS",
+    "evidence": "supabase/tests/wp11/AMENDMENTS.json",
+    "latestAiVersion": 30,
+    "note": "Earlier v28 package entries are historical receipt;latest sources/hashes are recorded in amendment evidence."
+  }
 }

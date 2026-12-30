@@ -12613,7 +12613,7 @@
     }
   },
   "wp11Personalization": {
-    "status": "WP11_HOSTED_BACKEND_PASS_FRONTEND_RELEASE_PENDING",
+    "status": "WP11_AMENDMENTS_BACKEND_PASS_FRONTEND_PUSH_PENDING",
     "recordedUtc": "2026-12-30T12:41:28.656134+00:00",
     "baselineHead": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
     "migration": {
@@ -12762,6 +12762,112 @@
       "fileCount": 44,
       "pushExecutor": "owner",
       "noPaidProviderRequests": true
+    },
+    "amendments": {
+      "package": "WP11 owner-approved amendments",
+      "status": "LOCAL_AND_BACKEND_PASS_FRONTEND_OWNER_PUSH_PENDING",
+      "recordedUtc": "2026-12-30T13:06:18.236466+00:00",
+      "parentCommit": "3886aab6e4088155432a62c0cdb609a9618069c4",
+      "expectedRemoteMain": "188cf11d10c506aef19d58a6b1555d9007ebd9b2",
+      "changes": [
+        "AI Instructions is second;all other relative positions preserved;existing renderer keys retained via explicit mapping;four AI notification deep links updated",
+        "Copy buttons,handler and dedicated spacing styles removed;native text selection retained",
+        "Single canonical language module shared by both server execution paths and frontend conversational prompts;immutable mandatory prompt priority;localized local/identity/safety/personality replies"
+      ],
+      "languagePolicy": {
+        "priority": [
+          "explicit response-language request in latest message",
+          "latest identifiable customer message",
+          "most recent identifiable customer message from authorized conversation history",
+          "English"
+        ],
+        "languages": [
+          "English",
+          "Bahasa Melayu",
+          "Chinese",
+          "natural mixed messages in these languages"
+        ],
+        "fallback": "Server queries only authenticated authorized history,up to3existing20-row pages for unidentifiable input;failures/no established language default English. No website,profile,knowledge,custom instruction or client-supplied language hint is authoritative.",
+        "modelRule": "Immutable server instructions,not an editable Director rule. Exact assembled language prompt is included in the existing immutable counted generation payload.",
+        "localUi": "Same canonical policy over loaded customer rows;explicit preference command opens localized review,not automatic save;established button labels retained."
+      },
+      "tests": {
+        "languageAndAffectedHandler": 57,
+        "tabAndNotificationRouting": 17,
+        "offlineBrowser": 8,
+        "totalNewPass": 82,
+        "failed": 0,
+        "acceptedWp11ChecksPreserved": 180,
+        "acceptedSuitesRepeated": 0,
+        "providerCalls": 0,
+        "sqlExecutions": 0,
+        "browserChecks": [
+          "Copy control absent below completed responses in both services",
+          "Native text selection remains auto;established edit and navigation labels retained",
+          "Thinking/Stop and immediate clearing remain functional in both offline views",
+          "Chinese personality notice,field labels,trait labels and confirmation match latest customer language",
+          "Immediate Chinese-to-Malay switch reflected by personality review despite earlier Chinese history",
+          "Urgent Help explanation matches Chinese;clinic/close button labels unchanged",
+          "Empty Nutritionist conversation uses English default",
+          "Final canonical shared module re-export loads without browser console errors"
+        ],
+        "browserLimit": "Synthetic offline fixture uses a fixed canned response,not model semantic proof;no paid generation.",
+        "evidence": [
+          "amendments-results.tap",
+          "amendments-tabs-results.tap"
+        ]
+      },
+      "preservation": {
+        "all204MigrationHashesUnchanged": true,
+        "old180EvidenceUnchanged": true,
+        "financialProviderAndAccountingEngineUnchanged": true,
+        "pricingConsentAndLegalUnchanged": true,
+        "noNewSqlOrMigrations": true,
+        "existingLiveExecutionPreserved": true,
+        "acceptanceImagesCacheWritesRemainDisabled": "No control/SQL changes;accepted hosted disabled settings and provider no-cache-write profile retained.",
+        "acceptedFourCaseProviderEvidenceReused": true
+      },
+      "timing": {
+        "firstRetainedAmendmentArtifactUtc": "2026-12-30T12:53:50.218405+00:00",
+        "measuredWallSeconds": 748.018,
+        "qualification": "Lower bound excluding initial inspection before artifact;includes tooling waits."
+      },
+      "remainingBoundary": "Single updated guarded owner Git Push covering WP11 and this follow-up;then served asset/cache and production access verification without paid calls.",
+      "commitMessage": "Amend WP11 tab order, response controls and mandatory language matching",
+      "deployment": {
+        "evidence": "supabase/tests/wp11/AMENDMENTS.json",
+        "versions": 30,
+        "packageFilesEach": 15,
+        "unrelatedPreserved": 9,
+        "secretDigestsPreserved": 39
+      },
+      "exactChangedFiles": [
+        "js/furgo-ai-chat.js",
+        "js/furgo-ai-language.js",
+        "js/furgo-ai-personality.js",
+        "js/pages/admin-ai.js",
+        "js/portal-notifications.js",
+        "service-worker.js",
+        "styles.css",
+        "supabase/WP091_EXECUTION_ROADMAP.md",
+        "supabase/WP091_MASTER_GATE_REGISTER.json",
+        "supabase/WP091_MASTER_GATE_REGISTER.md",
+        "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+        "supabase/functions/_shared/furgo-ai-handler.ts",
+        "supabase/functions/_shared/furgo-ai-instructions.ts",
+        "supabase/functions/_shared/furgo-ai-language.js",
+        "supabase/functions/_shared/furgo-ai-safety.ts",
+        "supabase/tests/wp11/AMENDMENTS.json",
+        "supabase/tests/wp11/AMENDMENT_FILE_HASHES.json",
+        "supabase/tests/wp11/HOSTED_RELEASE.json",
+        "supabase/tests/wp11/README.md",
+        "supabase/tests/wp11/amendments-fixture.mjs",
+        "supabase/tests/wp11/amendments-results.tap",
+        "supabase/tests/wp11/amendments-tabs-results.tap",
+        "supabase/tests/wp11/amendments-tabs.test.mjs",
+        "supabase/tests/wp11/amendments.test.mjs",
+        "supabase/wp0910/RELEASE_INVENTORY.json"
+      ]
     }
   }
 }

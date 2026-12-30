@@ -2,10 +2,10 @@ import { escapeHTML } from './shared.js';
 import { supabase } from './supabase.js';
 
 const notificationCopy = {
-  ai_automation: {action:'Review AI monitoring',href:'#admin-ai?tab=8'},
-  ai_budget: {action:'Manage AI budgets',href:'#admin-ai?tab=5'},
-  ai_fx_failure: {action:'Review AI FX',href:'#admin-ai?tab=3'},
-  ai_provider_availability: {action:'Review AI availability',href:'#admin-ai?tab=8'},
+  ai_automation: {action:'Review AI monitoring',href:'#admin-ai?tab=9'},
+  ai_budget: {action:'Manage AI budgets',href:'#admin-ai?tab=6'},
+  ai_fx_failure: {action:'Review AI FX',href:'#admin-ai?tab=4'},
+  ai_provider_availability: {action:'Review AI availability',href:'#admin-ai?tab=9'},
   marketplace_product_request: { action: 'Review seller request', href: '#admin-seller-management' },
   marketplace_order: { action: 'Open orders', tab: 'orders' },
   marketplace_product_status: { action: 'View products', tab: 'home' },
