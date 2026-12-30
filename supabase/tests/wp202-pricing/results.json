@@ -1,0 +1,245 @@
+{
+  "status": "LOCAL_PASS_HOSTED_OWNER_VERIFIED",
+  "sql": {
+    "checks": [
+      "Director RPC ACL",
+      "acceptance certificates remain expired in local fixture",
+      "acceptance round and certificates untouched",
+      "both services and modes qualify despite expired acceptance certificates",
+      "bounded production all-cost rates",
+      "evidence audited",
+      "global profile blocks Nutritionist Think",
+      "global profile blocks historical Pet Think",
+      "global profile revocation recorded",
+      "historical prices and costs locked",
+      "historical request pricing immutable",
+      "initial four durable qualifications",
+      "legacy activate denied",
+      "legacy publish denied",
+      "legacy save denied",
+      "malformed evidence",
+      "missing evidence",
+      "mock provenance denied",
+      "new immutable qualifications",
+      "new input/output Energy calculation",
+      "new pricing updates all-cost bound",
+      "no Energy or financial charges",
+      "no direct client writes",
+      "no production expiry column",
+      "non-Director revoke denied",
+      "non-Director save denied",
+      "other service save creates configuration 3",
+      "pricing correction new version allowed",
+      "pricing immutable",
+      "pricing revocation recorded",
+      "private RLS",
+      "profile revocation cannot be bypassed by save",
+      "qualification immutable",
+      "revocation immutable",
+      "revoked new pricing denied",
+      "save creates configuration 3",
+      "settings exposes durable status",
+      "stale evidence date",
+      "stale version conflict",
+      "superseded pricing blocks new dispatch but retains settlement snapshot",
+      "unconfirmed evidence",
+      "unofficial evidence URL"
+    ],
+    "failed": 0,
+    "passed": 42
+  },
+  "changedPricingSyntheticFlows": {
+    "passed": 4,
+    "provider_calls": 0,
+    "four_local_changed_price_flows": [
+      {
+        "usd": 0.0001324,
+        "mode": "instant",
+        "passed": true,
+        "charged": 7.4475,
+        "service": "pet_assistant",
+        "refunded": 20.453625,
+        "reserved": 27.901125
+      },
+      {
+        "usd": 0.001324,
+        "mode": "think",
+        "passed": true,
+        "charged": 74.475,
+        "service": "pet_assistant",
+        "refunded": 440.78625,
+        "reserved": 515.26125
+      },
+      {
+        "usd": 0.0001324,
+        "mode": "instant",
+        "passed": true,
+        "charged": 7.4475,
+        "service": "nutritionist",
+        "refunded": 20.453625,
+        "reserved": 27.901125
+      },
+      {
+        "usd": 0.001324,
+        "mode": "think",
+        "passed": true,
+        "charged": 74.475,
+        "service": "nutritionist",
+        "refunded": 440.78625,
+        "reserved": 515.26125
+      }
+    ]
+  },
+  "finalProfileGuard": {
+    "checks": [
+      "final helper accepts fixed qualified budget",
+      "existing immutable mode constraints reject changed token budget"
+    ],
+    "failed": 0,
+    "passed": 2,
+    "providerCalls": 0
+  },
+  "concurrency": {
+    "passed": 5,
+    "failed": 0,
+    "checks": [
+      "concurrent same-version updates commit once",
+      "losing concurrent update rejects stale expected version",
+      "revocation serializes behind already-authorizing transaction",
+      "new authorization rejects committed revocation",
+      "isolated fixture finishes disabled with acceptance counter untouched"
+    ],
+    "scope": "isolated synthetic native PostgreSQL16 only",
+    "providerCalls": 0
+  },
+  "manageAI": {
+    "passed": 17,
+    "failed": 0,
+    "checks": [
+      "confirmed official evidence serialized",
+      "reject evidence_url",
+      "reject evidence_day",
+      "reject evidence_note",
+      "explicit confirmation required",
+      "model-specific official URL accepted",
+      "both services retain all price controls",
+      "both services have evidence and revocation",
+      "explain durable/acceptance separation and global revocation",
+      "save cancel causes no write",
+      "save uses evidence-backed RPC",
+      "save confirmation includes evidence",
+      "revoke cancel causes no write",
+      "revoke uses evidence-backed RPC",
+      "revoke confirmation includes evidence",
+      "missing database lifecycle fails closed",
+      "Director/session fence prevents write"
+    ],
+    "providerCalls": 0
+  },
+  "hostedOperations": 0,
+  "providerCalls": 0,
+  "fixture": {
+    "engine": "native PostgreSQL16.16;hosted17",
+    "network": "Unix socket only;TCP disabled",
+    "source": "Existing pre-AI schema-only recovery reference plus required AI schema;no production records/Auth identities/secret values restored",
+    "managedBoundary": "Synthetic local Storage schema;managed extensions/webhook triggers excluded;PG17-only MAINTAIN grants omitted locally",
+    "historicalEvidence": "Prior installation/201 historical-data postflight not repeated or re-accepted;required predecessor body fingerprints matched;existing accepted201/real-provider evidence reused",
+    "limitations": "Not a running hosted Supabase17 acceptance;owner manual postflight required. No production setting read or changed in this task."
+  },
+  "migration": {
+    "path": "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql",
+    "sha256": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+    "director": "b8ef59f6-a404-4d5d-8538-b2591c295953"
+  },
+  "controls": "Hosted controls unchanged;local fixture finishes production/acceptance disabled;all financial flow tests rolled back;concurrency data synthetic only",
+  "scope": "No acceptance certificate edit,provider retry,newmonitor,Edge deployment,Git commit/push or public activation",
+  "recordedUtc": "2026-12-30T01:54:02.847300+00:00",
+  "elapsedSeconds": 1949,
+  "exactChangedFiles": [
+    "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql",
+    "js/pages/admin-ai-settings.js",
+    "supabase/tests/wp202-pricing/source-integrity.json",
+    "supabase/tests/wp202-pricing/VERIFY_INSTALLATION.sql",
+    "supabase/tests/wp202-pricing/changed-price-settlement.sql",
+    "supabase/tests/wp202-pricing/concurrency.py",
+    "supabase/tests/wp202-pricing/function-contracts.json",
+    "supabase/tests/wp202-pricing/manage-ai.test.mjs",
+    "supabase/tests/wp202-pricing/pricing-lifecycle.sql",
+    "supabase/tests/wp202-pricing/profile-budget.sql",
+    "supabase/tests/wp202-pricing/results.json",
+    "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json",
+    "supabase/wp0910/RELEASE_INVENTORY.json",
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+    "supabase/WP091_EXECUTION_ROADMAP.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.md",
+    "supabase/WP091_MASTER_GATE_REGISTER.json"
+  ],
+  "sourceIntegrity": {
+    "priorMigrationCount": 201,
+    "prior201HashesMatch": true,
+    "finalCount": 202,
+    "newMigrationSha256": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+    "unchangedEdgeAndOtherRuntimeFiles": 51,
+    "onlyChangedRuntimeFile": "js/pages/admin-ai-settings.js",
+    "threeProductionWrappersOnlyApprovedHelperReplacement": [
+      "public.furgo_ai_text_count_claim",
+      "public.furgo_ai_acceptance_reserve_counted",
+      "public.furgo_ai_acceptance_claim_counted"
+    ],
+    "acceptedFourCaseEvidenceUnchanged": true,
+    "releaseCandidateHead": "e2a93ba3ace260b11db93451610686125a7f77ed",
+    "noCredentialPatternsInNewImplementation": true
+  },
+  "postflightQueryLocal": {
+    "all13ContractsMatch": true,
+    "newTablesRls": true,
+    "roleBoundariesMatch": true,
+    "productionEnabled": false,
+    "publicRolloutsDisabled": true,
+    "imagesDisabled": true,
+    "initialFourRows": "Initial installation PASS;later local concurrency fixture intentionally appends synthetic versions/revocation;not represented as hosted state"
+  },
+  "testExecutionNotes": "42 lifecycle checks and four changed-rate flows passed after supersession correction;five race checks passed;17 frontend interaction checks passed;final fixed-budget guard/constraint two checks passed after last helper edit. No historical suites rerun. Local synthetic test expected-key and legal-fixture setup corrections are not product defects.",
+  "completedUtc": "2026-12-30T01:54:52.293321+00:00",
+  "hostedOwnerVerification": {
+    "status": "HOSTED_OWNER_EXECUTION_VERIFIED_PASS",
+    "recordedUtc": "2026-12-30T02:01:56.836007+00:00",
+    "source": "Owner-returned complete pricing_lifecycle_installation result;no assistant hosted query,SQL replay or repeated test",
+    "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+    "pricing_lifecycle_installation": {
+      "new_tables_rls": true,
+      "images_disabled": true,
+      "acceptance_round": {
+        "id": true,
+        "enabled": false,
+        "requests": 14,
+        "authorized_usd": 0.02
+      },
+      "execution_secret": "unchanged;must remain false;not read or altered here",
+      "revocation_count": 0,
+      "production_enabled": false,
+      "all_contracts_match": true,
+      "qualification_count": 4,
+      "role_boundaries_match": true,
+      "acceptance_certificates": [
+        {
+          "model": "gpt-6-luna",
+          "maximum_usd": 0.0008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "maximum_usd": 0.008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        }
+      ],
+      "public_rollouts_disabled": true,
+      "hosted_financial_preservation": "migration transaction aborts on any protected snapshot change",
+      "production_has_calendar_expiry": false,
+      "expected_owner_round_14_usd_002": true
+    },
+    "executionSecretDisposition": "No independent secret read in this receipt;unchanged per accepted execution-disabled evidence and owner result. Do not misrepresent SQL as secret verification."
+  },
+  "assistantHostedOperations": 0,
+  "receiptFinalization": "Owner evidence reconciliation only;no installation,backup,provider or historical tests repeated"
+}

@@ -1,0 +1,667 @@
+{
+  "preservationBefore": {
+    "cron": [
+      {
+        "id": 1,
+        "name": "furgo-pet-care-daily",
+        "active": true,
+        "schedule": "5 0 * * *",
+        "command_md5": "c3496e7b359b4c77358d1e239b9824af"
+      },
+      {
+        "id": 2,
+        "name": "furgo-pet-care-recovery",
+        "active": true,
+        "schedule": "5 1 * * *",
+        "command_md5": "c3496e7b359b4c77358d1e239b9824af"
+      },
+      {
+        "id": 3,
+        "name": "furgo-pet-care-timed",
+        "active": true,
+        "schedule": "*/5 * * * *",
+        "command_md5": "a94df93fcb80a9236f014af68846bfc0"
+      },
+      {
+        "id": 4,
+        "name": "furgo-push-retry",
+        "active": true,
+        "schedule": "2-59/5 * * * *",
+        "command_md5": "49b2cb15b6a51b050b7859c93173fae3"
+      },
+      {
+        "id": 5,
+        "name": "furgo-notification-cleanup",
+        "active": true,
+        "schedule": "0 19 * * *",
+        "command_md5": "759a012a3aa7426cb9bd26f799e12f90"
+      }
+    ],
+    "wallets_md5": "30864b703c657b6525ba86b2d2299155",
+    "executions_md5": "fad831281625b69032da01cb1a74abfe",
+    "coin_wallets_md5": "20d846ff06d4d3b9216de9eae69b8253",
+    "financial_ledger_md5": "985c796e1cfc5a9970fcd37838c014b9",
+    "execution_entries_md5": "93336b26466904bc91e7aeba13f64756",
+    "old_vault_ciphertext_md5": "49ab5b6ef0dc14508979828021b2e71d"
+  },
+  "preservationAfter": {
+    "cron": [
+      {
+        "id": 1,
+        "name": "furgo-pet-care-daily",
+        "active": true,
+        "schedule": "5 0 * * *",
+        "command_md5": "c3496e7b359b4c77358d1e239b9824af"
+      },
+      {
+        "id": 2,
+        "name": "furgo-pet-care-recovery",
+        "active": true,
+        "schedule": "5 1 * * *",
+        "command_md5": "c3496e7b359b4c77358d1e239b9824af"
+      },
+      {
+        "id": 3,
+        "name": "furgo-pet-care-timed",
+        "active": true,
+        "schedule": "*/5 * * * *",
+        "command_md5": "a94df93fcb80a9236f014af68846bfc0"
+      },
+      {
+        "id": 4,
+        "name": "furgo-push-retry",
+        "active": true,
+        "schedule": "2-59/5 * * * *",
+        "command_md5": "49b2cb15b6a51b050b7859c93173fae3"
+      },
+      {
+        "id": 5,
+        "name": "furgo-notification-cleanup",
+        "active": true,
+        "schedule": "0 19 * * *",
+        "command_md5": "759a012a3aa7426cb9bd26f799e12f90"
+      },
+      {
+        "id": 6,
+        "name": "furgo-ai-text-maintenance",
+        "active": true,
+        "schedule": "* * * * *",
+        "command_md5": "95cb44d8ae6301b960d2615eebe65751"
+      }
+    ],
+    "round": {
+      "id": true,
+      "enabled": false,
+      "requests": 14,
+      "authorized_usd": 0.02
+    },
+    "rollouts": [
+      "disabled",
+      "disabled"
+    ],
+    "open_holds": 0,
+    "production": false,
+    "wallets_md5": "30864b703c657b6525ba86b2d2299155",
+    "deferred_jobs": [
+      {
+        "name": "retention",
+        "enabled": false,
+        "attempts": 0
+      },
+      {
+        "name": "storage",
+        "enabled": false,
+        "attempts": 0
+      },
+      {
+        "name": "estimates",
+        "enabled": false,
+        "attempts": 0
+      }
+    ],
+    "executions_md5": "fad831281625b69032da01cb1a74abfe",
+    "coin_wallets_md5": "20d846ff06d4d3b9216de9eae69b8253",
+    "financial_ledger_md5": "985c796e1cfc5a9970fcd37838c014b9",
+    "execution_entries_md5": "93336b26466904bc91e7aeba13f64756",
+    "unknown_provider_costs": 2,
+    "old_vault_ciphertext_md5": "49ab5b6ef0dc14508979828021b2e71d"
+  },
+  "allProtectedSnapshotsMatch": true,
+  "allFivePriorSchedulesUnchanged": true,
+  "allTenPriorFunctionsPreserved": [
+    {
+      "name": "notification-config",
+      "versionBefore": 23,
+      "versionAfter": 25,
+      "ezbr_sha256": "7eef8e27b40c3f5f7ab6c72232b065536a931cb7244edab2664d9a33b16b30d1",
+      "jwt": true
+    },
+    {
+      "name": "pet-assistant-chat",
+      "versionBefore": 22,
+      "versionAfter": 24,
+      "ezbr_sha256": "78f1bf62655315b64863d7c828f51aafd0f503b637e2ee04fcaec08f4a957213",
+      "jwt": true
+    },
+    {
+      "name": "furgo-resend-webhook",
+      "versionBefore": 37,
+      "versionAfter": 39,
+      "ezbr_sha256": "420675dc785c1613920b311f9e7096c4e4dfd2359976621146f09f854f3c2c13",
+      "jwt": false
+    },
+    {
+      "name": "ai-nutritionist-chat",
+      "versionBefore": 22,
+      "versionAfter": 24,
+      "ezbr_sha256": "0c81f715ac25c7da0957941b04a34119192742ebf5b622c1a87f94b95ae5a1b5",
+      "jwt": true
+    },
+    {
+      "name": "furgo-registration",
+      "versionBefore": 39,
+      "versionAfter": 41,
+      "ezbr_sha256": "3463db8e12bfa119c16b94023637ad5d0aa76872b976e311e5a0bcc2f087309f",
+      "jwt": false
+    },
+    {
+      "name": "furgo-send-whatsapp",
+      "versionBefore": 22,
+      "versionAfter": 24,
+      "ezbr_sha256": "b2d5a3e355994d62c666237a5e99b1fa5cc05dde82bcd787752a4915e474542c",
+      "jwt": false
+    },
+    {
+      "name": "notification-push",
+      "versionBefore": 23,
+      "versionAfter": 25,
+      "ezbr_sha256": "b306688cf84b9848cfbf9393f56c1d674a38f926b58d731f17b26f138d32e017",
+      "jwt": false
+    },
+    {
+      "name": "furgo-send-auth-email",
+      "versionBefore": 38,
+      "versionAfter": 40,
+      "ezbr_sha256": "4afc4be7d58e33bc649b6897bc39132221121adaf1dc515e1acf521f1cbfbb83",
+      "jwt": false
+    },
+    {
+      "name": "furgo-auth-usage-job",
+      "versionBefore": 38,
+      "versionAfter": 40,
+      "ezbr_sha256": "d0299a1c72a29f6e5989295afd32776489a269cc447d484e2572ef6bd19cd4a5",
+      "jwt": false
+    },
+    {
+      "name": "furgo-whatsapp-webhook",
+      "versionBefore": 21,
+      "versionAfter": 23,
+      "ezbr_sha256": "cdb823e2a1f63026f136e0fafd338dce53fd36bb00e4d11cfad979c29980aa5f",
+      "jwt": false
+    }
+  ],
+  "configuration": {
+    "configured": {
+      "dispatcher": {
+        "id": 6,
+        "name": "furgo-ai-text-maintenance",
+        "active": true,
+        "schedule": "* * * * *"
+      },
+      "enabled_jobs": [
+        {
+          "name": "recovery",
+          "frequency": "every_minute"
+        },
+        {
+          "name": "fx",
+          "frequency": "daily_0800_myt"
+        },
+        {
+          "name": "budget",
+          "frequency": "every_5_minutes"
+        },
+        {
+          "name": "financial",
+          "frequency": "daily_0030_myt"
+        },
+        {
+          "name": "technical",
+          "frequency": "daily_0100_myt"
+        }
+      ],
+      "public_ai_disabled": true,
+      "acceptance_disabled": true,
+      "deferred_jobs_disabled": true
+    }
+  },
+  "initialJobs": {
+    "maintenance_initial_result": {
+      "jobs": [
+        {
+          "code": "none",
+          "name": "budget",
+          "slot": "2026-12-29T13:40:00+00:00",
+          "state": "success",
+          "enabled": true,
+          "metrics": {
+            "delivered": 2
+          },
+          "attempts": 1,
+          "last_success": "2026-12-29T13:41:32.569629+00:00",
+          "success_slot": "2026-12-29T13:40:00+00:00"
+        },
+        {
+          "code": "none",
+          "name": "estimates",
+          "slot": null,
+          "state": "idle",
+          "enabled": false,
+          "metrics": {},
+          "attempts": 0,
+          "last_success": null,
+          "success_slot": null
+        },
+        {
+          "code": "none",
+          "name": "financial",
+          "slot": "2026-12-28T16:30:00+00:00",
+          "state": "success",
+          "enabled": true,
+          "metrics": {
+            "records": 19,
+            "coinWallets": 11,
+            "costMismatch": 0,
+            "energyWallets": 3,
+            "rewardMismatch": 0,
+            "snapshotMissing": 0,
+            "exchangeMismatch": 0,
+            "unresolvedEnergy": "0",
+            "providerUnverified": 7,
+            "settlementMismatch": 0,
+            "coinBalanceObserved": "1",
+            "energyBalanceObserved": "300.00000000",
+            "unanchoredEnergyWallets": 2,
+            "observationsShareSnapshot": false
+          },
+          "attempts": 1,
+          "last_success": "2026-12-29T13:41:30.252223+00:00",
+          "success_slot": "2026-12-28T16:30:00+00:00"
+        },
+        {
+          "code": "none",
+          "name": "fx",
+          "slot": "2026-12-29T00:00:00+00:00",
+          "state": "success",
+          "enabled": true,
+          "metrics": {
+            "updated": true
+          },
+          "attempts": 1,
+          "last_success": "2026-12-29T13:41:32.723066+00:00",
+          "success_slot": "2026-12-29T00:00:00+00:00"
+        },
+        {
+          "code": "none",
+          "name": "recovery",
+          "slot": "2026-12-29T13:41:00+00:00",
+          "state": "success",
+          "enabled": true,
+          "metrics": {
+            "settled": 0,
+            "staleMinutes": 5,
+            "unresolvedStale": 0,
+            "capturedFailures": 0
+          },
+          "attempts": 1,
+          "last_success": "2026-12-29T13:41:31.500857+00:00",
+          "success_slot": "2026-12-29T13:41:00+00:00"
+        },
+        {
+          "code": "none",
+          "name": "retention",
+          "slot": null,
+          "state": "idle",
+          "enabled": false,
+          "metrics": {},
+          "attempts": 0,
+          "last_success": null,
+          "success_slot": null
+        },
+        {
+          "code": "none",
+          "name": "storage",
+          "slot": null,
+          "state": "idle",
+          "enabled": false,
+          "metrics": {},
+          "attempts": 0,
+          "last_success": null,
+          "success_slot": null
+        },
+        {
+          "code": "none",
+          "name": "technical",
+          "slot": "2026-12-28T17:00:00+00:00",
+          "state": "success",
+          "enabled": true,
+          "metrics": {
+            "deletedTechnicalLogs": 0
+          },
+          "attempts": 1,
+          "last_success": "2026-12-29T13:41:30.916295+00:00",
+          "success_slot": "2026-12-28T17:00:00+00:00"
+        }
+      ],
+      "active_fx": {
+        "rate": 4.16761,
+        "version": 3,
+        "observed_at": "2026-12-29T00:02:31+00:00"
+      },
+      "fx_effects": [
+        {
+          "kind": "success",
+          "slot": "2026-12-29T00:00:00+00:00",
+          "version": 3
+        }
+      ],
+      "log_counts": {
+        "fx": 1,
+        "budget": 1,
+        "recovery": 1,
+        "financial": 1,
+        "technical": 1
+      },
+      "unknown_provider_costs": 2
+    }
+  },
+  "cronVerification": {
+    "cron_verification": {
+      "recovery": {
+        "code": "none",
+        "slot": "2026-12-29T13:42:00+00:00",
+        "state": "success",
+        "attempts": 1,
+        "success_slot": "2026-12-29T13:42:00+00:00"
+      },
+      "cron_runs": [
+        {
+          "ended": "2026-12-29T13:42:00.20875+00:00",
+          "return": "1 row",
+          "status": "succeeded",
+          "started": "2026-12-29T13:42:00.157615+00:00"
+        }
+      ],
+      "http_statuses": [
+        {
+          "id": 14,
+          "error": null,
+          "status": 200,
+          "created": "2026-12-29T13:42:00.215103+00:00",
+          "timed_out": false
+        }
+      ],
+      "fx_effect_count": 1,
+      "daily_job_counts": {
+        "fx": 1,
+        "financial": 1,
+        "technical": 1
+      }
+    }
+  },
+  "executedConfigurationSql": "begin;\nselect set_config('request.jwt.claim.sub','b8ef59f6-a404-4d5d-8538-b2591c295953',true);\ndo $configure$\nbegin\n if furgo_ai.is_director() is not true then raise exception 'Registered owner Director required';end if;\n perform 1 from furgo_ai.acceptance_round where id for update;\n if not exists(select from furgo_ai.acceptance_round where id and not enabled and requests=14 and authorized_usd=.02)\n or exists(select from furgo_ai.text_admission_control where production_enabled)\n or exists(select from furgo_ai.acceptance_sessions where closed_at is null)\n or(select count(*)from furgo_ai.services s join furgo_ai.config_versions c on(c.service_id,c.version)=(s.service_id,s.active_version)where c.rollout='disabled')<>2\n or exists(select from furgo_ai.automation_jobs where enabled or state<>'idle' or attempts<>0)\n or(select count(*)from vault.secrets where name in('furgo_ai_automation_secret','furgo_ai_automation_gateway_jwt'))<>2\n or exists(select from cron.job where jobname='furgo-ai-text-maintenance')\n then raise exception 'Disabled first-install maintenance baseline changed;STOP';end if;\n update furgo_ai.automation_jobs set enabled=true where name in('recovery','fx','budget','financial','technical');\n insert into furgo_ai.settings_audit(actor,setting,previous_value,new_value,version)\n values(auth.uid(),'stage1_text_maintenance_configuration',jsonb_build_object('enabled_jobs',0),\n jsonb_build_object('enabled_jobs',jsonb_build_array('recovery','fx','budget','financial','technical'),'dispatcher','furgo-ai-text-maintenance','cron','* * * * *','image_jobs_enabled',false,'public_ai_enabled',false),1);\nend $configure$;\nselect cron.schedule('furgo-ai-text-maintenance','* * * * *',$dispatch$\nselect net.http_post(\n url := 'https://oefhrnzwyocslrtpgnia.supabase.co/functions/v1/furgo-ai-automation',\n headers := jsonb_build_object(\n  'Content-Type','application/json',\n  'Authorization','Bearer '||(select decrypted_secret from vault.decrypted_secrets where name='furgo_ai_automation_gateway_jwt'),\n  'x-furgo-automation-secret',(select decrypted_secret from vault.decrypted_secrets where name='furgo_ai_automation_secret')),\n body := '{}'::jsonb,timeout_milliseconds := 55000);\n$dispatch$);\ncommit;\nselect jsonb_build_object('dispatcher',(select jsonb_build_object('id',jobid,'name',jobname,'schedule',schedule,'active',active)from cron.job where jobname='furgo-ai-text-maintenance'),'enabled_jobs',(select jsonb_agg(jsonb_build_object('name',name,'frequency',frequency))from furgo_ai.automation_jobs where enabled),'deferred_jobs_disabled',not exists(select from furgo_ai.automation_jobs where name in('retention','storage','estimates')and enabled),'public_ai_disabled',not exists(select from furgo_ai.text_admission_control where production_enabled),'acceptance_disabled',not exists(select from furgo_ai.acceptance_round where enabled))as configured;",
+  "sourceIntegrity": {
+    "function": {
+      "name": "furgo-ai-automation",
+      "version": 3,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "ezbr_sha256": "048a81742e915f7abba7f7c76ca540ca52ec6c50dc0860303ac27ce4b072e1d8"
+    },
+    "packagedFiles": [
+      {
+        "path": "supabase/functions/furgo-ai-automation/index.ts",
+        "sha256": "0bc0fd68bb8dd4f8738cbb6d3b1a6328c7a39d142ba60ee6828db8a68fecd468"
+      },
+      {
+        "path": "supabase/functions/_shared/furgo-ai-automation.ts",
+        "sha256": "c471391517e74c44bb6015f1942de904a6f8b5c72412df482988c60309e8a615"
+      },
+      {
+        "path": "supabase/functions/_shared/furgo-ai-image-cleanup.ts",
+        "sha256": "86a6b90986f80e79bba69686a6606eba1e10dd845109f9b0289b34ad576f79cb"
+      },
+      {
+        "path": "supabase/functions/_shared/furgo-ai-image-reconciliation.ts",
+        "sha256": "e72d5a75b6ad17471464b61809005b1769fce753a2582fcdea1754e3cbf673a9"
+      },
+      {
+        "path": "supabase/functions/_shared/furgo-ai-supabase-storage.ts",
+        "sha256": "9ca4c6898d0b5c8b9a114b6316ec4baa8cbce024c98d4edaa28ecd4e0aaaa75b"
+      }
+    ],
+    "allMatchApprovedLocalSource": true
+  },
+  "finalScheduleObservation": {
+    "final_schedule_observation": {
+      "last_http": {
+        "error": null,
+        "status": 200,
+        "timeout": false
+      },
+      "fx_effects": 1,
+      "budget_slots": [
+        {
+          "at": "2026-12-29T13:41:32.56992+00:00",
+          "status": "success",
+          "delivered": 2
+        },
+        {
+          "at": "2026-12-29T13:45:01.579796+00:00",
+          "status": "success",
+          "delivered": 0
+        }
+      ],
+      "budget_current": {
+        "slot": "2026-12-29T13:45:00+00:00",
+        "state": "success"
+      },
+      "job_log_counts": {
+        "fx": 1,
+        "budget": 2,
+        "recovery": 5,
+        "financial": 1,
+        "technical": 1
+      },
+      "dispatcher_runs": [
+        {
+          "start": "2026-12-29T13:45:00.14245+00:00",
+          "status": "succeeded"
+        },
+        {
+          "start": "2026-12-29T13:44:00.443448+00:00",
+          "status": "succeeded"
+        },
+        {
+          "start": "2026-12-29T13:43:00.06223+00:00",
+          "status": "succeeded"
+        },
+        {
+          "start": "2026-12-29T13:42:00.157615+00:00",
+          "status": "succeeded"
+        }
+      ]
+    }
+  },
+  "httpChecks": {
+    "disabled": [
+      {
+        "case": "no-jwt",
+        "status": 401,
+        "response": {
+          "code": "UNAUTHORIZED_NO_AUTH_HEADER",
+          "message": "Missing authorization header"
+        },
+        "at": 1798551590.3000839
+      },
+      {
+        "case": "correct",
+        "status": 503,
+        "response": {
+          "error": "automation_disabled"
+        },
+        "at": 1798551590.527086
+      }
+    ],
+    "auth": [
+      {
+        "case": "no-jwt",
+        "status": 401,
+        "response": {
+          "code": "UNAUTHORIZED_NO_AUTH_HEADER",
+          "message": "Missing authorization header"
+        },
+        "at": 1798551627.8811991
+      },
+      {
+        "case": "no-secret",
+        "status": 401,
+        "response": {
+          "error": "unauthorized"
+        },
+        "at": 1798551628.945943
+      },
+      {
+        "case": "wrong-secret",
+        "status": 401,
+        "response": {
+          "error": "unauthorized"
+        },
+        "at": 1798551630.418994
+      },
+      {
+        "case": "correct",
+        "status": 200,
+        "response": {
+          "jobs": []
+        },
+        "at": 1798551633.633955
+      }
+    ],
+    "race": [
+      {
+        "case": "correct",
+        "status": 200,
+        "response": {
+          "jobs": [
+            {
+              "job": "financial",
+              "status": "success",
+              "code": "none"
+            },
+            {
+              "job": "recovery",
+              "status": "success",
+              "code": "none"
+            },
+            {
+              "job": "budget",
+              "status": "success",
+              "code": "none"
+            }
+          ]
+        },
+        "at": 1798551692.604598
+      },
+      {
+        "case": "correct",
+        "status": 200,
+        "response": {
+          "jobs": [
+            {
+              "job": "technical",
+              "status": "success",
+              "code": "none"
+            },
+            {
+              "job": "fx",
+              "status": "success",
+              "code": "none"
+            }
+          ]
+        },
+        "at": 1798551692.954611
+      }
+    ]
+  },
+  "package": "WP09.10 Stage1 text maintenance",
+  "status": "PASS",
+  "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+  "recordedUtc": "2026-12-29T13:47:33.587490+00:00",
+  "startedUtc": "2026-12-29T13:33:05Z",
+  "elapsedSeconds": 868,
+  "releaseCandidateHeadPreserved": "e2a93ba3ace260b11db93451610686125a7f77ed",
+  "migrationCount": 201,
+  "all201MigrationHashesUnchanged": true,
+  "noRuntimeSourceChanges": true,
+  "previousAcceptanceSuitesRerun": 0,
+  "paidAiCalls": 0,
+  "newMigrations": 0,
+  "newExtensionsOrPaidInfrastructure": 0,
+  "secrets": {
+    "allPreexistingEdgeDigestsPreserved": true,
+    "newNames": [
+      "FURGO_AI_AUTOMATION_SECRET",
+      "FURGO_AI_AUTOMATION_ENABLED",
+      "FURGO_AI_AUTOMATION_ALLOW_LIVE_FX"
+    ],
+    "automationEnabled": true,
+    "liveFxEnabled": true,
+    "publicGenerationEnabled": false,
+    "vaultNamesAdded": [
+      "furgo_ai_automation_secret",
+      "furgo_ai_automation_gateway_jwt"
+    ],
+    "gatewayAuth": "Existing public anon JWT for gateway compatibility plus dedicated private256-bit automation header;JWT verification retained;header is actual worker authorization",
+    "existingNotificationVaultCiphertextPreserved": true,
+    "privateRecoverySource": "/Users/CKdesign/Furgo_Backup/WP0910-AI-Maintenance/automation-secrets-disabled.env",
+    "privateRecoveryMode": "0600;parent0700;restore flags default disabled",
+    "valuesInEvidence": false
+  },
+  "qualificationLimits": {
+    "dailyJobs": "Approved slot logic/source and initial catch-up run verified;not a multi-day uptime claim",
+    "budgetAlerts": "2 configuration-availability Director inbox alerts on first run;0 repeats at13:45;accepted80/90/100 threshold proof reused,not artificially triggered hosted",
+    "financial": "No reward/exchange/settlement/cost/snapshot mismatch;providerUnverified7 andunanchoredEnergyWallets2 remain advisorymethodology/provenancelabels,not fabricated costs or balance repairs",
+    "providerCosts": "2 historical unknown actual costs remain pending;no fabricated usage orsettlement",
+    "technical": "Current run deleted0 old technical logs;accepted30-day-boundary/protectedrecords proof reused"
+  },
+  "remainingReleaseRequirements": [
+    "Qualified cost certificate renewal/expiry operation",
+    "Coordinated frontend/legal1.1 and separate service ai-text-v1 publication,with registration metadata synchronized only at publication",
+    "Focused actual deployed frontend/cache smoke",
+    "Separate final approval for public rollout/normal production admission/execution"
+  ],
+  "proposedCertificatePolicy": {
+    "status": "PROPOSAL_ONLY_REQUIRES_OWNER_APPROVAL",
+    "validityDays": 7,
+    "models": {
+      "gpt-6-luna": {
+        "reasoning": "none",
+        "maximumUsd": "0.0008",
+        "maxInput": 4000,
+        "maxOutput": 800
+      },
+      "gpt-6.1-terra": {
+        "reasoning": "low",
+        "maximumUsd": "0.008",
+        "maxInput": 4000,
+        "maxOutput": 800
+      }
+    },
+    "conditions": "Recheck current official rates and exact qualified Standard/global/no-cache-write/no-tools profile;preserve versioned prices/FX and actual4-case qualification;abort mismatches,no silent substitution;renew only2 existingrecords withDirector audit and expected-state guards;expire fail-closed before counting/reservation;no automatic renewal in maintenance;no paid generation required for unchanged qualification",
+    "acceptanceLimits": "Unchanged14 lifetimeattempts/USD.02 exposure;86/USD.48 remain;admissionstaysfalse",
+    "activation": "No production/rollout/execution change implied"
+  },
+  "nextOwnerAction": "Approve a seven-day renewable validity window for the two already qualified cost certificates, subject to rechecking unchanged official rates/profile before renewal;no generation,acceptance or public activation.",
+  "manualSqlRequired": false
+}

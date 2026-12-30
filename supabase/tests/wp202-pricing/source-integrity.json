@@ -1,0 +1,16 @@
+{
+  "priorMigrationCount": 201,
+  "prior201HashesMatch": true,
+  "finalCount": 202,
+  "newMigrationSha256": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+  "unchangedEdgeAndOtherRuntimeFiles": 51,
+  "onlyChangedRuntimeFile": "js/pages/admin-ai-settings.js",
+  "threeProductionWrappersOnlyApprovedHelperReplacement": [
+    "public.furgo_ai_text_count_claim",
+    "public.furgo_ai_acceptance_reserve_counted",
+    "public.furgo_ai_acceptance_claim_counted"
+  ],
+  "acceptedFourCaseEvidenceUnchanged": true,
+  "releaseCandidateHead": "e2a93ba3ace260b11db93451610686125a7f77ed",
+  "noCredentialPatternsInNewImplementation": true
+}

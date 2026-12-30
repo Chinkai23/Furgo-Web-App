@@ -49,7 +49,7 @@
     },
     {
       "path": "js/pages/admin-ai-settings.js",
-      "sha256": "c774ed4fc748bb9c647c17678daa2529c459ee4ae3643ec2fe3e70107e14297b"
+      "sha256": "067fb0ac59d0b3d00e76ef81bb9ce1e8421b67b4f627b1224dc3a47a067a482a"
     },
     {
       "path": "js/pages/admin-ai-statements.js",
@@ -213,7 +213,7 @@
     },
     {
       "path": "js/legal-content.js",
-      "sha256": "16f17d7792fdd4d7129fe7effdf1b49a18a46c1153bc26a74dc3b2bef6ddd2d0"
+      "sha256": "ea0b8ab5a8503025ea5078a27772347197174e3adae75e8af7d9bfd36f9851ed"
     }
   ],
   "integrationWorkingInventoryBeforeDocumentation": [
@@ -446,7 +446,7 @@
     "supabase/migrations/0168_marketplace_whatsapp_enquiries.sql"
   ],
   "missingLiteralRelativeRuntimeImports": [],
-  "migrationCount": 201,
+  "migrationCount": 202,
   "migrationHashes": {
     "0001_accounts_and_pets.sql": "41f6025353f0a7ee2bf1bc8e511c8e18538a60bfe6ea1a98fd170aeb592d3dfd",
     "0002_grooming_bookings.sql": "b7d3b0c8242b7fed92856b7a8eaebafa86b93a778ffb39d07368faf54b57169b",
@@ -648,7 +648,8 @@
     "20261228053000_wp097_single_account_acceptance.sql": "b67b58d2f33f2f593e48c3110d410496c0f2022147a4fecbc65687e6c061e414",
     "20261228071916_wp097r2_scoped_continuation.sql": "20a5d5598440122e616b8fac48299cefd6000721c5e3806f5c0c01ea14546092",
     "20261228133612_wp097r4_reusable_acceptance_sessions.sql": "392102f3997b0a4054f04ad361ae8eb168b2e95668215c9f064ccc6bcfa9ab28",
-    "20261229012841_wp098_preserving_energy_text_readiness.sql": "2cb023ce5ac24e58c787c8777fcf113a5318680ab9dc68206631cc1a6b35bf18"
+    "20261229012841_wp098_preserving_energy_text_readiness.sql": "2cb023ce5ac24e58c787c8777fcf113a5318680ab9dc68206631cc1a6b35bf18",
+    "20261230012223_wp0910_durable_production_pricing.sql": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299"
   },
   "all201MatchAcceptedPreUi02Baseline": true,
   "ui02ApprovedSourceHashesUnchanged": true,
@@ -829,10 +830,13 @@
     "supabase/wp0910/PUBLIC_AI_TEXT_LEGAL_DRAFT.md": "24a2803ca08839828a1332c6745d2c8ef43d8cdebcf5b9f90dfdc7697900e78f",
     "supabase/wp0910/PREPARE_UNPUBLISHED_CONSENT.sql": "e4ec19f36989556ee351b5ec47da6aae7442b3b44997e21c07c62fccb1068e95",
     "supabase/wp0910/LEGAL_PREPARATION.json": "7699e56719d84df75be5e76ec906867216e4f225e9ea6da29ca4a5df03edfe04",
-    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md": "9cf9f9ba56abd69261f57326184b71b64e1542c550fd2febeab33fdae7497cdf",
-    "supabase/WP091_EXECUTION_ROADMAP.md": "7b9147ece8f716372fc8a4d1832c939446ceefc05824e8076d36616a662350c4",
-    "supabase/WP091_MASTER_GATE_REGISTER.md": "21b3944ab59d2ffdf0214df0c52fc5de4a3230564cebc8747a00aa3907383342",
-    "supabase/WP091_MASTER_GATE_REGISTER.json": "92504eba77a8cab4e08c5bab8059750c67768f888691fc4409a53ea147afee2a"
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md": "cd52417b7fb534c573265d53de401ebe8cdc2140aef64e6178c32269cb177aa2",
+    "supabase/WP091_EXECUTION_ROADMAP.md": "62d8e9d5f6047ccfdbda67c3c0ee214e4917597af61dc316f4e77cce1bbbf350",
+    "supabase/WP091_MASTER_GATE_REGISTER.md": "b284e42a3b59ef16a6dd06effd5e1debfb8543773957bd173fa73968fa363824",
+    "supabase/WP091_MASTER_GATE_REGISTER.json": "0344dff5421e8badbe889ce218cb34f379686251b6c242809d1246317abb4786",
+    "supabase/wp0910/TEXT_MAINTENANCE_ACCEPTANCE.json": "4b8f5fc131478567f0d5c9c0e599081628e96a05b754ede74541b5998ce17d7b",
+    "supabase/wp0910/RENEW_QUALIFIED_TEXT_CERTIFICATES.sql": "75a8bf159c237bb3fea60acf46539ec5172b492f43a28c112fa5eae75e5d780b",
+    "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json": "143f6618c7b0ab8eb3641d52194c96628a86e3055250222361fadc7e728d1dba"
   },
   "commitExclusions": [
     "supabase/.temp",
@@ -843,11 +847,10 @@
   ],
   "releaseMethod": "Separately approve focused integration commit/release candidate;current main is ancestor;preserve dirty original workspace;no blanket stage or whole-chain db push",
   "pendingStage1Blockers": [
-    "Hosted unpublished registry preparation PASS:2 service approval records/2 drafts,0 public documents;consent events/documents preserved,required versions NULL,registration unchanged. Final wording approved and verification complete;coordinated public legal/frontend publication and policy-registration synchronization still require separate approval.",
-    "Renew/audit the two qualified production cost certificates and agree an expiry/requalification operating procedure. Current certificates expired 2026-12-29T07:42:43.036868Z; normal production fails closed before counting without them. No new migration is needed for reviewed configuration.",
-    "Deploy/protect/verify the existing text maintenance dispatcher and approve only Stage 1 schedules: recovery, FX, budget, financial, technical; weekly estimates may remain unavailable. Image retention/storage schedules stay disabled.",
-    "Review and separately authorize focused local Git packaging and frontend release (UI-01/UI-02 plus accepted AI changes). Perform only deployed-artifact/cache transition smoke checks after that new deployment.",
-    "Separate final owner release approval for normal production admission, both service rollout versions and execution; acceptance remains disabled."
+    "Approve and create final focused local commit;existing release commits preserved",
+    "Separate coordinated frontend/legal publication authorization and actual deployed verification;publication date must be30December2026MYT or be reapproved",
+    "Owner manual guarded legal/registration synchronization after frontend verification and separate publication approval",
+    "Separate final public AI activation approval;acceptance/images stay disabled"
   ],
   "legalFollowThrough": {
     "recordedUtc": "2026-12-29T11:37:14.846581+00:00",
@@ -1340,6 +1343,475 @@
       "supabase/wp096a/VERIFY_23.sql": "01745cd61f031528c3dbd4466212de78b9076861341d11f592d7a56362ab30f3",
       "supabase/wp096a/VERIFY_24.sql": "d3280b8d0721ac3b5a567a053a2ffea1b02adc91d25f4418d3c40cdec4bc4b2f",
       "supabase/wp096a/VERIFY_25.sql": "50e005f8c0595b70248cbd530eac496e06a670432e877531814913762994a135"
+    }
+  },
+  "textMaintenance": {
+    "status": "PASS",
+    "recordedUtc": "2026-12-29T13:47:33.587490+00:00",
+    "evidence": "supabase/wp0910/TEXT_MAINTENANCE_ACCEPTANCE.json",
+    "releaseCandidateHeadUnchanged": "e2a93ba3ace260b11db93451610686125a7f77ed",
+    "nextOwnerAction": "Approve a seven-day renewable validity window for the two already qualified cost certificates, subject to rechecking unchanged official rates/profile before renewal;no generation,acceptance or public activation."
+  },
+  "costCertificateRenewal": {
+    "status": "HOSTED_OWNER_EXECUTED_PASS",
+    "policyDays": 7,
+    "ownerApproved": true,
+    "ratesAndProfileVerified": true,
+    "executed": true,
+    "automaticRenewal": false,
+    "directorNotified": true,
+    "evidence": "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json",
+    "nextOwnerAction": "Confirm30December2026 as the coordinated frontend/Privacy1.1/Terms1.1 publication and effective date. Date confirmation does not itself authorize a GitHub push,legal publication or public AI activation.",
+    "elapsedWallSeconds": 31677,
+    "ownerResultReceivedUtc": "2026-12-30T00:33:15.872996+00:00",
+    "ownerResult": {
+      "audit": {
+        "days": 7,
+        "version": 1,
+        "valid_until": "2027-01-06T00:31:14.949198+00:00",
+        "verified_at": "2026-12-30T00:31:14.949198+00:00",
+        "automatic_renewal": false,
+        "financial_preserved": true
+      },
+      "round": {
+        "id": true,
+        "enabled": false,
+        "requests": 14,
+        "authorized_usd": 0.02
+      },
+      "certificates": [
+        {
+          "model": "gpt-6-luna",
+          "max_input": 4000,
+          "valid_now": true,
+          "max_output": 800,
+          "maximum_usd": 0.0008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "max_input": 4000,
+          "valid_now": true,
+          "max_output": 800,
+          "maximum_usd": 0.008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        }
+      ],
+      "rollouts_disabled": true,
+      "image_jobs_disabled": true,
+      "production_disabled": true,
+      "director_notification_count": 1
+    },
+    "validUntilUtc": "2027-01-06T00:31:14.949198+00:00"
+  },
+  "coordinatedPublication": {
+    "status": "PREPARED_UNPUBLISHED_AWAITING_FINAL_LOCAL_COMMIT_APPROVAL",
+    "recordedUtc": "2026-12-30T02:35:17.657894+00:00",
+    "confirmedDate": "2026-12-30",
+    "timezone": "Asia/Kuala_Lumpur",
+    "conditionalOnActualPublicationThatDate": true,
+    "ifDateMissed": "STOP;obtain a revised owner-approved date;do not backdate or run the prepared SQL",
+    "datesAppliedToLocalCandidate": true,
+    "hostedRegistrationVersions": "1.0 unchanged",
+    "publicLegalPublished": false,
+    "pushAuthorized": false,
+    "publicAiActivationAuthorized": false,
+    "privacyVersion": "1.1",
+    "termsVersion": "1.1",
+    "aiConsentVersion": "ai-text-v1;independent explicit grant per service",
+    "legalWordingUnchanged": {
+      "js/legal/privacy-1.0.js": "c7593f850adbe79bc0ab5ab4cd8a8b924875f4de14aaa66bfab9a959fc24ee50",
+      "js/legal/terms-1.0.js": "c5d36d74f289ef0b55bc3cfbcd9cadd16a4555d86fa8cd0e7046be0a1699745f",
+      "js/legal/privacy-1.1.js": "bda1ef97a6130ba9b4b18e0b6f346b9e15dd3611633b76e5c6f1104b0a7fa49f",
+      "js/legal/terms-1.1.js": "6b9c691fee21b09f552b46acc763cf57800f06891b36019aa110f71b2c9e21e7",
+      "js/legal/ai-text-v1.js": "3058539f8b92afffc1e8f1e18ffc4c46cd5f7ad413b4ba2a6ad3eb34eebee047"
+    },
+    "runtimeMetadataBefore": {
+      "js/legal-content.js": "16f17d7792fdd4d7129fe7effdf1b49a18a46c1153bc26a74dc3b2bef6ddd2d0"
+    },
+    "runtimeMetadataCandidate": {
+      "js/legal-content.js": "ea0b8ab5a8503025ea5078a27772347197174e3adae75e8af7d9bfd36f9851ed",
+      "service-worker.js": "04af6050c589eae094af3267422181119e49898032b50b5225bc0387eaa4d7d2",
+      "js/pages/admin-ai-settings.js": "067fb0ac59d0b3d00e76ef81bb9ce1e8421b67b4f627b1224dc3a47a067a482a"
+    },
+    "cacheVersion": "furgo-pages-v4-ai-text-20261230",
+    "publicationSql": {
+      "path": "supabase/wp0910/HOSTED_COORDINATED_LEGAL_PUBLICATION.sql",
+      "sha256": "04d78ce858f4343eb69d9b74be637fa7d44d3a53792cec49daf9e63fb435f079",
+      "director": "b8ef59f6-a404-4d5d-8538-b2591c295953",
+      "executedHosted": false,
+      "doesNotGrantConsent": true,
+      "registrationExistingCustomerRequirementPreserved": true,
+      "noMigrationReplay": true
+    },
+    "focusedChecks": {
+      "frontendCache": {
+        "status": "PASS",
+        "passed": 12,
+        "checks": [
+          "candidate selects both V1.1 policies",
+          "confirmed dates assigned to both candidate policies",
+          "prior V1.0 remains available and unchanged metadata",
+          "company and contacts unchanged",
+          "synchronized registration metadata ready",
+          "old hosted registration versions fail closed until synchronization",
+          "mismatched date fails closed",
+          "unpublished policy flag fails closed",
+          "new cache replaces old Furgo cache",
+          "unrelated cache remains untouched",
+          "manual SQL requires actual approved publication date and Director",
+          "publication uses existing audited per-service mechanism without granting consent"
+        ],
+        "providerCalls": 0,
+        "hostedPublication": false
+      },
+      "publicationSqlSyntheticRollback": {
+        "syntheticLocalTransaction": "PASS_ROLLED_BACK",
+        "guardedRejections": [
+          "wrong actual publication date",
+          "conflicting approved disclosure"
+        ],
+        "hostedPublication": false
+      },
+      "previousApplicationSqlAndFourRealProviderEvidence": "REUSED_NOT_REPEATED"
+    },
+    "integration": {
+      "mainLocalAndRemote": "bc2770653404cfee29af4daeb8a8f25fd241392b",
+      "integrationHead": "e2a93ba3ace260b11db93451610686125a7f77ed",
+      "mainOnly": 0,
+      "integrationOnly": 14,
+      "actualCommittedConflicts": false,
+      "recordedOriginalMainDirtyFileHashesUnchanged": true,
+      "originalMainWorkspaceModified": false,
+      "noWholeChainDbPush": true,
+      "noMissingNewRuntimeDependency": "New metadata reuses existing modules;Manage AI RPC already hosted202;no Edge deployment needed"
+    },
+    "publicationSequence": [
+      {
+        "order": 1,
+        "step": "Owner approves the exact final local commit inventory;stage only listed files,credential/integrity check,and create the local release-candidate commit",
+        "state": "AWAITING_OWNER_APPROVAL",
+        "proposedCommitMessage": "Prepare coordinated Furgo text AI release and durable production pricing"
+      },
+      {
+        "order": 2,
+        "step": "After reviewing the actual commit SHA,obtain separate authorization for the coordinated frontend/legal release. Recheck remote main and MYT date. Push the approved SHA non-force to origin main only if the recorded main remains its ancestor;Cloudflare Pages furgo-web-app is the expected production target. Preserve dirty original Main;no checkout/reset/merge there. Verify connected production branch/project before any push.",
+        "state": "NOT_AUTHORIZED"
+      },
+      {
+        "order": 3,
+        "step": "Verify the actual Cloudflare deployment and served candidate hashes,Manage AI pricing UI,V1.1 dates/bilingual documents and cache transition. No provider calls. New-registration metadata deliberately fails closed during the short frontend/SQL synchronization window.",
+        "state": "AFTER_AUTHORIZED_FRONTEND_PUBLICATION"
+      },
+      {
+        "order": 4,
+        "step": "With separate owner approval and verified same-day actual frontend publication,owner executes HOSTED_COORDINATED_LEGAL_PUBLICATION.sql once. It uses existing audited per-service publication RPCs and synchronizes only legal registration fields;required_terms_version remains NULL. Verify returned result and public content.",
+        "state": "PREPARED_NOT_EXECUTED"
+      },
+      {
+        "order": 5,
+        "step": "Seek separate final production admission,service-rollout and execution activation approval. Acceptance/images remain off;existing five text maintenance operations stay on. Never grant customer consent or replay paid acceptance just to release.",
+        "state": "NOT_AUTHORIZED"
+      }
+    ],
+    "publicSiteProbe": {
+      "status": "Programmatic GET returned403;no content or deployed hash inferred. Existing accepted served1.0 evidence reused;actual deployed-client verification remains a future authorized-publication step.",
+      "notAClaimOfWebsiteOutage": true
+    },
+    "nextOwnerAction": "Approve the focused final local release-candidate commit from the finalized RELEASE_INVENTORY.json. This authorizes local staging/commit only;no push,merge,legal publication or public AI activation.",
+    "timeMeasurement": {
+      "measuredPreparationStartUtc": "2026-12-30T02:21:37.794487+00:00",
+      "endUtc": "2026-12-30T02:35:17.657894+00:00",
+      "measuredSeconds": 819,
+      "limitation": "This window starts at the first timestamped credential-preparation artifact;earlier scoped inspection time was not separately measured. No fabricated total wall time."
+    }
+  },
+  "productionPricingLifecycleDecision": {
+    "ownerMigrationApproved": true,
+    "implementationStatus": "HOSTED_VERIFIED_MANAGE_AI_FRONTEND_RELEASE_PENDING",
+    "migration": {
+      "path": "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql",
+      "sha256": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+      "director": "b8ef59f6-a404-4d5d-8538-b2591c295953"
+    },
+    "prior201HashesUnchanged": true,
+    "migrationCountLocal": 202,
+    "migrationCountHostedAccepted": 202,
+    "productionLifecycle": "Durable,no calendar expiry;new paid dispatch blocked when its pricing version is superseded or price/profile revoked;historical settlement remains locked",
+    "acceptance": "Existing certificates/expiry/14attempts/USD.02 exposure/86remaining/USD.48 unchanged;no acceptance activation",
+    "directorUpdates": "Existing Manage AI Input/Cached/Output and confirmation flow now requires official URL,today MYT evidence date,reference note and explicit attestation;immutable version and audit. Ordinary updates require no SQL or deployment after this patch is released. Old evidence-less pricing routes fail closed.",
+    "revocation": "Pricing-version invalidation for current selected service/mode,or global provider-profile invalidation across both services and versions. Append-only audit;profile incompatibility cannot be cleared by a price-only save.",
+    "monitoring": "No added price monitor,renewal job or external-task backend trust. Director manual official-source attestation,not automated rate verification.",
+    "tests": {
+      "sqlLifecycle": 42,
+      "changedPricingMockedSqlFlows": 4,
+      "finalProfileGuard": 2,
+      "concurrency": 5,
+      "frontendInteractions": 17,
+      "providerCalls": 0
+    },
+    "proof": "supabase/tests/wp202-pricing/results.json",
+    "edgeDeploymentRequired": false,
+    "frontendReleaseRequired": true,
+    "hostedExecuted": true,
+    "executionAndActivation": "No hosted control or secret touched;public production,acceptance and image controls remain disabled under last accepted evidence",
+    "nextOwnerAction": "Confirm 30 December2026 as the coordinated frontend/Privacy1.1/Terms1.1 publication and effective date. Date confirmation alone does not authorize push,publication or public AI activation.",
+    "elapsedSeconds": 1949,
+    "remainingStage1": [
+      "Review/package this uncommitted SQL/Manage AI patch into final frontend candidate;existing release commit preserved",
+      "Coordinated frontend/cache transition and approved bilingual legal1.1/ai-text-v1 publication plus registration synchronization;separate authorization",
+      "Separate final owner approval for production admission,rollouts and execution"
+    ],
+    "deferrals": "Cache-write optimization,images,expanded memory,Marketplace recommendations,Account Deletion,original Auth-secret recovery retained. Two unknown historical provider costs stay pending;not a release-blocking invented total.",
+    "completedUtc": "2026-12-30T01:54:52.293321+00:00",
+    "hostedOwnerVerification": {
+      "status": "HOSTED_OWNER_EXECUTION_VERIFIED_PASS",
+      "recordedUtc": "2026-12-30T02:01:56.836007+00:00",
+      "source": "Owner-returned complete pricing_lifecycle_installation result;no assistant hosted query,SQL replay or repeated test",
+      "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+      "pricing_lifecycle_installation": {
+        "new_tables_rls": true,
+        "images_disabled": true,
+        "acceptance_round": {
+          "id": true,
+          "enabled": false,
+          "requests": 14,
+          "authorized_usd": 0.02
+        },
+        "execution_secret": "unchanged;must remain false;not read or altered here",
+        "revocation_count": 0,
+        "production_enabled": false,
+        "all_contracts_match": true,
+        "qualification_count": 4,
+        "role_boundaries_match": true,
+        "acceptance_certificates": [
+          {
+            "model": "gpt-6-luna",
+            "maximum_usd": 0.0008,
+            "valid_until": "2027-01-06T00:31:14.949198+00:00"
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "maximum_usd": 0.008,
+            "valid_until": "2027-01-06T00:31:14.949198+00:00"
+          }
+        ],
+        "public_rollouts_disabled": true,
+        "hosted_financial_preservation": "migration transaction aborts on any protected snapshot change",
+        "production_has_calendar_expiry": false,
+        "expected_owner_round_14_usd_002": true
+      },
+      "executionSecretDisposition": "No independent secret read in this receipt;unchanged per accepted execution-disabled evidence and owner result. Do not misrepresent SQL as secret verification."
+    }
+  },
+  "productionPricingPatchUncommitted": true,
+  "productionPricingPatchFileHashes": {
+    "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+    "js/pages/admin-ai-settings.js": "067fb0ac59d0b3d00e76ef81bb9ce1e8421b67b4f627b1224dc3a47a067a482a",
+    "supabase/tests/wp202-pricing/source-integrity.json": "a5eefea39ad566fa385f3593fcbff62f57436949f8302218bbd35ace7d8d03c6",
+    "supabase/tests/wp202-pricing/VERIFY_INSTALLATION.sql": "7e141962aa97a72602153ac7c49c941b89dca48b62965eaf752aec21844fc891",
+    "supabase/tests/wp202-pricing/changed-price-settlement.sql": "f4cb410a9f7a5f2c8a43620bb053c2a0550895a6b80b2a351cb5d34a6b4922fc",
+    "supabase/tests/wp202-pricing/concurrency.py": "126777e14c0e941dc23df110246ba279cde0a57bd4fd4cb11a0887ae93d9593d",
+    "supabase/tests/wp202-pricing/function-contracts.json": "6c1a59c27760ac9f42a3d900f8ce5b29b8ee1acbe84c2ab71f9b61ce31f792a2",
+    "supabase/tests/wp202-pricing/manage-ai.test.mjs": "5bec1932628a6de0e44a67c6c7012e30b2598cccc78dbfdbc55210bcaac044ed",
+    "supabase/tests/wp202-pricing/pricing-lifecycle.sql": "6325742d29498a4652b8f20eea4d251d5dfe1255d9b5e2c8cab280dcd591b62f",
+    "supabase/tests/wp202-pricing/profile-budget.sql": "7a46fd4fe5cae7b5a1a701ca790e82e4c88a708a015d727c70e000e6e14d5db2",
+    "supabase/tests/wp202-pricing/results.json": "a0cc32609ebf349dce3bc1611aa6f5fcca99ca57d67aa323b9a4f23dc4bf00b5",
+    "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json": "b322a1badfc74fabb7be5558c8790cb392629d09904bb34556762ccfabe68998",
+    "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md": "94bbb05eb80cc93ff1bd4f5c7aef64a48cbb53e36e06e0fd06792510113e27f0",
+    "supabase/WP091_EXECUTION_ROADMAP.md": "9a4b5eeb776cc791d5d45034b27b988b6b7cf95bf5b87d356605ae396e401d93",
+    "supabase/WP091_MASTER_GATE_REGISTER.md": "a1ec3dcb277c3b213fab3660e21ceef31d55d6f80ae15da1c28a9bf52da8e226",
+    "supabase/WP091_MASTER_GATE_REGISTER.json": "61b79c931791031c46c283d6a972622d542b5dd2df2b34addcedf22cc6a2dd9b"
+  },
+  "webhookCredentialRemediation": {
+    "target": "oefhrnzwyocslrtpgnia",
+    "secretName": "FURGO_PUSH_WEBHOOK_SECRET",
+    "status": "ROTATED_VERIFIED",
+    "noNotificationSent": true,
+    "newCredentialAcceptedWithoutDelivery": true,
+    "oldCredentialRejected": true,
+    "unauthenticatedRejected": true,
+    "triggerPreserved": true,
+    "unchangedOtherSecretDigests": 38,
+    "executionFalseDigestPreserved": true,
+    "privateRecoveryCopyUpdated": true,
+    "transitionSecondsAfterWriterLock": 9.384,
+    "method": "Existing authenticated CLI;temporary write-blocking transaction;commit acknowledged only after non-delivery authentication probes;no persistent coordination object,code deployment or migration",
+    "privateBackup": "~/Furgo_Backup/notification-secrets.env",
+    "recordedUtc": "2026-12-30T02:35:17.657894+00:00",
+    "functionPreservation": [
+      {
+        "name": "furgo-registration",
+        "versionBefore": 41,
+        "versionAfter": 42,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "3463db8e12bfa119c16b94023637ad5d0aa76872b976e311e5a0bcc2f087309f"
+      },
+      {
+        "name": "furgo-ai-automation",
+        "versionBefore": 3,
+        "versionAfter": 4,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "048a81742e915f7abba7f7c76ca540ca52ec6c50dc0860303ac27ce4b072e1d8"
+      },
+      {
+        "name": "furgo-whatsapp-webhook",
+        "versionBefore": 23,
+        "versionAfter": 24,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "cdb823e2a1f63026f136e0fafd338dce53fd36bb00e4d11cfad979c29980aa5f"
+      },
+      {
+        "name": "ai-nutritionist-chat",
+        "versionBefore": 24,
+        "versionAfter": 25,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "0c81f715ac25c7da0957941b04a34119192742ebf5b622c1a87f94b95ae5a1b5"
+      },
+      {
+        "name": "furgo-send-whatsapp",
+        "versionBefore": 24,
+        "versionAfter": 25,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "b2d5a3e355994d62c666237a5e99b1fa5cc05dde82bcd787752a4915e474542c"
+      },
+      {
+        "name": "furgo-send-auth-email",
+        "versionBefore": 40,
+        "versionAfter": 41,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "4afc4be7d58e33bc649b6897bc39132221121adaf1dc515e1acf521f1cbfbb83"
+      },
+      {
+        "name": "notification-push",
+        "versionBefore": 25,
+        "versionAfter": 26,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "b306688cf84b9848cfbf9393f56c1d674a38f926b58d731f17b26f138d32e017"
+      },
+      {
+        "name": "pet-assistant-chat",
+        "versionBefore": 24,
+        "versionAfter": 25,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "78f1bf62655315b64863d7c828f51aafd0f503b637e2ee04fcaec08f4a957213"
+      },
+      {
+        "name": "furgo-auth-usage-job",
+        "versionBefore": 40,
+        "versionAfter": 41,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "d0299a1c72a29f6e5989295afd32776489a269cc447d484e2572ef6bd19cd4a5"
+      },
+      {
+        "name": "notification-config",
+        "versionBefore": 25,
+        "versionAfter": 26,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "7eef8e27b40c3f5f7ab6c72232b065536a931cb7244edab2664d9a33b16b30d1"
+      },
+      {
+        "name": "furgo-resend-webhook",
+        "versionBefore": 39,
+        "versionAfter": 40,
+        "bundleUnchanged": true,
+        "jwtUnchanged": true,
+        "status": "ACTIVE",
+        "bundleSha256": "420675dc785c1613920b311f9e7096c4e4dfd2359976621146f09f854f3c2c13"
+      }
+    ],
+    "migrationFilesChanged": 0,
+    "authVaultRetryVapidOpenAiSecretValuesChanged": false,
+    "productionExecutionStillFalse": true,
+    "oldDatabaseBackup": "Untouched and historical;its old trigger credential is revoked. Any future restore must bind the notification trigger/Edge environment to the current private recovery source before notification activation. No repeat backup/restore drill.",
+    "operationalScope": "Only one Edge secret value and the existing trigger header changed. Temporary lock delayed writers for the measured transition;no notification/test message sent,no financial or legal mutation."
+  },
+  "finalCommitMessage": "Prepare coordinated Furgo text AI release and durable production pricing",
+  "nextOwnerAction": "Approve the focused final local release-candidate commit from the finalized RELEASE_INVENTORY.json. This authorizes local staging/commit only;no push,merge,legal publication or public AI activation.",
+  "finalCommitInventory": {
+    "status": "READY_FOR_OWNER_LOCAL_COMMIT_APPROVAL_NOT_STAGED",
+    "files": [
+      "js/legal-content.js",
+      "js/pages/admin-ai-settings.js",
+      "service-worker.js",
+      "supabase/WP091_EXECUTION_ROADMAP.md",
+      "supabase/WP091_MASTER_GATE_REGISTER.json",
+      "supabase/WP091_MASTER_GATE_REGISTER.md",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md",
+      "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql",
+      "supabase/tests/wp202-pricing/VERIFY_INSTALLATION.sql",
+      "supabase/tests/wp202-pricing/changed-price-settlement.sql",
+      "supabase/tests/wp202-pricing/concurrency.py",
+      "supabase/tests/wp202-pricing/coordinated-release.test.mjs",
+      "supabase/tests/wp202-pricing/function-contracts.json",
+      "supabase/tests/wp202-pricing/manage-ai.test.mjs",
+      "supabase/tests/wp202-pricing/pricing-lifecycle.sql",
+      "supabase/tests/wp202-pricing/profile-budget.sql",
+      "supabase/tests/wp202-pricing/results.json",
+      "supabase/tests/wp202-pricing/source-integrity.json",
+      "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json",
+      "supabase/wp0910/HOSTED_COORDINATED_LEGAL_PUBLICATION.sql",
+      "supabase/wp0910/LEGAL_PREPARATION.json",
+      "supabase/wp0910/RELEASE_INVENTORY.json",
+      "supabase/wp0910/RENEW_QUALIFIED_TEXT_CERTIFICATES.sql",
+      "supabase/wp0910/TEXT_MAINTENANCE_ACCEPTANCE.json"
+    ],
+    "fileCount": 24,
+    "exclude": [
+      "supabase/.temp/",
+      "credentials/private recovery copies",
+      "private rotation helper/SQL/env and backups",
+      "unrelated original Main changes"
+    ],
+    "credentialChecks": "Exact revoked/replacement webhook values absent;private-key/token pattern checks PASS;no values recorded",
+    "index": "empty;no staging performed",
+    "all202MigrationHashesUnchanged": true,
+    "approvedLegalModuleHashesUnchanged": true,
+    "realProviderEvidenceHashUnchanged": true,
+    "sha256": {
+      "js/legal-content.js": "ea0b8ab5a8503025ea5078a27772347197174e3adae75e8af7d9bfd36f9851ed",
+      "js/pages/admin-ai-settings.js": "067fb0ac59d0b3d00e76ef81bb9ce1e8421b67b4f627b1224dc3a47a067a482a",
+      "service-worker.js": "04af6050c589eae094af3267422181119e49898032b50b5225bc0387eaa4d7d2",
+      "supabase/WP091_EXECUTION_ROADMAP.md": "9a4b5eeb776cc791d5d45034b27b988b6b7cf95bf5b87d356605ae396e401d93",
+      "supabase/WP091_MASTER_GATE_REGISTER.json": "61b79c931791031c46c283d6a972622d542b5dd2df2b34addcedf22cc6a2dd9b",
+      "supabase/WP091_MASTER_GATE_REGISTER.md": "a1ec3dcb277c3b213fab3660e21ceef31d55d6f80ae15da1c28a9bf52da8e226",
+      "supabase/WP096A_PRODUCTION_BACKUP_AND_SQL_PLAN.md": "94bbb05eb80cc93ff1bd4f5c7aef64a48cbb53e36e06e0fd06792510113e27f0",
+      "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+      "supabase/tests/wp202-pricing/VERIFY_INSTALLATION.sql": "7e141962aa97a72602153ac7c49c941b89dca48b62965eaf752aec21844fc891",
+      "supabase/tests/wp202-pricing/changed-price-settlement.sql": "f4cb410a9f7a5f2c8a43620bb053c2a0550895a6b80b2a351cb5d34a6b4922fc",
+      "supabase/tests/wp202-pricing/concurrency.py": "126777e14c0e941dc23df110246ba279cde0a57bd4fd4cb11a0887ae93d9593d",
+      "supabase/tests/wp202-pricing/coordinated-release.test.mjs": "1892aa0279020ce62fe97bc015a092204310d5289eeda431ec8f1f754e56921d",
+      "supabase/tests/wp202-pricing/function-contracts.json": "6c1a59c27760ac9f42a3d900f8ce5b29b8ee1acbe84c2ab71f9b61ce31f792a2",
+      "supabase/tests/wp202-pricing/manage-ai.test.mjs": "5bec1932628a6de0e44a67c6c7012e30b2598cccc78dbfdbc55210bcaac044ed",
+      "supabase/tests/wp202-pricing/pricing-lifecycle.sql": "6325742d29498a4652b8f20eea4d251d5dfe1255d9b5e2c8cab280dcd591b62f",
+      "supabase/tests/wp202-pricing/profile-budget.sql": "7a46fd4fe5cae7b5a1a701ca790e82e4c88a708a015d727c70e000e6e14d5db2",
+      "supabase/tests/wp202-pricing/results.json": "a0cc32609ebf349dce3bc1611aa6f5fcca99ca57d67aa323b9a4f23dc4bf00b5",
+      "supabase/tests/wp202-pricing/source-integrity.json": "a5eefea39ad566fa385f3593fcbff62f57436949f8302218bbd35ace7d8d03c6",
+      "supabase/wp0910/COST_CERTIFICATE_RENEWAL.json": "b322a1badfc74fabb7be5558c8790cb392629d09904bb34556762ccfabe68998",
+      "supabase/wp0910/HOSTED_COORDINATED_LEGAL_PUBLICATION.sql": "04d78ce858f4343eb69d9b74be637fa7d44d3a53792cec49daf9e63fb435f079",
+      "supabase/wp0910/LEGAL_PREPARATION.json": "8fa5db9fa00f26cdd82dd88958f38743e679e598078403eadbabd839efbfd27f",
+      "supabase/wp0910/RENEW_QUALIFIED_TEXT_CERTIFICATES.sql": "75a8bf159c237bb3fea60acf46539ec5172b492f43a28c112fa5eae75e5d780b",
+      "supabase/wp0910/TEXT_MAINTENANCE_ACCEPTANCE.json": "4b8f5fc131478567f0d5c9c0e599081628e96a05b754ede74541b5998ce17d7b"
     }
   }
 }

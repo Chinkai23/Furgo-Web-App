@@ -1,0 +1,399 @@
+{
+  "verificationUtc": "2026-12-30T00:22:14Z",
+  "preflight": {
+    "certificate_preflight": {
+      "modes": [
+        {
+          "mode": {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "service_id": "nutritionist",
+            "display_name": "Instant",
+            "config_version": 2,
+            "max_characters": 1200
+          },
+          "rate": {
+            "version": 1,
+            "model_id": "gpt-6-luna",
+            "input_usd": 0.1,
+            "reasoning": "none",
+            "cached_usd": 0.01,
+            "output_usd": 0.5,
+            "service_id": "nutritionist"
+          },
+          "config": 2,
+          "pricing": 1,
+          "rollout": "disabled",
+          "service": "nutritionist"
+        },
+        {
+          "mode": {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "service_id": "nutritionist",
+            "display_name": "Think",
+            "config_version": 2,
+            "max_characters": 1200
+          },
+          "rate": {
+            "version": 1,
+            "model_id": "gpt-6.1-terra",
+            "input_usd": 1,
+            "reasoning": "low",
+            "cached_usd": 0.05,
+            "output_usd": 5,
+            "service_id": "nutritionist"
+          },
+          "config": 2,
+          "pricing": 1,
+          "rollout": "disabled",
+          "service": "nutritionist"
+        },
+        {
+          "mode": {
+            "mode": "instant",
+            "enabled": true,
+            "model_id": "gpt-6-luna",
+            "max_input": 4000,
+            "reasoning": "none",
+            "max_output": 400,
+            "min_output": 128,
+            "service_id": "pet_assistant",
+            "display_name": "Instant",
+            "config_version": 2,
+            "max_characters": 1200
+          },
+          "rate": {
+            "version": 1,
+            "model_id": "gpt-6-luna",
+            "input_usd": 0.1,
+            "reasoning": "none",
+            "cached_usd": 0.01,
+            "output_usd": 0.5,
+            "service_id": "pet_assistant"
+          },
+          "config": 2,
+          "pricing": 1,
+          "rollout": "disabled",
+          "service": "pet_assistant"
+        },
+        {
+          "mode": {
+            "mode": "think",
+            "enabled": true,
+            "model_id": "gpt-6.1-terra",
+            "max_input": 4000,
+            "reasoning": "low",
+            "max_output": 800,
+            "min_output": 256,
+            "service_id": "pet_assistant",
+            "display_name": "Think",
+            "config_version": 2,
+            "max_characters": 1200
+          },
+          "rate": {
+            "version": 1,
+            "model_id": "gpt-6.1-terra",
+            "input_usd": 1,
+            "reasoning": "low",
+            "cached_usd": 0.05,
+            "output_usd": 5,
+            "service_id": "pet_assistant"
+          },
+          "config": 2,
+          "pricing": 1,
+          "rollout": "disabled",
+          "service": "pet_assistant"
+        }
+      ],
+      "round": {
+        "id": true,
+        "enabled": false,
+        "requests": 14,
+        "authorized_usd": 0.02
+      },
+      "wallets": [
+        {
+          "balance": 100,
+          "service": "pet_assistant"
+        },
+        {
+          "balance": 100,
+          "service": "nutritionist"
+        }
+      ],
+      "production": false,
+      "certificates": [
+        {
+          "model": "gpt-6-luna",
+          "evidence": "WP09.8 owner-authorized four-case bounded real qualification. Exact deployed v19 furgo-text-standard-no-cache-no-tools-v2. Global/Standard service_tier default;explicit30m,no breakpoints;tools empty and tool_choice none in identical counted/generation payloads;no images/background/premium processing. Exact official input_tokens1..4000 before generation;output400Instant/800Think includes reasoning. Conservative certificate max_output800;Luna USD.0008/Terra USD.008. Approved input/cached/output USD per million .10/.01/.50 and1/.05/5 unchanged. Only message/reasoning output;response must confirm tools empty/tool_choice none;present tool/cache counters must be valid zero;unprovable profile/usage fails closed. New-profile live echo/account support remains qualification,not a previous PASS. Historical missing costs remain NULL/pending;not reclassified by this certificate. Every free counting and generation attempt consumes shared lifetime100;USD.50 exposure never recycled.",
+          "input_usd": 0.1,
+          "max_input": 4000,
+          "cached_usd": 0.01,
+          "max_output": 800,
+          "output_usd": 0.5,
+          "provenance": "real",
+          "maximum_usd": 0.0008,
+          "valid_until": "2026-12-29T07:42:43.036868+00:00"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "evidence": "WP09.8 owner-authorized four-case bounded real qualification. Exact deployed v19 furgo-text-standard-no-cache-no-tools-v2. Global/Standard service_tier default;explicit30m,no breakpoints;tools empty and tool_choice none in identical counted/generation payloads;no images/background/premium processing. Exact official input_tokens1..4000 before generation;output400Instant/800Think includes reasoning. Conservative certificate max_output800;Luna USD.0008/Terra USD.008. Approved input/cached/output USD per million .10/.01/.50 and1/.05/5 unchanged. Only message/reasoning output;response must confirm tools empty/tool_choice none;present tool/cache counters must be valid zero;unprovable profile/usage fails closed. New-profile live echo/account support remains qualification,not a previous PASS. Historical missing costs remain NULL/pending;not reclassified by this certificate. Every free counting and generation attempt consumes shared lifetime100;USD.50 exposure never recycled.",
+          "input_usd": 1,
+          "max_input": 4000,
+          "cached_usd": 0.05,
+          "max_output": 800,
+          "output_usd": 5,
+          "provenance": "real",
+          "maximum_usd": 0.008,
+          "valid_until": "2026-12-29T07:42:43.036868+00:00"
+        }
+      ],
+      "cost_gate_md5": "5e732db898f68b74a5d851de60f2019d",
+      "open_sessions": 0
+    }
+  },
+  "deployment": [
+    {
+      "name": "furgo-ai-automation",
+      "version": 3,
+      "verify_jwt": true,
+      "ezbr_sha256": "048a81742e915f7abba7f7c76ca540ca52ec6c50dc0860303ac27ce4b072e1d8"
+    },
+    {
+      "name": "ai-nutritionist-chat",
+      "version": 24,
+      "verify_jwt": true,
+      "ezbr_sha256": "0c81f715ac25c7da0957941b04a34119192742ebf5b622c1a87f94b95ae5a1b5"
+    },
+    {
+      "name": "pet-assistant-chat",
+      "version": 24,
+      "verify_jwt": true,
+      "ezbr_sha256": "78f1bf62655315b64863d7c828f51aafd0f503b637e2ee04fcaec08f4a957213"
+    }
+  ],
+  "directorNotice": {
+    "director_notice": {
+      "director_notice_created": 1,
+      "certificate_or_financial_changes": false
+    }
+  },
+  "package": "WP09.10 seven-day text cost certificates",
+  "status": "HOSTED_OWNER_EXECUTED_RENEWAL_PASS",
+  "recordedUtc": "2026-12-30T00:24:56.198304+00:00",
+  "ownerApprovedValidityDays": 7,
+  "verification": "Current official Standard short-context rates and supported reasoning/explicit-no-breakpoints cache profile match approved deployed code/config;reuse4successfulrealcases;no new OpenAI call",
+  "ratesPerMillionUsd": {
+    "gpt-6-luna": {
+      "input": ".10",
+      "cached": ".01",
+      "output": ".50",
+      "reasoning": "none",
+      "certificateBound": ".0008"
+    },
+    "gpt-6.1-terra": {
+      "input": "1",
+      "cached": ".05",
+      "output": "5",
+      "reasoning": "low",
+      "certificateBound": ".008"
+    }
+  },
+  "sources": [
+    "https://developers.openai.com/api/docs/models/gpt-6-luna",
+    "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+    "https://developers.openai.com/api/docs/pricing",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+  ],
+  "automaticRenewal": {
+    "enabled": false,
+    "reason": "Existing approved maintenance has no authoritative OpenAI pricing/profile verification or renewal handler;do not blindly extend certificates or add infrastructure/migration",
+    "expiry": "Existing valid_until>clock_timestamp() guard remains;expired certs fail closed",
+    "directorNotified": true,
+    "dedicatedFutureExpiryMonitoringClaimed": false
+  },
+  "executionAttempts": [
+    {
+      "transaction": "Full financially guarded renewal",
+      "outcome": "Connector confirmation expired;not executed"
+    },
+    {
+      "transaction": "Simplified retry",
+      "outcome": "Automatic review rejected omitted financial-preservation assertions;not executed"
+    },
+    {
+      "transaction": "Restored full guarded renewal",
+      "outcome": "Connector confirmation expired;not executed"
+    }
+  ],
+  "lastReadOnlyState": {
+    "at": "2026-12-30T00:21:25Z",
+    "certificateExpiryBoth": "2026-12-29T07:42:43.036868Z",
+    "renewalAuditCount": 0,
+    "renewalCompletionNotificationCount": 0,
+    "round": {
+      "enabled": false,
+      "requests": 14,
+      "authorizedUsd": ".02"
+    },
+    "productionEnabled": false
+  },
+  "manualSql": {
+    "path": "supabase/wp0910/RENEW_QUALIFIED_TEXT_CERTIFICATES.sql",
+    "sha256": "75a8bf159c237bb3fea60acf46539ec5172b492f43a28c112fa5eae75e5d780b",
+    "director": "b8ef59f6-a404-4d5d-8538-b2591c295953",
+    "allOriginalFinancialPreservationAssertions": true,
+    "expectedResult": "2 valid certificates with same seven-day expiry,auditdays7/financial_preservedtrue/automatic_renewalfalse,Directorcompletionnotice>=1,round14/.02unchanged,production/rollouts/imagejobsdisabledtrue",
+    "changes": "Only2 existingcertificatevalid_until/evidencefields,immutablebefore/afterauditandDirectorwebsiteinboxnotification;no financial/rate/bound/activation changes",
+    "executionStatus": "OWNER_EXECUTED_PASS_DO_NOT_REPLAY"
+  },
+  "generationSecretFalseVerified": true,
+  "all201MigrationHashesUnchanged": true,
+  "releaseCandidateHeadPreserved": "e2a93ba3ace260b11db93451610686125a7f77ed",
+  "runtimeAndAcceptedRealEvidenceUnchanged": true,
+  "providerCalls": 0,
+  "paidCalls": 0,
+  "repeatedSuites": 0,
+  "newMigrations": 0,
+  "publicationOrPushOrActivation": false,
+  "nextOwnerAction": "Approve exactly one additive migration(201→202)and directly related existing Manage AI pricing-form/RPC changes and focused local acceptance for the production pricing lifecycle described here;stop before hosted SQL/deployment/publication/activation.",
+  "elapsedWallSeconds": 31677,
+  "elapsedIncludesConnectorConfirmationWait": true,
+  "activeExecutionSeconds": null,
+  "ownerExecution": {
+    "resultReceivedUtc": "2026-12-30T00:33:15.872996+00:00",
+    "basis": "Owner-supplied complete certificate_renewal result accepted;no SQL replay/provider test",
+    "result": {
+      "audit": {
+        "days": 7,
+        "version": 1,
+        "valid_until": "2027-01-06T00:31:14.949198+00:00",
+        "verified_at": "2026-12-30T00:31:14.949198+00:00",
+        "automatic_renewal": false,
+        "financial_preserved": true
+      },
+      "round": {
+        "id": true,
+        "enabled": false,
+        "requests": 14,
+        "authorized_usd": 0.02
+      },
+      "certificates": [
+        {
+          "model": "gpt-6-luna",
+          "max_input": 4000,
+          "valid_now": true,
+          "max_output": 800,
+          "maximum_usd": 0.0008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        },
+        {
+          "model": "gpt-6.1-terra",
+          "max_input": 4000,
+          "valid_now": true,
+          "max_output": 800,
+          "maximum_usd": 0.008,
+          "valid_until": "2027-01-06T00:31:14.949198+00:00"
+        }
+      ],
+      "rollouts_disabled": true,
+      "image_jobs_disabled": true,
+      "production_disabled": true,
+      "director_notification_count": 1
+    },
+    "fullGuardedSqlSha256": "75a8bf159c237bb3fea60acf46539ec5172b492f43a28c112fa5eae75e5d780b"
+  },
+  "executedBy": "owner",
+  "renewedUntilUtc": "2027-01-06T00:31:14.949198+00:00",
+  "renewedUntilMyt": "2027-01-06T08:31:14.949198+08:00",
+  "receiptFinalizationSeconds": 58,
+  "productionPricingLifecycleDecision": {
+    "ownerMigrationApproved": true,
+    "implementationStatus": "HOSTED_VERIFIED_MANAGE_AI_FRONTEND_RELEASE_PENDING",
+    "migration": {
+      "path": "supabase/migrations/20261230012223_wp0910_durable_production_pricing.sql",
+      "sha256": "d23d06ded8e09540bbd8dd8e43ffc610bdf0bab2f753116158db52541e79d299",
+      "director": "b8ef59f6-a404-4d5d-8538-b2591c295953"
+    },
+    "prior201HashesUnchanged": true,
+    "migrationCountLocal": 202,
+    "migrationCountHostedAccepted": 202,
+    "productionLifecycle": "Durable,no calendar expiry;new paid dispatch blocked when its pricing version is superseded or price/profile revoked;historical settlement remains locked",
+    "acceptance": "Existing certificates/expiry/14attempts/USD.02 exposure/86remaining/USD.48 unchanged;no acceptance activation",
+    "directorUpdates": "Existing Manage AI Input/Cached/Output and confirmation flow now requires official URL,today MYT evidence date,reference note and explicit attestation;immutable version and audit. Ordinary updates require no SQL or deployment after this patch is released. Old evidence-less pricing routes fail closed.",
+    "revocation": "Pricing-version invalidation for current selected service/mode,or global provider-profile invalidation across both services and versions. Append-only audit;profile incompatibility cannot be cleared by a price-only save.",
+    "monitoring": "No added price monitor,renewal job or external-task backend trust. Director manual official-source attestation,not automated rate verification.",
+    "tests": {
+      "sqlLifecycle": 42,
+      "changedPricingMockedSqlFlows": 4,
+      "finalProfileGuard": 2,
+      "concurrency": 5,
+      "frontendInteractions": 17,
+      "providerCalls": 0
+    },
+    "proof": "supabase/tests/wp202-pricing/results.json",
+    "edgeDeploymentRequired": false,
+    "frontendReleaseRequired": true,
+    "hostedExecuted": true,
+    "executionAndActivation": "No hosted control or secret touched;public production,acceptance and image controls remain disabled under last accepted evidence",
+    "nextOwnerAction": "Confirm 30 December2026 as the coordinated frontend/Privacy1.1/Terms1.1 publication and effective date. Date confirmation alone does not authorize push,publication or public AI activation.",
+    "elapsedSeconds": 1949,
+    "remainingStage1": [
+      "Review/package this uncommitted SQL/Manage AI patch into final frontend candidate;existing release commit preserved",
+      "Coordinated frontend/cache transition and approved bilingual legal1.1/ai-text-v1 publication plus registration synchronization;separate authorization",
+      "Separate final owner approval for production admission,rollouts and execution"
+    ],
+    "deferrals": "Cache-write optimization,images,expanded memory,Marketplace recommendations,Account Deletion,original Auth-secret recovery retained. Two unknown historical provider costs stay pending;not a release-blocking invented total.",
+    "completedUtc": "2026-12-30T01:54:52.293321+00:00",
+    "hostedOwnerVerification": {
+      "status": "HOSTED_OWNER_EXECUTION_VERIFIED_PASS",
+      "recordedUtc": "2026-12-30T02:01:56.836007+00:00",
+      "source": "Owner-returned complete pricing_lifecycle_installation result;no assistant hosted query,SQL replay or repeated test",
+      "target": "Furgo Dev / oefhrnzwyocslrtpgnia",
+      "pricing_lifecycle_installation": {
+        "new_tables_rls": true,
+        "images_disabled": true,
+        "acceptance_round": {
+          "id": true,
+          "enabled": false,
+          "requests": 14,
+          "authorized_usd": 0.02
+        },
+        "execution_secret": "unchanged;must remain false;not read or altered here",
+        "revocation_count": 0,
+        "production_enabled": false,
+        "all_contracts_match": true,
+        "qualification_count": 4,
+        "role_boundaries_match": true,
+        "acceptance_certificates": [
+          {
+            "model": "gpt-6-luna",
+            "maximum_usd": 0.0008,
+            "valid_until": "2027-01-06T00:31:14.949198+00:00"
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "maximum_usd": 0.008,
+            "valid_until": "2027-01-06T00:31:14.949198+00:00"
+          }
+        ],
+        "public_rollouts_disabled": true,
+        "hosted_financial_preservation": "migration transaction aborts on any protected snapshot change",
+        "production_has_calendar_expiry": false,
+        "expected_owner_round_14_usd_002": true
+      },
+      "executionSecretDisposition": "No independent secret read in this receipt;unchanged per accepted execution-disabled evidence and owner result. Do not misrepresent SQL as secret verification."
+    }
+  }
+}

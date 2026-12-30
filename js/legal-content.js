@@ -1,3 +1,4 @@
+// Unpublished release-candidate configuration. Deploy only with separate owner approval and actual publication on 2026-12-30 (MYT).
 import privacyV1 from './legal/privacy-1.0.js';
 import termsV1 from './legal/terms-1.0.js';
 import privacyV11 from './legal/privacy-1.1.js';
@@ -14,17 +15,17 @@ export const legalCompany = {
 
 export const policies = {
   privacy: {
-    currentVersion: '1.0',
+    currentVersion: '1.1',
     releases: {
       '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: privacyV1 },
-      '1.1': { effectiveDate: null, updatedDate: null, published: false, content: privacyV11 },
+      '1.1': { effectiveDate: '2026-12-30', updatedDate: '2026-12-30', published: true, content: privacyV11 },
     },
   },
   terms: {
-    currentVersion: '1.0',
+    currentVersion: '1.1',
     releases: {
       '1.0': { effectiveDate: '2026-12-05', updatedDate: '2026-12-05', published: true, content: termsV1 },
-      '1.1': { effectiveDate: null, updatedDate: null, published: false, content: termsV11 },
+      '1.1': { effectiveDate: '2026-12-30', updatedDate: '2026-12-30', published: true, content: termsV11 },
     },
   },
 };

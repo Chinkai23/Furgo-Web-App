@@ -1,0 +1,54 @@
+[
+  {
+    "md5": "b26b6a0fdf5a49cd1e8849f649acdc4e",
+    "signature": "furgo_ai.publish_pricing_before202(text,jsonb,numeric,numeric,numeric)"
+  },
+  {
+    "md5": "6c8e9fec644b0bd50384dc1b42ef7c9c",
+    "signature": "furgo_ai.qualified_production_text_pricing(uuid,text)"
+  },
+  {
+    "md5": "59cca25d6bde677045f479517a5b6d75",
+    "signature": "furgo_ai.require_official_pricing_evidence(jsonb)"
+  },
+  {
+    "md5": "0d6af5f4904ce2c42ae10e8e0de2b8e8",
+    "signature": "furgo_ai.settings_state_before202()"
+  },
+  {
+    "md5": "8d9e564638e4a131e6fa9063b5c5b562",
+    "signature": "public.furgo_ai_acceptance_claim_counted(uuid,uuid,text)"
+  },
+  {
+    "md5": "fea5ffaa15ccaf27b3195bcba75c7efa",
+    "signature": "public.furgo_ai_acceptance_reserve_counted(uuid,uuid,text)"
+  },
+  {
+    "md5": "fa2daa07c0da2c16e7c96da8a9c1b76f",
+    "signature": "public.furgo_ai_activate_pricing(text,bigint,bigint)"
+  },
+  {
+    "md5": "948342e36f3ac59b94443759ef786242",
+    "signature": "public.furgo_ai_publish_pricing(text,jsonb,numeric,numeric,numeric)"
+  },
+  {
+    "md5": "004123188376be282a10eddb67fcc2ef",
+    "signature": "public.furgo_ai_revoke_text_pricing(text,bigint,text,text,jsonb)"
+  },
+  {
+    "md5": "f37c2c987813ec1060c1942a89cd0d5b",
+    "signature": "public.furgo_ai_save_model_settings(text,bigint,jsonb,jsonb,numeric)"
+  },
+  {
+    "md5": "7c6b1af537a191f5dd55403d358a3f84",
+    "signature": "public.furgo_ai_save_model_settings(text,bigint,jsonb,jsonb,numeric,jsonb)"
+  },
+  {
+    "md5": "a0f73347341c12d67a02d9031704ae15",
+    "signature": "public.furgo_ai_settings_state()"
+  },
+  {
+    "md5": "f7692ad11b5269827ac059d0c62bfc7a",
+    "signature": "public.furgo_ai_text_count_claim(uuid,uuid,text,text,text)"
+  }
+]

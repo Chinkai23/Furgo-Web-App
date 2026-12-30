@@ -265,7 +265,7 @@
     },
     "realEvidence": "ecb8f09a6f13519b5a2ae2091c4e3dc341d93af576dcf49343118a241efa976c"
   },
-  "nextOwnerAction": "Approve a focused local release-candidate commit of the existing approved release inventory, excluding caches/credentials/private data/unrelated Main changes; no push, publication, merge or activation.",
+  "nextOwnerAction": "Approve the focused final local release-candidate commit from the finalized RELEASE_INVENTORY.json. This authorizes local staging/commit only;no push,merge,legal publication or public AI activation.",
   "expectedResult": {
     "unpublished_drafts": 2,
     "approved_service_records": 2,
@@ -332,5 +332,127 @@
     "assistantExecutedSql": false
   },
   "hostedSqlExecutor": "owner",
-  "ownerReceiptFinalizationSeconds": 63
+  "ownerReceiptFinalizationSeconds": 63,
+  "coordinatedReleaseCandidate": {
+    "status": "PREPARED_UNPUBLISHED_AWAITING_FINAL_LOCAL_COMMIT_APPROVAL",
+    "recordedUtc": "2026-12-30T02:35:17.657894+00:00",
+    "confirmedDate": "2026-12-30",
+    "timezone": "Asia/Kuala_Lumpur",
+    "conditionalOnActualPublicationThatDate": true,
+    "ifDateMissed": "STOP;obtain a revised owner-approved date;do not backdate or run the prepared SQL",
+    "datesAppliedToLocalCandidate": true,
+    "hostedRegistrationVersions": "1.0 unchanged",
+    "publicLegalPublished": false,
+    "pushAuthorized": false,
+    "publicAiActivationAuthorized": false,
+    "privacyVersion": "1.1",
+    "termsVersion": "1.1",
+    "aiConsentVersion": "ai-text-v1;independent explicit grant per service",
+    "legalWordingUnchanged": {
+      "js/legal/privacy-1.0.js": "c7593f850adbe79bc0ab5ab4cd8a8b924875f4de14aaa66bfab9a959fc24ee50",
+      "js/legal/terms-1.0.js": "c5d36d74f289ef0b55bc3cfbcd9cadd16a4555d86fa8cd0e7046be0a1699745f",
+      "js/legal/privacy-1.1.js": "bda1ef97a6130ba9b4b18e0b6f346b9e15dd3611633b76e5c6f1104b0a7fa49f",
+      "js/legal/terms-1.1.js": "6b9c691fee21b09f552b46acc763cf57800f06891b36019aa110f71b2c9e21e7",
+      "js/legal/ai-text-v1.js": "3058539f8b92afffc1e8f1e18ffc4c46cd5f7ad413b4ba2a6ad3eb34eebee047"
+    },
+    "runtimeMetadataBefore": {
+      "js/legal-content.js": "16f17d7792fdd4d7129fe7effdf1b49a18a46c1153bc26a74dc3b2bef6ddd2d0"
+    },
+    "runtimeMetadataCandidate": {
+      "js/legal-content.js": "ea0b8ab5a8503025ea5078a27772347197174e3adae75e8af7d9bfd36f9851ed",
+      "service-worker.js": "04af6050c589eae094af3267422181119e49898032b50b5225bc0387eaa4d7d2",
+      "js/pages/admin-ai-settings.js": "067fb0ac59d0b3d00e76ef81bb9ce1e8421b67b4f627b1224dc3a47a067a482a"
+    },
+    "cacheVersion": "furgo-pages-v4-ai-text-20261230",
+    "publicationSql": {
+      "path": "supabase/wp0910/HOSTED_COORDINATED_LEGAL_PUBLICATION.sql",
+      "sha256": "04d78ce858f4343eb69d9b74be637fa7d44d3a53792cec49daf9e63fb435f079",
+      "director": "b8ef59f6-a404-4d5d-8538-b2591c295953",
+      "executedHosted": false,
+      "doesNotGrantConsent": true,
+      "registrationExistingCustomerRequirementPreserved": true,
+      "noMigrationReplay": true
+    },
+    "focusedChecks": {
+      "frontendCache": {
+        "status": "PASS",
+        "passed": 12,
+        "checks": [
+          "candidate selects both V1.1 policies",
+          "confirmed dates assigned to both candidate policies",
+          "prior V1.0 remains available and unchanged metadata",
+          "company and contacts unchanged",
+          "synchronized registration metadata ready",
+          "old hosted registration versions fail closed until synchronization",
+          "mismatched date fails closed",
+          "unpublished policy flag fails closed",
+          "new cache replaces old Furgo cache",
+          "unrelated cache remains untouched",
+          "manual SQL requires actual approved publication date and Director",
+          "publication uses existing audited per-service mechanism without granting consent"
+        ],
+        "providerCalls": 0,
+        "hostedPublication": false
+      },
+      "publicationSqlSyntheticRollback": {
+        "syntheticLocalTransaction": "PASS_ROLLED_BACK",
+        "guardedRejections": [
+          "wrong actual publication date",
+          "conflicting approved disclosure"
+        ],
+        "hostedPublication": false
+      },
+      "previousApplicationSqlAndFourRealProviderEvidence": "REUSED_NOT_REPEATED"
+    },
+    "integration": {
+      "mainLocalAndRemote": "bc2770653404cfee29af4daeb8a8f25fd241392b",
+      "integrationHead": "e2a93ba3ace260b11db93451610686125a7f77ed",
+      "mainOnly": 0,
+      "integrationOnly": 14,
+      "actualCommittedConflicts": false,
+      "recordedOriginalMainDirtyFileHashesUnchanged": true,
+      "originalMainWorkspaceModified": false,
+      "noWholeChainDbPush": true,
+      "noMissingNewRuntimeDependency": "New metadata reuses existing modules;Manage AI RPC already hosted202;no Edge deployment needed"
+    },
+    "publicationSequence": [
+      {
+        "order": 1,
+        "step": "Owner approves the exact final local commit inventory;stage only listed files,credential/integrity check,and create the local release-candidate commit",
+        "state": "AWAITING_OWNER_APPROVAL",
+        "proposedCommitMessage": "Prepare coordinated Furgo text AI release and durable production pricing"
+      },
+      {
+        "order": 2,
+        "step": "After reviewing the actual commit SHA,obtain separate authorization for the coordinated frontend/legal release. Recheck remote main and MYT date. Push the approved SHA non-force to origin main only if the recorded main remains its ancestor;Cloudflare Pages furgo-web-app is the expected production target. Preserve dirty original Main;no checkout/reset/merge there. Verify connected production branch/project before any push.",
+        "state": "NOT_AUTHORIZED"
+      },
+      {
+        "order": 3,
+        "step": "Verify the actual Cloudflare deployment and served candidate hashes,Manage AI pricing UI,V1.1 dates/bilingual documents and cache transition. No provider calls. New-registration metadata deliberately fails closed during the short frontend/SQL synchronization window.",
+        "state": "AFTER_AUTHORIZED_FRONTEND_PUBLICATION"
+      },
+      {
+        "order": 4,
+        "step": "With separate owner approval and verified same-day actual frontend publication,owner executes HOSTED_COORDINATED_LEGAL_PUBLICATION.sql once. It uses existing audited per-service publication RPCs and synchronizes only legal registration fields;required_terms_version remains NULL. Verify returned result and public content.",
+        "state": "PREPARED_NOT_EXECUTED"
+      },
+      {
+        "order": 5,
+        "step": "Seek separate final production admission,service-rollout and execution activation approval. Acceptance/images remain off;existing five text maintenance operations stay on. Never grant customer consent or replay paid acceptance just to release.",
+        "state": "NOT_AUTHORIZED"
+      }
+    ],
+    "publicSiteProbe": {
+      "status": "Programmatic GET returned403;no content or deployed hash inferred. Existing accepted served1.0 evidence reused;actual deployed-client verification remains a future authorized-publication step.",
+      "notAClaimOfWebsiteOutage": true
+    },
+    "nextOwnerAction": "Approve the focused final local release-candidate commit from the finalized RELEASE_INVENTORY.json. This authorizes local staging/commit only;no push,merge,legal publication or public AI activation.",
+    "timeMeasurement": {
+      "measuredPreparationStartUtc": "2026-12-30T02:21:37.794487+00:00",
+      "endUtc": "2026-12-30T02:35:17.657894+00:00",
+      "measuredSeconds": 819,
+      "limitation": "This window starts at the first timestamped credential-preparation artifact;earlier scoped inspection time was not separately measured. No fabricated total wall time."
+    }
+  }
 }

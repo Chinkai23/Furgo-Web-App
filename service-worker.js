@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furgo-pages-v3';
+const CACHE_NAME = 'furgo-pages-v4-ai-text-20261230';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(self.skipWaiting());

@@ -1,0 +1,10 @@
+begin;
+select set_config('request.jwt.claim.sub','b8ef59f6-a404-4d5d-8538-b2591c295953',true);
+update furgo_ai.text_admission_control set production_enabled=true;
+insert into furgo_ai.conversations(id,user_id,service_id)values('20200000-0000-4000-8000-000000000005','20200000-0000-4000-8000-000000000001','nutritionist');
+insert into furgo_ai.requests(id,user_id,service_id,client_request_id,conversation_id,mode,config_version,pricing_version,fingerprint)values('20200000-0000-4000-8000-000000000006','20200000-0000-4000-8000-000000000001','nutritionist',gen_random_uuid(),'20200000-0000-4000-8000-000000000005','think',2,1,repeat('b',64));
+do $$begin if(select maximum_usd from furgo_ai.qualified_production_text_pricing('20200000-0000-4000-8000-000000000006','real'))<>.008 then raise exception 'Qualified fixed budget failed';end if;end$$;
+insert into furgo_ai.config_versions(service_id,version,rollout,pricing_version)values('nutritionist',3,'disabled',1);
+do $$begin begin insert into furgo_ai.mode_versions(service_id,config_version,mode,model_id,reasoning,display_name,enabled,max_output,min_output)values('nutritionist',3,'think','gpt-6.1-terra','low','Think',true,900,256);raise exception 'UNEXPECTED_SUCCESS';exception when check_violation then null;end;end$$;
+select '{"passed":2,"failed":0,"checks":["final helper accepts fixed qualified budget","existing immutable mode constraints reject changed token budget"],"providerCalls":0}'::jsonb;
+rollback;
