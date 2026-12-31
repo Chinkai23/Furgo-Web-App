@@ -1,3 +1,4 @@
+import { exerciseMarkup, setupExercise } from './exercise-ui.js';
 import { createPetCareSaver, captureCloudSession, reportSyncIssue } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
 import { defaultPetAvatarPath, freePetAssistantAvatars, freePetCatAvatars, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petProfilesStorageKeyForCurrentUser } from './home.js';
@@ -177,7 +178,7 @@ function petDashboardCard(pet, canSwitch, preview = false) {
           </div>
           <div class="pet-dashboard-metric">
             <dt>${petSettingIcon('Exercise')}Exercise</dt>
-            <dd><strong>${exercise}</strong> <small>min</small></dd>
+            <dd><strong data-walk-today="${escapeHTML(pet.id)}" data-minutes>${exercise}</strong> <small>min</small></dd>
           </div>
         </dl>
       </div>
@@ -286,7 +287,7 @@ export function petDataPage(petId = '') {
     ...loadDaycareBookings().filter((booking) => petBookingMatches(booking, pet.id) && booking.type !== 'pass-purchase').map((booking) => ({ ...booking, _service: 'Pet Daycare', _date: booking.date })),
   ].sort((a, b) => String(b._date || b.createdAt || '').localeCompare(String(a._date || a.createdAt || '')));
   const intakeHistoryChart = petIntakeHistoryChart(records, reminders);
-  const exerciseRows = records.slice().reverse().filter((record) => Number(record.exerciseKm || 0) || (record.exerciseSessions || []).length).map((record) => `<tr><td>${escapeHTML(formatPetDate(record.date) || '—')}</td><td>${Number(record.exerciseKm || 0).toFixed(2)} km</td><td>${(record.exerciseSessions || []).length} session${(record.exerciseSessions || []).length === 1 ? '' : 's'}</td></tr>`).join('');
+
   const petIdQuery = encodeURIComponent(pet.id);
   return `<main class="pet-profile-page pet-care-page">
     ${pageHeader(petSettingTitle(pet, 'Data'), pet)}
@@ -296,7 +297,7 @@ export function petDataPage(petId = '') {
       <section class="pet-data-section" id="pet-data-vaccination"><header><h2>Vaccination History</h2><a class="pet-intake-history-toggle" href="#pet-vaccination?id=${petIdQuery}">‹ Back to Health Records</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Record</th><th>Date</th><th>Next vaccination</th><th>Document</th></tr></thead><tbody>${vaccineRows}</tbody></table>${vaccineRows ? '' : '<p class="pet-data-empty">No vaccination records uploaded.</p>'}</div></section>
       <section class="pet-data-section" id="pet-data-medicine"><header><h2>Medicine &amp; Supplement History</h2><a class="pet-intake-history-toggle" href="#pet-record?id=${petIdQuery}&amp;section=medicine">‹ Back to Daily Care</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Medicine / Supplement</th><th>Date range</th></tr></thead><tbody>${medicineHistoryRows}</tbody></table>${medicineHistoryRows ? '' : '<p class="pet-data-empty">No medicine or supplement history recorded.</p>'}</div></section>
       <section class="pet-data-section" id="pet-data-intake"><header><h2>Food, Water &amp; Medicine / Supplement Intake History</h2><a class="pet-intake-history-toggle" href="#pet-record?id=${petIdQuery}&amp;section=intake">‹ Back to Daily Care</a></header>${intakeHistoryChart}</section>
-      <section class="pet-data-section" id="pet-data-exercise"><header><h2>${escapeHTML(pet.name)}’s Exercise History</h2><a class="pet-intake-history-toggle" href="#pet-exercise?id=${petIdQuery}">‹ Back to Pet Exercise</a></header><div class="pet-data-table-wrap"><table><thead><tr><th>Date</th><th>Distance</th><th>Sessions</th></tr></thead><tbody>${exerciseRows}</tbody></table>${exerciseRows ? '' : '<p class="pet-data-empty">No exercise history recorded.</p>'}</div></section>
+      <section class="pet-data-section" id="pet-data-exercise"><header><h2>${escapeHTML(pet.name)}’s Exercise History</h2><a class="pet-intake-history-toggle" href="#pet-exercise?id=${petIdQuery}">‹ Back to Pet Exercise</a></header><div data-walk-history="${escapeHTML(pet.id)}"></div></section>
     </div>
     ${bottomNavigation('home', icon)}
   </main>`;
@@ -536,27 +537,11 @@ export function petExercisePage(petId = '') {
   if (!pet) return `<main class="pet-profile-page pet-care-page">${pageHeader('Pet Exercise', null, '#home')}${missingPet()}${bottomNavigation('home', icon)}</main>`;
   const today = malaysiaPetDate();
   const records = loadPetRecords(pet.id);
-  const todayRecord = records.find((item) => item.date === today) || {};
   return `<main class="pet-profile-page pet-care-page">
     ${pageHeader(petSettingTitle(pet, 'Exercise'), pet)}
     <section class="pet-care-panel pet-exercise-panel" id="pet-record-exercise" aria-labelledby="pet-exercise-heading">
-      <div class="pet-intake-heading-row"><div class="profile-menu-group"><h2 id="pet-exercise-heading">Today’s Exercise</h2><p>Recorded today: <strong data-pet-exercise-minutes>${petExerciseMinutes(records, today)}</strong> min</p></div><a class="pet-intake-history-toggle" href="#pet-data?id=${encodeURIComponent(pet.id)}&amp;section=exercise">View History</a></div>
-      <section class="pet-exercise-tracker" data-exercise-tracker data-pet-id="${escapeHTML(pet.id)}" aria-label="Exercise route tracker">
-        <div class="pet-exercise-summary">
-          <strong data-exercise-distance>0.00 km</strong>
-          <span>Time: <b data-exercise-duration>--:--</b></span>
-        </div>
-        <div class="pet-exercise-map" data-exercise-map aria-label="Map showing your exercise route">
-          <div class="pet-exercise-map-placeholder" data-exercise-map-placeholder>Allow location access and start an exercise to see your route.</div>
-          <button class="button button-primary pet-exercise-start" type="button" data-exercise-start>Start Exercise</button>
-        </div>
-        <p class="pet-exercise-status" data-exercise-status role="status" aria-live="polite">Your route is only recorded while this page is open.</p>
-      </section>
-      <form class="pet-care-form" data-pet-record-form data-pet-id="${escapeHTML(pet.id)}">
-        <label>Exercise today (km)<input type="number" name="exerciseKm" min="0" max="100" step="0.01" value="${escapeHTML(todayRecord.exerciseKm ?? '')}" /></label>
-        <label>Notes<input name="notes" maxlength="240" value="${escapeHTML(todayRecord.notes || '')}" placeholder="Add a note about today" /></label>
-        <div class="form-feedback" role="status" aria-live="polite"></div><button class="button button-primary" type="submit">Save Exercise Record</button>
-      </form>
+      <div class="pet-intake-heading-row"><div class="profile-menu-group"><h2 id="pet-exercise-heading">Today’s Exercise</h2><p><span data-walk-today="${escapeHTML(pet.id)}"></span> · <strong data-walk-today="${escapeHTML(pet.id)}" data-minutes>${petExerciseMinutes(records, today)}</strong> min</p></div><a class="pet-intake-history-toggle" href="#pet-data?id=${encodeURIComponent(pet.id)}&amp;section=exercise">View History</a></div>
+      ${exerciseMarkup(pet.id)}
     </section>
     ${bottomNavigation('home', icon)}
   </main>`;
@@ -697,7 +682,7 @@ export function disposePetProfileInteractions() {
   petFeatureCarouselController = null;
 }
 
-let cleanupPetExercise;
+
 
 export function setupPetCarePages() {
   const pageCurrent = captureCloudSession();
@@ -960,14 +945,7 @@ export function setupPetCarePages() {
     feedback.textContent = oldDetails ? 'Medicine details updated.' : 'Medicine details saved.';
     feedback.classList.add('visible');
   });
-  const recordForm = document.querySelector('[data-pet-record-form]');
-  let recordDraft = recordForm ? createPetCareSaver('furgo-demo-pet-records') : null;
-  const saveExercise = async (record) => {
-    await savePetRecord(recordForm.dataset.petId, record, recordDraft);
-    recordDraft = createPetCareSaver('furgo-demo-pet-records');
-  };
-  cleanupPetExercise?.();
-  cleanupPetExercise = recordForm ? setupPetExerciseTracker(saveExercise, recordForm) : null;
+  setupExercise(loadPetProfiles());
   const intakeCards = document.querySelectorAll('[data-pet-intake-cards]');
   intakeCards.forEach((cards) => cards.addEventListener('click', async (event) => {
     if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
@@ -1019,23 +997,6 @@ export function setupPetCarePages() {
     const label = kind === 'food' ? 'Food' : kind === 'water' ? 'Water' : 'Medicine or supplement';
     if (feedback) feedback.textContent = addButton ? `${label} intake added.` : `${label} intake removed.`;
   }));
-  recordForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!pageCurrent()) { window.alert('The sign-in session changed. Reload before saving.'); return; }
-    const feedback = recordForm.querySelector('.form-feedback');
-    const record = {
-      date: malaysiaPetDate(),
-      exerciseKm: recordForm.elements.exerciseKm.value || '0',
-      notes: recordForm.elements.notes.value.trim(),
-    };
-    const submit = recordForm.querySelector('button[type="submit"]');
-    submit.disabled = true;
-    try { await saveExercise(record); }
-    catch (error) { feedback.textContent = error.message || 'Record could not be saved.'; feedback.classList.add('visible'); return; }
-    finally { submit.disabled = false; }
-    feedback.textContent = 'Today’s exercise record saved.';
-    feedback.classList.add('visible');
-  });
 }
 
 function setupMedicineReminderScheduler() {
@@ -1124,206 +1085,4 @@ function showMedicineReminderToast(message, petId) {
   toast.querySelector('[data-dismiss-medicine-toast]').onclick = () => toast.remove();
   window.clearTimeout(Number(toast.dataset.timeoutId));
   toast.dataset.timeoutId = String(window.setTimeout(() => toast.remove(), 12_000));
-}
-
-function setupPetExerciseTracker(saveExercise, recordForm) {
-  const pageCurrent = captureCloudSession();
-  const tracker = document.querySelector('[data-exercise-tracker]');
-  if (!tracker) return;
-  const mapElement = tracker.querySelector('[data-exercise-map]');
-  const placeholder = tracker.querySelector('[data-exercise-map-placeholder]');
-  const distanceLabel = tracker.querySelector('[data-exercise-distance]');
-  const durationLabel = tracker.querySelector('[data-exercise-duration]');
-  const status = tracker.querySelector('[data-exercise-status]');
-  const startButton = tracker.querySelector('[data-exercise-start]');
-  const todayMinutes = tracker.closest('.pet-exercise-panel').querySelector('[data-pet-exercise-minutes]');
-  const listeners = new AbortController();
-  const petId = tracker.dataset.petId;
-  let map = null;
-  let routeLine = null;
-  let currentMarker = null;
-  let watchId = null;
-  let timerId = null;
-  let startedAt = 0;
-  let distanceMeters = 0;
-  let lastPoint = null;
-  let route = [];
-  let wasHidden = false;
-  let hasFix = false;
-
-
-  const setStatus = (message, kind = '') => {
-    status.textContent = message;
-    status.classList.toggle('is-warning', kind === 'warning');
-    status.classList.toggle('is-error', kind === 'error');
-  };
-  const formatDuration = (milliseconds) => {
-    const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000));
-    const hours = Math.floor(totalSeconds / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-    return hours ? `${hours}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}` : `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-  };
-  const refreshMetrics = () => {
-    distanceLabel.textContent = `${(distanceMeters / 1000).toFixed(2)} km`;
-    durationLabel.textContent = formatDuration(Date.now() - startedAt);
-  };
-  const initMap = (lat, lon) => {
-    if (map || !window.L) return;
-    placeholder?.remove();
-    map = window.L.map(mapElement, { zoomControl: true, attributionControl: true }).setView([lat, lon], 16);
-    window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',
-    }).addTo(map);
-    routeLine = window.L.polyline([], { color: '#ff7900', weight: 5, opacity: .9, lineCap: 'round', lineJoin: 'round' }).addTo(map);
-    currentMarker = window.L.circleMarker([lat, lon], { radius: 8, color: '#fff', weight: 3, fillColor: '#ff7900', fillOpacity: 1 }).addTo(map);
-    requestAnimationFrame(() => map?.invalidateSize());
-  };
-  const onPosition = (position) => {
-    if (!startedAt) return;
-    const { latitude, longitude, accuracy } = position.coords;
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return;
-    if (accuracy > 70) {
-      setStatus('GPS signal is weak. Move to a more open area for a better route.', 'warning');
-      return;
-    }
-    const point = [latitude, longitude];
-    if (lastPoint) {
-      const segment = distanceBetweenMeters(lastPoint, point);
-      if (segment >= 3 && segment <= 250) distanceMeters += segment;
-      else if (segment > 250) setStatus('A location jump was ignored. GPS may be reconnecting.', 'warning');
-    }
-    lastPoint = point;
-    hasFix = true;
-    route.push(point);
-    if (route.length > 300) route = route.filter((_, index) => index % 2 === 0);
-    initMap(latitude, longitude);
-    if (map) {
-      currentMarker?.setLatLng(point);
-      routeLine?.setLatLngs(route);
-      if (route.length === 1) map.setView(point, 16);
-    }
-    refreshMetrics();
-    if (wasHidden && !document.hidden) {
-      wasHidden = false;
-      setStatus('Location tracking resumed.');
-    } else if (!window.L) {
-      setStatus('GPS is recording, but the map could not load. Check your internet connection.', 'warning');
-    } else if (!document.hidden) {
-      setStatus('Tracking your route. Keep this page open for the most reliable recording.');
-    }
-  };
-  const onPositionError = (error) => {
-    const message = error.code === 1
-      ? 'Location permission is off. Allow location access in your browser to record this route.'
-      : error.code === 3
-        ? 'GPS is taking longer than expected. Move outdoors and check your location settings.'
-        : 'Location updates were interrupted. Check your GPS signal and keep this page open.';
-    setStatus(message, 'error');
-  };
-  const stopTracking = async (save = true) => {
-    if (!startedAt) return;
-    const start = startedAt;
-    const end = new Date();
-    startedAt = 0;
-    if (watchId !== null) navigator.geolocation?.clearWatch(watchId);
-    if (timerId !== null) window.clearInterval(timerId);
-    watchId = null;
-    timerId = null;
-    const durationMs = end.getTime() - start;
-    distanceLabel.textContent = `${(distanceMeters / 1000).toFixed(2)} km`;
-    durationLabel.textContent = formatDuration(durationMs);
-    startButton.textContent = 'Start Exercise';
-    startButton.classList.remove('is-recording');
-    if (save && hasFix) {
-      const today = malaysiaPetDate(end);
-      const current = loadPetRecords(petId).find((record) => record.date === today) || { date: today };
-      const priorDistance = Number(current.exerciseKm) || 0;
-      const session = {
-        id: `exercise-${Date.now()}`,
-        startedAt: new Date(start).toISOString(),
-        durationSeconds: Math.round(durationMs / 1000),
-        distanceKm: Number((distanceMeters / 1000).toFixed(3)),
-        route: route.slice(0, 300),
-      };
-      const distance = (priorDistance + distanceMeters / 1000).toFixed(2);
-      startButton.disabled = true;
-      try {
-        await saveExercise({
-          date: today,
-          exerciseKm: distance,
-          exerciseSessions: [...(Array.isArray(current.exerciseSessions) ? current.exerciseSessions : []), session],
-        });
-      } catch (error) {
-        setStatus(error.message || 'Exercise could not be saved.', 'error');
-        return;
-      } finally {
-        startButton.disabled = false;
-      }
-      recordForm.elements.exerciseKm.value = distance;
-      todayMinutes.textContent = petExerciseMinutes(loadPetRecords(petId));
-      setStatus(`Exercise saved: ${(distanceMeters / 1000).toFixed(2)} km in ${formatDuration(durationMs)}.`);
-    } else if (save) {
-      setStatus('No route was recorded. Allow location access and try again.', 'error');
-    } else {
-      setStatus('Exercise tracking stopped.');
-    }
-  };
-  startButton?.addEventListener('click', async () => {
-    if (!pageCurrent()) { setStatus('The sign-in session changed. Reload before saving.', 'error'); return; }
-    if (startedAt) {
-      await stopTracking(true);
-      return;
-    }
-    if (!navigator.geolocation) {
-      setStatus('Location tracking is not available in this browser.', 'error');
-      return;
-    }
-    distanceMeters = 0;
-    lastPoint = null;
-    route = [];
-    wasHidden = false;
-    hasFix = false;
-    startedAt = Date.now();
-    if (map) {
-      routeLine?.setLatLngs([]);
-      if (currentMarker) { map.removeLayer(currentMarker); currentMarker = null; }
-    }
-    startButton.textContent = 'Finish Exercise';
-    startButton.classList.add('is-recording');
-    setStatus('Waiting for GPS location. Allow location access when your browser asks.');
-    timerId = window.setInterval(refreshMetrics, 1000);
-    watchId = navigator.geolocation.watchPosition(onPosition, onPositionError, {
-      enableHighAccuracy: true,
-      maximumAge: 3000,
-      timeout: 20000,
-    });
-  }, { signal: listeners.signal });
-  document.addEventListener('visibilitychange', () => {
-    if (!startedAt) return;
-    if (document.hidden) {
-      wasHidden = true;
-      setStatus('The browser is in the background. GPS updates may be interrupted; return to this page and check the route.', 'warning');
-    } else if (wasHidden) {
-      setStatus('Checking GPS signal after returning to the page…', 'warning');
-    }
-  }, { signal: listeners.signal });
-  const cleanup = () => {
-    listeners.abort();
-    void stopTracking(false);
-    map?.remove();
-    map = null;
-  };
-  window.addEventListener('hashchange', cleanup, { once: true, signal: listeners.signal });
-  return cleanup;
-}
-
-function distanceBetweenMeters([lat1, lon1], [lat2, lon2]) {
-  const radians = (degrees) => degrees * Math.PI / 180;
-  const earthRadius = 6371000;
-  const deltaLat = radians(lat2 - lat1);
-  const deltaLon = radians(lon2 - lon1);
-  const a = Math.sin(deltaLat / 2) ** 2 + Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(deltaLon / 2) ** 2;
-  return earthRadius * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }

@@ -11,7 +11,9 @@
     <meta name="description" content="Better care for every pet. Discover trusted pet services with Furgo." />
     <script>
       if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload());
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!window.exerciseInProgress) window.location.reload();
+        });
         navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).catch((error) => {
           console.warn('Furgo update support could not start:', error);
         });

@@ -341,6 +341,7 @@ export function clearMarketplaceOrderCache() {
 
 // Stop the old session before another identity can use its storage mirror.
 export function stopCloudAppData() {
+  window.dispatchEvent(new Event('furgo-exercise-owner-change'));
   resetSharedSettings();
   resetHelpContent();
   stopPortalRecovery();

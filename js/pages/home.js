@@ -5,7 +5,9 @@ import { loadPromotions, normalizePromotionDestination } from './admin-promotion
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
 import { healthRecordsForPet, outstandingDue } from './pet-health-data.js';
-import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, petServiceReminders } from './pet-care-data.js';
+import { formatPetDate, localPetDate, loadPetRecords, loadPetReminders, malaysiaPetDate, petServiceReminders } from './pet-care-data.js';
+import { exerciseDays } from './exercise-ui.js';
+import { formatDistance } from './exercise-store.js';
 
 const petStorageKey = 'furgo-demo-pet-profiles';
 const anonymousPetStorageKey = `${petStorageKey}-anonymous`;
@@ -191,10 +193,12 @@ export function homeAssistantBubbleMessages(pet) {
   const record = loadPetRecords(pet.id).find((item) => item.date === today);
   if (record) {
     if (show.foodWater) messages.push(`Today I drank water ${Number(record.waterCount) || 0} times and ate ${Number(record.foodCount) || 0} times`);
-    if (show.exercise) messages.push(Number(record.exerciseKm) > 0 ? `I exercised ${record.exerciseKm} km today` : 'I haven’t logged exercise today yet');
   } else {
     if (show.foodWater) messages.push('I haven’t logged my food or water today yet');
-    if (show.exercise) messages.push('I haven’t logged exercise today yet');
+  }
+  if (show.exercise) {
+    const exercise = exerciseDays(String(pet.id)).find(day => day.day === malaysiaPetDate());
+    messages.push(exercise ? `I exercised ${exercise.meters == null ? 'for ' + Math.round(exercise.seconds / 60) + ' min' : formatDistance(exercise.meters)} today` : 'I haven’t logged exercise today yet');
   }
   const medicines = Array.isArray(petReminders.medicines) ? petReminders.medicines : (petReminders.medicine?.name ? [petReminders.medicine] : []);
   if (show.medicine) medicines.forEach((medicine) => {

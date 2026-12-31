@@ -1,7 +1,37 @@
-const CACHE_NAME = 'furgo-pages-v7-wp11-language';
+const CACHE_NAME = 'furgo-pages-v8-exercise';
+const shell = ['./', './index.html', './styles.css', './js/registration.css', './js/legal.css', './js/beta-ui/home.css'];
+const leaflet = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
+function staticAsset(url) {
+  const scope = new URL(self.registration.scope);
+  return url.origin === scope.origin && !url.search && url.pathname.startsWith(scope.pathname) &&
+    (url.pathname === scope.pathname || /^(index\.html|styles\.css|manifest\.webmanifest|js\/[\w./-]+\.(js|css)|Image\/.+\.(png|jpe?g|svg|webp|gif))$/i.test(url.pathname.slice(scope.pathname.length)));
+}
+
+// Warm the public module graph only. No customer data, tokens or map tiles.
+async function prepareShell() {
+  const cache = await caches.open(CACHE_NAME);
+  const seen = new Set();
+  async function warm(url) {
+    if (seen.has(url.href)) return;
+    seen.add(url.href);
+    const response = await fetch(url, { credentials: 'omit', cache: 'reload' });
+    if (!response.ok || response.type !== 'basic') throw Error('Shell unavailable');
+    await cache.put(url, response.clone());
+    if (!url.pathname.endsWith('.js')) return;
+    const source = await response.text();
+    const dependencies = [];
+    for (const match of source.matchAll(/(?:from\s*|import\s*\(?\s*)['"]([.][^'"]+\.js)['"]/g)) {
+      const child = new URL(match[1], url);
+      if (staticAsset(child)) dependencies.push(warm(child));
+    }
+    await Promise.all(dependencies);
+  }
+  await Promise.all([...shell, './js/app.js', './js/marketplace-legacy-recovery.js', './js/legal-pages.js']
+    .map(path => warm(new URL(path, self.registration.scope))));
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(self.skipWaiting());
+  event.waitUntil(prepareShell());
 });
 
 self.addEventListener('activate', (event) => {
@@ -43,7 +73,7 @@ self.addEventListener('notificationclick', (event) => {
     for (const client of clients) {
       if (new URL(client.url).origin === self.location.origin) {
         await client.focus();
-        if ('navigate' in client) await client.navigate(target);
+        if ('navigate' in client && !client.url.includes('#pet-exercise')) await client.navigate(target);
         return;
       }
     }
@@ -53,7 +83,11 @@ self.addEventListener('notificationclick', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || request.headers.has('Authorization')) return;
+  const library = leaflet.includes(url.href) || (url.origin === 'https://esm.sh' &&
+    /^\/@supabase\/[\w.-]+@[\w.-]+(\/[\w./-]+)?$/.test(url.pathname));
+  if (!staticAsset(url) && !library) return;
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
@@ -63,8 +97,9 @@ self.addEventListener('fetch', (event) => {
       // safely hand that response to the page, which can leave the app blank.
       // `reload` bypasses the HTTP cache and gives this worker a full response.
       const response = await fetch(new Request(request, { cache: 'reload' }));
-      if (response.ok && response.type === 'basic') {
-        await cache.put(request, response.clone());
+      if (response.ok && (response.type === 'basic' || response.type === 'cors') &&
+          !/private|no-store/i.test(response.headers.get('cache-control') || '')) {
+        await cache.put(request, response.clone()).catch(() => {});
       }
       return response;
     } catch {
