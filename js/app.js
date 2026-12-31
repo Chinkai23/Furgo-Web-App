@@ -35,7 +35,8 @@ import { marketplaceSubscriptionsPage } from './pages/marketplace-subscriptions.
 import { petProfileEditPage } from './pages/pet-profile.js';
 import { disposePetProfileInteractions, petAvatarPage, petDataPage, petExercisePage, petProfileOverviewPage, petRecordPage, petReminderPage, petVaccinationPage, petWeightPage, setupPetCarePages, setupWeightCheckinPopup } from './pages/pet-care-pages.js';
 import { loadPetReminders, localPetDate, savePetRecord, savePetReminders } from './pages/pet-care-data.js';
-import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumPromotions, normalizePromotionDestination, promotionStorageKey, setupPromotionNotifications } from './pages/admin-promotions.js';
+import { adminPromotionsPage, loadAnnouncements, loadBannerRecords, loadPromotions, maximumAnnouncements, normalizePromotionDestination, promotionStorageKey, setupPromotionNotifications } from './pages/admin-promotions.js';
+import { setupPublishedBanners, promotionPackagePage, setupPromotionLanding, setupPromotionPackageManager } from './pages/promotion-packages.js';
 import { adminPortalPage, setupAdminPortal } from './pages/admin.js';
 import { groomingBookingPage, groomingOrdersPage } from './pages/grooming.js';
 import { adminGroomingPage } from './pages/admin-grooming.js';
@@ -5830,6 +5831,12 @@ function setupAdminPromotionsForm() {
     const mobilePreview = form.querySelector('[data-promo-mobile-preview]');
     const feedback = form.querySelector('[data-admin-promo-feedback]');
     const previewUrls = new Map();
+    form.addEventListener('reset',()=>{
+      previewUrls.forEach(url=>URL.revokeObjectURL(url));
+      previewUrls.clear();
+      feedback.textContent='';
+      preview.hidden=mobilePreview.hidden=true;
+    });
     const setupPreview = (input, image) => input.addEventListener('change', () => {
     const file = input.files?.[0];
     if (!file) return;
@@ -5861,9 +5868,11 @@ function setupAdminPromotionsForm() {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const isAnnouncement = type === 'announcement';
+    const editId = form.dataset.editPromotion || '';
     const banners = isAnnouncement ? loadAnnouncements() : loadPromotions();
-    if (banners.length >= maximumPromotions) {
-      feedback.textContent = `You can set up a maximum of ${maximumPromotions} ${isAnnouncement ? 'announcements' : 'promotions'}.`;
+    const nextStatus = isAnnouncement ? 'live' : (form.elements.status?.value || form.dataset.promoStatus || 'live');
+    if (isAnnouncement && banners.length >= maximumAnnouncements) {
+      feedback.textContent = `You can set up a maximum of ${maximumAnnouncements} announcements.`;
       feedback.classList.add('visible');
       return;
     }
@@ -5881,26 +5890,37 @@ function setupAdminPromotionsForm() {
     }
     const file = bannerInput.files?.[0];
     const mobileFile = mobileInput.files?.[0];
-    if (!file || !supportedImageTypes.has(file.type) || file.size > maximumImageSize || mobileFile && (!supportedImageTypes.has(mobileFile.type) || mobileFile.size > maximumImageSize)) {
+    const currentEdit = editId ? loadBannerRecords().find((item) => item.id === editId && item.type!=='announcement') : null;
+    if(editId && !currentEdit) {
+      feedback.textContent='Promotion changed. Reload before editing.';
+      feedback.classList.add('visible');
+      return;
+    }
+    if ((!file && !currentEdit?.image) || file && (!supportedImageTypes.has(file.type) || file.size > maximumImageSize) || mobileFile && (!supportedImageTypes.has(mobileFile.type) || mobileFile.size > maximumImageSize)) {
       feedback.textContent = 'Choose PNG, JPG, or WebP images no larger than 2 MB each.';
       feedback.classList.add('visible');
       return;
     }
 
     try {
-      const image = await preparePromotionBanner(file, 1200, 600);
-      const mobileImage = mobileFile ? await preparePromotionBanner(mobileFile, 900, 450) : '';
+      const image = file ? await preparePromotionBanner(file, 1200, 600) : currentEdit.image;
+      const mobileImage = mobileFile ? await preparePromotionBanner(mobileFile, 900, 450) : currentEdit?.mobileImage || '';
       const banner = {
-        id: `${isAnnouncement ? 'announcement' : 'promotion'}-${Date.now()}`,
+        ...(currentEdit || {}),
+        id: editId || `${isAnnouncement ? 'announcement' : 'promotion'}-${Date.now()}`,
         ...(isAnnouncement ? { type: 'announcement', details: form.elements.details.value.trim() } : {}),
         title: form.elements.title.value.trim(),
         destination,
         image,
+        ...(!isAnnouncement ? { status: nextStatus } : {}),
         ...(mobileImage ? { mobileImage } : {}),
       };
-      const allBanners = [...loadBannerRecords(), banner];
+      const allBanners = editId ? loadBannerRecords().map((item) => item.type!=='announcement' && item.id === editId ? banner : item) : [...loadBannerRecords(), banner];
       await saveBanners(allBanners);
-      void recordAdminAction(isAnnouncement ? 'announcement_uploaded' : 'promotion_uploaded', isAnnouncement ? 'announcement' : 'promotion', banner.id, { title: banner.title });
+      void recordAdminAction(isAnnouncement ? 'announcement_uploaded' : editId ? 'promotion_updated' : 'promotion_uploaded', isAnnouncement ? 'announcement' : 'promotion', banner.id, { title: banner.title });
+      delete form.dataset.editPromotion;
+      bannerInput.required = true;
+      form.reset();
       previewUrls.forEach((url) => URL.revokeObjectURL(url));
       render();
     } catch (error) {
@@ -5911,17 +5931,87 @@ function setupAdminPromotionsForm() {
   });
 
   document.querySelector('.admin-promotions-page, .admin-local-finder-page')?.addEventListener('click', async (event) => {
+    const page = event.currentTarget;
+    try {
+    const filter = event.target.closest('[data-promotion-filter]');
+    if (filter) {
+      page.querySelectorAll('[data-promotion-filter]').forEach((button) => button.setAttribute('aria-pressed', String(button === filter)));
+      page.querySelectorAll('[data-promotion-row], [data-package-row]').forEach((row) => { row.hidden = filter.dataset.promotionFilter !== 'all' && row.dataset.promotionStatus !== filter.dataset.promotionFilter; });
+      return;
+    }
+    if (event.target.closest('[data-open-create-promotion]')) {
+      const form=page.querySelector('[data-admin-banner-form="promotion"]');
+      form.reset();
+      delete form.dataset.editPromotion;
+      form.elements.banner.required=true;
+      form.elements.status.querySelector('[value="live"]').disabled=false;
+      form.querySelectorAll('img').forEach(image=>{image.hidden=true; image.removeAttribute('src');});
+      form.querySelector('[data-add-promotion]').textContent='Save Promotion';
+      form.querySelector('[data-admin-promo-feedback]').textContent='';
+      page.querySelector('[data-promo-create]').open=true;
+      form.elements.title.focus();
+      return;
+    }
+    if (event.target.closest('[data-open-package-import]')) { page.querySelector('[data-package-import-dialog]')?.showModal(); return; }
+    if (event.target.closest('[data-close-package-import]')) { page.querySelector('[data-package-import-dialog]')?.close(); return; }
+    if (event.target.closest('[data-close-promo-preview]')) { page.querySelector('[data-promo-preview-dialog]')?.close(); return; }
+    const previewButton = event.target.closest('[data-preview-promotion]');
+    if (previewButton) {
+      const item = loadBannerRecords().find((record) => record.id === previewButton.dataset.previewPromotion);
+      if (!item) return;
+      const dialog = page.querySelector('[data-promo-preview-dialog]');
+      const stage = dialog?.querySelector('[data-promo-preview-stage]');
+      if (!dialog || !stage) return;
+      stage.innerHTML = `<article class="admin-promo-live-preview"><picture>${item.mobileImage ? `<source media="not all" srcset="${escapeHTML(item.mobileImage)}">` : ''}<img src="${escapeHTML(item.image || '')}" alt="${escapeHTML(item.title)}"></picture><h3>${escapeHTML(item.title)}</h3><a href="${escapeHTML(normalizePromotionDestination(item.destination) || '#home')}">View promotion</a></article>`;
+      stage.classList.remove('is-mobile');
+      dialog.showModal(); return;
+    }
+    const device = event.target.closest('[data-preview-device]');
+    if (device) {
+      const stage=page.querySelector('[data-promo-preview-stage]');
+      const mobile=device.dataset.previewDevice==='mobile';
+      stage.classList.toggle('is-mobile',mobile);
+      stage.querySelectorAll('picture').forEach(picture=>{
+        const source=picture.querySelector('source');
+        if(source) source.media=mobile?'all':'not all';
+      });
+      return;
+    }
+    const editButton = event.target.closest('button[data-edit-promotion]');
+    if (editButton) {
+      const item = loadBannerRecords().find((record) => record.id === editButton.dataset.editPromotion);
+      const form = page.querySelector('[data-admin-banner-form="promotion"]');
+      if (!item || !form) return;
+      form.reset();
+      form.querySelector('[data-add-promotion]').textContent='Save Changes';
+      form.querySelector('[data-promo-mobile-preview]').hidden=!item.mobileImage;
+      form.querySelector('[data-promo-mobile-preview]').src=item.mobileImage || '';
+      form.elements.status.querySelector('[value="live"]').disabled=false;
+      form.dataset.editPromotion = item.id; form.elements.title.value = item.title || ''; form.elements.destination.value = item.destination || ''; form.elements.status.value = ['draft','unpublished'].includes(item.status) ? 'draft' : 'live';
+      form.querySelector('[data-promo-banner]').required = false; form.querySelector('[data-promo-preview]').src = item.image || ''; form.querySelector('[data-promo-preview]').hidden = !item.image;
+      page.querySelector('[data-promo-create]')?.setAttribute('open', ''); form.elements.title.focus(); return;
+    }
+    const statusButton = event.target.closest('[data-go-live-promotion], [data-unpublish-promotion]');
+    if (statusButton) {
+      const records = loadBannerRecords(); const id = statusButton.dataset.goLivePromotion || statusButton.dataset.unpublishPromotion;
+      const target = records.find((record) => record.id === id); if (!target) return;
+      const next = records.map((record) => record.type!=='announcement' && record.id === id ? { ...record, status: statusButton.hasAttribute('data-go-live-promotion') ? 'live' : 'unpublished' } : record);
+      await saveBanners(next); render(); return;
+    }
     const deleteButton = event.target.closest('[data-delete-promotion], [data-delete-announcement]');
     if (!deleteButton) return;
     const isAnnouncement = deleteButton.hasAttribute('data-delete-announcement');
     const id = deleteButton.dataset.deleteAnnouncement || deleteButton.dataset.deletePromotion;
     const records = loadBannerRecords();
-    const removed = records.find((item) => item.id === id);
-    const remaining = records.filter((item) => item.id !== id);
+    const removed = records.find((item) => item.id === id && (item.type === 'announcement') === isAnnouncement);
+    if (!removed || (removed.type === 'announcement') !== isAnnouncement) return;
+    const remaining = records.filter((item) => item !== removed);
+    if (!isAnnouncement && !window.confirm(`Delete “${removed?.title || 'this promotion'}” permanently?`)) return;
     try { await saveBanners(remaining); }
     catch (error) { window.alert(error.message); return; }
     if (removed) void recordAdminAction(isAnnouncement ? 'announcement_removed' : 'promotion_removed', isAnnouncement ? 'announcement' : 'promotion', removed.id, { title: removed.title });
     render();
+    } catch(error) { window.alert(error.message || 'Reload to review the latest promotions.'); }
   });
 }
 
@@ -6887,6 +6977,9 @@ function wireForms() {
   setupPetProfileForm();
   setupPetHealthRecordsPage();
   setupAdminPromotionsForm();
+  setupPromotionPackageManager();
+  void setupPromotionLanding();
+  void setupPublishedBanners();
   setupPromotionNotifications();
   setupMarketplaceInteractions();
   setupAdminMarketplace();
@@ -7513,6 +7606,7 @@ async function render({ preserveScroll = false } = {}) {
     'admin-orders': () => adminOrdersPage(routeParams),
     'admin-current-order': () => adminCurrentOrderPage(routeParams),
     'admin-promotions': adminPromotionsPage,
+    promotion: () => promotionPackagePage(routeParams.get('slug') || ''),
     'admin-marketplace': adminMarketplacePage,
     'admin-marketplace-manage': adminMarketplaceManagePage,
     'admin-marketplace-products': adminMarketplaceProductsPage,
@@ -7586,6 +7680,7 @@ async function render({ preserveScroll = false } = {}) {
     'admin-orders': 'Furgo Order — Furgo Admin',
     'admin-current-order': 'Current Order — Furgo Admin',
     'admin-promotions': 'Manage Promotions — Furgo Admin',
+    promotion: 'Furgo Promotion',
     'admin-marketplace': 'Marketplace — Furgo Admin',
     'admin-marketplace-manage': 'Manage Marketplace — Furgo Admin',
     'admin-marketplace-products': 'Product And Store Mapping — Furgo Admin',

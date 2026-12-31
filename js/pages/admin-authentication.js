@@ -34,13 +34,22 @@ function usage(channel) {
   const { statuses } = channel;
   const dayRemaining = channel.global_day - Math.max(channel.dayUsed, channel.channel === 'email' ? channel.providerDayUsed : 0);
   const monthRemaining = channel.global_month - Math.max(channel.monthUsed, channel.channel === 'email' ? channel.providerMonthUsed : 0);
-  return `<h3>${labels[channel.channel]}</h3><dl class="admin-auth-meters">
-    <div><dt>Last hour</dt><dd>${channel.hourUsed} used · ${Math.max(0, channel.global_hour-channel.hourUsed)} remaining</dd></div>
-    <div><dt>Malaysia day</dt><dd>${channel.dayUsed} used · ${Math.max(0,dayRemaining)} available</dd></div>
-    <div><dt>Malaysia month</dt><dd>${channel.monthUsed} used · ${Math.max(0,monthRemaining)} available</dd></div>
-    <div><dt>Delivery status · last 30 days</dt><dd>${statuses.accepted || 0} accepted · ${statuses.sent || 0} sent · ${delivered(statuses)} delivered · ${statuses.failed || 0} failed · ${statuses.unknown || 0} unknown</dd></div>
-    ${channel.channel === 'whatsapp' ? `<div><dt>Estimated delivered cost · last 30 days</dt><dd>RM ${(delivered(statuses)*0.0564).toFixed(4)}</dd></div><div><dt>Monthly budget reserved</dt><dd>RM ${(channel.monthReservedMinor/100).toFixed(2)}</dd></div>` : '<div><dt>Email provider plan</dt><dd>Resend Free · $0</dd></div>'}
-  </dl>`;
+  const meter = (label, used, quota, remaining) => {
+    const consumed = Math.max(used, quota - remaining);
+    const percent = quota > 0 ? Math.min(100, Math.round(consumed / quota * 100)) : 0;
+    const provider = consumed > used ? ` · ${consumed} at provider` : '';
+    const tone = percent >= 95 ? 'critical' : percent >= 80 ? 'warning' : 'normal';
+    return `<div class="admin-auth-usage-row is-${tone}"><div><dt>${label}</dt><dd>${used} used${provider} · ${Math.max(0, remaining)} remaining</dd></div><progress max="100" value="${percent}" aria-label="${label}: ${percent}% used"></progress><small>${percent}%</small></div>`;
+  };
+  return `<article class="admin-auth-channel-card"><header><div><span>${labels[channel.channel]}</span><h3>${labels[channel.channel]} usage</h3></div><b class="admin-auth-state ${channel.enabled ? 'is-on' : 'is-off'}">${channel.enabled ? 'Enabled' : 'Paused'}</b></header>
+    <dl class="admin-auth-meters">
+      ${meter('Hourly', channel.hourUsed, channel.global_hour, channel.global_hour-channel.hourUsed)}
+      ${meter('Daily · Malaysia time', channel.dayUsed, channel.global_day, dayRemaining)}
+      ${meter('Monthly', channel.monthUsed, channel.global_month, monthRemaining)}
+    </dl>
+    <div class="admin-auth-delivery"><strong>Delivery · last 30 days</strong><p>${statuses.accepted || 0} accepted · ${statuses.sent || 0} sent · ${delivered(statuses)} delivered · ${statuses.failed || 0} failed · ${statuses.unknown || 0} unknown</p></div>
+    <div class="admin-auth-cost"><strong>${channel.channel === 'whatsapp' ? 'Estimated delivered cost · last 30 days' : 'Email provider plan'}</strong><span>${channel.channel === 'whatsapp' ? `RM ${(delivered(statuses)*0.0564).toFixed(4)} · RM ${(channel.monthReservedMinor/100).toFixed(2)} reserved` : 'Resend Free · $0'}</span></div>
+  </article>`;
 }
 
 function limitsForm(channel) {
@@ -61,7 +70,7 @@ export function setupAdminAuthentication() {
   let active = 'Overview';
   const render = () => {
     if (active === 'Overview') {
-      content.innerHTML = `<p>Malaysia time. Daily reset ${when(data.dayReset)}. Monthly reset ${when(data.monthReset)}.</p>${data.alerts.map((alert) => `<p role="status">${escapeHTML(alertText(alert))}</p>`).join('')}${data.channels.map(usage).join('')}`;
+      content.innerHTML = `<div class="admin-auth-reset">Malaysia time · daily reset ${when(data.dayReset)} · monthly reset ${when(data.monthReset)}</div>${data.alerts.map((alert) => `<p class="admin-auth-alert" role="status">${escapeHTML(alertText(alert))}</p>`).join('')}<div class="admin-auth-dashboard">${data.channels.map(usage).join('')}</div>`;
     } else if (active === 'Security') {
       content.innerHTML = `<form data-auth-pause><p>Registration is ${data.enrollmentEnabled ? 'open' : 'paused'}.</p><button class="button button-primary" type="submit" ${data.enrollmentEnabled ? '' : 'disabled'}>Pause Registration</button></form>
       <p>Supabase manages native Auth rate limits and Turnstile. WhatsApp sending also requires a verified gateway IP.</p>

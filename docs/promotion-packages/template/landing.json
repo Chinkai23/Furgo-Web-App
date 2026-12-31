@@ -1,0 +1,9 @@
+{
+  "sections": [
+    {"type":"heading","level":1,"text":"Campaign heading"},
+    {"type":"hero","title":"Hero message","image":"assets/banner.png","mobileImage":"assets/banner-mobile.png","alt":"Describe the campaign image"},
+    {"type":"text","text":"Write a short campaign introduction here."},
+    {"type":"cta","label":"Explore the offer","destination":"#marketplace"},
+    {"type":"terms","text":"Add offer terms here."}
+  ]
+}
