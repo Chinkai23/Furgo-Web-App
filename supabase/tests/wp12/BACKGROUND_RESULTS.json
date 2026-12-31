@@ -1,0 +1,186 @@
+{
+  "status": "PASS",
+  "scenarios": 4,
+  "failed": 0,
+  "providerCalls": 0,
+  "hostedOperations": 0,
+  "renderer": "Isolated headless Chrome;actual Pet Assistant/page/dialog modules;synthetic SDK;CSP connect-src none;no installed test dependencies",
+  "results": [
+    {
+      "name": "mobile-popup-en",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "en",
+      "preview": "popup",
+      "petButton": {
+        "x": 161.015625,
+        "y": 273.875,
+        "width": 99.171875,
+        "height": 42
+      },
+      "personalityButton": {
+        "x": 268.1875,
+        "y": 273.875,
+        "width": 90.8125,
+        "height": 42
+      },
+      "checks": {
+        "sameHeight": true,
+        "sameVerticalCenter": true,
+        "sameRow": true,
+        "noHorizontalOverflow": true,
+        "outlineColor": true,
+        "transparent": true,
+        "orangeText": true,
+        "backgroundMatchesChat": true,
+        "exactIntro": true,
+        "localizedSave": true,
+        "localizedSkip": true,
+        "localizedDelete": true,
+        "localizedClose": true,
+        "privacyRetained": true,
+        "privacyCollapsed": true,
+        "redDelete": true,
+        "whiteDeleteText": true,
+        "skipOutline": true,
+        "noDialogHorizontalOverflow": true
+      },
+      "passed": true,
+      "providerCalls": 0
+    },
+    {
+      "name": "mobile-popup-zh",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "zh",
+      "preview": "popup",
+      "petButton": {
+        "x": 161.015625,
+        "y": 273.875,
+        "width": 99.171875,
+        "height": 42
+      },
+      "personalityButton": {
+        "x": 268.1875,
+        "y": 273.875,
+        "width": 90.8125,
+        "height": 42
+      },
+      "checks": {
+        "sameHeight": true,
+        "sameVerticalCenter": true,
+        "sameRow": true,
+        "noHorizontalOverflow": true,
+        "outlineColor": true,
+        "transparent": true,
+        "orangeText": true,
+        "backgroundMatchesChat": true,
+        "exactIntro": true,
+        "localizedSave": true,
+        "localizedSkip": true,
+        "localizedDelete": true,
+        "localizedClose": true,
+        "privacyRetained": true,
+        "privacyCollapsed": true,
+        "redDelete": true,
+        "whiteDeleteText": true,
+        "skipOutline": true,
+        "noDialogHorizontalOverflow": true
+      },
+      "passed": true,
+      "providerCalls": 0
+    },
+    {
+      "name": "mobile-popup-ms",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "ms",
+      "preview": "popup",
+      "petButton": {
+        "x": 161.015625,
+        "y": 273.875,
+        "width": 99.171875,
+        "height": 42
+      },
+      "personalityButton": {
+        "x": 268.1875,
+        "y": 273.875,
+        "width": 90.8125,
+        "height": 42
+      },
+      "checks": {
+        "sameHeight": true,
+        "sameVerticalCenter": true,
+        "sameRow": true,
+        "noHorizontalOverflow": true,
+        "outlineColor": true,
+        "transparent": true,
+        "orangeText": true,
+        "backgroundMatchesChat": true,
+        "exactIntro": true,
+        "localizedSave": true,
+        "localizedSkip": true,
+        "localizedDelete": true,
+        "localizedClose": true,
+        "privacyRetained": true,
+        "privacyCollapsed": true,
+        "redDelete": true,
+        "whiteDeleteText": true,
+        "skipOutline": true,
+        "noDialogHorizontalOverflow": true
+      },
+      "passed": true,
+      "providerCalls": 0
+    },
+    {
+      "name": "mobile-actions-zh",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "language": "zh",
+      "preview": "actions",
+      "petButton": {
+        "x": 161.015625,
+        "y": 273.875,
+        "width": 99.171875,
+        "height": 42
+      },
+      "personalityButton": {
+        "x": 268.1875,
+        "y": 273.875,
+        "width": 90.8125,
+        "height": 42
+      },
+      "checks": {
+        "sameHeight": true,
+        "sameVerticalCenter": true,
+        "sameRow": true,
+        "noHorizontalOverflow": true,
+        "outlineColor": true,
+        "transparent": true,
+        "orangeText": true,
+        "backgroundMatchesChat": true,
+        "exactIntro": true,
+        "localizedSave": true,
+        "localizedSkip": true,
+        "localizedDelete": true,
+        "localizedClose": true,
+        "privacyRetained": true,
+        "privacyCollapsed": true,
+        "redDelete": true,
+        "whiteDeleteText": true,
+        "skipOutline": true,
+        "noDialogHorizontalOverflow": true
+      },
+      "passed": true,
+      "providerCalls": 0
+    }
+  ]
+}
