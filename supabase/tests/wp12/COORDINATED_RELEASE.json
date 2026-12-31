@@ -1,0 +1,23 @@
+{
+  "status": "LOCAL_INTEGRATION_PASS_OWNER_PUSH_PENDING",
+  "baseline": "35320a9fb44d2c09888fd3572292d808b80ab38d",
+  "approvedPwa": "f1fda87e6c27d948da4fe8d96329761d5ff92302",
+  "approvedWp12": "755a23df26b2294a9c51a23ef399e118ad5d05a7",
+  "conflicts": [
+    "styles.css append-only;both complete approved blocks retained;whitespace normalization only"
+  ],
+  "checks": {
+    "pwaFilesByteIdentical": 4,
+    "wp12ProductJsByteIdentical": 2,
+    "bothCssBlocksExact": true,
+    "cacheLogicUnchanged": true,
+    "cacheVersion": "furgo-pages-v9-pwa-wp12",
+    "focusedSyntaxChecks": 6,
+    "localizationPassed": 9,
+    "priorResponsiveEvidenceReused": true,
+    "backendAndMigrationsUnchanged": true
+  },
+  "hostedOperations": 0,
+  "paidCalls": 0,
+  "pushes": 0
+}

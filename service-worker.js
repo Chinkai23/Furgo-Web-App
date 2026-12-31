@@ -1,4 +1,4 @@
-const CACHE_NAME = 'furgo-pages-v8-exercise';
+const CACHE_NAME = 'furgo-pages-v9-pwa-wp12';
 const shell = ['./', './index.html', './styles.css', './js/registration.css', './js/legal.css', './js/beta-ui/home.css'];
 const leaflet = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 function staticAsset(url) {

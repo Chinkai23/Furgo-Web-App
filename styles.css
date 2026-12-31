@@ -9187,3 +9187,37 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .furgo-webapp-example b{margin-left:auto;color:#2468bd}
 .furgo-install-dialog h2{font-size:23px}.furgo-install-dialog{max-height:90dvh}
 @media(max-width:480px){.furgo-install-dialog{padding:23px 16px 17px}.furgo-install-dialog h2{font-size:21px}.furgo-install-tutorial li{padding:10px;gap:7px}.furgo-install-logo{margin-bottom:8px}}
+/* WP12: aligned Pet Assistant controls; preference-only deletion retains audited reset. */
+.pet-assistant-chat-header:has(.furgo-ai-pet-controls) { align-items: center; }
+.furgo-ai-pet-controls { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; max-width: 100%; }
+.furgo-ai-pet-controls .pet-assistant-pet-switcher { align-self: center; min-width: 0; }
+.furgo-ai-pet-controls .pet-assistant-pet-switcher-button { transform: none; height: 42px; min-height: 42px; }
+.furgo-ai-personality-trigger { height: 42px; min-height: 42px; flex-shrink: 0; padding: 8px 12px; border-radius: 999px; font-weight: 700; }
+.furgo-ai-personality-outline, .furgo-ai-personality-outline:hover, .furgo-ai-personality-outline:focus-visible { border: 1px solid #FE7801; background: transparent; color: #FE7801; }
+.furgo-ai-personality-delete, .furgo-ai-personality-delete:hover, .furgo-ai-personality-delete:focus-visible { background: #DC2626; border: 1px solid #DC2626; color: #fff; }
+.furgo-ai-personality-privacy { font-size: 12px; line-height: 1.5; }
+.furgo-ai-personality-privacy summary { cursor: pointer; }
+
+/* WP12 owner visual amendment:match the light-orange Pet Assistant chat surface. */
+.furgo-ai-dialog:has([data-personality-form]) { background: #fff1e4; }
+/* WP12 visual refinement:open traits group and orange transparent checkboxes. */
+[data-personality-form] fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+[data-personality-form] fieldset legend { padding: 0; margin-bottom: 8px; }
+[data-personality-form] input[type=checkbox] { appearance: none; -webkit-appearance: none; display: inline-grid; place-content: center; width: 16px; height: 16px; min-width: 16px; padding: 0; border: 1.5px solid #FE7801; border-radius: 20%; background: transparent; vertical-align: middle; cursor: pointer; }
+[data-personality-form] input[type=checkbox]:checked::after { content: ''; width: 5px; height: 9px; border: solid #FE7801; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
+[data-personality-form] input[type=checkbox]:focus-visible { outline: 2px solid #FE7801; outline-offset: 3px; }
+[data-personality-form] input[type=checkbox]:disabled { opacity: .5; cursor: default; }
+/* WP12 owner refinement:aligned white checkbox surfaces with orange ticks. */
+[data-personality-form] fieldset > label { display: inline-flex; align-items: center; gap: 5px; }
+[data-personality-form] > label:has(input[type=checkbox]) { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+[data-personality-form] input[type=checkbox] { margin: 0; border: 0; background: #fff; flex: 0 0 16px; }
+
+/* WP12 text-only traits:exactly four choices per row,two rows. */
+[data-personality-form] .furgo-ai-trait-section { display: block; min-width: 0; max-width: 100%; }
+.furgo-ai-trait-carousel { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; padding: 4px 2px; }
+.furgo-ai-trait-card { position: relative; display: flex; min-width: 0; min-height: 42px; box-sizing: border-box; align-items: center; justify-content: center; border: 1px solid #f2d8c2; border-radius: 12px; background: #fff; color: #62574f; cursor: pointer; }
+[data-personality-form] .furgo-ai-trait-card input[type=checkbox] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.furgo-ai-trait-card:has(input:checked) { border-color: #FE7801; color: #fff; background: #FE7801; }
+.furgo-ai-trait-card:has(input:focus-visible) { outline: 2px solid #FE7801; outline-offset: 2px; }
+.furgo-ai-trait-card:has(input:disabled) { opacity: .5; }
+.furgo-ai-trait-label { font-size: 11px; line-height: 1.2; text-align: center; padding: 8px 2px; overflow-wrap: anywhere; pointer-events: none; }
