@@ -3,8 +3,10 @@ const shell = ['./', './index.html', './styles.css', './js/registration.css', '.
 const leaflet = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 function staticAsset(url) {
   const scope = new URL(self.registration.scope);
+  const relative = url.pathname.slice(scope.pathname.length);
   return url.origin === scope.origin && !url.search && url.pathname.startsWith(scope.pathname) &&
-    (url.pathname === scope.pathname || /^(index\.html|styles\.css|manifest\.webmanifest|js\/[\w./-]+\.(js|css)|Image\/.+\.(png|jpe?g|svg|webp|gif))$/i.test(url.pathname.slice(scope.pathname.length)));
+    (url.pathname === scope.pathname || relative === 'supabase/functions/_shared/furgo-ai-language.js' ||
+      /^(index\.html|styles\.css|manifest\.webmanifest|js\/[\w./-]+\.(m?js|css)|Image\/.+\.(png|jpe?g|svg|webp|gif))$/i.test(relative));
 }
 
 // Warm the public module graph only. No customer data, tokens or map tiles.
@@ -17,10 +19,10 @@ async function prepareShell() {
     const response = await fetch(url, { credentials: 'omit', cache: 'reload' });
     if (!response.ok || response.type !== 'basic') throw Error('Shell unavailable');
     await cache.put(url, response.clone());
-    if (!url.pathname.endsWith('.js')) return;
+    if (!/\.m?js$/.test(url.pathname)) return;
     const source = await response.text();
     const dependencies = [];
-    for (const match of source.matchAll(/(?:from\s*|import\s*\(?\s*)['"]([.][^'"]+\.js)['"]/g)) {
+    for (const match of source.matchAll(/(?:from\s*|import\s*\(?\s*)['"]([.][^'"]+\.m?js)['"]/g)) {
       const child = new URL(match[1], url);
       if (staticAsset(child)) dependencies.push(warm(child));
     }

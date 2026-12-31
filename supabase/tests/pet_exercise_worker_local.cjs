@@ -30,7 +30,8 @@ vm.runInContext(fs.readFileSync(path.join(root,'service-worker.js'),'utf8'),cont
   handlers.get('install')({ waitUntil(job) { install = job; } });
   await install;
   for (const file of ['index.html','js/app.js','js/pages/exercise-controller.js',
-    'js/pages/exercise-ui.js','js/pages/exercise-store.js','styles.css']) assert.ok(cached.has(scope + file),file);
+    'js/pages/exercise-ui.js','js/pages/exercise-store.js','js/vendor/qrcode-generator.mjs',
+    'supabase/functions/_shared/furgo-ai-language.js','styles.css']) assert.ok(cached.has(scope + file),file);
   for (const url of ['https://example.supabase.co/rest/v1/app_data','https://tile.openstreetmap.org/1/1/1.png',
     scope+'?code=redacted',scope+'js/app.js?token=redacted',scope+'api/profile']) {
     handlers.get('fetch')({request:new Request(url),respondWith(){assert.fail('Unexpected cache interception');}});
@@ -39,6 +40,10 @@ vm.runInContext(fs.readFileSync(path.join(root,'service-worker.js'),'utf8'),cont
     respondWith(){assert.fail('Authorization must bypass caching');}});
   context.fetch = async () => { throw Error('Offline'); };
   let result;
+  handlers.get('fetch')({request:new Request(scope+'js/vendor/qrcode-generator.mjs'),respondWith(job){result=job;}});
+  assert.match(await (await result).text(),/qrcode/);
+  handlers.get('fetch')({request:new Request(scope+'supabase/functions/_shared/furgo-ai-language.js'),respondWith(job){result=job;}});
+  assert.match(await (await result).text(),/explicitLanguage/);
   handlers.get('fetch')({request:new Request(scope+'js/pages/exercise-store.js'),respondWith(job){result=job;}});
   assert.match(await (await result).text(),/indexedDB.open/);
   console.log('Offline shell and cache boundaries passed across',cached.size,'assets');
