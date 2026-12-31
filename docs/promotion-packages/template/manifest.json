@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "slug": "replace-with-campaign-slug",
+  "title": "Replace with campaign title",
+  "landingPage": "landing.json",
+  "banners": {"website": "assets/banner.png", "mobile": "assets/banner-mobile.png"},
+  "assets": []
+}

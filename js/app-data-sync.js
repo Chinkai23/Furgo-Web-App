@@ -173,9 +173,17 @@ function loadSharedSettings(rows, { notify = false } = {}) {
   }
 }
 
-function selectSharedSettings() {
-  // The targeted read cannot lose a canonical setting to the general row limit.
-  return supabase.from('app_data').select('*').in('record_id', sharedRecordIds);
+async function selectSharedSettings() {
+  const result = await supabase.from('app_data').select('*').in('record_id', sharedRecordIds);
+  if (result.error || !fullAdminRoles.has(activeRole)) return result;
+  const banners = result.data.find(row => row.record_id === 'shared:furgo-demo-promotions:shared');
+  if (banners?.sync_version) {
+    const { data, error } = await supabase.rpc('read_promotion_editor', { p_version:banners.sync_version });
+    if (Array.isArray(data)) banners.payload = data;
+    // A missing migration or failed read must not let an editor overwrite private drafts.
+    if (error) banners.sync_version = undefined;
+  }
+  return result;
 }
 
 function scheduleSharedSettingsRefresh(session) {

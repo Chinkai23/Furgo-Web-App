@@ -3,7 +3,7 @@ import { escapeHTML } from '../shared.js';
 import { supabase } from '../supabase.js';
 
 export const promotionStorageKey = 'furgo-demo-promotions';
-export const maximumPromotions = 8;
+export const maximumAnnouncements = 8;
 
 export function loadBannerRecords() {
   try {
@@ -12,20 +12,20 @@ export function loadBannerRecords() {
   } catch { return []; }
 }
 
-// Reads the locally configured promotions, keeping the Home carousel within its eight-banner limit.
+// Returns every live promotion. Draft and unpublished records remain in the editor only.
 export function loadPromotions() {
-  return loadBannerRecords().filter((item) => item.type !== 'announcement').slice(0, maximumPromotions);
+  return loadBannerRecords().filter((item) => item.type !== 'announcement' && item.status !== 'draft' && item.status !== 'unpublished');
 }
 
 export function loadAnnouncements() {
-  return loadBannerRecords().filter((item) => item.type === 'announcement').slice(0, maximumPromotions);
+  return loadBannerRecords().filter((item) => item.type === 'announcement').slice(0, maximumAnnouncements);
 }
 
 export function localFinderAnnouncementsManagementMarkup() {
   const announcements = loadAnnouncements();
   const announcementRows = announcements.map((announcement) => `<li class="admin-promo-row"><img src="${escapeHTML(announcement.image)}" alt="" /><div><strong>${escapeHTML(announcement.title)}</strong><span>${escapeHTML(announcement.details || announcement.destination || 'Local Finder announcement')}</span></div><button type="button" data-delete-announcement="${escapeHTML(announcement.id)}" aria-label="Delete ${escapeHTML(announcement.title)}">×</button></li>`).join('');
   return `<section class="admin-promotions-panel admin-announcements-panel">
-    <h2>Local Finder Announcements <span data-announcement-count>${announcements.length} / ${maximumPromotions}</span></h2>
+    <h2>Local Finder Announcements <span data-announcement-count>${announcements.length} / ${maximumAnnouncements}</span></h2>
     <p class="admin-promo-guidance">Create a banner with a title and details. It will appear in the Announcement section on the customer Local Finder page. Images are resized and compressed before saving.</p>
     <form class="admin-promo-form" data-admin-banner-form="announcement">
       <label>Announcement title<input name="title" required maxlength="80" placeholder="e.g. New pet-friendly venues this month" /></label>
@@ -35,7 +35,7 @@ export function localFinderAnnouncementsManagementMarkup() {
       <label class="admin-promo-file">Mobile banner (optional) <span>Recommended 900 × 450 px · max 2 MB</span><input name="mobileBanner" type="file" accept="image/png,image/jpeg,image/webp" data-promo-mobile-banner /></label>
       <div class="admin-promo-previews"><img class="admin-promo-preview" data-promo-preview alt="Website announcement banner preview" hidden /><img class="admin-promo-preview" data-promo-mobile-preview alt="Mobile announcement banner preview" hidden /></div>
       <div class="form-feedback" data-admin-promo-feedback role="status" aria-live="polite"></div>
-      <button class="button button-primary" type="submit" ${announcements.length >= maximumPromotions ? 'disabled' : ''}>${announcements.length >= maximumPromotions ? 'Announcement limit reached' : 'Add Announcement'}</button>
+      <button class="button button-primary" type="submit" ${announcements.length >= maximumAnnouncements ? 'disabled' : ''}>${announcements.length >= maximumAnnouncements ? 'Announcement limit reached' : 'Add Announcement'}</button>
     </form>
     <ul class="admin-promo-list" data-admin-announcement-list>${announcementRows || '<li class="admin-promo-empty">No announcements are set up yet.</li>'}</ul>
   </section>`;
@@ -53,11 +53,11 @@ export function normalizePromotionDestination(value) {
   }
 }
 
-// Admin prototype: create up to eight image promotions and choose the page each banner opens.
+// Admin promotion manager for image banners and app links.
 export function adminPromotionsPage() {
-  const promotions = loadPromotions();
-  const promotionRows = promotions.map((promotion) => `<li class="admin-promo-row"><img src="${escapeHTML(promotion.image)}" alt="" /><div><strong>${escapeHTML(promotion.title)}</strong><span>${escapeHTML(promotion.destination)}</span></div><button type="button" data-delete-promotion="${escapeHTML(promotion.id)}" aria-label="Delete ${escapeHTML(promotion.title)}">×</button></li>`).join('');
-  const isFull = promotions.length >= maximumPromotions;
+  const promotions = loadBannerRecords().filter((item) => item.type !== 'announcement');
+  const liveCount = loadPromotions().length;
+  const promotionRows = promotions.map((promotion) => `<li class="admin-promo-row" data-promotion-row data-promotion-kind="banner" data-promotion-id="${escapeHTML(promotion.id)}" data-promotion-status="${promotion.status === 'draft' || promotion.status === 'unpublished' ? 'draft' : 'live'}"><button class="admin-promo-reorder-handle" type="button" draggable="true" data-reorder-promotion="${escapeHTML(promotion.id)}" aria-label="Drag to reorder ${escapeHTML(promotion.title)}"><span aria-hidden="true">≡</span></button><img src="${escapeHTML(promotion.image || '')}" alt="" /><div class="admin-promo-card-meta"><div class="admin-promo-card-heading"><strong>${escapeHTML(promotion.title)}</strong><span class="admin-promo-type">Banner</span><span class="admin-promo-status">${promotion.status === 'draft' || promotion.status === 'unpublished' ? 'Draft' : 'Live'}</span></div><span class="admin-promo-destination">${escapeHTML(promotion.destination || 'No destination set')}</span></div><div class="admin-promo-row-actions"><button class="admin-promo-preview-action" type="button" data-preview-promotion="${escapeHTML(promotion.id)}">Preview</button><button class="admin-promo-edit-action" type="button" data-edit-promotion="${escapeHTML(promotion.id)}">Edit</button>${promotion.status === 'draft' || promotion.status === 'unpublished' ? `<button type="button" data-go-live-promotion="${escapeHTML(promotion.id)}">Go Live</button>` : `<button type="button" data-unpublish-promotion="${escapeHTML(promotion.id)}">Unpublish</button>`}<button class="admin-promo-delete-action" type="button" data-delete-promotion="${escapeHTML(promotion.id)}" aria-label="Delete ${escapeHTML(promotion.title)} permanently" title="Delete permanently"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 7h15M9 7V4.5h6V7m-8.5 0 1 13h9l1-13M10 10.5v6.5m4-6.5v6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></li>`).join('');
   let role = '';
   try { role = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}').role || ''; } catch { /* Server checks access. */ }
   const notificationManagement = ['director','admin'].includes(role) ? `<section class="admin-promotions-panel admin-promotion-notifications" data-promotion-notifications>
@@ -77,18 +77,23 @@ export function adminPromotionsPage() {
   return `<main class="admin-promotions-page">
     <header class="admin-promotions-heading"><a href="#admin" aria-label="Back to Admin Portal">‹</a><div><span>Admin tools</span><h1>Manage Promotions</h1></div></header>
     <section class="admin-promotions-panel">
-      <h2>Promotion Banners <span data-promotion-count>${promotions.length} / ${maximumPromotions}</span></h2>
-      <p class="admin-promo-guidance">For a sharp mobile display, use 1200 × 600 px for the website image and 900 × 450 px for an optional mobile image. Both are center-cropped to a 2:1 ratio. PNG, JPG, or WebP only; each file can be up to 2 MB. Images are resized and compressed before saving. A maximum of eight promotions can be active.</p>
-      <form class="admin-promo-form" data-admin-promo-form data-admin-banner-form="promotion">
+      <div class="admin-promotion-manager-heading"><div><h2>Promotions</h2><p><strong data-promotion-count>${liveCount} live promotions</strong></p></div><div class="admin-promotion-manager-actions"><button class="button button-primary" type="button" data-open-create-promotion>Create Banner Promotion</button><button class="button button-light admin-promo-import-action" type="button" data-open-package-import>Import Promotion Package</button></div></div>
+      <details class="admin-promo-create" data-promo-create><summary>Banner specifications and form</summary>
+      <p class="admin-promo-guidance">Website image: 1200 × 600 px. Optional mobile image: 900 × 450 px. PNG, JPG or WebP, up to 2 MB each.</p>
+      <form class="admin-promo-form" data-admin-promo-form data-admin-banner-form="promotion" data-promo-status="live">
         <label>Promotion title<input name="title" required maxlength="80" placeholder="e.g. 20% off grooming" /></label>
         <label>Destination page or URL<input name="destination" required placeholder="e.g. #profile or https://example.com" /></label>
         <label class="admin-promo-file">Website banner <span>Recommended 1200 × 600 px · max 2 MB</span><input name="banner" type="file" accept="image/png,image/jpeg,image/webp" required data-promo-banner /></label>
         <label class="admin-promo-file">Mobile banner (optional) <span>Recommended 900 × 450 px · max 2 MB</span><input name="mobileBanner" type="file" accept="image/png,image/jpeg,image/webp" data-promo-mobile-banner /></label>
         <div class="admin-promo-previews"><img class="admin-promo-preview" data-promo-preview alt="Website promotion banner preview" hidden /><img class="admin-promo-preview" data-promo-mobile-preview alt="Mobile promotion banner preview" hidden /></div>
         <div class="form-feedback" data-admin-promo-feedback role="status" aria-live="polite"></div>
-        <button class="button button-primary" type="submit" data-add-promotion ${isFull ? 'disabled' : ''}>${isFull ? 'Promotion limit reached' : 'Add Promotion'}</button>
+        <label>Status<select name="status"><option value="draft">Save as draft</option><option value="live">Go live now</option></select></label>
+        <button class="button button-primary" type="submit" data-add-promotion>Save Promotion</button>
       </form>
-      <ul class="admin-promo-list" data-admin-promo-list>${promotionRows || '<li class="admin-promo-empty">No promotions are set up yet.</li>'}</ul>
+      </details>
+      <section class="admin-promotion-list-section"><div class="admin-promotion-filters" role="group" aria-label="Filter promotions"><button type="button" data-promotion-filter="all" aria-pressed="true">All</button><button type="button" data-promotion-filter="live" aria-pressed="false">Live</button><button type="button" data-promotion-filter="draft" aria-pressed="false">Draft</button></div><ul class="admin-promo-list" data-admin-promo-list>${promotionRows || '<li class="admin-promo-empty">No promotions are set up yet.</li>'}</ul></section>
+      <dialog class="admin-promo-preview-dialog" data-promo-preview-dialog><button type="button" data-close-promo-preview aria-label="Close preview">×</button><div class="admin-promo-preview-switch"><button type="button" data-preview-device="desktop">Desktop</button><button type="button" data-preview-device="mobile">Mobile</button></div><div class="admin-promo-preview-stage" data-promo-preview-stage></div></dialog>
+      <dialog class="admin-promo-import-dialog" data-package-import-dialog><button type="button" data-close-package-import aria-label="Close import">×</button><h2>Import Promotion Package</h2><p>ZIP up to 10 MB. The package is checked before assets are stored.</p><form data-package-import-form><label>Promotion package ZIP<input type="file" name="package" accept=".zip,application/zip" required></label><div role="status" data-package-import-feedback></div><button class="button button-primary" type="submit">Validate &amp; Import</button></form></dialog>
     </section>${notificationManagement}
   </main>`;
 }
