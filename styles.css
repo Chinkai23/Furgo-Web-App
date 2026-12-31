@@ -9160,3 +9160,30 @@ body.seller-allocation-modal-open { overflow: hidden; }
 [data-personality-form] > label { display:grid;gap:5px; }
 [data-personality-form] fieldset { display:flex;flex-wrap:wrap;gap:8px; }
 [data-personality-form] input:not([type=checkbox]),[data-personality-form] textarea { max-width:100%;width:100%;padding:8px;border:1px solid #ddd;border-radius:8px; }
+
+/* PWA installation prompt shared by registration and customer login. */
+.furgo-install-dialog{position:fixed;inset:0;margin:auto;width:min(92vw,430px);max-width:none;max-height:min(88vh,620px);overflow:auto;padding:30px 26px 24px;border:1px solid #f0ded0;border-radius:22px;background:#fff;color:#342b25;box-shadow:0 22px 70px #28170f40;font-family:inherit;text-align:center}
+.furgo-install-dialog::backdrop{background:#21160f80;backdrop-filter:blur(3px)}
+.furgo-install-dialog .furgo-install-close{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#65584f;font-size:28px;line-height:1;cursor:pointer}
+.furgo-install-dialog .furgo-install-logo{width:62px;height:62px;object-fit:contain;margin:0 auto 12px}
+.furgo-install-dialog h2{margin:0 24px 10px;font-size:24px;line-height:1.2;color:#342b25}
+.furgo-install-dialog p{margin:0 auto 16px;max-width:340px;color:#675f5a;font-size:15px;line-height:1.55}
+.furgo-install-dialog .furgo-install-help{margin:0 auto 18px;padding:12px;border-radius:12px;background:#fff4eb;color:#554337;font-size:14px;text-align:left}
+.furgo-install-dialog .furgo-install-actions{display:grid;gap:9px}
+.furgo-install-dialog .furgo-install-actions button{min-height:46px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}
+.furgo-install-dialog .furgo-install-actions .button-primary{border:1px solid #e76b08;background:#FE7801;color:#fff}
+.furgo-install-dialog .furgo-install-actions .button-secondary{border:1px solid #FE7801;background:transparent;color:#FE7801}
+.furgo-install-dialog :focus-visible{outline:3px solid #ff9a4b;outline-offset:3px}
+@media(max-width:480px){.furgo-install-dialog{padding:27px 19px 20px;border-radius:18px}.furgo-install-dialog h2{font-size:22px}}
+.furgo-install-tutorial{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px;text-align:left}
+.furgo-install-tutorial[hidden]{display:none}
+.furgo-install-tutorial li{display:grid;grid-template-columns:22px 28px minmax(0,1fr);gap:9px;align-items:start;padding:13px 11px;border-radius:13px;background:#fff3e9;color:#634a3b}
+.furgo-step-number{display:grid;place-items:center;width:22px;height:22px;background:#ffe0c6;border-radius:50%;font-size:12px;font-weight:750}
+.furgo-install-tutorial svg{width:26px;height:26px;color:#a85520}
+.furgo-install-tutorial strong{display:block;font-size:14px;line-height:1.5}
+.furgo-install-tutorial small{display:block;font-size:12px;line-height:1.5;margin-top:3px;color:#776052}
+.furgo-webapp-example{display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff;border:1px solid #eed9c9;border-radius:8px;padding:8px;margin-top:9px;font-size:11px}
+.furgo-toggle-example{width:27px;height:16px;border-radius:10px;background:#3caa68;position:relative}.furgo-toggle-example:after{content:'';position:absolute;right:2px;top:2px;width:12px;height:12px;background:#fff;border-radius:50%}
+.furgo-webapp-example b{margin-left:auto;color:#2468bd}
+.furgo-install-dialog h2{font-size:23px}.furgo-install-dialog{max-height:90dvh}
+@media(max-width:480px){.furgo-install-dialog{padding:23px 16px 17px}.furgo-install-dialog h2{font-size:21px}.furgo-install-tutorial li{padding:10px;gap:7px}.furgo-install-logo{margin-bottom:8px}}

@@ -3,6 +3,7 @@ import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
 import { legalRoute, renderLegalPage } from './legal-pages.js';
 import { betaConfig } from './beta-ui/config.js';
+import { showInstallPrompt } from './pwa-install.js';
 // Main app controller: routes between the individual page files and wires shared interactions.
 import { defaultPetAvatarPath, fitPetCardRemarks, freePetAssistantAvatars, freePetCatAvatars, homeAssistantBubbleMessages, homePage, loadPetProfiles, petAvatarUrl, petCustomAvatarLibrary, petProfilePictureUrl, petCarouselMarkup, petProfilesStorageKeyForCurrentUser, saveSelectedPetAssistantId, selectedHomeAssistantPet, selectedHomeAssistantPets } from './pages/home.js';
 import { petAssistantPage, setupPetAssistant } from './pages/pet-assistant.js';
@@ -91,6 +92,7 @@ let sessionRestoreAttempt = 0;
 let currentRegistration;
 let registrationUserId = '';
 let justCompletedRegistration = false;
+let pendingPostLoginInstallPrompt = false;
 let loginCaptcha;
 let passwordCaptcha;
 
@@ -518,6 +520,9 @@ async function initializeSupabaseSession({ forceRoute = false, completedHere = f
       ? { role: sessionStorage.getItem('furgo-demo-user-role') }
       : await loadSupabaseIdentity(user);
     if (attempt !== sessionRestoreAttempt) return;
+    if (forceRoute && !completedHere && identity.role === 'customer' && ['login', 'auth-callback'].includes(page)) {
+      pendingPostLoginInstallPrompt = true;
+    }
     if (legalRoute(window.location.hash)) return;
     if (completedHere && identity.role === 'customer') {
       recordOnboardingEvent('registration_completed', 'whatsapp');
@@ -7665,6 +7670,10 @@ async function render({ preserveScroll = false } = {}) {
   setupPetCarePages();
   if (page === 'home') void setupWeightCheckinPopup();
   lastRenderedHash = requestedHash;
+  if (pendingPostLoginInstallPrompt && currentRole === 'customer' && page !== 'login') {
+    pendingPostLoginInstallPrompt = false;
+    window.setTimeout(() => showInstallPrompt('login'), 0);
+  }
   window.scrollTo(0, shouldPreserveScroll ? previousScrollY : 0);
   if (page === 'pet-profile' && routeParams.get('section') === 'settings') {
     window.requestAnimationFrame(() => document.querySelector('[data-pet-deck-active] [data-pet-feature-carousel]')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));

@@ -1,6 +1,7 @@
 import { registrationView } from './pages/register.js';
 import { supabase } from './supabase.js';
 import { registrationPoliciesReady } from './legal-content.js';
+import { showInstallPrompt } from './pwa-install.js';
 
 const productionTurnstileSiteKey = '0x4AAAAAAGfVV9dxkQAoXB7C';
 export const registrationCaptchaEnabled = false;
@@ -315,6 +316,7 @@ export async function renderRegistrationScreen({ root, page, state, userId, comp
   }
 
   root.innerHTML = registrationView(screen, { settings, state: state || {}, memo: recentEmail, address: draftEmail, linkType: pendingLink?.type });
+  if (screen === 'success' && completedHere) window.setTimeout(() => showInstallPrompt('registration'), 0);
   const panel = root.querySelector('[data-registration-screen]');
   document.title = `${panel.querySelector('h1').textContent} — Furgo`;
   const feedback = panel.querySelector('[data-registration-feedback]');
