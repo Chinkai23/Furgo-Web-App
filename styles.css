@@ -2906,9 +2906,8 @@ body.market-option-sheet-open { overflow: hidden; }
 .bottom-nav .customer-pet-chat-outer, .bottom-nav .customer-pet-chat-inside { position: absolute; inset: 0; pointer-events: none; }
 .bottom-nav .customer-pet-chat-outer { background: #fff; clip-path: path('M 19 0 H 39 Q 58 0 58 19 V 31 Q 58 50 39 50 H 38 L 31 57 Q 29 59 27 57 L 20 50 H 19 Q 0 50 0 31 V 19 Q 0 0 19 0 Z'); }
 .bottom-nav .customer-pet-chat-inside { background: #fe7801; clip-path: path('M 19 3 H 39 Q 55 3 55 19 V 31 Q 55 47 39 47 H 37 L 30 54 Q 29 55 28 54 L 21 47 H 19 Q 3 47 3 31 V 19 Q 3 3 19 3 Z'); }
-.bottom-nav .customer-pet-chat-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0; padding-top: 2px; color: #fff; font-family: 'Avenir Next', sans-serif; font-weight: 800; pointer-events: none; }
+.bottom-nav .customer-pet-chat-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 50px; gap: 0; padding-top: 0; color: #fff; font-family: 'Avenir Next', sans-serif; font-weight: 800; pointer-events: none; }
 .bottom-nav .customer-pet-chat-icon { width: 29px; height: 26px; object-fit: contain; flex: 0 0 26px; }
-.bottom-nav .customer-pet-chat-label { color: #fff; font-size: 9.5px; line-height: 12px; letter-spacing: -.15px; white-space: nowrap; }
 .bottom-nav .customer-pet-chat:focus-visible { outline: 3px solid #fe780166; outline-offset: 3px; }
 .home-toast { max-width: calc(100% - 36px); position: fixed; z-index: 30; left: 50%; bottom: calc(83px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); padding: 11px 16px; border-radius: 13px; color: white; background: #25262b; box-shadow: 0 8px 20px #0003; opacity: 0; pointer-events: none; text-align: center; font-size: 12px; transition: opacity .2s ease, transform .2s ease; }
 .home-toast.visible { transform: translate(-50%, 0); opacity: 1; }
