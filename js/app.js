@@ -1252,6 +1252,8 @@ function setupPetAvatarPage() {
       }
       if (!current()) throw new Error('The sign-in session changed. Reload to verify the avatar.');
       localStorage.setItem(petProfilesStorageKeyForCurrentUser(), JSON.stringify(pets.map((pet) => String(pet.id) === String(oldPet.id) ? updatedPet : pet)));
+      // Notify readers only after the guarded save and account-scoped cache update.
+      window.dispatchEvent(new Event('furgo-pet-avatar-saved'));
       if (feedback) feedback.textContent = `${oldPet.name}’s avatar is saved and active on the home page.`;
     } catch (error) {
       console.error('Pet assistant avatar could not be saved:', error);
@@ -6706,7 +6708,6 @@ function setupDedicatedSearchPage() {
   const results = root?.querySelector('[data-search-results]');
   const recentsSection = root?.querySelector('[data-recent-section]');
   const recentList = root?.querySelector('[data-recent-searches]');
-  const discoverSection = root?.querySelector('[data-discover-section]');
   if (!root || !form || !input || !results) return;
 
   const serviceEntries = [
@@ -6774,14 +6775,12 @@ function setupDedicatedSearchPage() {
     if (!normalizedQuery) {
       results.hidden = true;
       recentsSection.hidden = readRecents().length === 0;
-      discoverSection.hidden = false;
       input.setAttribute('aria-expanded', 'false');
       currentResultCount = 0;
       return;
     }
 
     recentsSection.hidden = true;
-    discoverSection.hidden = true;
     const products = loadMarketplaceProducts().filter((product) => !product.hidden && !product.frozenByAdmin && product.variants?.some((variant) => !variant.frozen));
     const productMatches = products.map((product) => {
       const searchable = normalize([

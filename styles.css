@@ -804,15 +804,12 @@ h1, h2, h3, p { margin-top: 0; }
 .search-page-form button { height: 30px; padding: 0 4px 0 10px; border: 0; border-left: 1px solid #e8e4e1; color: #fe7801; background: transparent; font: 600 13px 'Avenir Next'; }
 .search-page-content { width: min(100%, 820px); margin: 0 auto; padding: 24px 20px 40px; }
 .search-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.search-section-heading h2, .search-discover-section h2 { margin: 0 0 15px; font: 700 17px/1.3 'Avenir Next'; }
+.search-section-heading h2 { margin: 0 0 15px; font: 700 17px/1.3 'Avenir Next'; }
 .search-section-heading button { margin: 0 0 15px; padding: 4px 0; border: 0; color: #d85d00; background: transparent; font: 600 14px 'Avenir Next'; }
 .search-chips { display: flex; flex-wrap: wrap; gap: 9px; }
 .search-chip { min-height: 40px; padding: 0 16px; border: 1px solid #eee9e5; border-radius: 24px; color: #4e4945; background: #fff; font: 400 14px 'Avenir Next'; }
-.search-discover-section { margin-top: 30px; }
-.search-discover-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
-.search-discover-item { min-height: 42px; padding: 7px 0; border: 0; color: #4c4743; background: transparent; font: 400 14px 'Avenir Next'; text-align: left; }
-.search-discover-item:active, .search-chip:active { color: #d85d00; }
-.search-results-section[hidden], .search-recent-section[hidden], .search-discover-section[hidden] { display: none; }
+.search-chip:active { color: #d85d00; }
+.search-results-section[hidden], .search-recent-section[hidden] { display: none; }
 .search-result-list { margin: 0; padding: 0; list-style: none; }
 .search-result-list li + li { border-top: 1px solid #f1ece8; }
 .search-result-item { min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 10px 2px; }
@@ -9395,9 +9392,9 @@ body.seller-allocation-modal-open { overflow: hidden; }
   .admin-promotions-page .admin-promo-row > img { width:80px; min-width:80px; height:50px; }
 }
 
-/* The head lifts above the circle; its sides/base stay inside the orange body. */
+/* Let the head and ears overhang freely; crop only below the inner circle base. */
 .customer-pet-chat-face[hidden] { display: none; }
-.bottom-nav .customer-footer-mascot-frame { position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; pointer-events: none; clip-path: path('M 0 -10 H 54 V 27 A 27 27 0 0 1 0 27 Z'); }
+.bottom-nav .customer-footer-mascot-frame { position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; pointer-events: none; overflow: visible; clip-path: path('M -200 -200 H 254 V 40 H 50.6643 A 27 27 0 0 1 3.3357 40 H -200 Z'); }
 .bottom-nav .customer-footer-mascot { position: absolute; left: 50%; top: var(--footer-head-top, -19px); width: var(--footer-head-size, 108px); height: auto; max-width: none; transform: translateX(-50%); object-fit: contain; }
 .customer-footer-mascot[hidden] { display: none; }
 
@@ -9444,3 +9441,16 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .service-unavailable-notice { margin: 16px auto; padding: 20px; max-width: 720px; border-radius: 16px; background: #fff3e8; color: #54351f; }
 .service-unavailable-notice h2 { margin: 0 0 8px; font-size: 20px; }
 .service-unavailable-notice p { margin: 0; }
+
+/* Mobile focus readability: preserve browser zoom/keyboard/scroll behavior. */
+@media screen and (max-width: 900px), screen and (any-pointer: coarse) {
+  :where(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), textarea, select, [contenteditable]:not([contenteditable="false"])) { font-size: max(16px, 1em) !important; }
+  .registration-card input.registration-otp { font-size: 22px !important; }
+  .pet-current-weight input { font-size: clamp(32px, 8vw, 48px) !important; }
+}
+/* iPadOS with a connected pointer can have a wide, fine-pointer viewport. */
+@supports (-webkit-touch-callout: none) {
+  :where(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]), textarea, select, [contenteditable]:not([contenteditable="false"])) { font-size: max(16px, 1em) !important; }
+  .registration-card input.registration-otp { font-size: 22px !important; }
+  .pet-current-weight input { font-size: clamp(32px, 8vw, 48px) !important; }
+}

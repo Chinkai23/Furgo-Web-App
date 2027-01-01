@@ -1,3 +1,4 @@
+import { captureCloudSession } from './app-data-sync.js';
 import { createFooterMascotMotion } from './footer-mascot-motion.js';
 import { petAvatarUrl, petProfilesStorageKeyForCurrentUser, selectedHomeAssistantPet } from './pages/home.js';
 import { resolvePublicImage } from './public-images.js';
@@ -42,6 +43,7 @@ export function installFooterMascot() {
     frame.dataset.identity = identity;
     frame.replaceChildren();
     fallback.hidden = false;
+    const current = captureCloudSession();
     const image = new Image();
     image.className = 'customer-footer-mascot';
     image.setAttribute('data-footer-mascot', '');
@@ -54,12 +56,12 @@ export function installFooterMascot() {
     image.style.setProperty('--footer-head-top', `${top}px`);
     image.hidden = true;
     image.onload = () => {
-      if (frame.firstChild !== image || frame.dataset.source !== urlKey) return;
+      if (!current() || !frame.isConnected || frame.firstChild !== image || frame.dataset.source !== urlKey) return;
       image.hidden = false; fallback.hidden = true;
       motion.show(image, identity);
     };
     image.onerror = () => {
-      if (frame.firstChild !== image) return;
+      if (!current() || !frame.isConnected || frame.firstChild !== image) return;
       image.remove(); fallback.hidden = false;
     };
     frame.append(image);
@@ -71,6 +73,6 @@ export function installFooterMascot() {
     if (records.some(r => r.type === 'attributes' ? r.target.matches?.('.home-pet-art') : [...r.addedNodes, ...r.removedNodes].some(n => n.nodeType === 1 && !n.matches?.('[data-footer-mascot]')))) schedule();
   }).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   root.addEventListener('load', e => { if (e.target.matches?.('.home-pet-art')) schedule(); }, true);
-  for (const name of ['storage', 'furgo-cloud-reconciled', 'furgo-sync-status']) window.addEventListener(name, schedule);
+  for (const name of ['storage', 'furgo-cloud-reconciled', 'furgo-sync-status', 'furgo-pet-avatar-saved']) window.addEventListener(name, schedule);
   refresh();
 }

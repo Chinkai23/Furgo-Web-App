@@ -19,7 +19,7 @@ export function createFooterMascotMotion(root) {
       const next = nextIdle;
       nextIdle = next === 'tilt' ? 'bounce' : 'tilt';
       play(next);
-    }, 10000);
+    }, 3000);
   };
   const finish = () => { cancel(); arm(); };
   function play(name) {

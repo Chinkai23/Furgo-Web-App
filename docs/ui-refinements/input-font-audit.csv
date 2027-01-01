@@ -1,0 +1,291 @@
+module,renderer,field_index,tag,type,id,name,label,phone_before_px,phone_after_px,tablet_after_px,desktop_before_px,desktop_after_px
+js/pages/address.js,addressPage,0,INPUT,text,address-label,label,"Home, Work",16,16,16,16,16
+js/pages/address.js,addressPage,1,INPUT,text,address-name,name,,16,16,16,16,16
+js/pages/address.js,addressPage,2,INPUT,tel,address-phone,phone,e.g. 0123456789 or +60123456789,16,16,16,16,16
+js/pages/address.js,addressPage,3,INPUT,text,address-postcode,postcode,,16,16,16,16,16
+js/pages/address.js,addressPage,4,INPUT,text,address-street,street,,16,16,16,16,16
+js/pages/address.js,addressPage,5,INPUT,text,address-city,city,,16,16,16,16,16
+js/pages/address.js,addressPage,6,SELECT,select-one,address-state,state,,16,16,16,16,16
+js/pages/address.js,addressPage,7,INPUT,text,address-country,,,16,16,16,16,16
+js/pages/admin-access.js,adminAuditPage,0,SELECT,select-one,,,,11,16,16,11,11
+js/pages/admin-access.js,adminAuditPage,1,SELECT,select-one,,,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,0,INPUT,text,,name,e.g. RM5 Marketplace Voucher,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,1,INPUT,number,,coinCost,500,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,2,SELECT,select-one,,rewardType,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,3,SELECT,select-one,,voucherCategory,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,4,SELECT,select-one,,voucherDiscountType,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,5,INPUT,number,,voucherDiscountValue,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,6,INPUT,number,,voucherMinimumSpend,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,7,INPUT,number,,maxRedemptions,100,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,8,INPUT,number,,perUserLimit,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,9,INPUT,datetime-local,,startsAt,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,10,INPUT,datetime-local,,expiresAt,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,11,INPUT,file,,image,,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,12,TEXTAREA,textarea,,description,What the customer receives and how to claim it,11,16,16,11,11
+js/pages/admin-coin-exchange.js,adminCoinExchangePage,13,TEXTAREA,textarea,,terms,"Include restrictions, delivery details, and how to use the reward",11,16,16,11,11
+js/pages/admin-customers.js,adminCustomersPage,0,INPUT,search,,,Search customers,16,16,16,16,16
+js/pages/admin-customers.js,adminCustomersPage,1,SELECT,select-one,,,Customer status,16,16,16,16,16
+js/pages/admin-customers.js,adminCustomersPage,2,SELECT,select-one,,,,13,16,16,13,13
+js/pages/admin-daycare.js,adminDaycarePage,0,INPUT,number,,capacity,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,1,INPUT,time,,openingTime,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,2,INPUT,time,,closingTime,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,3,INPUT,number,,bookingHorizonDays,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,4,INPUT,number,,smallMaxKg,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,5,INPUT,number,,mediumMaxKg,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,6,TEXTAREA,textarea,,closedDates,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,7,INPUT,number,,hourlySmall,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,8,INPUT,number,,hourlyMedium,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,9,INPUT,number,,hourlyLarge,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,10,INPUT,number,,dailySmall,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,11,INPUT,number,,dailyMedium,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,12,INPUT,number,,dailyLarge,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,13,INPUT,text,,voucherCode,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,14,SELECT,select-one,,voucherType,,13.3333,16,16,13.3333,13.3333
+js/pages/admin-daycare.js,adminDaycarePage,15,INPUT,number,,voucherValue,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,16,INPUT,number,,voucherMinimumSpend,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,17,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,18,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,19,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,20,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,21,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,22,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,23,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,24,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,25,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,26,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,27,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,28,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,29,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,30,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,31,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,32,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,33,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,34,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,35,INPUT,text,,newPassName,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,36,INPUT,number,,newPassSessions,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,37,INPUT,number,,newPassBonus,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,38,INPUT,number,,newPassValidity,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,39,INPUT,number,,newPassPrice,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,40,INPUT,text,,newPassDescription,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,41,INPUT,text,,serviceName,,11,16,16,11,11
+js/pages/admin-daycare.js,adminDaycarePage,42,TEXTAREA,textarea,,serviceDescription,,11,16,16,11,11
+js/pages/admin-enquiries.js,adminEnquiriesPage,0,TEXTAREA,textarea,template-body,body,,16,16,16,16,16
+js/pages/admin-fee-rules.js,adminFeeRulesPage,0,INPUT,number,,volumetric_divisor,,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,1,INPUT,number,,,e.g. 30,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,2,INPUT,number,,,e.g. 20,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,3,INPUT,number,,,e.g. 15,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,4,INPUT,number,,,e.g. 1.2,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,5,INPUT,number,,fee_percent,,14,16,16,14,14
+js/pages/admin-fee-rules.js,adminFeeRulesPage,6,INPUT,number,,,,14,16,16,14,14
+js/pages/admin-grooming.js,adminGroomingPage,0,INPUT,text,,timeSlots,"09:00, 10:30, 14:00",11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,1,INPUT,number,,bookingHorizonDays,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,2,INPUT,text,,closedDates,"2026-12-25, 2027-01-01",11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,3,INPUT,number,,smallMaxKg,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,4,INPUT,number,,mediumMaxKg,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,5,INPUT,number,,daycareHourlyRate,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,6,INPUT,text,,voucherCode,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,7,SELECT,select-one,,voucherType,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,8,INPUT,number,,voucherValue,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,9,INPUT,number,,voucherMinimumSpend,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,10,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,11,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,12,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,13,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,14,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,15,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,16,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,17,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,18,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,19,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,20,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,21,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,22,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,23,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,24,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,25,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,26,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,27,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,28,INPUT,text,,newPackageName,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,29,INPUT,text,,newPackageDescription,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,30,INPUT,number,,newPackageSmall,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,31,INPUT,number,,newPackageMedium,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,32,INPUT,number,,newPackageLarge,,11,16,16,11,11
+js/pages/admin-grooming.js,adminGroomingPage,33,INPUT,number,,newPackageDuration,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,0,INPUT,number,,bookingHorizonDays,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,1,INPUT,text,,groomingTimeSlots,"10:00, 13:00, 15:00",11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,2,INPUT,text,,voucherCode,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,3,SELECT,select-one,,voucherType,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,4,INPUT,number,,voucherValue,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,5,INPUT,number,,voucherMinimumSpend,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,6,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,7,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,8,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,9,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,10,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,11,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,12,INPUT,file,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,13,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,14,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,15,INPUT,number,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,16,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,17,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,18,INPUT,text,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,19,INPUT,file,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,20,INPUT,text,,newRoomName,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,21,INPUT,number,,newRoomRate,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,22,INPUT,number,,newRoomCapacity,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,23,INPUT,text,,newRoomDimensions,e.g. 1.2m × 1.5m,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,24,INPUT,text,,newRoomDescription,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,25,INPUT,text,,newRoomAmenities,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,26,INPUT,file,,newRoomPhoto,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,27,SELECT,select-one,,,,11,16,16,11,11
+js/pages/admin-hotel.js,adminHotelPage,28,INPUT,date,,,,11,16,16,11,11
+js/pages/admin-orders.js,adminCurrentOrderPage,0,INPUT,text,,token,e.g. 7K4MR-9TX2C,10,16,16,10,10
+js/pages/admin-product-insights.js,adminProductServiceInsightsPage,0,SELECT,select-one,,,,11,16,16,11,11
+js/pages/admin-product-insights.js,adminProductServiceInsightsPage,1,SELECT,select-one,,,,11,16,16,11,11
+js/pages/admin-promotions.js,adminPromotionsPage,0,INPUT,text,,title,e.g. 20% off grooming,15,16,16,15,15
+js/pages/admin-promotions.js,adminPromotionsPage,1,INPUT,text,,destination,e.g. #profile or https://example.com,15,16,16,15,15
+js/pages/admin-promotions.js,adminPromotionsPage,2,INPUT,file,,banner,,12,16,16,12,12
+js/pages/admin-promotions.js,adminPromotionsPage,3,INPUT,file,,mobileBanner,,12,16,16,12,12
+js/pages/admin-promotions.js,adminPromotionsPage,4,SELECT,select-one,,status,,13.3333,16,16,13.3333,13.3333
+js/pages/admin-promotions.js,adminPromotionsPage,5,INPUT,file,,package,,16,16,16,16,16
+js/pages/ai-nutritionist.js,aiNutritionistPage,0,TEXTAREA,textarea,,,Write a message,14,16,16,14,14
+js/pages/daycare.js,petDaycarePage,0,SELECT,select-one,,outlet,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,1,SELECT,select-one,,passId,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,2,INPUT,date,,date,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,3,SELECT,select-one,,dropoffTime,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,4,SELECT,select-one,,pickupTime,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,5,SELECT,select-one,,hours,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,6,SELECT,select-one,,taxiAddress,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,7,INPUT,text,,,"Home, Work",13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,8,INPUT,text,,,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,9,INPUT,tel,,,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,10,INPUT,text,,,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,11,INPUT,text,,taxiManualAddress,"House, street, or building",13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,12,INPUT,text,,,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,13,INPUT,text,,,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,14,SELECT,select-one,,taxiTrip,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,15,SELECT,select-one,,taxiSchedule,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,16,INPUT,text,,medicationDetails,Medication details,11,16,16,11,11
+js/pages/daycare.js,petDaycarePage,17,INPUT,date,,groomingDate,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,18,SELECT,select-one,,groomingTime,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,19,INPUT,text,,emergencyName,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,20,INPUT,tel,,emergencyPhone,,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,21,INPUT,text,,voucherCode,Enter promo code,13,16,16,13,13
+js/pages/daycare.js,petDaycarePage,22,INPUT,file,,transferSlip,,13,16,16,13,13
+js/pages/edit-profile.js,editProfilePage,0,INPUT,text,profile-name,name,,16,16,16,16,16
+js/pages/edit-profile.js,editProfilePage,1,INPUT,text,profile-phone,,,16,16,16,16,16
+js/pages/edit-profile.js,editProfilePage,2,INPUT,text,profile-email,,,16,16,16,16,16
+js/pages/edit-profile.js,changePasswordPage,0,INPUT,password,profile-current-password,currentPassword,,16,16,16,16,16
+js/pages/edit-profile.js,changePasswordPage,1,INPUT,password,profile-new-password,newPassword,,16,16,16,16,16
+js/pages/edit-profile.js,changePasswordPage,2,INPUT,password,profile-confirm-password,confirmPassword,,16,16,16,16,16
+js/pages/feedback.js,feedbackPage,0,SELECT,select-one,support-topic,topic,,16,16,16,16,16
+js/pages/feedback.js,feedbackPage,1,INPUT,text,support-custom-topic,customTopic,Enter your topic,16,16,16,16,16
+js/pages/feedback.js,feedbackPage,2,TEXTAREA,textarea,support-message,message,Share your thoughts,16,16,16,16,16
+js/pages/grooming.js,groomingBookingPage,0,SELECT,select-one,,outlet,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,1,INPUT,text,,emergencyName,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,2,INPUT,tel,,emergencyPhone,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,3,SELECT,select-one,,pickup,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,4,INPUT,text,,,"Home, Work",13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,5,INPUT,text,,,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,6,INPUT,tel,,,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,7,INPUT,text,,,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,8,INPUT,text,,pickupManual,"House, street, or building",13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,9,INPUT,text,,,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,10,INPUT,text,,,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,11,SELECT,select-one,,daycareHours,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,12,SELECT,select-one,,daycareTiming,,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,13,INPUT,text,,voucherCode,Enter promo code,13,16,16,13,13
+js/pages/grooming.js,groomingBookingPage,14,INPUT,file,,transferSlip,,13,16,16,13,13
+js/pages/home-shortcuts.js,adminHomeMvpPage,0,INPUT,file,,,,16,16,16,16,16
+js/pages/hotel.js,petHotelPage,0,SELECT,select-one,,outlet,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,1,SELECT,select-one,,taxiAddress,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,2,INPUT,text,,,"Home, Work",13,16,16,13,13
+js/pages/hotel.js,petHotelPage,3,INPUT,text,,,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,4,INPUT,tel,,,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,5,INPUT,text,,,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,6,INPUT,text,,taxiManualAddress,"House, street, or building",13,16,16,13,13
+js/pages/hotel.js,petHotelPage,7,INPUT,text,,,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,8,INPUT,text,,,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,9,SELECT,select-one,,taxiSchedule,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,10,INPUT,date,,groomingDate,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,11,SELECT,select-one,,groomingTime,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,12,INPUT,text,,emergencyName,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,13,INPUT,tel,,emergencyPhone,,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,14,INPUT,text,,voucherCode,Enter promo code,13,16,16,13,13
+js/pages/hotel.js,petHotelPage,15,INPUT,file,,transferSlip,,13,16,16,13,13
+js/pages/local-finder.js,localFinderPage,0,INPUT,search,,query,Search Local Finder places,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,1,INPUT,search,place-location-query,query,Search a place or address,12,16,16,12,12
+js/pages/local-finder.js,localFinderPage,2,INPUT,text,,name,,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,3,SELECT,select-one,,category,,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,4,INPUT,text,,allowed_area,For example: Outdoor only,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,5,SELECT,select-one,,pet_allowed,,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,6,INPUT,text,,pet_size,For example: Small and medium pets,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,7,INPUT,text,,conditions,For example: Leash required,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,8,SELECT,select-one,,opening_hours_monday_status,Monday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,9,SELECT,select-one,,opening_hours_monday_from,Monday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,10,SELECT,select-one,,opening_hours_monday_to,Monday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,11,SELECT,select-one,,opening_hours_tuesday_status,Tuesday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,12,SELECT,select-one,,opening_hours_tuesday_from,Tuesday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,13,SELECT,select-one,,opening_hours_tuesday_to,Tuesday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,14,SELECT,select-one,,opening_hours_wednesday_status,Wednesday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,15,SELECT,select-one,,opening_hours_wednesday_from,Wednesday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,16,SELECT,select-one,,opening_hours_wednesday_to,Wednesday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,17,SELECT,select-one,,opening_hours_thursday_status,Thursday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,18,SELECT,select-one,,opening_hours_thursday_from,Thursday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,19,SELECT,select-one,,opening_hours_thursday_to,Thursday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,20,SELECT,select-one,,opening_hours_friday_status,Friday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,21,SELECT,select-one,,opening_hours_friday_from,Friday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,22,SELECT,select-one,,opening_hours_friday_to,Friday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,23,SELECT,select-one,,opening_hours_saturday_status,Saturday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,24,SELECT,select-one,,opening_hours_saturday_from,Saturday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,25,SELECT,select-one,,opening_hours_saturday_to,Saturday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,26,SELECT,select-one,,opening_hours_sunday_status,Sunday status,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,27,SELECT,select-one,,opening_hours_sunday_from,Sunday opening time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,28,SELECT,select-one,,opening_hours_sunday_to,Sunday closing time,11,16,16,12,12
+js/pages/local-finder.js,localFinderPage,29,INPUT,tel,,phone,,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,30,INPUT,url,,website,https://,14,16,16,14,14
+js/pages/local-finder.js,localFinderPage,31,INPUT,file,,photo,,14,16,16,14,14
+js/pages/local-finder.js,localFinderSearchPage,0,INPUT,search,,query,Search Local Finder places,14,16,16,14,14
+js/pages/login.js,loginPage,0,INPUT,email,login-identifier,identifier,you@example.com,16,16,16,16,16
+js/pages/login.js,loginPage,1,INPUT,password,password,password,Enter your password,16,16,16,16,16
+js/pages/marketplace.js,marketplacePage,0,INPUT,search,,query,"Search products, dog breeds, and pet concerns",15,16,16,15,15
+js/pages/my-orders.js,myOrdersPage,0,TEXTAREA,textarea,,otherReason,Enter your reason,12,16,16,12,12
+js/pages/onboarding.js,onboardingPage,0,INPUT,text,onboarding-name,name,Your full name,16,16,16,16,16
+js/pages/onboarding.js,onboardingPage,1,INPUT,email,onboarding-email,email,you@example.com,16,16,16,16,16
+js/pages/onboarding.js,onboardingPage,2,INPUT,tel,onboarding-phone,phone,e.g. 0123456789,16,16,16,16,16
+js/pages/onboarding.js,onboardingPage,3,INPUT,text,whatsapp-code,otp,Enter 6-digit code,16,16,16,16,16
+js/pages/payment-method.js,paymentMethodPage,0,SELECT,select-one,payment-brand,brand,,13.3333,16,16,13.3333,13.3333
+js/pages/payment-method.js,paymentMethodPage,1,INPUT,text,payment-last-four,lastFour,,16,16,16,16,16
+js/pages/pet-assistant.js,petAssistantPage,0,TEXTAREA,textarea,pet-assistant-message,message,Write a message,14,16,16,14,14
+js/pages/pet-profile.js,petProfileEditPage,0,INPUT,text,,name,,16,16,17,16,16
+js/pages/pet-profile.js,petProfileEditPage,1,INPUT,text,pet-breed-input,breed,,16,16,17,16,16
+js/pages/pet-profile.js,petProfileEditPage,2,INPUT,number,,weight,,16,16,17,16,16
+js/pages/pet-profile.js,petProfileEditPage,3,SELECT,select-one,,birthDateType,Choose birthday or adoption day,11,16,16,14,14
+js/pages/pet-profile.js,petProfileEditPage,4,SELECT,select-one,,,Day,12,16,17,15,15
+js/pages/pet-profile.js,petProfileEditPage,5,SELECT,select-one,,,Month,12,16,17,15,15
+js/pages/pet-profile.js,petProfileEditPage,6,SELECT,select-one,,,Year,12,16,17,15,15
+js/pages/pet-profile.js,petProfileEditPage,7,INPUT,text,,remarkDraft,New pet remark,15,16,16,15,15
+js/pages/search.js,searchPage,0,INPUT,search,,query,Search products and services,14,16,16,14,14
+js/pages/seller-portal.js,sellerPortalPage,0,SELECT,select-one,seller-date-range,,,13,16,16,13,13
+js/pages/seller-portal.js,sellerPortalPage,1,INPUT,date,,,Start date,14,16,16,14,14
+js/pages/seller-portal.js,sellerPortalPage,2,INPUT,date,,,End date,14,16,16,14,14
+js/pages/seller-portal.js,adminSellerManagementPage,0,INPUT,email,,email,seller@example.com,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerManagementPage,1,INPUT,text,,business_name,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerManagementPage,2,INPUT,text,,contact_name,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerManagementPage,3,INPUT,text,,contact_phone,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerManagementPage,4,INPUT,text,,business_address,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,0,INPUT,text,,,,13,16,16,13,13
+js/pages/seller-portal.js,adminSellerPayoutFeePage,1,INPUT,number,,pack_ship_fee_per_unit,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,2,INPUT,number,,marketplace_fee_percent,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,3,SELECT,select-one,,payout_basis,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,4,SELECT,select-one,,,,14,16,16,14,14
+js/pages/seller-portal.js,adminSellerPayoutFeePage,5,INPUT,number,,,Enter area size,14,16,16,14,14
+js/pages/seller-portal.js,adminSellerPayoutFeePage,6,INPUT,number,,,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,7,INPUT,number,,,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,8,INPUT,date,,period_start,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,9,INPUT,date,,period_end,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,10,INPUT,number,,amount,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,11,SELECT,select-one,,status,,16,16,16,16,16
+js/pages/seller-portal.js,adminSellerPayoutFeePage,12,INPUT,url,,statement_url,https://…,16,16,16,16,16
+js/pages/register.js,phone,0,INPUT,text,registration-code,code,000000,16,22,22,16,16
