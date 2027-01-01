@@ -9433,3 +9433,10 @@ body.seller-allocation-modal-open { overflow: hidden; }
   .registration-card input.registration-otp { font-size: 22px !important; }
   .pet-current-weight input { font-size: clamp(32px, 8vw, 48px) !important; }
 }
+
+/* Native link overlay keeps the metric's live duration and layout intact. */
+.pet-dashboard-metric:has(.pet-exercise-summary-link) { position: relative; }
+.pet-exercise-summary-link { display: inline-flex; align-items: center; gap: inherit; color: inherit; text-decoration: none; }
+.pet-exercise-summary-link::after { content: ''; position: absolute; inset: 0; cursor: pointer; border-radius: 8px; }
+.pet-exercise-summary-link:focus-visible { outline: none; }
+.pet-exercise-summary-link:focus-visible::after { outline: 2px solid #fe7801; outline-offset: 3px; }

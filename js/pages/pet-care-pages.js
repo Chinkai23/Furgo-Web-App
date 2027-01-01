@@ -177,7 +177,7 @@ function petDashboardCard(pet, canSwitch, preview = false) {
             </dd>
           </div>
           <div class="pet-dashboard-metric">
-            <dt>${petSettingIcon('Exercise')}Exercise</dt>
+            <dt>${preview ? `${petSettingIcon('Exercise')}Exercise` : `<a class="pet-exercise-summary-link" href="#pet-exercise?id=${petIdQuery}&amp;from=profile-summary" aria-label="Open ${name}’s Pet Exercise">${petSettingIcon('Exercise')}Exercise</a>`}</dt>
             <dd><strong data-walk-today="${escapeHTML(pet.id)}" data-minutes>${exercise}</strong> <small>min</small></dd>
           </div>
         </dl>
@@ -538,7 +538,7 @@ export function petExercisePage(petId = '') {
   const today = malaysiaPetDate();
   const records = loadPetRecords(pet.id);
   return `<main class="pet-profile-page pet-care-page">
-    ${pageHeader(petSettingTitle(pet, 'Exercise'), pet)}
+    ${pageHeader(petSettingTitle(pet, 'Exercise'), pet, new URLSearchParams(window.location.hash.split('?')[1] || '').get('from') === 'profile-summary' ? `#pet-profile?id=${encodeURIComponent(pet.id)}` : undefined)}
     <section class="pet-care-panel pet-exercise-panel" id="pet-record-exercise" aria-labelledby="pet-exercise-heading">
       <div class="pet-intake-heading-row"><div class="profile-menu-group"><h2 id="pet-exercise-heading">Today’s Exercise</h2><p><span data-walk-today="${escapeHTML(pet.id)}"></span> · <strong data-walk-today="${escapeHTML(pet.id)}" data-minutes>${petExerciseMinutes(records, today)}</strong> min</p></div><a class="pet-intake-history-toggle" href="#pet-data?id=${encodeURIComponent(pet.id)}&amp;section=exercise">View History</a></div>
       ${exerciseMarkup(pet.id)}
