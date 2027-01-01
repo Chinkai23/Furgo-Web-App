@@ -9440,3 +9440,9 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .pet-exercise-summary-link::after { content: ''; position: absolute; inset: 0; cursor: pointer; border-radius: 8px; }
 .pet-exercise-summary-link:focus-visible { outline: none; }
 .pet-exercise-summary-link:focus-visible::after { outline: 2px solid #fe7801; outline-offset: 3px; }
+
+/* Cover exposes the safe area. The listed pages already apply their own top insets. */
+#app:not(:has(> .mobile-home, > .search-page, > .local-finder-page, > .pet-assistant-page, > .registration-shell, > .legal-page)) { padding-top: env(safe-area-inset-top, 0px); }
+#app:not(:has(> .registration-shell, > .legal-page)) { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+/* The tablet/desktop home rule previously replaced the mobile top inset. */
+@media (min-width: 680px) { .home-orange { padding-top: calc(30px + env(safe-area-inset-top, 0px)); } }

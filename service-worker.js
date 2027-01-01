@@ -1,5 +1,5 @@
 importScripts('./public-image-manifest.js');
-const CACHE_NAME = 'furgo-pages-v17-profile-exercise-link';
+const CACHE_NAME = 'furgo-pages-v18-ios-safe-area';
 const IMAGE_CACHE = `furgo-images-${self.FURGO_IMAGE_REVISION}`;
 function publicImage(url) {
   const scope = new URL(self.registration.scope);
@@ -10,7 +10,7 @@ function cacheable(response) {
   return response.ok && !response.redirected && (response.type === 'basic' || response.type === 'cors') &&
     !/private|no-store/i.test(response.headers.get('cache-control') || '') && !/cookie|authorization|\*/i.test(response.headers.get('vary') || '');
 }
-const shell = ['./', './index.html', './styles.css', './js/registration.css', './js/legal.css', './js/beta-ui/home.css', './js/startup-shell.js'];
+const shell = ['./', './index.html', './styles.css', './js/registration.css', './js/legal.css', './js/beta-ui/home.css', './js/startup-shell.js', './js/page-chrome.js'];
 const leaflet = ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'];
 function staticAsset(url) {
   const scope = new URL(self.registration.scope);
