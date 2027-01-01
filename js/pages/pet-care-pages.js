@@ -228,7 +228,7 @@ export function petAvatarPage(petId = '') {
     <section class="pet-avatar-intro"><img data-pet-avatar-current-preview src="${escapeHTML(petAvatarUrl(pet))}" alt="${escapeHTML(pet.name)}’s Pet Assistant avatar preview" /><div class="pet-avatar-intro-content"><h2>${escapeHTML(pet.name)}’s Pet Assistant</h2>${customAvatars.length ? '<p>Your created pet avatars appear first, followed by free Furgo avatars.</p>' : '<p>Choose or create an avatar for your pet.</p>'}<button class="button button-primary pet-avatar-save-inline" type="button" data-save-pet-avatar>Save This Avatar</button></div></section>
     <p class="pet-avatar-page-feedback" data-pet-avatar-feedback role="status" aria-live="polite"></p>
     <div class="pet-avatar-library" aria-label="Choose a pet avatar">
-      ${renderAvatarCarousel(customCards, 'Your Avatar', 'Create a pet avatar and it will appear here.', '<button class="button button-outline pet-avatar-create-cta" type="button" data-pet-avatar-create-coming-soon>Create Your Pet Avatar Now</button>')}
+      ${renderAvatarCarousel(customCards, 'Your Avatar', 'Create a pet avatar and it will appear here.', '<button class="button button-outline pet-avatar-create-cta" type="button" data-pet-avatar-create-coming-soon disabled aria-disabled="true">Coming Soon</button>')}
       ${renderAvatarCarousel(dogCards, 'Furgo Dog Avatar')}
       ${renderAvatarCarousel(catCards, 'Furgo Cat Avatar')}
     </div>

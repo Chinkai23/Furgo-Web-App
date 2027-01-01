@@ -1,5 +1,5 @@
 importScripts('./public-image-manifest.js');
-const CACHE_NAME = 'furgo-pages-v15-ui-refinements';
+const CACHE_NAME = 'furgo-pages-v16-page-refinements';
 const IMAGE_CACHE = `furgo-images-${self.FURGO_IMAGE_REVISION}`;
 function publicImage(url) {
   const scope = new URL(self.registration.scope);

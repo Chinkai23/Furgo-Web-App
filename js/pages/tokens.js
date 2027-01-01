@@ -55,7 +55,7 @@ export function tokensPage() {
     <section class="profile-card account-card token-info-section" aria-labelledby="token-earn-heading">
       <h2 id="token-earn-heading">Ways to Earn Furgo Coins</h2>
       <div class="token-info-list">
-        <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">✓</span><div><h3>Daily Check-In</h3><p>Check in daily for Furgo Coins: +1 on Days 1–4, +5 on Days 5–6, and +20 on Day 7.</p></div></article>
+        <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">✓</span><div><h3>Daily Check-In</h3><p>Check in daily to earn Furgo Coins.</p></div></article>
         <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">♡</span><div><h3>Shop the Marketplace</h3><p>Eligible purchases may earn coins. Details are coming soon.</p></div></article>
         <article class="token-info-item"><span class="token-info-icon" aria-hidden="true">⌂</span><div><h3>Book a Furgo Service</h3><p>Eligible service bookings may earn coins. Details are coming soon.</p></div></article>
       </div>
