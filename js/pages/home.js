@@ -1,3 +1,4 @@
+import { resolvePublicImage } from '../public-images.js';
 import { betaBadgeMarkup, betaFooterMarkup } from '../beta-ui/home.js';
 import { createPetCareSaver } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
@@ -11,33 +12,33 @@ import { formatDistance } from './exercise-store.js';
 
 const petStorageKey = 'furgo-demo-pet-profiles';
 const anonymousPetStorageKey = `${petStorageKey}-anonymous`;
-export const defaultPetAvatarPath = 'Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.png';
+export const defaultPetAvatarPath = 'Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp';
 export const defaultPetProfilePicturePath = 'Image/Other%20Image/Pet%20Profile%20Picture.png';
 export const freePetAssistantAvatars = [
-  { id: 'bulldog', label: 'Bulldog', image: 'Bulldog.png' },
-  { id: 'corgi', label: 'Corgi', image: 'Corgi.png' },
-  { id: 'golden-retriever', label: 'Golden Retriever', image: 'Golden Retriever.png' },
-  { id: 'husky', label: 'Husky', image: 'Husky.png' },
-  { id: 'labrador', label: 'Labrador', image: 'Labrador.png' },
-  { id: 'maltese', label: 'Maltese', image: 'Maltese.png' },
-  { id: 'mixed-breed', label: 'Mixed Breed', image: 'Mixed Breed.png' },
-  { id: 'pomeranian', label: 'Pomeranian', image: 'Pomeranian.png' },
-  { id: 'poodle', label: 'Poodle', image: 'Poodle.png' },
-  { id: 'schnauzer', label: 'Schnauzer', image: 'Schnauzer.png' },
-  { id: 'shih-tzu', label: 'Shih Tzu', image: 'Shih Tzu.png' },
+  { id: 'bulldog', label: 'Bulldog', image: 'Bulldog.webp' },
+  { id: 'corgi', label: 'Corgi', image: 'Corgi.webp' },
+  { id: 'golden-retriever', label: 'Golden Retriever', image: 'Golden Retriever.webp' },
+  { id: 'husky', label: 'Husky', image: 'Husky.webp' },
+  { id: 'labrador', label: 'Labrador', image: 'Labrador.webp' },
+  { id: 'maltese', label: 'Maltese', image: 'Maltese.webp' },
+  { id: 'mixed-breed', label: 'Mixed Breed', image: 'Mixed Breed.webp' },
+  { id: 'pomeranian', label: 'Pomeranian', image: 'Pomeranian.webp' },
+  { id: 'poodle', label: 'Poodle', image: 'Poodle.webp' },
+  { id: 'schnauzer', label: 'Schnauzer', image: 'Schnauzer.webp' },
+  { id: 'shih-tzu', label: 'Shih Tzu', image: 'Shih Tzu.webp' },
 ].map((avatar) => ({ ...avatar, url: `Image/Pet%20Assistant%20Library/${encodeURIComponent(avatar.image)}` }));
 export const freePetCatAvatars = [
-  { id: 'furgo-cat', label: 'Furgo Assistant Cat', image: 'Furgo Assistant Cat.png' },
-  { id: 'bengal', label: 'Bengal', image: 'Bengal.png' },
-  { id: 'british-shorthair', label: 'British Shorthair', image: 'British Shorthair.png' },
-  { id: 'domestic-longhair', label: 'Domestic Longhair', image: 'Domestic Longhair.png' },
-  { id: 'domestic-shorthair', label: 'Domestic Shorthair', image: 'Domestic Shorthair.png' },
-  { id: 'maine-coon', label: 'Maine Coon', image: 'Maine Coon.png' },
-  { id: 'munchkin', label: 'Munchkin', image: 'Munchkin.png' },
-  { id: 'persian', label: 'Persian', image: 'Persian.png' },
-  { id: 'ragdoll', label: 'Ragdoll', image: 'Ragdoll.png' },
-  { id: 'siamese', label: 'Siamese', image: 'Siamese.png' },
-  { id: 'sphynx', label: 'Sphynx', image: 'Sphynx.png' },
+  { id: 'furgo-cat', label: 'Furgo Assistant Cat', image: 'Furgo Assistant Cat.webp' },
+  { id: 'bengal', label: 'Bengal', image: 'Bengal.webp' },
+  { id: 'british-shorthair', label: 'British Shorthair', image: 'British Shorthair.webp' },
+  { id: 'domestic-longhair', label: 'Domestic Longhair', image: 'Domestic Longhair.webp' },
+  { id: 'domestic-shorthair', label: 'Domestic Shorthair', image: 'Domestic Shorthair.webp' },
+  { id: 'maine-coon', label: 'Maine Coon', image: 'Maine Coon.webp' },
+  { id: 'munchkin', label: 'Munchkin', image: 'Munchkin.webp' },
+  { id: 'persian', label: 'Persian', image: 'Persian.webp' },
+  { id: 'ragdoll', label: 'Ragdoll', image: 'Ragdoll.webp' },
+  { id: 'siamese', label: 'Siamese', image: 'Siamese.webp' },
+  { id: 'sphynx', label: 'Sphynx', image: 'Sphynx.webp' },
 ].map((avatar) => ({ ...avatar, url: `Image/Pet%20Assistant%20Library/${encodeURIComponent(avatar.image)}` }));
 
 // Collect custom avatars only from the current account's loaded pet profiles.
@@ -80,7 +81,7 @@ export function loadPetProfiles() {
   try {
     const storageKey = petProfilesStorageKeyForCurrentUser();
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
-    if (Array.isArray(saved)) return saved;
+    if (Array.isArray(saved)) return saved.map(pet => ({ ...pet, avatar: resolvePublicImage(pet.avatar), photo: resolvePublicImage(pet.photo), avatars: Array.isArray(pet.avatars) ? pet.avatars.map(entry => typeof entry === 'string' ? resolvePublicImage(entry) : { ...entry, url: resolvePublicImage(entry?.url) }) : pet.avatars }));
     return storageKey === anonymousPetStorageKey ? defaultPets : [];
   } catch {
     return petProfilesStorageKeyForCurrentUser() === anonymousPetStorageKey ? defaultPets : [];
@@ -150,13 +151,13 @@ export async function saveSelectedPetAssistantId(petId) {
 }
 
 export function petAvatarUrl(pet) {
-  return pet?.avatar || defaultPetAvatarPath;
+  return resolvePublicImage(pet?.avatar || defaultPetAvatarPath);
 }
 
 export function petProfilePictureUrl(pet) {
   return pet?.profilePictureMode === 'avatar'
     ? petAvatarUrl(pet)
-    : pet?.photo || defaultPetProfilePicturePath;
+    : resolvePublicImage(pet?.photo || defaultPetProfilePicturePath);
 }
 
 export function selectedHomeAssistantPet(pets = loadPetProfiles()) {

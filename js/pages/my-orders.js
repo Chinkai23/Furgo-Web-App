@@ -20,10 +20,10 @@ const orderServices = [
   { id: 'daycare', label: 'Pet Daycare' },
 ];
 const orderServiceIcons = {
-  marketplace: 'MVP Icon-01.png',
-  grooming: 'MVP Icon-02.png',
-  daycare: 'MVP Icon-03.png',
-  hotel: 'MVP Icon-04.png',
+  marketplace: 'MVP Icon-01.webp',
+  grooming: 'MVP Icon-02.webp',
+  daycare: 'MVP Icon-03.webp',
+  hotel: 'MVP Icon-04.webp',
 };
 const orderStatuses = [
   { id: 'new', label: 'New Order' },

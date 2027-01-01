@@ -1,7 +1,7 @@
 import { setupAiChat } from '../furgo-ai-chat.js';
 import { cachedFurgoCoinBalance } from '../coin-wallet.js';
 import { setupAiInterface } from '../furgo-ai-interface.js';
-const nutritionistImage = 'Image/Other%20Image/AI%20Nutritionist.png';
+const nutritionistImage = 'Image/Other%20Image/AI%20Nutritionist.webp';
 
 export function aiNutritionistPage() {
   return `<main class="pet-assistant-page ai-nutritionist-page" data-ai-nutritionist>

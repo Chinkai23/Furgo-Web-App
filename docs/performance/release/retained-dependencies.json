@@ -1,0 +1,62 @@
+[
+  {
+    "path": "Image/Pet Assistant Library/optimized/Pomeranian.png",
+    "bytes": 175316,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Maltese.png",
+    "bytes": 166894,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Furgo Assistant.png",
+    "bytes": 162369,
+    "reason": "Active exact PNG reference for avatar generation in js/app.js; replacement is outside approved 36-source preview set."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Corgi.png",
+    "bytes": 155268,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Poodle.png",
+    "bytes": 162184,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Mixed Breed.png",
+    "bytes": 154780,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Labrador.png",
+    "bytes": 138873,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Golden Retriever.png",
+    "bytes": 138998,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Schnauzer.png",
+    "bytes": 145898,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Shih Tzu.png",
+    "bytes": 130505,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Husky.png",
+    "bytes": 138978,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  },
+  {
+    "path": "Image/Pet Assistant Library/optimized/Bulldog.png",
+    "bytes": 141227,
+    "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+  }
+]

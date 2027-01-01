@@ -1,3 +1,4 @@
+import { resolvePublicImage } from '../public-images.js';
 import { readSharedAppData } from '../app-data-sync.js';
 import { escapeHTML } from '../shared.js';
 import { supabase } from '../supabase.js';
@@ -8,7 +9,12 @@ export const maximumAnnouncements = 8;
 export function loadBannerRecords() {
   try {
     const records = JSON.parse(readSharedAppData(promotionStorageKey) || '[]');
-    return Array.isArray(records) ? records : [];
+    return Array.isArray(records) ? records.map(item => {
+      if (!item || typeof item !== 'object') return item;
+      const copy = { ...item };
+      for (const key of ['image', 'mobileImage']) if (typeof copy[key] === 'string') copy[key] = resolvePublicImage(copy[key]);
+      return copy;
+    }) : [];
   } catch { return []; }
 }
 

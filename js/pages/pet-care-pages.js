@@ -215,7 +215,7 @@ export function petAvatarPage(petId = '') {
   const catCards = cards.filter((card) => freePetCatAvatars.some((avatar) => card.value === `free:${avatar.id}`));
   const renderAvatarCarousel = (items, title, emptyMessage = '', footer = '') => `<section class="pet-avatar-library-section" aria-label="${escapeHTML(title)}">
       <h2>${escapeHTML(title)}</h2>
-      ${items.length ? `<div class="pet-avatar-carousel-wrap"><button class="pet-avatar-carousel-arrow" type="button" data-avatar-scroll="prev" aria-label="Scroll ${escapeHTML(title)} backward">‹</button><div class="pet-avatar-carousel" role="group" aria-label="${escapeHTML(title)} avatars">${items.map((card) => `<label class="pet-avatar-choice"><input type="radio" name="pet-avatar-choice" value="${escapeHTML(card.value)}" ${card.value === activeChoice ? 'checked' : ''} /><img src="${escapeHTML(card.url)}" alt="" loading="lazy" /><span>${escapeHTML(card.label)}</span></label>`).join('')}</div><button class="pet-avatar-carousel-arrow" type="button" data-avatar-scroll="next" aria-label="Scroll ${escapeHTML(title)} forward">›</button></div>` : `<p class="pet-avatar-empty">${escapeHTML(emptyMessage)}</p>`}
+      ${items.length ? `<div class="pet-avatar-carousel-wrap"><button class="pet-avatar-carousel-arrow" type="button" data-avatar-scroll="prev" aria-label="Scroll ${escapeHTML(title)} backward">‹</button><div class="pet-avatar-carousel" role="group" aria-label="${escapeHTML(title)} avatars">${items.map((card) => `<label class="pet-avatar-choice"><input type="radio" name="pet-avatar-choice" value="${escapeHTML(card.value)}" ${card.value === activeChoice ? 'checked' : ''} /><img class="pet-avatar-library-image" src="${escapeHTML(card.url)}" alt="" loading="lazy" /><span>${escapeHTML(card.label)}</span></label>`).join('')}</div><button class="pet-avatar-carousel-arrow" type="button" data-avatar-scroll="next" aria-label="Scroll ${escapeHTML(title)} forward">›</button></div>` : `<p class="pet-avatar-empty">${escapeHTML(emptyMessage)}</p>`}
       ${footer}
     </section>`;
   const activeChoice = activeCustom || (freePetAssistantAvatars.find((avatar) => avatar.url === pet.avatar)?.id
@@ -583,8 +583,8 @@ export function petRecordPage(petId = '') {
 
 function petIntakeCards(record = {}, petName = '', kinds = ['food', 'water'], medicines = []) {
   const intakeItems = [
-    { key: 'food', label: `${petName}’s Food Intake`, asset: 'Food and Water Intake-01.png', count: Number(record.foodCount) || 0, last: record.foodLastAt || '' },
-    { key: 'water', label: `${petName}’s Water Intake`, asset: 'Food and Water Intake-02.png', count: Number(record.waterCount) || 0, last: record.waterLastAt || '' },
+    { key: 'food', label: `${petName}’s Food Intake`, asset: 'Food and Water Intake-01.webp', count: Number(record.foodCount) || 0, last: record.foodLastAt || '' },
+    { key: 'water', label: `${petName}’s Water Intake`, asset: 'Food and Water Intake-02.webp', count: Number(record.waterCount) || 0, last: record.waterLastAt || '' },
     ...medicines.map((medicine, index) => {
       const key = medicineIntakeFieldKey(medicine.id);
       const events = Array.isArray(record.medicineIntakes) ? record.medicineIntakes.map((entry) => medicineIntakeEntry(entry)).filter((entry) => entry.medicineId === medicine.id) : [];

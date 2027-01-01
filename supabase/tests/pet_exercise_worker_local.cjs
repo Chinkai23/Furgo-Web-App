@@ -11,15 +11,16 @@ const self = {
   addEventListener: (type,cb) => handlers.set(type,cb),
 };
 const cache = {
-  async put(request,response) { cached.set(request.href || request.url,response); },
+  async put(request,response) { cached.set(typeof request === 'string' ? request : request.href || request.url,response); },
   async match(request) { return cached.get(request.url); },
 };
 const context = vm.createContext({
+  importScripts(file) { vm.runInContext(fs.readFileSync(path.join(root,decodeURIComponent(file.split('?')[0])),'utf8'),context); },
   self, URL, Request, Response, caches: { open:async()=>cache },
   fetch: async url => {
     assert.ok(url.href.startsWith(scope));
     const file = url.href.slice(scope.length) || 'index.html';
-    const response = new Response(fs.readFileSync(path.join(root,file)));
+    const response = new Response(fs.readFileSync(path.join(root,decodeURIComponent(file.split('?')[0]))));
     Object.defineProperty(response,'type',{value:'basic'});
     return response;
   },

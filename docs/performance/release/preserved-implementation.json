@@ -1,0 +1,10 @@
+{
+  "index.html": true,
+  "js/sync-recovery.js": true,
+  "js/app-data-sync.js": true,
+  "js/startup-shell.js": true,
+  "js/pwa-install.js": true,
+  "js/pages/exercise-controller.js": true,
+  "js/pages/exercise-ui.js": true,
+  "js/leaflet-loader.js": true
+}

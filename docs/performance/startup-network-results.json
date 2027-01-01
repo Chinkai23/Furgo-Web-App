@@ -1,0 +1,167 @@
+[
+  {
+    "label": "before",
+    "scenario": "cold",
+    "worker": "blocked for controlled network comparison",
+    "status": "ready",
+    "errors": [
+      "Service Worker registration blocked by Playwright"
+    ],
+    "failed": [],
+    "qa": {
+      "cls": 0,
+      "splashElement": 1361.2999999970198,
+      "page": 2599.5
+    },
+    "paint": [
+      {
+        "name": "first-paint",
+        "ms": 1136
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 1388
+      }
+    ],
+    "resourceCount": 148,
+    "bytes": 3430215,
+    "leaflet": [
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ],
+    "screen": "Create Account\nWelcome To Furgo\n\nLog in to keep all your pet care in one place.\n\nEmail address\nPassword\nShow\nForgot password?\nLog in\nOR\nContinue with Google\n\nNe",
+    "styles": []
+  },
+  {
+    "label": "after",
+    "scenario": "cold",
+    "worker": "blocked for controlled network comparison",
+    "status": "ready",
+    "errors": [
+      "Service Worker registration blocked by Playwright"
+    ],
+    "failed": [],
+    "qa": {
+      "cls": 0,
+      "splashElement": 15.200000002980232,
+      "page": 1332.5
+    },
+    "paint": [
+      {
+        "name": "first-paint",
+        "ms": 28
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 1356
+      }
+    ],
+    "resourceCount": 150,
+    "bytes": 3456777,
+    "leaflet": [
+      "http://127.0.0.1:43172/js/leaflet-loader.js"
+    ],
+    "screen": "Create Account\nWelcome To Furgo\n\nLog in to keep all your pet care in one place.\n\nEmail address\nPassword\nShow\nForgot password?\nLog in\nOR\nContinue with Google\n\nNe",
+    "styles": [
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      }
+    ]
+  },
+  {
+    "label": "before",
+    "scenario": "slow",
+    "worker": "blocked for controlled network comparison",
+    "status": "ready",
+    "errors": [
+      "Service Worker registration blocked by Playwright"
+    ],
+    "failed": [],
+    "qa": {
+      "cls": 0,
+      "splashElement": 38150.90000000596,
+      "page": 39384.60000000894
+    },
+    "paint": [
+      {
+        "name": "first-paint",
+        "ms": 10592
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 38396
+      }
+    ],
+    "resourceCount": 148,
+    "bytes": 3430215,
+    "leaflet": [
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css",
+      "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ],
+    "screen": "Create Account\nWelcome To Furgo\n\nLog in to keep all your pet care in one place.\n\nEmail address\nPassword\nShow\nForgot password?\nLog in\nOR\nContinue with Google\n\nNe",
+    "styles": []
+  },
+  {
+    "label": "after",
+    "scenario": "slow",
+    "worker": "blocked for controlled network comparison",
+    "status": "ready",
+    "errors": [
+      "The resource http://127.0.0.1:43172/styles.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
+      "Service Worker registration blocked by Playwright"
+    ],
+    "failed": [],
+    "qa": {
+      "cls": 0.002055209900945621,
+      "splashElement": 235.29999999701977,
+      "page": 38107.40000000596
+    },
+    "paint": [
+      {
+        "name": "first-paint",
+        "ms": 240
+      },
+      {
+        "name": "first-contentful-paint",
+        "ms": 520
+      }
+    ],
+    "resourceCount": 149,
+    "bytes": 3423205,
+    "leaflet": [
+      "http://127.0.0.1:43172/js/leaflet-loader.js"
+    ],
+    "screen": "Create Account\nWelcome To Furgo\n\nLog in to keep all your pet care in one place.\n\nEmail address\nPassword\nShow\nForgot password?\nLog in\nOR\nContinue with Google\n\nNe",
+    "styles": [
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      },
+      {
+        "rel": "stylesheet",
+        "sheet": true
+      }
+    ]
+  }
+]

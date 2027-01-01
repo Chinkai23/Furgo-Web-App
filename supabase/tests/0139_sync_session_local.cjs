@@ -1,5 +1,7 @@
 // Synthetic in-memory regression; no network or database connection.
-const { test } = require('node:test');
+const { test, afterEach } = require('node:test');
+const harnesses = [];
+afterEach(() => { for (const h of harnesses.splice(0)) h.testApi.stopCloudAppData(); });
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
@@ -29,12 +31,14 @@ function harness({ legacy = true } = {}) {
     removeChannel: channel => { calls.push(['remove', channel]); return Promise.resolve(); },
     from: table => ({ upsert: async payload => { calls.push(['upsert', table, payload]); return { error: null }; } }),
   };
-  const context = { Storage, localStorage: new Storage(), supabase, structuredClone, console, setTimeout, clearTimeout, Event, window: { dispatchEvent(event) { emitted.push(event); }, addEventListener() {}, removeEventListener() {} },
+  const context = { document: { hidden: false, addEventListener() {}, removeEventListener() {} }, navigator: { onLine: true }, setInterval: (...args) => { const timer = setInterval(...args); timer.unref(); return timer; }, clearInterval, Storage, localStorage: new Storage(), supabase, structuredClone, console, setTimeout, clearTimeout, Event, window: { dispatchEvent(event) { emitted.push(event); }, addEventListener() {}, removeEventListener() {} },
     CustomEvent: class { constructor(type, options) { this.type = type; this.detail = options.detail; } },
     StorageEvent: class {}, uploadMarketplaceLegacySnapshots() {} };
   vm.runInNewContext(source, context);
   if (legacy) context.testApi.ready();
-  return { ...context, calls, emitted };
+  const result = { ...context, calls, emitted };
+  harnesses.push(result);
+  return result;
 }
 
 test('stopping a session removes its channel and prevents subsequent mirror writes', async () => {
@@ -699,6 +703,11 @@ test('HTTP 200 with an unversioned cloud row blocks writes and stays visible thr
   let refreshComplete;
   h.window.dispatchEvent = event => {
     h.emitted.push(event);
+    if (event.type === 'furgo-cloud-reconciled' && refreshComplete) {
+      const done = refreshComplete;
+      // Successful reads need not emit status when a newer unrelated issue exists.
+      setTimeout(() => { if (refreshComplete === done) { done(); refreshComplete = undefined; } }, 0);
+    }
     if (event.type === 'furgo-sync-status' && refreshComplete) {
       refreshComplete();
       refreshComplete = undefined;
@@ -742,5 +751,14 @@ test('HTTP 200 with an unversioned cloud row blocks writes and stays visible thr
   await refresh('app_data', { new: { record_id: recordId } });
   assert.equal(status(), '');
   assert.equal(h.localStorage.getItem(key), '["existing"]');
+  // A newer, unrelated failure must remain visible even if its text happens
+  // to equal this reader's previous failure message.
+  syncVersion = undefined;
+  await refresh('app_data', { new: { record_id: recordId } });
+  const unrelatedMessage = status();
+  h.reportSyncIssue(unrelatedMessage);
+  syncVersion = firstVersion;
+  await refresh('app_data', { new: { record_id: recordId } });
+  assert.equal(status(), unrelatedMessage);
   h.testApi.stopCloudAppData();
 });

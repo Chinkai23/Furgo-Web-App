@@ -1,0 +1,607 @@
+{
+  "verified": 86,
+  "results": [
+    {
+      "path": "Image/Icon/MVP Icon-01.webp",
+      "bytes": 22508,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-02.webp",
+      "bytes": 16912,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-03.webp",
+      "bytes": 18692,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-04.webp",
+      "bytes": 18632,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-05.webp",
+      "bytes": 17040,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-06.webp",
+      "bytes": 15934,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-07.webp",
+      "bytes": 12798,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Icon/MVP Icon-08.webp",
+      "bytes": 19368,
+      "width": 256,
+      "height": 256,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/AI Nutritionist-1024.webp",
+      "bytes": 127776,
+      "width": 1024,
+      "height": 1062,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/AI Nutritionist.webp",
+      "bytes": 30044,
+      "width": 384,
+      "height": 398,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Food and Water Intake-01.webp",
+      "bytes": 17320,
+      "width": 384,
+      "height": 384,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Food and Water Intake-02.webp",
+      "bytes": 14660,
+      "width": 384,
+      "height": 384,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp",
+      "bytes": 27814,
+      "width": 1440,
+      "height": 810,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Furgo_Desktop_1920x1080-1920.webp",
+      "bytes": 42208,
+      "width": 1920,
+      "height": 1080,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp",
+      "bytes": 42678,
+      "width": 1170,
+      "height": 2080,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-1440.webp",
+      "bytes": 62280,
+      "width": 1440,
+      "height": 2560,
+      "decoded": true
+    },
+    {
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-2250.webp",
+      "bytes": 148244,
+      "width": 2250,
+      "height": 4000,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bengal-1536.webp",
+      "bytes": 221024,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bengal-2048.webp",
+      "bytes": 317992,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bengal.webp",
+      "bytes": 114724,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/British Shorthair-1536.webp",
+      "bytes": 183762,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/British Shorthair-2048.webp",
+      "bytes": 246506,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/British Shorthair.webp",
+      "bytes": 95888,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bulldog-1536.webp",
+      "bytes": 179824,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bulldog-2048.webp",
+      "bytes": 256320,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Bulldog.webp",
+      "bytes": 92080,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Corgi-1536.webp",
+      "bytes": 159104,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Corgi-2048.webp",
+      "bytes": 216472,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Corgi.webp",
+      "bytes": 87600,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Longhair-1536.webp",
+      "bytes": 268754,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Longhair-2048.webp",
+      "bytes": 385048,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Longhair.webp",
+      "bytes": 142574,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Shorthair-1536.webp",
+      "bytes": 194420,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Shorthair-2048.webp",
+      "bytes": 274628,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Domestic Shorthair.webp",
+      "bytes": 100300,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat-1536.webp",
+      "bytes": 203584,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat-2048.webp",
+      "bytes": 290462,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat.webp",
+      "bytes": 104402,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog-1536.webp",
+      "bytes": 209272,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog-2048.webp",
+      "bytes": 308708,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+      "bytes": 107490,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Golden Retriever-1536.webp",
+      "bytes": 152322,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Golden Retriever-2048.webp",
+      "bytes": 208650,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Golden Retriever.webp",
+      "bytes": 82142,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Husky-1536.webp",
+      "bytes": 155802,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Husky-2048.webp",
+      "bytes": 219238,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Husky.webp",
+      "bytes": 82636,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Labrador-1536.webp",
+      "bytes": 156536,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Labrador-2048.webp",
+      "bytes": 212550,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Labrador.webp",
+      "bytes": 84096,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maine Coon-1536.webp",
+      "bytes": 308140,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maine Coon-2048.webp",
+      "bytes": 429608,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maine Coon.webp",
+      "bytes": 165644,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maltese-1536.webp",
+      "bytes": 171402,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maltese-2048.webp",
+      "bytes": 231968,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Maltese.webp",
+      "bytes": 92986,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Mixed Breed-1536.webp",
+      "bytes": 201084,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Mixed Breed-2048.webp",
+      "bytes": 282528,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Mixed Breed.webp",
+      "bytes": 107422,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Munchkin-1536.webp",
+      "bytes": 165620,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Munchkin-2048.webp",
+      "bytes": 229980,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Munchkin.webp",
+      "bytes": 88712,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Persian-1536.webp",
+      "bytes": 160206,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Persian-2048.webp",
+      "bytes": 218928,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Persian.webp",
+      "bytes": 84654,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Pomeranian-1536.webp",
+      "bytes": 203426,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Pomeranian-2048.webp",
+      "bytes": 285646,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Pomeranian.webp",
+      "bytes": 106668,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Poodle-1536.webp",
+      "bytes": 190818,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Poodle-2048.webp",
+      "bytes": 280310,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Poodle.webp",
+      "bytes": 98510,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Ragdoll-1536.webp",
+      "bytes": 149812,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Ragdoll-2048.webp",
+      "bytes": 204378,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Ragdoll.webp",
+      "bytes": 80964,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Schnauzer-1536.webp",
+      "bytes": 177516,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Schnauzer-2048.webp",
+      "bytes": 257674,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Schnauzer.webp",
+      "bytes": 91712,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Shih Tzu-1536.webp",
+      "bytes": 121022,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Shih Tzu-2048.webp",
+      "bytes": 165192,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Shih Tzu.webp",
+      "bytes": 64442,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Siamese-1536.webp",
+      "bytes": 166692,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Siamese-2048.webp",
+      "bytes": 233424,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Siamese.webp",
+      "bytes": 87368,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Sphynx-1536.webp",
+      "bytes": 138302,
+      "width": 1536,
+      "height": 1536,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Sphynx-2048.webp",
+      "bytes": 187664,
+      "width": 2048,
+      "height": 2048,
+      "decoded": true
+    },
+    {
+      "path": "Image/Pet Assistant Library/Sphynx.webp",
+      "bytes": 74192,
+      "width": 1024,
+      "height": 1024,
+      "decoded": true
+    }
+  ]
+}

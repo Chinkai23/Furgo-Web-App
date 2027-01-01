@@ -1,6 +1,6 @@
 // Section: Supabase application data sync
 // Function: Keep prototype customer state and Admin-managed catalogs in shared Supabase storage.
-import { createRecoveryQueue, stopPortalRecovery, syncFailureMessage } from './sync-recovery.js';
+import { createRecoveryQueue, manageRecoveryChannel, stopPortalRecovery, syncFailureMessage } from './sync-recovery.js';
 import { marketplaceOrderChangeId, mergeMarketplaceOrderSnapshot, readMarketplaceOrderSnapshot } from './marketplace-order-reconciliation.js';
 import { supabase } from './supabase.js';
 import { refreshHelpContent, resetHelpContent } from './help-content.js';
@@ -133,8 +133,11 @@ export function captureCloudSession() {
   return () => session === sharedSession;
 }
 
+let syncIssueRevision = 0;
 export function reportSyncIssue(message) {
+  const revision = ++syncIssueRevision;
   window.dispatchEvent(new CustomEvent('furgo-sync-status', { detail: message }));
+  return revision;
 }
 let originalRemoveItem;
 let activeUserId = '';
@@ -1202,9 +1205,18 @@ export async function loadCloudAppData(userId, role) {
   const current = captureCloudSession();
   installStorageMirror(userId, role);
   let versionedReadError;
+  let recoveryIssueRevision = 0;
   const refresh = async (groups, valid) => {
     const all = groups.includes('all');
     const jobs = [];
+    if (all && !groups.includes('initial')) jobs.push((async () => {
+      const writes = sharedWrites;
+      const result = await selectSharedSettings();
+      if (!valid()) return;
+      if (result.error) throw result.error;
+      if (writes !== sharedWrites) queue.invalidate('all');
+      else loadSharedSettings(result.data || []);
+    })());
     if (all || groups.includes('legacy')) jobs.push((async () => {
       const reads = await Promise.allSettled([
         loadVersionedFavorites(userId), loadVersionedAddresses(userId), loadMaskedPaymentMethods(userId),
@@ -1239,16 +1251,15 @@ export async function loadCloudAppData(userId, role) {
     const failed = results.find((result) => result.status === 'rejected');
     if (versionedReadError) throw versionedReadError.reason;
     if (failed) throw failed.reason;
-    reportSyncIssue('');
+    if (recoveryIssueRevision && syncIssueRevision === recoveryIssueRevision) { reportSyncIssue(''); recoveryIssueRevision = 0; }
   };
-  const onError = (error) => reportSyncIssue(syncFailureMessage(error));
-  const queue = createRecoveryQueue({ isCurrent: current, refresh, onError });
-  const wake = () => queue.invalidate('all');
-  window.addEventListener('online', wake);
-  stopMainRecovery = () => { queue.stop(); window.removeEventListener('online', wake); };
+  const onError = (error) => { recoveryIssueRevision = reportSyncIssue(syncFailureMessage(error)); };
+  const queue = createRecoveryQueue({ isCurrent: current, refresh, onError, blocking: () => !legacyReady });
+  stopMainRecovery = () => queue.stop();
   const [initial, settings] = await Promise.allSettled([refresh(['all', 'initial'], current), selectSharedSettings()]);
   if (!current()) return;
-  if (initial.status === 'rejected') onError(initial.reason);
+  if (initial.status === 'rejected') { onError(initial.reason); queue.recover(); }
+
   if (settings.status === 'fulfilled' && !settings.value.error) loadSharedSettings(settings.value.data || []);
   else onError(settings.reason || settings.value?.error);
 
@@ -1258,29 +1269,31 @@ export async function loadCloudAppData(userId, role) {
     pet_hotel_bookings: 'bookings', pet_daycare_bookings: 'bookings', marketplace_supplier_contacts: 'contacts',
     help_faqs: 'help', help_details: 'help', support_enquiries: 'support',
   };
-  realtimeChannel = supabase.channel(`app-data:${session}`);
-  for (const [table, group] of Object.entries(tables)) {
-    if (group === 'contacts' && !elevatedOrderRoles.has(role)) continue;
-    if (group === 'support' && !['director', 'manager', 'executive', 'admin', 'customer', 'driver'].includes(role)) continue;
-    realtimeChannel.on('postgres_changes', { event: '*', schema: 'public', table }, (change) => {
-      if (!current()) return;
-      if (group === 'help') { void refreshHelpContent(); return; }
-      if (group === 'support') { document.dispatchEvent(new Event('furgo-support-enquiries-updated')); return; }
-      if (group === 'marketplace') {
-        const id = marketplaceOrderChangeId(table, change);
-        queue.invalidate(id ? `marketplace:${id}` : 'marketplace');
-        return;
+  stopMainRecovery = manageRecoveryChannel({
+    client: supabase, queue, isCurrent: current,
+    build: () => {
+      const channel = supabase.channel(`app-data:${session}`);
+      for (const [table, group] of Object.entries(tables)) {
+        if (group === 'contacts' && !elevatedOrderRoles.has(role)) continue;
+        if (group === 'support' && !['director', 'manager', 'executive', 'admin', 'customer', 'driver'].includes(role)) continue;
+        channel.on('postgres_changes', { event: '*', schema: 'public', table }, (change) => {
+          if (!current()) return;
+          if (group === 'help') { void refreshHelpContent(); return; }
+          if (group === 'support') { document.dispatchEvent(new Event('furgo-support-enquiries-updated')); return; }
+          if (group === 'marketplace') {
+            const id = marketplaceOrderChangeId(table, change);
+            queue.invalidate(id ? `marketplace:${id}` : 'marketplace');
+            return;
+          }
+          if (table !== 'app_data') { queue.invalidate(group); return; }
+          const recordId = change.new?.record_id || change.old?.record_id;
+          if (sharedRecordIds.includes(recordId)) scheduleSharedSettingsRefresh(session);
+          else if (recordId === rowId('shared', marketplaceProductsKey, null)) queue.invalidate('catalog');
+          else queue.invalidate('legacy');
+        });
       }
-      if (table !== 'app_data') { queue.invalidate(group); return; }
-      const recordId = change.new?.record_id || change.old?.record_id;
-      if (sharedRecordIds.includes(recordId)) scheduleSharedSettingsRefresh(session);
-      else if (recordId === rowId('shared', marketplaceProductsKey, null)) queue.invalidate('catalog');
-      else queue.invalidate('legacy');
-    });
-  }
-  realtimeChannel.subscribe((status) => {
-    queue.status(status, () => reportSyncIssue('Live updates are disconnected. Reconnect or reload to refresh.'));
-    if (current() && status === 'SUBSCRIBED') scheduleSharedSettingsRefresh(session);
+      return channel;
+    },
   });
   if (role === 'customer') {
     const { data, error } = await supabase.rpc('get_marketplace_legacy_history');

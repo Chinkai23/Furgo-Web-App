@@ -1,3 +1,4 @@
+import { loadLeaflet } from '../leaflet-loader.js';
 import { escapeHTML } from '../shared.js';
 import { currentCloudUserId } from '../app-data-sync.js';
 import { loadPetRecords, malaysiaPetDate, petRecordsCloudKey } from './pet-care-data.js';
@@ -197,6 +198,7 @@ export function setupExercise(profiles) {
   refresh();
   if (!panel) return;
   const root = panel;
+  if (navigator.onLine !== false) void loadLeaflet().then(() => { if (root.isConnected && panel === root) paint(); }).catch(() => {});
   const pet = activePet;
   root.addEventListener('click', event => {
     const action = event.target.closest('[data-command]')?.dataset.command;
@@ -243,4 +245,11 @@ window.addEventListener('furgo-exercise-owner-change', () => {
   document.querySelector('[data-exercise-return]')?.remove();
   panel?.querySelector('[data-map]')?.replaceChildren();
   document.querySelector('[data-walk-history]')?.replaceChildren();
+});
+
+// A map that first opened offline can upgrade its SVG fallback on reconnection.
+window.addEventListener('online', () => {
+  const root = panel;
+  if (!root?.isConnected) return;
+  void loadLeaflet().then(() => { if (panel === root && root.isConnected) paint(); }).catch(() => {});
 });

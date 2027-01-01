@@ -1,0 +1,35 @@
+{
+  "branch": "codex/furgo-performance",
+  "baseline": "4445dc8",
+  "runtime_before_count": 109,
+  "runtime_after_count": 158,
+  "runtime_formats": {
+    "png": 65,
+    "webp": 93
+  },
+  "runtime_before_bytes": 58068061,
+  "runtime_round1_bytes": 47664378,
+  "runtime_final_bytes": 15812048,
+  "total_saved_bytes": 42256013,
+  "total_saved_percent": 72.76980197427292,
+  "saved_this_final_round_bytes": 31852330,
+  "removed_originals": 37,
+  "promoted_approved_webps": 86,
+  "retained_legacy_pngs": 12,
+  "temporary_files_removed": 183,
+  "temporary_bytes_removed": 36911885,
+  "duplicate_runtime_files": 0,
+  "protected_brand_assets_unchanged": [
+    "Image/Icon/Logo.png",
+    "Image/Icon/Logo 2.png",
+    "Image/Icon/Furgo-App-192.png",
+    "Image/Icon/Furgo-App-512.png",
+    "Image/Icon/GoogleMaps_Logo_White_1x.png",
+    "Image/Icon/google-g.png"
+  ],
+  "preview_images_remaining": 0,
+  "new_backups_created": 0,
+  "hosted_sql_executed": false,
+  "cloud_data_migrated": false,
+  "v1_accessed_or_modified": false
+}

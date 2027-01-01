@@ -1,3 +1,5 @@
+import { installPublicImageRuntime, resolvePublicImage, setPublicImage } from './public-images.js';
+import { imageLoadingMarkup } from './image-loading.js';
 import { adminAIPage, setupAdminAI } from './pages/admin-ai.js';
 import { setupPetHealthRecords } from './pages/pet-health-records.js';
 import { clearPetHealthData, loadPetHealthData } from './pages/pet-health-data.js';
@@ -127,7 +129,7 @@ function petFromDatabase(row, photo = '', localPet = {}, avatar = '') {
     colour: row.colour || '',
     remarks: Array.isArray(row.remarks) ? row.remarks : [],
     photo,
-    avatar: avatar || localPet.avatar || '',
+    avatar: resolvePublicImage(avatar || localPet.avatar || ''),
     avatars: Array.isArray(localPet.avatars) ? localPet.avatars : [],
     activeAvatarIndex: Number.isInteger(localPet.activeAvatarIndex) ? localPet.activeAvatarIndex : null,
     avatarPath: row.avatar_path || localPet.avatarPath || '',
@@ -540,9 +542,7 @@ async function initializeSupabaseSession({ forceRoute = false, completedHere = f
   } finally {
     if (attempt === sessionRestoreAttempt) {
       supabaseAuthReady = true;
-      const initialPage = window.location.hash.slice(1).split('?')[0];
-      if (!forceRoute && (!initialPage || initialPage === 'home')) showSplash();
-      else void render();
+      void render().catch(error => { window.furgoSplash?.fail(); console.warn('Furgo page could not start:', error?.name || 'Error'); });
     }
   }
 }
@@ -557,7 +557,7 @@ async function petPhotoDataUrl(file) {
   const objectUrl = URL.createObjectURL(file);
   try {
     const image = new Image();
-    image.src = objectUrl;
+    setPublicImage(image, objectUrl);
     await image.decode();
     const scale = Math.min(1, 720 / Math.max(image.naturalWidth, image.naturalHeight));
     const canvas = document.createElement('canvas');
@@ -576,12 +576,12 @@ async function petAvatarReferenceDataUrl(source, { maxSide = 1024, format = 'ima
   try {
     if (String(source).startsWith('data:')) objectUrl = source;
     else {
-      const response = await fetch(source);
+      const response = await fetch(resolvePublicImage(source));
       if (!response.ok) throw new Error('Could not load the avatar reference image.');
       objectUrl = URL.createObjectURL(await response.blob());
     }
     const image = new Image();
-    image.src = objectUrl;
+    setPublicImage(image, objectUrl);
     await image.decode();
     const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
     const canvas = document.createElement('canvas');
@@ -614,7 +614,7 @@ function setupHomePetProfiles() {
     }
     if (assistantLink) {
       const assistantImage = assistantLink.querySelector('.home-pet-art');
-      if (assistantImage) assistantImage.src = petAvatarUrl(assistantPet);
+      if (assistantImage) setPublicImage(assistantImage, petAvatarUrl(assistantPet));
       assistantLink.href = assistantPet ? `#pet-profile?id=${encodeURIComponent(assistantPet.id)}` : '#pet-profile?mode=add';
       assistantLink.setAttribute('aria-label', `Open ${assistantPet ? `${assistantPet.name}'s` : 'a pet'} profile. Double-click to switch Pet Assistant.`);
       assistantLink.dataset.assistantPetIds = JSON.stringify(selectedHomeAssistantPets(pets).map((pet) => String(pet.id)));
@@ -698,7 +698,7 @@ function setupHomePetProfiles() {
     const width = mascot.getBoundingClientRect().width || 1;
     const preview = mascotImage.cloneNode();
     preview.classList.add('home-pet-swipe-preview');
-    preview.src = petAvatarUrl(nextPet);
+    setPublicImage(preview, petAvatarUrl(nextPet));
     preview.alt = '';
     preview.setAttribute('aria-hidden', 'true');
     preview.style.pointerEvents = 'none';
@@ -765,7 +765,7 @@ function setupHomePetProfiles() {
         if (nextPet) {
           const preview = mascotImage.cloneNode();
           preview.classList.add('home-pet-swipe-preview');
-          preview.src = petAvatarUrl(nextPet);
+          setPublicImage(preview, petAvatarUrl(nextPet));
           preview.alt = '';
           preview.setAttribute('aria-hidden', 'true');
           preview.style.pointerEvents = 'none';
@@ -951,12 +951,12 @@ function setupPetOverviewMedia() {
   const showPicture = (pet, modeLabel = '') => {
     const pictureUrl = petProfilePictureUrl(pet);
     const pictureAlt = `${pet.name || 'Pet'} profile picture`;
-    preview.src = pictureUrl;
+    setPublicImage(preview, pictureUrl);
     preview.alt = pictureAlt;
     // The swipe wrapper now contains only the card; the photo editor sits beside it in the page.
     const cardPicture = section.closest('[data-pet-profile-page]')?.querySelector('.pet-profile-card-avatar');
     if (cardPicture) {
-      cardPicture.src = pictureUrl;
+      setPublicImage(cardPicture, pictureUrl);
       cardPicture.alt = pictureAlt;
     }
     pictureButton.classList.toggle('has-photo', Boolean(pet.photo || pet.profilePictureMode === 'avatar'));
@@ -965,7 +965,7 @@ function setupPetOverviewMedia() {
     if (pet.avatar) {
       useAvatarButton.textContent = 'Use Pet Avatar';
       useAvatarButton.disabled = false;
-      avatarPreview.src = pet.avatar;
+      setPublicImage(avatarPreview, pet.avatar);
       avatarResult.hidden = false;
       avatarResultLabel.textContent = 'Current pet avatar';
     }
@@ -1014,7 +1014,7 @@ function setupPetOverviewMedia() {
   const openCropper = async (file) => {
     if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
     cropObjectUrl = URL.createObjectURL(file);
-    cropImage.src = cropObjectUrl;
+    setPublicImage(cropImage, cropObjectUrl);
     await cropImage.decode();
     cropSourceImage = cropImage;
     cropDialog.showModal();
@@ -1209,7 +1209,7 @@ function setupPetAvatarPage() {
     const card = input.closest('.pet-avatar-choice');
     const image = card?.querySelector('img');
     const label = card?.querySelector('span')?.textContent?.trim() || 'Pet Assistant';
-    if (image) preview.src = image.src;
+    if (image) setPublicImage(preview, image.src);
     preview.alt = `${label} avatar preview`;
     if (feedback) feedback.textContent = 'Preview updated. Save this avatar to apply it.';
   }));
@@ -1614,7 +1614,7 @@ function setupMarketplaceInteractions() {
       toggle.setAttribute('aria-pressed', String(saved));
       toggle.setAttribute('aria-label', `${saved ? 'Remove' : 'Add'} ${productName} ${saved ? 'from' : 'to'} favourites`);
       const image = toggle.querySelector('img');
-      if (image) image.src = `Image/Icon/${saved ? 'Icon-16.png' : 'Icon-15.png'}`;
+      if (image) setPublicImage(image, `Image/Icon/${saved ? 'Icon-16.png' : 'Icon-15.png'}`);
       const label = toggle.querySelector('span');
       if (label && (toggle.classList.contains('market-favorite-action') || toggle.classList.contains('market-pdp-inline-favorite'))) label.textContent = saved ? 'Saved to Favourites' : 'Save as Favourite';
     });
@@ -1674,9 +1674,9 @@ function setupMarketplaceInteractions() {
     const supplier = supplierProfilesByName.get(name.toLocaleLowerCase());
     const image = supplierCard.querySelector('[data-marketplace-supplier-photo]');
     image.alt = `${name || 'Store'} profile photo`;
-    image.src = supplier?.avatar_path
+    setPublicImage(image, supplier?.avatar_path
       ? supabase.storage.from('supplier-profile-photos').getPublicUrl(supplier.avatar_path).data.publicUrl
-      : 'Image/Other%20Image/Supplier%20Profile%20Picture.png';
+      : 'Image/Other%20Image/Supplier%20Profile%20Picture.png');
   };
   if (supplierCard) {
     updateSupplierCard(supplierCard.dataset.marketplaceSupplierProfile);
@@ -1711,7 +1711,7 @@ function setupMarketplaceInteractions() {
     const optionImage = option.dataset.image;
     const productImage = document.querySelector('[data-pdp-image]');
     if (productImage && optionImage) {
-      productImage.src = optionImage;
+      setPublicImage(productImage, optionImage);
       const matchingGalleryImage = [...document.querySelectorAll('[data-gallery-image]')].find((button) => button.dataset.imageSrc === optionImage);
       if (matchingGalleryImage) document.querySelectorAll('[data-gallery-image]').forEach((button) => button.classList.toggle('selected', button === matchingGalleryImage));
     }
@@ -1734,7 +1734,7 @@ function setupMarketplaceInteractions() {
   document.querySelectorAll('[data-gallery-image]').forEach((button) => button.addEventListener('click', () => {
     const image = document.querySelector('[data-pdp-image]');
     if (image && button.dataset.imageSrc) {
-      image.src = button.dataset.imageSrc;
+      setPublicImage(image, button.dataset.imageSrc);
       image.alt = `${document.querySelector('[data-pdp-visual]')?.ariaLabel || 'Product'} image ${Number(button.dataset.galleryImage) + 1}`;
     }
     document.querySelectorAll('[data-gallery-image]').forEach((item) => item.classList.toggle('selected', item === button));
@@ -2167,7 +2167,7 @@ function setupAdminMarketplace() {
           const image = new Image();
           image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
           image.onerror = () => resolve(null);
-          image.src = previewUrl;
+          setPublicImage(image, previewUrl);
         });
         URL.revokeObjectURL(previewUrl);
         if (!dimensions) return `${file.name} could not be read as an image.`;
@@ -2788,7 +2788,7 @@ function setupMarketplaceSupplierPortal() {
     const openCropper = async (file) => {
       if (!file.type.startsWith('image/')) throw new Error('Choose an image file.');
       cropObjectUrl = URL.createObjectURL(file);
-      cropImage.src = cropObjectUrl;
+      setPublicImage(cropImage, cropObjectUrl);
       await cropImage.decode();
       cropSourceImage = cropImage;
       cropDialog.showModal();
@@ -2853,7 +2853,7 @@ function setupMarketplaceSupplierPortal() {
       canvas.width = canvas.height = 512;
       canvas.getContext('2d').drawImage(cropSourceImage, -cropLayout.left / scale, -cropLayout.top / scale, cropLayout.size / scale, cropLayout.size / scale, 0, 0, 512, 512);
       pendingPhoto = canvas.toDataURL('image/jpeg', 0.88);
-      photoPreview.src = pendingPhoto;
+      setPublicImage(photoPreview, pendingPhoto);
       supplierProfileForm.querySelector('.supplier-profile-photo').classList.add('has-photo');
       supplierProfileForm.querySelector('.pet-photo-prompt').textContent = 'Change Photo';
       cropDialog.close();
@@ -2870,7 +2870,7 @@ function setupMarketplaceSupplierPortal() {
       if (data?.avatar_path) {
         const { data: signed, error: photoError } = await supabase.storage.from('supplier-profile-photos').createSignedUrl(data.avatar_path, 3600);
         if (!photoError && signed?.signedUrl) {
-          photoPreview.src = signed.signedUrl;
+          setPublicImage(photoPreview, signed.signedUrl);
           supplierProfileForm.querySelector('.supplier-profile-photo').classList.add('has-photo');
           supplierProfileForm.querySelector('.pet-photo-prompt').textContent = 'Change Photo';
         }
@@ -2911,7 +2911,7 @@ function setupMarketplaceSupplierPortal() {
         if (uploadedPath) {
           supplierProfile.avatarPath = uploadedPath;
           const { data: signed } = await supabase.storage.from('supplier-profile-photos').createSignedUrl(uploadedPath, 3600);
-          if (signed?.signedUrl) photoPreview.src = signed.signedUrl;
+          if (signed?.signedUrl) setPublicImage(photoPreview, signed.signedUrl);
         }
         pendingPhoto = '';
         setProfileFeedback('Profile saved.');
@@ -3174,7 +3174,7 @@ function setupMarketplaceSupplierPortal() {
       tab.classList.toggle('active', active);
       const icons = supplierNavIcons[tab.dataset.supplierTab];
       const image = tab.querySelector('img');
-      if (image && icons) image.src = `Image/Icon/${active ? icons[1] : icons[0]}`;
+      if (image && icons) setPublicImage(image, `Image/Icon/${active ? icons[1] : icons[0]}`);
     });
     window.history.replaceState(null, '', `#store?tab=${encodeURIComponent(target)}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4788,7 +4788,7 @@ function setupMarketplaceSupplierPortal() {
         const image = new Image();
         image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
         image.onerror = () => resolve(null);
-        image.src = imageUrl;
+        setPublicImage(image, imageUrl);
       });
       URL.revokeObjectURL(imageUrl);
       if (!dimensions) return `${file.name} could not be read as an image.`;
@@ -5728,7 +5728,7 @@ function setupMarketplaceSupplierPortal() {
       needsStockRefresh: () => Boolean(storeRoot.querySelector('[data-supplier-section="inventory"]:not([hidden])')),
       refresh: async (_groups, current) => {
         // Keep a submitted or open editor attached to its original baseline.
-        if (storeRoot.querySelector('dialog[open]')) return;
+        if (storeRoot.querySelector('dialog[open]')) return false;
         await refreshSupplierPortal();
         const inventory = storeRoot.querySelector('[data-supplier-section="inventory"]');
         if (current() && inventory && !inventory.hidden) await refreshWarehouseInventory?.(true);
@@ -5788,7 +5788,7 @@ async function preparePromotionBanner(file, width, height) {
   const objectUrl = URL.createObjectURL(file);
   try {
     const image = new Image();
-    image.src = objectUrl;
+    setPublicImage(image, objectUrl);
     await image.decode();
     const targetRatio = width / height;
     let sourceX = 0;
@@ -5856,7 +5856,7 @@ function setupAdminPromotionsForm() {
     if (oldUrl) URL.revokeObjectURL(oldUrl);
     const nextUrl = URL.createObjectURL(file);
     previewUrls.set(input, nextUrl);
-    image.src = nextUrl;
+    setPublicImage(image, nextUrl);
     image.hidden = false;
     feedback.textContent = '';
     feedback.classList.remove('visible');
@@ -5988,7 +5988,7 @@ function setupAdminPromotionsForm() {
       form.querySelector('[data-promo-mobile-preview]').src=item.mobileImage || '';
       form.elements.status.querySelector('[value="live"]').disabled=false;
       form.dataset.editPromotion = item.id; form.elements.title.value = item.title || ''; form.elements.destination.value = item.destination || ''; form.elements.status.value = ['draft','unpublished'].includes(item.status) ? 'draft' : 'live';
-      form.querySelector('[data-promo-banner]').required = false; form.querySelector('[data-promo-preview]').src = item.image || ''; form.querySelector('[data-promo-preview]').hidden = !item.image;
+      form.querySelector('[data-promo-banner]').required = false; setPublicImage(form.querySelector('[data-promo-preview]'), item.image || ''); form.querySelector('[data-promo-preview]').hidden = !item.image;
       page.querySelector('[data-promo-create]')?.setAttribute('open', ''); form.elements.title.focus(); return;
     }
     const statusButton = event.target.closest('[data-go-live-promotion], [data-unpublish-promotion]');
@@ -7401,6 +7401,7 @@ async function render({ preserveScroll = false } = {}) {
     if (legalHash !== lastRenderedHash || !document.querySelector('.legal-page')) {
       renderLegalPage(document.querySelector('#app'), legalHash);
       lastRenderedHash = legalHash;
+      window.furgoSplash?.ready();
     }
     return;
   }
@@ -7432,6 +7433,7 @@ async function render({ preserveScroll = false } = {}) {
       },
     });
     if (requestedHash === window.location.hash) {
+      window.furgoSplash?.ready();
       lastRenderedHash = requestedHash;
       if (!shouldPreserveScroll) window.scrollTo(0, 0);
     }
@@ -7736,9 +7738,9 @@ async function render({ preserveScroll = false } = {}) {
   document.title = titles[page] || titles.home;
   stopPortalRecovery();
   disposePetProfileInteractions();
-  document.querySelector('#app').innerHTML = page === 'admin-marketplace-products'
+  document.querySelector('#app').innerHTML = imageLoadingMarkup(page === 'admin-marketplace-products'
     ? adminMarketplaceProductsPage(adminCatalogLoadMessage)
-    : page === 'product' ? marketplaceProductPage(routeParams.get('id') || '', publicProduct) : renderPage();
+    : page === 'product' ? marketplaceProductPage(routeParams.get('id') || '', publicProduct) : renderPage());
   if (['executive', 'manager', 'director'].includes(currentRole) && isCustomerPortalView && !portalPages.includes(page) && !supplierPages.includes(page) && !driverPages.includes(page) && !['notification-settings', 'change-password'].includes(page)) {
     let adminProfile = {};
     try { adminProfile = JSON.parse(sessionStorage.getItem('furgo-demo-user-profile') || '{}'); } catch { adminProfile = {}; }
@@ -7764,6 +7766,7 @@ async function render({ preserveScroll = false } = {}) {
   wireForms();
   setupPetCarePages();
   if (page === 'home') void setupWeightCheckinPopup();
+  window.furgoSplash?.ready();
   lastRenderedHash = requestedHash;
   if (pendingPostLoginInstallPrompt && currentRole === 'customer' && page !== 'login') {
     pendingPostLoginInstallPrompt = false;
@@ -7795,20 +7798,8 @@ async function render({ preserveScroll = false } = {}) {
   }
 }
 
-// Shows the Furgo brand splash briefly before the initial route.
-let splashTimer;
 let lastRenderedHash = null;
-function showSplash() {
-  const logo = `Image/Icon/${encodeURIComponent('Logo 2.png')}`;
-  document.title = 'Furgo — Better Care For Every Pet';
-  document.querySelector('#app').innerHTML = `<main class="splash-screen" role="status" aria-label="Loading Furgo"><img class="splash-logo" src="${logo}" alt="Furgo — Better Care For Every Pet" /></main>`;
-  splashTimer = window.setTimeout(() => {
-    if (!window.location.hash || window.location.hash === '#home') render();
-  }, 1200);
-}
-
 window.addEventListener('hashchange', () => {
-  if (splashTimer) window.clearTimeout(splashTimer);
   if (supabaseAuthReady || legalRoute(window.location.hash)) render();
 });
 
@@ -7843,6 +7834,7 @@ document.addEventListener('click', (event) => {
 
 // Refresh customer and admin screens when a related order changes in another tab.
 window.addEventListener('storage', (event) => {
+  if (window.exerciseInProgress || document.querySelector('form, [data-exercise-tracker], dialog[open]')) return;
   if (event.key === 'furgo-demo-help-center-details' && document.querySelector('[data-help-details-dialog][open], [data-help-order-dirty="true"]')) return;
   if (event.key === 'furgo-service-outlet-directory' || /furgo-demo-(grooming-bookings|hotel-bookings|hotel-settings|pet-hotel-bookings|daycare-bookings|daycare-settings|pet-daycare-bookings|daycare-orders|check-in-tokens|driver-locations|customer-records|help-center-details|support-requests|marketplace-orders|marketplace-products|marketplace-offers|promotions|service-banners|marketplace-cart|marketplace-subscription-cart|marketplace-favorites|local-finder-favorites|addresses|payment-methods|credit-balance|credit-transactions|daycare-passes)/.test(event.key || '')) render();
 });
@@ -7853,7 +7845,7 @@ window.addEventListener('furgo-sync-status', (event) => {
   status.hidden = !event.detail;
 });
 window.addEventListener('furgo-cloud-reconciled', () => {
-  if (!document.querySelector('.supplier-portal-page, [data-seller-portal], dialog[open], .pet-profile-deck.is-switching, [data-pet-profile-form][aria-busy="true"]')
+  if (!window.exerciseInProgress && !document.querySelector('form, [data-exercise-tracker], .supplier-portal-page, [data-seller-portal], dialog[open], .pet-profile-deck.is-switching, [data-pet-profile-form][aria-busy="true"]')
       && !document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')) void render();
 });
 window.addEventListener('furgo-help-content-updated', () => {
@@ -7897,6 +7889,7 @@ supabase.auth.onAuthStateChange((event, session) => {
     else if (!legalRoute(window.location.hash)) { window.location.hash = '#login'; void render(); }
   }, 0);
 });
+installPublicImageRuntime();
 const initialAuthUrl = new URL(window.location.href);
 const authErrorFragment = new URLSearchParams(initialAuthUrl.hash.slice(1));
 if (authErrorFragment.has('sb') && authErrorFragment.has('error_code')) {

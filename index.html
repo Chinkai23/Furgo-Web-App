@@ -12,23 +12,38 @@
     <meta name="description" content="Better care for every pet. Discover trusted pet services with Furgo." />
     <script>
       if ('serviceWorker' in navigator) {
+        // A worker becoming active must not reload a form or an Exercise session.
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (!window.exerciseInProgress) window.location.reload();
+          window.dispatchEvent(new Event('furgo-worker-ready'));
         });
-        navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).catch((error) => {
-          console.warn('Furgo update support could not start:', error);
-        });
+        // Installing the complete offline graph competes with cold startup.
+        // Start it after the first authorized page is ready, during idle time.
+        window.addEventListener('furgo-first-page-ready', () => {
+          const register = () => navigator.serviceWorker.register('./service-worker.js', { scope: './', updateViaCache: 'none' }).catch((error) => {
+            console.warn('Furgo update support could not start:', error);
+          });
+          if ('requestIdleCallback' in window) window.requestIdleCallback(register, { timeout: 3000 });
+          else window.setTimeout(register, 0);
+        }, { once: true });
       }
     </script>
     <!-- Browser tab icon uses the Furgo brand logo. -->
     <link rel="icon" type="image/png" href="Image/Icon/Logo.png" />
+    <link rel="preload" as="image" href="Image/Icon/Logo%202.png" fetchpriority="high" />
+    <style>
+      html,body{margin:0}#furgo-startup-shell[hidden]{display:none}
+      #furgo-startup-shell{position:fixed;inset:0;z-index:2147483000;width:100%;min-height:100vh;min-height:100svh;height:100dvh;display:grid;place-items:center;overflow:hidden;background:#fe7801}
+      #furgo-startup-shell .splash-logo{display:block;width:min(90vw,250px);height:auto;aspect-ratio:1;object-fit:contain}
+      #furgo-startup-actions{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));text-align:center;color:white;font:16px system-ui;padding:0 20px}
+      #furgo-startup-actions button{margin:8px;padding:10px 20px;font:inherit;border:0;border-radius:20px}
+      #furgo-connection-status{position:fixed;bottom:80px;left:12px;right:12px;z-index:10000;padding:12px;background:#fff3e6;color:#673500;border-radius:12px;font:14px system-ui}
+      #furgo-connection-status[hidden]{display:none}
+    </style>
     <title>Furgo — Better Care For Every Pet</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="js/registration.css" />
-    <link rel="stylesheet" href="js/legal.css" />
-    <link rel="stylesheet" href="js/beta-ui/home.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <link data-furgo-style rel="preload" as="style" href="styles.css" onload="this.rel='stylesheet'" />
+    <link data-furgo-style rel="preload" as="style" href="js/registration.css" onload="this.rel='stylesheet'" />
+    <link data-furgo-style rel="preload" as="style" href="js/legal.css" onload="this.rel='stylesheet'" />
+    <link data-furgo-style rel="preload" as="style" href="js/beta-ui/home.css" onload="this.rel='stylesheet'" />
     <!-- js/app.js routes between the screen modules in js/pages/. -->
     <script type="module">
       import { legalRoute, renderLegalPage } from './js/legal-pages.js';
@@ -37,6 +52,7 @@
       const startRoute = () => {
         if (legalRoute(window.location.hash)) {
           renderLegalPage(document.querySelector('#app'), window.location.hash);
+          window.furgoSplash?.ready();
         } else if (!appStarting) {
           appStarting = true;
           void startApp();
@@ -71,8 +87,7 @@
           }
           await import('./js/app.js');
         } catch (error) {
-          const root = document.querySelector('#app');
-          if (root && !legalRoute(window.location.hash)) root.textContent = `Furgo could not start safely (${stage}). Keep this browser profile private and contact Furgo Support. Try reloading after reconnecting.`;
+          window.furgoSplash?.fail();
           console.warn('Furgo startup paused:', stage, error?.name || 'Error');
           return;
         }
@@ -81,6 +96,13 @@
     </script>
   </head>
   <body>
+    <main id="furgo-startup-shell" class="splash-screen" role="status" aria-label="Loading Furgo">
+      <img class="splash-logo" src="Image/Icon/Logo%202.png" width="534" height="534" fetchpriority="high" alt="Furgo — Better Care For Every Pet" />
+      <div id="furgo-startup-actions" hidden><p data-splash-message>Furgo is taking longer to connect.</p><button type="button" data-startup-retry>Retry</button><button type="button" data-safe-browse hidden>Continue browsing</button></div>
+    </main>
+    <script src="./js/startup-shell.js"></script>
+    <noscript>Enable JavaScript to open Furgo.</noscript>
+    <p id="furgo-connection-status" role="status" hidden><span></span> <button type="button" data-connection-retry>Retry</button></p>
     <!-- JavaScript inserts the active page into this container. -->
     <p id="furgo-sync-status" role="status" hidden></p>
     <div id="app"></div>

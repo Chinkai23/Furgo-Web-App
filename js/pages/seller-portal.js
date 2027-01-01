@@ -791,7 +791,7 @@ export async function setupSellerPortal() {
     isCurrent: sessionCurrent, report,
     needsStockRefresh: () => ['products', 'inventory'].includes(currentSection),
     refresh: async (_groups, current) => {
-      if (editing()) return;
+      if (editing()) return false;
       const [snapshotResult, requestResult, requestProfileResult, listingStatusesResult, liveProductsResult, stockDetailsResult, feeScheduleResult] = await Promise.all([
         supabase.rpc('seller_portal_snapshot'),
         supabase.rpc('seller_portal_product_requests'),

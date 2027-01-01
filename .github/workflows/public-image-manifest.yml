@@ -1,0 +1,28 @@
+name: Public image cache manifest
+on:
+  pull_request:
+    paths:
+      - 'Image/**'
+      - 'public-image-manifest.js'
+      - 'js/public-image-metadata.js'
+      - 'tools/performance/version-images.cjs'
+      - 'tools/performance/image-release-plan.json'
+  push:
+    branches: [main]
+    paths:
+      - 'Image/**'
+      - 'public-image-manifest.js'
+      - 'js/public-image-metadata.js'
+      - 'tools/performance/version-images.cjs'
+      - 'tools/performance/image-release-plan.json'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/performance/version-images.cjs --check

@@ -1,3 +1,4 @@
+import { resolvePublicImage, setPublicImage } from '../public-images.js';
 import { adminAuthenticationMarkup } from './admin-authentication.js';
 import { escapeHTML } from '../shared.js';
 import { createSharedAppDataSaver, readSharedAppData } from '../app-data-sync.js';
@@ -7,13 +8,13 @@ import { serviceBannerBucket } from './service-banners.js';
 export const homeShortcutSettingsKey = 'furgo-demo-home-service-shortcuts';
 
 export const homeShortcutOptions = [
-  { id: 'marketplace', name: 'Marketplace', icon: 'MVP Icon-01.png', href: '#marketplace' },
-  { id: 'local-finder', name: 'Local Finder', icon: 'MVP Icon-06.png', href: '#local-finder' },
-  { id: 'grooming', name: 'Grooming', icon: 'MVP Icon-02.png', href: '#grooming' },
-  { id: 'hotel', name: 'Pet Hotel', icon: 'MVP Icon-04.png', href: '#hotel' },
-  { id: 'daycare', name: 'Pet Daycare', icon: 'MVP Icon-03.png', href: '#daycare' },
-  { id: 'ai-nutritionist', name: 'AI Nutritionist', icon: 'MVP Icon-07.png', href: '#ai-nutritionist' },
-  { id: 'coming-soon', name: 'Coming Soon', icon: 'MVP Icon-08.png' },
+  { id: 'marketplace', name: 'Marketplace', icon: 'MVP Icon-01.webp', href: '#marketplace' },
+  { id: 'local-finder', name: 'Local Finder', icon: 'MVP Icon-06.webp', href: '#local-finder' },
+  { id: 'grooming', name: 'Grooming', icon: 'MVP Icon-02.webp', href: '#grooming' },
+  { id: 'hotel', name: 'Pet Hotel', icon: 'MVP Icon-04.webp', href: '#hotel' },
+  { id: 'daycare', name: 'Pet Daycare', icon: 'MVP Icon-03.webp', href: '#daycare' },
+  { id: 'ai-nutritionist', name: 'AI Nutritionist', icon: 'MVP Icon-07.webp', href: '#ai-nutritionist' },
+  { id: 'coming-soon', name: 'Coming Soon', icon: 'MVP Icon-08.webp' },
 ];
 
 const defaultShortcutIds = homeShortcutOptions.map(({ id }) => id);
@@ -35,7 +36,7 @@ function loadHomeShortcutSettings() {
 }
 
 export const loadHomeShortcutIds = () => loadHomeShortcutSettings().ids;
-export const comingSoonImageUrl = () => loadHomeShortcutSettings().image?.url || 'Image/Icon/MVP%20Icon-08.png';
+export const comingSoonImageUrl = () => resolvePublicImage(loadHomeShortcutSettings().image?.url || 'Image/Icon/MVP%20Icon-08.webp');
 const homeShortcutPayload = (ids, image = loadHomeShortcutSettings().image) => [
   ...ids,
   { type: comingSoonSettingType, path: image?.path || '', url: image?.url || '' },
@@ -75,7 +76,7 @@ export function setupHomeShortcutLiveRefresh() {
     if (nav) nav.innerHTML = markup;
     else homeHeader.querySelector('.credit-row')?.insertAdjacentHTML('afterend', `<nav class="service-shortcuts" id="services" aria-label="Pet services">${markup}</nav>`);
     const popupImage = document.querySelector('[data-coming-soon-dialog] img');
-    if (popupImage) popupImage.src = comingSoonImageUrl();
+    if (popupImage) setPublicImage(popupImage, comingSoonImageUrl());
   });
 }
 
@@ -194,7 +195,7 @@ export function setupAdminHomeShortcutSettings() {
       imageFeedback.textContent = error.message || 'The image could not be previewed.';
       fileInput.value = '';
       if (previewUrl) { URL.revokeObjectURL(previewUrl); previewUrl = ''; }
-      preview.src = comingSoonImageUrl();
+      setPublicImage(preview, comingSoonImageUrl());
     }
   });
   imageForm.addEventListener('submit', async (event) => {

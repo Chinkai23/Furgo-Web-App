@@ -1,0 +1,1749 @@
+{
+  "aliases": {
+    "Image/Pet Assistant Library/Maine Coon.png": "Image/Pet Assistant Library/Maine Coon.webp",
+    "Image/Pet Assistant Library/Furgo Assistant Dog.png": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+    "Image/Pet Assistant Library/Furgo Assistant Cat.png": "Image/Pet Assistant Library/Furgo Assistant Cat.webp",
+    "Image/Pet Assistant Library/Domestic Longhair.png": "Image/Pet Assistant Library/Domestic Longhair.webp",
+    "Image/Pet Assistant Library/Pomeranian.png": "Image/Pet Assistant Library/Pomeranian.webp",
+    "Image/Pet Assistant Library/Bengal.png": "Image/Pet Assistant Library/Bengal.webp",
+    "Image/Pet Assistant Library/Persian.png": "Image/Pet Assistant Library/Persian.webp",
+    "Image/Pet Assistant Library/Maltese.png": "Image/Pet Assistant Library/Maltese.webp",
+    "Image/Pet Assistant Library/Munchkin.png": "Image/Pet Assistant Library/Munchkin.webp",
+    "Image/Pet Assistant Library/Mixed Breed.png": "Image/Pet Assistant Library/Mixed Breed.webp",
+    "Image/Pet Assistant Library/Poodle.png": "Image/Pet Assistant Library/Poodle.webp",
+    "Image/Pet Assistant Library/Domestic Shorthair.png": "Image/Pet Assistant Library/Domestic Shorthair.webp",
+    "Image/Pet Assistant Library/Corgi.png": "Image/Pet Assistant Library/Corgi.webp",
+    "Image/Pet Assistant Library/British Shorthair.png": "Image/Pet Assistant Library/British Shorthair.webp",
+    "Image/Pet Assistant Library/Ragdoll.png": "Image/Pet Assistant Library/Ragdoll.webp",
+    "Image/Pet Assistant Library/Siamese.png": "Image/Pet Assistant Library/Siamese.webp",
+    "Image/Pet Assistant Library/Labrador.png": "Image/Pet Assistant Library/Labrador.webp",
+    "Image/Pet Assistant Library/Schnauzer.png": "Image/Pet Assistant Library/Schnauzer.webp",
+    "Image/Pet Assistant Library/Bulldog.png": "Image/Pet Assistant Library/Bulldog.webp",
+    "Image/Pet Assistant Library/Golden Retriever.png": "Image/Pet Assistant Library/Golden Retriever.webp",
+    "Image/Pet Assistant Library/Husky.png": "Image/Pet Assistant Library/Husky.webp",
+    "Image/Pet Assistant Library/Shih Tzu.png": "Image/Pet Assistant Library/Shih Tzu.webp",
+    "Image/Pet Assistant Library/Sphynx.png": "Image/Pet Assistant Library/Sphynx.webp",
+    "Image/Other Image/Furgo_Desktop_1920x1080.png": "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp",
+    "Image/Other Image/AI Nutritionist.png": "Image/Other Image/AI Nutritionist.webp",
+    "Image/Other Image/Food and Water Intake-02.png": "Image/Other Image/Food and Water Intake-02.webp",
+    "Image/Other Image/Food and Water Intake-01.png": "Image/Other Image/Food and Water Intake-01.webp",
+    "Image/Other Image/Furgo_Mobile_1080x1920.png": "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp",
+    "Image/Icon/MVP Icon-05.png": "Image/Icon/MVP Icon-05.webp",
+    "Image/Icon/MVP Icon-03.png": "Image/Icon/MVP Icon-03.webp",
+    "Image/Icon/MVP Icon-01.png": "Image/Icon/MVP Icon-01.webp",
+    "Image/Icon/MVP Icon-04.png": "Image/Icon/MVP Icon-04.webp",
+    "Image/Icon/MVP Icon-06.png": "Image/Icon/MVP Icon-06.webp",
+    "Image/Icon/MVP Icon-02.png": "Image/Icon/MVP Icon-02.webp",
+    "Image/Icon/MVP Icon-08.png": "Image/Icon/MVP Icon-08.webp",
+    "Image/Icon/MVP Icon-07.png": "Image/Icon/MVP Icon-07.webp",
+    "Image/Icon/Furgo-Pet-Assistant-Default-Avatar.png": "Image/Pet Assistant Library/Furgo Assistant Dog.webp"
+  },
+  "responsive": {
+    "Image/Pet Assistant Library/Maine Coon.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Maine Coon.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 165644,
+          "sha256": "82976c9230874040aa805a3fde71163d3e2f3c6a92db654b46da3996041bfa14",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Maine Coon-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 308140,
+          "sha256": "82bbcd720f5cdf325c60750fffb0aaa499560c48268ae15eb3c8609269f47cca",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Maine Coon-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 429608,
+          "sha256": "17c030af1ffd93d23afb669aee362f429f50fc809f0d5a36972296dcede29c31",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Furgo Assistant Dog.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 107490,
+          "sha256": "cabf1af116d14c9f207aa81cc42ab9dd2d1a22a5f6c4deb3b2bcbbcedf563b64",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Dog-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 209272,
+          "sha256": "762d2123ca47c72478d1e8a593fc3e3355090098e6a670b48dab3788395b27c3",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Dog-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 308708,
+          "sha256": "eeedbc84ae71ce64cb4cf5d200de8d5809e9610d5ecb6fabfa0803607fb9dd1b",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Furgo Assistant Cat.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Cat.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 104402,
+          "sha256": "b89a82f57582ea21624eb419a957beefecee69af293f71d1b56bfec6a1f340a6",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Cat-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 203584,
+          "sha256": "7f38d9656b561317b5af0d3222817759addefb590338406eb14f0eef7993beb2",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Furgo Assistant Cat-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 290462,
+          "sha256": "3d6d71c01d765d2131a70268b75286621ea1040b451eaa75c4d602ba63e8d1b3",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Domestic Longhair.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Domestic Longhair.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 142574,
+          "sha256": "8d509eca356ad0497a7b7114d15ccec9e76a5b214a84d5391c673dbc2896f3ea",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Domestic Longhair-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 268754,
+          "sha256": "f402efc7414b115a694d4f246008661ffab2ca9342080540ac2644b13fbad1b0",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Domestic Longhair-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 385048,
+          "sha256": "b1d4f02e190569d749d99d914492bfd09ca5e5ae90b68e54845f95853998b548",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Pomeranian.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Pomeranian.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 106668,
+          "sha256": "af72df9f28775c352ac8ebccdfbbc6dac192bf2b64753e513b8138b08b66bd22",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Pomeranian-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 203426,
+          "sha256": "52ab3764e5267a312de88c6ee063eeb37674631fbd3c874dc949abc901f771b1",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Pomeranian-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 285646,
+          "sha256": "8c9769db9017cb78eb31aff20d3bce29e9c53b6cf1a84943a78c1e60ca3f84d9",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Bengal.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Bengal.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 114724,
+          "sha256": "63806aac9871f341e84c7bce54838e9ba1ce2a44ad8bf3b2c2e236980861675e",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Bengal-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 221024,
+          "sha256": "8efce0c41fc35a80735fe5f8c1d27e4ae7bd23a550a3c03454a2785996433624",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Bengal-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 317992,
+          "sha256": "6ca6c65e7ffa5f056145aa0224686fca39ed6ea4f73602299a38fc2eb07894db",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Persian.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Persian.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 84654,
+          "sha256": "e0d176289938d6af4e290c45c93528ad5e188c09a9326369897d876f98f42c28",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Persian-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 160206,
+          "sha256": "ac9eb26a13576478b609a6c0f1f9f1c74a100717e60093e0fc6c18a5e5b02e83",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Persian-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 218928,
+          "sha256": "1245c2019366c12fd57b992f112ca3f21ce738821ecf95321f7e3052369fcbce",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Maltese.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Maltese.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 92986,
+          "sha256": "3c207659cae6b8996938e72bd50dc63104562b672a220fd79f6f0807ece53d6f",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Maltese-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 171402,
+          "sha256": "c6a0071660e4ee08af07a9a54c2c128de5e20fd9e25f4810b78c63e39ae6cae7",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Maltese-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 231968,
+          "sha256": "d9eb98bd3c39a818ef10917e2615ad8b9f88d78d57f0decb97ebf2020710198e",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Munchkin.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Munchkin.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 88712,
+          "sha256": "1c9e7b2b0305c07b5a6f683dc58cb3e3ac80f54450f16cf6c2c9c57d08b83d49",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Munchkin-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 165620,
+          "sha256": "1c6abd2bf38093c22c7409d6adf91a7123e2ef856e57dc06952dc05645faa322",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Munchkin-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 229980,
+          "sha256": "fa05553b7237903a90036152131677190bba2db4fb778035ed582e4d68112334",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Mixed Breed.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Mixed Breed.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 107422,
+          "sha256": "d7e77aec2781edd3bc079071619ed49143a472950a174ee1d3ef5110dc051046",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Mixed Breed-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 201084,
+          "sha256": "e3629e0a37f16cd071a1ac5e839f1a45207408525103664efcc10b03157703e9",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Mixed Breed-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 282528,
+          "sha256": "5f6ee985c6ad628527cc479dce327bbaee06cb792daf6680296f43a3e67b1c16",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Poodle.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Poodle.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 98510,
+          "sha256": "61e48da347381f89774d85984a5baad53b5c1ac04eea3689f2a17fe58aaad172",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Poodle-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 190818,
+          "sha256": "f1d7879f2de355c14b96a811a9ad856bbe4fb6253888a576428de65b3c38e09e",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Poodle-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 280310,
+          "sha256": "dd569fdf852faa324a30915015a105ad46f90c40d97063b7cab4a81f8e449104",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Domestic Shorthair.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Domestic Shorthair.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 100300,
+          "sha256": "221a73cf7ddd4af0edc81be69459155ce10f7ba7d260b22dbcbd52a2b1c0fec1",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Domestic Shorthair-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 194420,
+          "sha256": "bceaac1d2d8284339f718d4a7d31c7f0eab8c5fb92331adb77a5df91462c8011",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Domestic Shorthair-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 274628,
+          "sha256": "f3de80a573894232ca86cacc4087783fea566b51944ae03b8151e583597aa42e",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Corgi.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Corgi.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 87600,
+          "sha256": "8e8baa674329dad77fd83e639de750434d532a4ecb58c96d4c15cbc5b4523909",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Corgi-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 159104,
+          "sha256": "5707c2b850557ced1c899870924b421d92b874456c5eafcc5ad03a3011849f5d",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Corgi-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 216472,
+          "sha256": "f8e39ad3127c16b7c079e71eb062ae82f681a94ac7b374b7cbcbd4d02a5a330f",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/British Shorthair.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/British Shorthair.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 95888,
+          "sha256": "8233ff2edbe95114a77f542d99c459dd2b4643b7af6370c68504f9caedc796a3",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/British Shorthair-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 183762,
+          "sha256": "ee279b70ae05f7cb72c04fbba60539abca6996fb0ca6a000324a7da03b13f582",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/British Shorthair-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 246506,
+          "sha256": "b2a494b9f33f73c35418bb69830b8a4da3b24b03d4a129fa573e7a0ef21efda3",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Ragdoll.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Ragdoll.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 80964,
+          "sha256": "fe8fa7b3ff8e9caa547bf33fb956accdf0357359d352a1239af01bd28cbe8a40",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Ragdoll-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 149812,
+          "sha256": "1b185924bf26d199c19b254cb1883cb6f51bff5c89d16281a4f1dfd45213e9cd",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Ragdoll-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 204378,
+          "sha256": "90b6c0630d41ddb07ecc40e4c142990137b5eba3dffc512bc93c3d1b0a5d90c1",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Siamese.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Siamese.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 87368,
+          "sha256": "b3971a08c243c9003cbe66580f880808d4c09dd510fb49cd70b98f9864a22523",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Siamese-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 166692,
+          "sha256": "3e8e2f0bf126f831e6e9a3490413bb6753a4e2809ce10952d11700ebc33be45f",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Siamese-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 233424,
+          "sha256": "16df9a7775ee86030016625cb730b74ebf73cfd460b08008bf1151102f6cb132",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Labrador.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Labrador.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 84096,
+          "sha256": "40b6d52c70e7321996f33f43f930e38ea83d9162c7a6faf91c5881d3190d1d04",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Labrador-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 156536,
+          "sha256": "8756138afc6b0e9caf0eb17e215d2a7baab3c0ad95cec6b0b755351fe954e881",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Labrador-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 212550,
+          "sha256": "549690350e6793a7df8f83aa93887c54e8d23a308966fea620601f52e0b07426",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Schnauzer.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Schnauzer.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 91712,
+          "sha256": "79717f2f2dd571e142b61e7e799b4ca254cc98c66257c5072c428b03fbc5f640",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Schnauzer-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 177516,
+          "sha256": "f1bce5c8c2d9b9c2c39b9c1b5f9b68d4dd63c21089d952b24d4d5b11a822ce3a",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Schnauzer-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 257674,
+          "sha256": "97f38411eb7f4ac6f669fa1a878b2b0bccb29103fd673f9ef1ff2348ae2cae85",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Bulldog.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Bulldog.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 92080,
+          "sha256": "aa7ac4c53bee7184bff2cb40a3259a96857283e13a08cdd23ecc981aef474b2d",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Bulldog-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 179824,
+          "sha256": "c1e988405424bc01c921513f06a4f6a41b46c478e91153ab8f8cae77bf726fa7",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Bulldog-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 256320,
+          "sha256": "98fe968900c2afce61f39ab8b825cbb8710841b23c6bbcc97af3950ac21e2a85",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Golden Retriever.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Golden Retriever.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 82142,
+          "sha256": "3271774060bd2fcdfd382bd421aab80db533af6a8f020c020741c67a2cf6018c",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Golden Retriever-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 152322,
+          "sha256": "809b6e6dd2a312ed26d29d021a481252fa59fcc1ad8673ebcc50d22a799f201c",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Golden Retriever-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 208650,
+          "sha256": "46aa17c83e853bfaf02fabf9365d49aaf5292950f21ab9d967247c8882df2e0f",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Husky.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Husky.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 82636,
+          "sha256": "8da07cb9cd4241fa374aae268accef152d34e148cc226417ebe6edd0de1a2efe",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Husky-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 155802,
+          "sha256": "ab9c9a1c1901fd27e580340f4e94e256b946865d4dd1524a2c33e28435df030c",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Husky-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 219238,
+          "sha256": "bf76b3d3d1b65ba47d02b4528a2252bc322b6b6413726973a1ee56f51e0cbae1",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Shih Tzu.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Shih Tzu.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 64442,
+          "sha256": "ca1f9956c1aef3c016578be9a1fd4ff84e2e6fa0ee2b7525039a6c9b2205a2ef",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Shih Tzu-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 121022,
+          "sha256": "621af6c3f60e43069689aa7b9daff5c07191a13659f18b50702ddd890eed39f7",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Shih Tzu-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 165192,
+          "sha256": "720e62a953ae1ebe5d506ec1d1d55cb414519bb1ea778989f7282d10cc18df98",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Pet Assistant Library/Sphynx.webp": {
+      "category": "mascot",
+      "variants": [
+        {
+          "path": "Image/Pet Assistant Library/Sphynx.webp",
+          "width": 1024,
+          "height": 1024,
+          "bytes": 74192,
+          "sha256": "c4d24c149106f4f22dafbfb80290e653c2ac36daf8c98a007e5efa7fac092415",
+          "approved_variant": "mobile-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Sphynx-1536.webp",
+          "width": 1536,
+          "height": 1536,
+          "bytes": 138302,
+          "sha256": "b4f0200bb9afc8ffc632316297beccefcc77a2e5e84f5324078f433b9f5fe6c8",
+          "approved_variant": "desktop-3x-q92"
+        },
+        {
+          "path": "Image/Pet Assistant Library/Sphynx-2048.webp",
+          "width": 2048,
+          "height": 2048,
+          "bytes": 187664,
+          "sha256": "5d54e6ac04d2c7d4c57d1386390c9e8566d9bb86d8a0ea7b8cf2f1af8cbf1bf5",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp": {
+      "category": "background",
+      "variants": [
+        {
+          "path": "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 27814,
+          "sha256": "9cbe18182bc628e9128ea929c907b921d46072d8da0e7ee77e09bfe84a1c8fae",
+          "approved_variant": "desktop1440-1x-q92"
+        },
+        {
+          "path": "Image/Other Image/Furgo_Desktop_1920x1080-1920.webp",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 42208,
+          "sha256": "4d99eac12bf32f57d02d560760b8d791df6f728d864d92afca8e36cbb8ee1f64",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Other Image/AI Nutritionist.webp": {
+      "category": "nutritionist",
+      "variants": [
+        {
+          "path": "Image/Other Image/AI Nutritionist.webp",
+          "width": 384,
+          "height": 398,
+          "bytes": 30044,
+          "sha256": "0cec2e59f1ce6dbbcf454bce225d25122512cd045b2b983fa395926f05018636",
+          "approved_variant": "ui-3x-q92"
+        },
+        {
+          "path": "Image/Other Image/AI Nutritionist-1024.webp",
+          "width": 1024,
+          "height": 1062,
+          "bytes": 127776,
+          "sha256": "212b38544fbf855c99afa99a1860283cd82604c0897382ff53af236ee03aef56",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Other Image/Food and Water Intake-02.webp": {
+      "category": "food-water",
+      "variants": [
+        {
+          "path": "Image/Other Image/Food and Water Intake-02.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 14660,
+          "sha256": "7604ad70b99f7408efbaec426d4754b907cc5c09804d2404b4d4a1aa562eb602",
+          "approved_variant": "ui-3x-q92"
+        }
+      ]
+    },
+    "Image/Other Image/Food and Water Intake-01.webp": {
+      "category": "food-water",
+      "variants": [
+        {
+          "path": "Image/Other Image/Food and Water Intake-01.webp",
+          "width": 384,
+          "height": 384,
+          "bytes": 17320,
+          "sha256": "cbf52dc465aa9a34aa7dbd89e66cd4d4a1f170071843f9e5dfd219a0d45d5b89",
+          "approved_variant": "ui-3x-q92"
+        }
+      ]
+    },
+    "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp": {
+      "category": "background",
+      "variants": [
+        {
+          "path": "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp",
+          "width": 1170,
+          "height": 2080,
+          "bytes": 42678,
+          "sha256": "992ca4da4926298f1571eb6257dfb0a36e26639cb4fc5d538386ac98047cb74d",
+          "approved_variant": "phone390-3x-q92"
+        },
+        {
+          "path": "Image/Other Image/Furgo_Mobile_1080x1920-1440.webp",
+          "width": 1440,
+          "height": 2560,
+          "bytes": 62280,
+          "sha256": "e3ad247caee3acb00c9fe620eea3dede172b8716b8acbe5252444be708afe0d2",
+          "approved_variant": "phone480-3x-q92"
+        },
+        {
+          "path": "Image/Other Image/Furgo_Mobile_1080x1920-2250.webp",
+          "width": 2250,
+          "height": 4000,
+          "bytes": 148244,
+          "sha256": "9c664d211f38ce437a1d773622e968a0d4aeb61fffeca7712cc2805e6bb13390",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-05.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-05.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 17040,
+          "sha256": "e26c4f93da569d6a5f26eaeb760057b977a88c4c2ff9dcdd7fb97c0e03753b22",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-03.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-03.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 18692,
+          "sha256": "daa47a692f84e2c764876b3fa0958e1fdd2193d28eaf0e938befa0293bf118b0",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-01.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-01.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 22508,
+          "sha256": "94e197917fd12215c13b99f42ea5a3ca68b97a16877196c3f27c4c1e746674e8",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-04.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-04.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 18632,
+          "sha256": "de5d9cfb2c66558af0bbc44417b18ce8ad315dbc274a7221ed49707a7e8643a7",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-06.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-06.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 15934,
+          "sha256": "5217a5d91982aa5f5c6c6fc9b88cc09fd0059b87556c30749662242623be6ef0",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-02.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-02.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 16912,
+          "sha256": "6e747ecc12c045c136fb1ac04f7254080b3448f783594805954866b481a5a8e2",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-08.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-08.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 19368,
+          "sha256": "6908e62e3c734757414584016910cd388803ca0facc2f9fbbb6bfe6961c856a9",
+          "approved_variant": "native-q92"
+        }
+      ]
+    },
+    "Image/Icon/MVP Icon-07.webp": {
+      "category": "shortcut",
+      "variants": [
+        {
+          "path": "Image/Icon/MVP Icon-07.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 12798,
+          "sha256": "bbb69f7fcf3b313992f96f43711e74826717446d0c58995916591e2b3c5471cf",
+          "approved_variant": "native-q92"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "source": "Image/Pet Assistant Library/Maine Coon.png",
+      "path": "Image/Pet Assistant Library/Maine Coon-2048.webp",
+      "bytes": 429608,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "17c030af1ffd93d23afb669aee362f429f50fc809f0d5a36972296dcede29c31"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Maine Coon.png",
+      "path": "Image/Pet Assistant Library/Maine Coon.webp",
+      "bytes": 165644,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "82976c9230874040aa805a3fde71163d3e2f3c6a92db654b46da3996041bfa14"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Maine Coon.png",
+      "path": "Image/Pet Assistant Library/Maine Coon-1536.webp",
+      "bytes": 308140,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "82bbcd720f5cdf325c60750fffb0aaa499560c48268ae15eb3c8609269f47cca"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Dog.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog-2048.webp",
+      "bytes": 308708,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "eeedbc84ae71ce64cb4cf5d200de8d5809e9610d5ecb6fabfa0803607fb9dd1b"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Dog.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+      "bytes": 107490,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "cabf1af116d14c9f207aa81cc42ab9dd2d1a22a5f6c4deb3b2bcbbcedf563b64"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Dog.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Dog-1536.webp",
+      "bytes": 209272,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "762d2123ca47c72478d1e8a593fc3e3355090098e6a670b48dab3788395b27c3"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Cat.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat-2048.webp",
+      "bytes": 290462,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "3d6d71c01d765d2131a70268b75286621ea1040b451eaa75c4d602ba63e8d1b3"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Cat.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat.webp",
+      "bytes": 104402,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "b89a82f57582ea21624eb419a957beefecee69af293f71d1b56bfec6a1f340a6"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Furgo Assistant Cat.png",
+      "path": "Image/Pet Assistant Library/Furgo Assistant Cat-1536.webp",
+      "bytes": 203584,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "7f38d9656b561317b5af0d3222817759addefb590338406eb14f0eef7993beb2"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Longhair.png",
+      "path": "Image/Pet Assistant Library/Domestic Longhair-2048.webp",
+      "bytes": 385048,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "b1d4f02e190569d749d99d914492bfd09ca5e5ae90b68e54845f95853998b548"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Longhair.png",
+      "path": "Image/Pet Assistant Library/Domestic Longhair.webp",
+      "bytes": 142574,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "8d509eca356ad0497a7b7114d15ccec9e76a5b214a84d5391c673dbc2896f3ea"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Longhair.png",
+      "path": "Image/Pet Assistant Library/Domestic Longhair-1536.webp",
+      "bytes": 268754,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "f402efc7414b115a694d4f246008661ffab2ca9342080540ac2644b13fbad1b0"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Pomeranian.png",
+      "path": "Image/Pet Assistant Library/Pomeranian-2048.webp",
+      "bytes": 285646,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "8c9769db9017cb78eb31aff20d3bce29e9c53b6cf1a84943a78c1e60ca3f84d9"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Pomeranian.png",
+      "path": "Image/Pet Assistant Library/Pomeranian.webp",
+      "bytes": 106668,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "af72df9f28775c352ac8ebccdfbbc6dac192bf2b64753e513b8138b08b66bd22"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Pomeranian.png",
+      "path": "Image/Pet Assistant Library/Pomeranian-1536.webp",
+      "bytes": 203426,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "52ab3764e5267a312de88c6ee063eeb37674631fbd3c874dc949abc901f771b1"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bengal.png",
+      "path": "Image/Pet Assistant Library/Bengal-2048.webp",
+      "bytes": 317992,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "6ca6c65e7ffa5f056145aa0224686fca39ed6ea4f73602299a38fc2eb07894db"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bengal.png",
+      "path": "Image/Pet Assistant Library/Bengal.webp",
+      "bytes": 114724,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "63806aac9871f341e84c7bce54838e9ba1ce2a44ad8bf3b2c2e236980861675e"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bengal.png",
+      "path": "Image/Pet Assistant Library/Bengal-1536.webp",
+      "bytes": 221024,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "8efce0c41fc35a80735fe5f8c1d27e4ae7bd23a550a3c03454a2785996433624"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Persian.png",
+      "path": "Image/Pet Assistant Library/Persian-2048.webp",
+      "bytes": 218928,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "1245c2019366c12fd57b992f112ca3f21ce738821ecf95321f7e3052369fcbce"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Persian.png",
+      "path": "Image/Pet Assistant Library/Persian.webp",
+      "bytes": 84654,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "e0d176289938d6af4e290c45c93528ad5e188c09a9326369897d876f98f42c28"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Persian.png",
+      "path": "Image/Pet Assistant Library/Persian-1536.webp",
+      "bytes": 160206,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "ac9eb26a13576478b609a6c0f1f9f1c74a100717e60093e0fc6c18a5e5b02e83"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Maltese.png",
+      "path": "Image/Pet Assistant Library/Maltese-2048.webp",
+      "bytes": 231968,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "d9eb98bd3c39a818ef10917e2615ad8b9f88d78d57f0decb97ebf2020710198e"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Maltese.png",
+      "path": "Image/Pet Assistant Library/Maltese.webp",
+      "bytes": 92986,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "3c207659cae6b8996938e72bd50dc63104562b672a220fd79f6f0807ece53d6f"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Maltese.png",
+      "path": "Image/Pet Assistant Library/Maltese-1536.webp",
+      "bytes": 171402,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "c6a0071660e4ee08af07a9a54c2c128de5e20fd9e25f4810b78c63e39ae6cae7"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Munchkin.png",
+      "path": "Image/Pet Assistant Library/Munchkin-2048.webp",
+      "bytes": 229980,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "fa05553b7237903a90036152131677190bba2db4fb778035ed582e4d68112334"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Munchkin.png",
+      "path": "Image/Pet Assistant Library/Munchkin.webp",
+      "bytes": 88712,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "1c9e7b2b0305c07b5a6f683dc58cb3e3ac80f54450f16cf6c2c9c57d08b83d49"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Munchkin.png",
+      "path": "Image/Pet Assistant Library/Munchkin-1536.webp",
+      "bytes": 165620,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "1c6abd2bf38093c22c7409d6adf91a7123e2ef856e57dc06952dc05645faa322"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Mixed Breed.png",
+      "path": "Image/Pet Assistant Library/Mixed Breed-2048.webp",
+      "bytes": 282528,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "5f6ee985c6ad628527cc479dce327bbaee06cb792daf6680296f43a3e67b1c16"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Mixed Breed.png",
+      "path": "Image/Pet Assistant Library/Mixed Breed.webp",
+      "bytes": 107422,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "d7e77aec2781edd3bc079071619ed49143a472950a174ee1d3ef5110dc051046"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Mixed Breed.png",
+      "path": "Image/Pet Assistant Library/Mixed Breed-1536.webp",
+      "bytes": 201084,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "e3629e0a37f16cd071a1ac5e839f1a45207408525103664efcc10b03157703e9"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Poodle.png",
+      "path": "Image/Pet Assistant Library/Poodle-2048.webp",
+      "bytes": 280310,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "dd569fdf852faa324a30915015a105ad46f90c40d97063b7cab4a81f8e449104"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Poodle.png",
+      "path": "Image/Pet Assistant Library/Poodle.webp",
+      "bytes": 98510,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "61e48da347381f89774d85984a5baad53b5c1ac04eea3689f2a17fe58aaad172"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Poodle.png",
+      "path": "Image/Pet Assistant Library/Poodle-1536.webp",
+      "bytes": 190818,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "f1d7879f2de355c14b96a811a9ad856bbe4fb6253888a576428de65b3c38e09e"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Shorthair.png",
+      "path": "Image/Pet Assistant Library/Domestic Shorthair-2048.webp",
+      "bytes": 274628,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "f3de80a573894232ca86cacc4087783fea566b51944ae03b8151e583597aa42e"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Shorthair.png",
+      "path": "Image/Pet Assistant Library/Domestic Shorthair.webp",
+      "bytes": 100300,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "221a73cf7ddd4af0edc81be69459155ce10f7ba7d260b22dbcbd52a2b1c0fec1"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Domestic Shorthair.png",
+      "path": "Image/Pet Assistant Library/Domestic Shorthair-1536.webp",
+      "bytes": 194420,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "bceaac1d2d8284339f718d4a7d31c7f0eab8c5fb92331adb77a5df91462c8011"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Corgi.png",
+      "path": "Image/Pet Assistant Library/Corgi-2048.webp",
+      "bytes": 216472,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "f8e39ad3127c16b7c079e71eb062ae82f681a94ac7b374b7cbcbd4d02a5a330f"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Corgi.png",
+      "path": "Image/Pet Assistant Library/Corgi.webp",
+      "bytes": 87600,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "8e8baa674329dad77fd83e639de750434d532a4ecb58c96d4c15cbc5b4523909"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Corgi.png",
+      "path": "Image/Pet Assistant Library/Corgi-1536.webp",
+      "bytes": 159104,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "5707c2b850557ced1c899870924b421d92b874456c5eafcc5ad03a3011849f5d"
+    },
+    {
+      "source": "Image/Pet Assistant Library/British Shorthair.png",
+      "path": "Image/Pet Assistant Library/British Shorthair-2048.webp",
+      "bytes": 246506,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "b2a494b9f33f73c35418bb69830b8a4da3b24b03d4a129fa573e7a0ef21efda3"
+    },
+    {
+      "source": "Image/Pet Assistant Library/British Shorthair.png",
+      "path": "Image/Pet Assistant Library/British Shorthair.webp",
+      "bytes": 95888,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "8233ff2edbe95114a77f542d99c459dd2b4643b7af6370c68504f9caedc796a3"
+    },
+    {
+      "source": "Image/Pet Assistant Library/British Shorthair.png",
+      "path": "Image/Pet Assistant Library/British Shorthair-1536.webp",
+      "bytes": 183762,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "ee279b70ae05f7cb72c04fbba60539abca6996fb0ca6a000324a7da03b13f582"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Ragdoll.png",
+      "path": "Image/Pet Assistant Library/Ragdoll-2048.webp",
+      "bytes": 204378,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "90b6c0630d41ddb07ecc40e4c142990137b5eba3dffc512bc93c3d1b0a5d90c1"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Ragdoll.png",
+      "path": "Image/Pet Assistant Library/Ragdoll.webp",
+      "bytes": 80964,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "fe8fa7b3ff8e9caa547bf33fb956accdf0357359d352a1239af01bd28cbe8a40"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Ragdoll.png",
+      "path": "Image/Pet Assistant Library/Ragdoll-1536.webp",
+      "bytes": 149812,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "1b185924bf26d199c19b254cb1883cb6f51bff5c89d16281a4f1dfd45213e9cd"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Siamese.png",
+      "path": "Image/Pet Assistant Library/Siamese-2048.webp",
+      "bytes": 233424,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "16df9a7775ee86030016625cb730b74ebf73cfd460b08008bf1151102f6cb132"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Siamese.png",
+      "path": "Image/Pet Assistant Library/Siamese.webp",
+      "bytes": 87368,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "b3971a08c243c9003cbe66580f880808d4c09dd510fb49cd70b98f9864a22523"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Siamese.png",
+      "path": "Image/Pet Assistant Library/Siamese-1536.webp",
+      "bytes": 166692,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "3e8e2f0bf126f831e6e9a3490413bb6753a4e2809ce10952d11700ebc33be45f"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Labrador.png",
+      "path": "Image/Pet Assistant Library/Labrador-2048.webp",
+      "bytes": 212550,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "549690350e6793a7df8f83aa93887c54e8d23a308966fea620601f52e0b07426"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Labrador.png",
+      "path": "Image/Pet Assistant Library/Labrador.webp",
+      "bytes": 84096,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "40b6d52c70e7321996f33f43f930e38ea83d9162c7a6faf91c5881d3190d1d04"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Labrador.png",
+      "path": "Image/Pet Assistant Library/Labrador-1536.webp",
+      "bytes": 156536,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "8756138afc6b0e9caf0eb17e215d2a7baab3c0ad95cec6b0b755351fe954e881"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Schnauzer.png",
+      "path": "Image/Pet Assistant Library/Schnauzer-2048.webp",
+      "bytes": 257674,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "97f38411eb7f4ac6f669fa1a878b2b0bccb29103fd673f9ef1ff2348ae2cae85"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Schnauzer.png",
+      "path": "Image/Pet Assistant Library/Schnauzer.webp",
+      "bytes": 91712,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "79717f2f2dd571e142b61e7e799b4ca254cc98c66257c5072c428b03fbc5f640"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Schnauzer.png",
+      "path": "Image/Pet Assistant Library/Schnauzer-1536.webp",
+      "bytes": 177516,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "f1bce5c8c2d9b9c2c39b9c1b5f9b68d4dd63c21089d952b24d4d5b11a822ce3a"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bulldog.png",
+      "path": "Image/Pet Assistant Library/Bulldog-2048.webp",
+      "bytes": 256320,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "98fe968900c2afce61f39ab8b825cbb8710841b23c6bbcc97af3950ac21e2a85"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bulldog.png",
+      "path": "Image/Pet Assistant Library/Bulldog.webp",
+      "bytes": 92080,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "aa7ac4c53bee7184bff2cb40a3259a96857283e13a08cdd23ecc981aef474b2d"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Bulldog.png",
+      "path": "Image/Pet Assistant Library/Bulldog-1536.webp",
+      "bytes": 179824,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "c1e988405424bc01c921513f06a4f6a41b46c478e91153ab8f8cae77bf726fa7"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Golden Retriever.png",
+      "path": "Image/Pet Assistant Library/Golden Retriever-2048.webp",
+      "bytes": 208650,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "46aa17c83e853bfaf02fabf9365d49aaf5292950f21ab9d967247c8882df2e0f"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Golden Retriever.png",
+      "path": "Image/Pet Assistant Library/Golden Retriever.webp",
+      "bytes": 82142,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "3271774060bd2fcdfd382bd421aab80db533af6a8f020c020741c67a2cf6018c"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Golden Retriever.png",
+      "path": "Image/Pet Assistant Library/Golden Retriever-1536.webp",
+      "bytes": 152322,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "809b6e6dd2a312ed26d29d021a481252fa59fcc1ad8673ebcc50d22a799f201c"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Husky.png",
+      "path": "Image/Pet Assistant Library/Husky-2048.webp",
+      "bytes": 219238,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "bf76b3d3d1b65ba47d02b4528a2252bc322b6b6413726973a1ee56f51e0cbae1"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Husky.png",
+      "path": "Image/Pet Assistant Library/Husky.webp",
+      "bytes": 82636,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "8da07cb9cd4241fa374aae268accef152d34e148cc226417ebe6edd0de1a2efe"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Husky.png",
+      "path": "Image/Pet Assistant Library/Husky-1536.webp",
+      "bytes": 155802,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "ab9c9a1c1901fd27e580340f4e94e256b946865d4dd1524a2c33e28435df030c"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Shih Tzu.png",
+      "path": "Image/Pet Assistant Library/Shih Tzu-2048.webp",
+      "bytes": 165192,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "720e62a953ae1ebe5d506ec1d1d55cb414519bb1ea778989f7282d10cc18df98"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Shih Tzu.png",
+      "path": "Image/Pet Assistant Library/Shih Tzu.webp",
+      "bytes": 64442,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "ca1f9956c1aef3c016578be9a1fd4ff84e2e6fa0ee2b7525039a6c9b2205a2ef"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Shih Tzu.png",
+      "path": "Image/Pet Assistant Library/Shih Tzu-1536.webp",
+      "bytes": 121022,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "621af6c3f60e43069689aa7b9daff5c07191a13659f18b50702ddd890eed39f7"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Sphynx.png",
+      "path": "Image/Pet Assistant Library/Sphynx-2048.webp",
+      "bytes": 187664,
+      "width": 2048,
+      "height": 2048,
+      "approved_variant": "native-q92",
+      "sha256": "5d54e6ac04d2c7d4c57d1386390c9e8566d9bb86d8a0ea7b8cf2f1af8cbf1bf5"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Sphynx.png",
+      "path": "Image/Pet Assistant Library/Sphynx.webp",
+      "bytes": 74192,
+      "width": 1024,
+      "height": 1024,
+      "approved_variant": "mobile-3x-q92",
+      "sha256": "c4d24c149106f4f22dafbfb80290e653c2ac36daf8c98a007e5efa7fac092415"
+    },
+    {
+      "source": "Image/Pet Assistant Library/Sphynx.png",
+      "path": "Image/Pet Assistant Library/Sphynx-1536.webp",
+      "bytes": 138302,
+      "width": 1536,
+      "height": 1536,
+      "approved_variant": "desktop-3x-q92",
+      "sha256": "b4f0200bb9afc8ffc632316297beccefcc77a2e5e84f5324078f433b9f5fe6c8"
+    },
+    {
+      "source": "Image/Other Image/Furgo_Desktop_1920x1080.png",
+      "path": "Image/Other Image/Furgo_Desktop_1920x1080-1920.webp",
+      "bytes": 42208,
+      "width": 1920,
+      "height": 1080,
+      "approved_variant": "native-q92",
+      "sha256": "4d99eac12bf32f57d02d560760b8d791df6f728d864d92afca8e36cbb8ee1f64"
+    },
+    {
+      "source": "Image/Other Image/Furgo_Desktop_1920x1080.png",
+      "path": "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp",
+      "bytes": 27814,
+      "width": 1440,
+      "height": 810,
+      "approved_variant": "desktop1440-1x-q92",
+      "sha256": "9cbe18182bc628e9128ea929c907b921d46072d8da0e7ee77e09bfe84a1c8fae"
+    },
+    {
+      "source": "Image/Other Image/AI Nutritionist.png",
+      "path": "Image/Other Image/AI Nutritionist-1024.webp",
+      "bytes": 127776,
+      "width": 1024,
+      "height": 1062,
+      "approved_variant": "native-q92",
+      "sha256": "212b38544fbf855c99afa99a1860283cd82604c0897382ff53af236ee03aef56"
+    },
+    {
+      "source": "Image/Other Image/AI Nutritionist.png",
+      "path": "Image/Other Image/AI Nutritionist.webp",
+      "bytes": 30044,
+      "width": 384,
+      "height": 398,
+      "approved_variant": "ui-3x-q92",
+      "sha256": "0cec2e59f1ce6dbbcf454bce225d25122512cd045b2b983fa395926f05018636"
+    },
+    {
+      "source": "Image/Other Image/Food and Water Intake-02.png",
+      "path": "Image/Other Image/Food and Water Intake-02.webp",
+      "bytes": 14660,
+      "width": 384,
+      "height": 384,
+      "approved_variant": "ui-3x-q92",
+      "sha256": "7604ad70b99f7408efbaec426d4754b907cc5c09804d2404b4d4a1aa562eb602"
+    },
+    {
+      "source": "Image/Other Image/Food and Water Intake-01.png",
+      "path": "Image/Other Image/Food and Water Intake-01.webp",
+      "bytes": 17320,
+      "width": 384,
+      "height": 384,
+      "approved_variant": "ui-3x-q92",
+      "sha256": "cbf52dc465aa9a34aa7dbd89e66cd4d4a1f170071843f9e5dfd219a0d45d5b89"
+    },
+    {
+      "source": "Image/Other Image/Furgo_Mobile_1080x1920.png",
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-2250.webp",
+      "bytes": 148244,
+      "width": 2250,
+      "height": 4000,
+      "approved_variant": "native-q92",
+      "sha256": "9c664d211f38ce437a1d773622e968a0d4aeb61fffeca7712cc2805e6bb13390"
+    },
+    {
+      "source": "Image/Other Image/Furgo_Mobile_1080x1920.png",
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp",
+      "bytes": 42678,
+      "width": 1170,
+      "height": 2080,
+      "approved_variant": "phone390-3x-q92",
+      "sha256": "992ca4da4926298f1571eb6257dfb0a36e26639cb4fc5d538386ac98047cb74d"
+    },
+    {
+      "source": "Image/Other Image/Furgo_Mobile_1080x1920.png",
+      "path": "Image/Other Image/Furgo_Mobile_1080x1920-1440.webp",
+      "bytes": 62280,
+      "width": 1440,
+      "height": 2560,
+      "approved_variant": "phone480-3x-q92",
+      "sha256": "e3ad247caee3acb00c9fe620eea3dede172b8716b8acbe5252444be708afe0d2"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-05.png",
+      "path": "Image/Icon/MVP Icon-05.webp",
+      "bytes": 17040,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "e26c4f93da569d6a5f26eaeb760057b977a88c4c2ff9dcdd7fb97c0e03753b22"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-03.png",
+      "path": "Image/Icon/MVP Icon-03.webp",
+      "bytes": 18692,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "daa47a692f84e2c764876b3fa0958e1fdd2193d28eaf0e938befa0293bf118b0"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-01.png",
+      "path": "Image/Icon/MVP Icon-01.webp",
+      "bytes": 22508,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "94e197917fd12215c13b99f42ea5a3ca68b97a16877196c3f27c4c1e746674e8"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-04.png",
+      "path": "Image/Icon/MVP Icon-04.webp",
+      "bytes": 18632,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "de5d9cfb2c66558af0bbc44417b18ce8ad315dbc274a7221ed49707a7e8643a7"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-06.png",
+      "path": "Image/Icon/MVP Icon-06.webp",
+      "bytes": 15934,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "5217a5d91982aa5f5c6c6fc9b88cc09fd0059b87556c30749662242623be6ef0"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-02.png",
+      "path": "Image/Icon/MVP Icon-02.webp",
+      "bytes": 16912,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "6e747ecc12c045c136fb1ac04f7254080b3448f783594805954866b481a5a8e2"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-08.png",
+      "path": "Image/Icon/MVP Icon-08.webp",
+      "bytes": 19368,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "6908e62e3c734757414584016910cd388803ca0facc2f9fbbb6bfe6961c856a9"
+    },
+    {
+      "source": "Image/Icon/MVP Icon-07.png",
+      "path": "Image/Icon/MVP Icon-07.webp",
+      "bytes": 12798,
+      "width": 256,
+      "height": 256,
+      "approved_variant": "native-q92",
+      "sha256": "bbb69f7fcf3b313992f96f43711e74826717446d0c58995916591e2b3c5471cf"
+    }
+  ],
+  "retained_legacy": [
+    {
+      "path": "Image/Pet Assistant Library/optimized/Pomeranian.png",
+      "bytes": 175316,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Maltese.png",
+      "bytes": 166894,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Furgo Assistant.png",
+      "bytes": 162369,
+      "reason": "Active exact PNG reference for avatar generation in js/app.js; replacement is outside approved 36-source preview set."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Corgi.png",
+      "bytes": 155268,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Poodle.png",
+      "bytes": 162184,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Mixed Breed.png",
+      "bytes": 154780,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Labrador.png",
+      "bytes": 138873,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Golden Retriever.png",
+      "bytes": 138998,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Schnauzer.png",
+      "bytes": 145898,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Shih Tzu.png",
+      "bytes": 130505,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Husky.png",
+      "bytes": 138978,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    },
+    {
+      "path": "Image/Pet Assistant Library/optimized/Bulldog.png",
+      "bytes": 141227,
+      "reason": "Distinct legacy PNG avatar art; possible persisted builtin selections. Not a byte-identical duplicate or an approved replacement source; retained pending dependency equivalence review."
+    }
+  ]
+}

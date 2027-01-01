@@ -1,3 +1,5 @@
+/* Intrinsic dimensions reserve image ratios; route-specific fixed heights still win. */
+[data-furgo-public-image] { height: auto; }
 /* Furgo brand colors, typography, and shared design values. */
 :root {
   color-scheme: light;
@@ -5347,13 +5349,13 @@ select::-ms-expand { display: none; }
   left: 0;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(to bottom, transparent 72%, #fff7ef 100%), url("Image/Other%20Image/Furgo_Desktop_1920x1080.png") center top / 100% 100% no-repeat;
+  background: linear-gradient(to bottom, transparent 72%, #fff7ef 100%), var(--furgo-home-desktop-image, url("Image/Other%20Image/Furgo_Desktop_1920x1080-1440.webp")) center top / 100% 100% no-repeat;
   pointer-events: none;
 }
 @media (max-width: 679px) {
   .mobile-home::before {
     aspect-ratio: 9 / 16;
-    background-image: linear-gradient(to bottom, transparent 76%, #fff7ef 100%), url("Image/Other%20Image/Furgo_Mobile_1080x1920.png");
+    background-image: linear-gradient(to bottom, transparent 76%, #fff7ef 100%), var(--furgo-home-mobile-image, url("Image/Other%20Image/Furgo_Mobile_1080x1920-1170.webp"));
   }
 }
 

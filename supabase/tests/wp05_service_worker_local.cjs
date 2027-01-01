@@ -21,7 +21,7 @@ const self = {
   addEventListener: (name, handler) => handlers.set(name, handler),
 };
 const source = fs.readFileSync(path.join(__dirname, '../../service-worker.js'), 'utf8');
-vm.runInNewContext(source, { self, caches: { keys: async () => [], open: async () => ({}) },
+vm.runInNewContext(source, { importScripts() { self.FURGO_IMAGE_REVISION = 'test'; self.FURGO_PUBLIC_IMAGES = {}; }, self, caches: { keys: async () => [], open: async () => ({}) },
   fetch: async () => {}, Request, Response, URL, Promise });
 
 (async () => {

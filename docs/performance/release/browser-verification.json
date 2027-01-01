@@ -1,0 +1,1038 @@
+{
+  "geometry": [
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "home",
+      "images": 19,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "avatars",
+      "images": 29,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "profile",
+      "images": 22,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "edit-profile",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "chat",
+      "images": 5,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "nutritionist",
+      "images": 3,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "food-water",
+      "images": 7,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "local-finder",
+      "images": 12,
+      "identical": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "component": "admin",
+      "images": 7,
+      "identical": true
+    }
+  ],
+  "resources": [
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 76%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Mobile_1080x1920-1170.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 76%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Mobile_1080x1920-1170.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 76%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Mobile_1080x1920-1440.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 76%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Mobile_1080x1920-2250.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 72%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Desktop_1920x1080-1440.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 72%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Desktop_1920x1080-1920.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 72%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Desktop_1920x1080-1920.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog-1536.webp"
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 72%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Desktop_1920x1080-1920.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog-2048.webp"
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "background": "linear-gradient(rgba(0, 0, 0, 0) 72%, rgb(255, 247, 239) 100%), url(\"http://127.0.0.1:43175/Image/Other%20Image/Furgo_Desktop_1920x1080-1920.webp\")",
+      "mascot": "http://127.0.0.1:43175/Image/Pet%20Assistant%20Library/Furgo%20Assistant%20Dog.webp"
+    }
+  ],
+  "compatibility": [
+    {
+      "viewport": 390,
+      "dpr": 1,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 390,
+      "dpr": 3,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 480,
+      "dpr": 3,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 679,
+      "dpr": 3,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 1,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 2,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 3,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 1440,
+      "dpr": 4,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "viewport": 1920,
+      "dpr": 2,
+      "selected": "free:husky",
+      "avatar": "Image/Pet%20Assistant%20Library/Husky.webp",
+      "pathUnchanged": true,
+      "rawStorageUnchanged": true,
+      "aliasResolved": true,
+      "privateSwitch": true,
+      "loaded": true
+    },
+    {
+      "worker_legacy_aliases": [
+        {
+          "old": "Image/Pet Assistant Library/Maine Coon.png",
+          "target": "Image/Pet Assistant Library/Maine Coon.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Furgo Assistant Dog.png",
+          "target": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Furgo Assistant Cat.png",
+          "target": "Image/Pet Assistant Library/Furgo Assistant Cat.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Domestic Longhair.png",
+          "target": "Image/Pet Assistant Library/Domestic Longhair.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Pomeranian.png",
+          "target": "Image/Pet Assistant Library/Pomeranian.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Bengal.png",
+          "target": "Image/Pet Assistant Library/Bengal.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Persian.png",
+          "target": "Image/Pet Assistant Library/Persian.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Maltese.png",
+          "target": "Image/Pet Assistant Library/Maltese.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Munchkin.png",
+          "target": "Image/Pet Assistant Library/Munchkin.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Mixed Breed.png",
+          "target": "Image/Pet Assistant Library/Mixed Breed.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Poodle.png",
+          "target": "Image/Pet Assistant Library/Poodle.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Domestic Shorthair.png",
+          "target": "Image/Pet Assistant Library/Domestic Shorthair.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Corgi.png",
+          "target": "Image/Pet Assistant Library/Corgi.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/British Shorthair.png",
+          "target": "Image/Pet Assistant Library/British Shorthair.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Ragdoll.png",
+          "target": "Image/Pet Assistant Library/Ragdoll.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Siamese.png",
+          "target": "Image/Pet Assistant Library/Siamese.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Labrador.png",
+          "target": "Image/Pet Assistant Library/Labrador.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Schnauzer.png",
+          "target": "Image/Pet Assistant Library/Schnauzer.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Bulldog.png",
+          "target": "Image/Pet Assistant Library/Bulldog.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Golden Retriever.png",
+          "target": "Image/Pet Assistant Library/Golden Retriever.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Husky.png",
+          "target": "Image/Pet Assistant Library/Husky.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Shih Tzu.png",
+          "target": "Image/Pet Assistant Library/Shih Tzu.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Pet Assistant Library/Sphynx.png",
+          "target": "Image/Pet Assistant Library/Sphynx.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "old": "Image/Other Image/Furgo_Desktop_1920x1080.png",
+          "target": "Image/Other Image/Furgo_Desktop_1920x1080-1440.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1440,
+          "height": 810
+        },
+        {
+          "old": "Image/Other Image/AI Nutritionist.png",
+          "target": "Image/Other Image/AI Nutritionist.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 384,
+          "height": 398
+        },
+        {
+          "old": "Image/Other Image/Food and Water Intake-02.png",
+          "target": "Image/Other Image/Food and Water Intake-02.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 384,
+          "height": 384
+        },
+        {
+          "old": "Image/Other Image/Food and Water Intake-01.png",
+          "target": "Image/Other Image/Food and Water Intake-01.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 384,
+          "height": 384
+        },
+        {
+          "old": "Image/Other Image/Furgo_Mobile_1080x1920.png",
+          "target": "Image/Other Image/Furgo_Mobile_1080x1920-1170.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1170,
+          "height": 2080
+        },
+        {
+          "old": "Image/Icon/MVP Icon-05.png",
+          "target": "Image/Icon/MVP Icon-05.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-03.png",
+          "target": "Image/Icon/MVP Icon-03.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-01.png",
+          "target": "Image/Icon/MVP Icon-01.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-04.png",
+          "target": "Image/Icon/MVP Icon-04.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-06.png",
+          "target": "Image/Icon/MVP Icon-06.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-02.png",
+          "target": "Image/Icon/MVP Icon-02.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-08.png",
+          "target": "Image/Icon/MVP Icon-08.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/MVP Icon-07.png",
+          "target": "Image/Icon/MVP Icon-07.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 256,
+          "height": 256
+        },
+        {
+          "old": "Image/Icon/Furgo-Pet-Assistant-Default-Avatar.png",
+          "target": "Image/Pet Assistant Library/Furgo Assistant Dog.webp",
+          "ok": true,
+          "type": "image/webp",
+          "width": 1024,
+          "height": 1024
+        }
+      ]
+    }
+  ],
+  "startup": [
+    {
+      "cold": true,
+      "warm": true,
+      "cachedOffline": true,
+      "legacyAliasOffline": true,
+      "noPageErrors": true
+    }
+  ],
+  "referencesVerified": true
+}

@@ -58,8 +58,8 @@ export function petProfileEditPage({ petId = '', mode = '', returnTo = 'home' } 
   }).join('');
   const species = pet.species === 'Cat' || catBreeds.includes(pet.breed) ? 'Cat' : 'Dog';
   const savedOccasionType = pet.birthDateType || (pet.birthDate ? 'birthday' : '');
-  const dogAssistantImage = `Image/Pet Assistant Library/${encodeURIComponent('Furgo Assistant Dog.png')}`;
-  const catAssistantImage = `Image/Pet Assistant Library/${encodeURIComponent('Furgo Assistant Cat.png')}`;
+  const dogAssistantImage = `Image/Pet Assistant Library/${encodeURIComponent('Furgo Assistant Dog.webp')}`;
+  const catAssistantImage = `Image/Pet Assistant Library/${encodeURIComponent('Furgo Assistant Cat.webp')}`;
   const breedOptions = [
     ...dogBreeds.map((breed, index) => `<button type="button" role="option" aria-selected="false" id="dog-breed-option-${index}" data-breed-species="Dog" data-breed-option="${escapeHTML(breed)}"${species === 'Cat' ? ' hidden' : ''}>${escapeHTML(breed)}</button>`),
     ...catBreeds.map((breed, index) => `<button type="button" role="option" aria-selected="false" id="cat-breed-option-${index}" data-breed-species="Cat" data-breed-option="${escapeHTML(breed)}"${species === 'Dog' ? ' hidden' : ''}>${escapeHTML(breed)}</button>`),

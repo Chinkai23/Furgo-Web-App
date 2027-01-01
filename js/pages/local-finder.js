@@ -834,7 +834,7 @@ export function localFinderPage() {
     <section class="local-finder-content">
       ${localFinderSearchForm()}
       <section class="local-finder-share-card" aria-labelledby="local-finder-share-title">
-        <img class="local-finder-share-art" src="${icon('MVP Icon-06.png')}" alt="Furgo dog pointing out places on a map" />
+        <img class="local-finder-share-art" src="${icon('MVP Icon-06.webp')}" alt="Furgo dog pointing out places on a map" />
         <div><h2 id="local-finder-share-title">Share Your Places</h2><p>Share your favourite pet-friendly places and shops with us!</p><button class="button button-primary" type="button" data-open-place-suggestion>Share Now</button></div>
       </section>
       <section class="local-finder-nearby" aria-labelledby="local-finder-nearby-title">
