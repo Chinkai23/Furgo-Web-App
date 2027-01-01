@@ -2902,11 +2902,11 @@ body.market-option-sheet-open { overflow: hidden; }
 .admin-customer-order-list small { color: var(--muted); font-size: 10px; }
 .bottom-store { width: 58px; height: 58px; justify-self: center; margin-top: -27px; border: 4px solid white; border-radius: 50%; background: var(--orange); box-shadow: 0 5px 12px #7e3c1d28; }
 .bottom-store img { width: 28px; height: 28px; }
-.bottom-nav .customer-pet-chat { position: relative; isolation: isolate; gap: 0; padding: 0; border: 0; border-radius: 0; color: #fff; background: transparent; box-shadow: none; filter: drop-shadow(0 3px 4px #a555151f); text-decoration: none; }
+.bottom-nav .customer-pet-chat { position: relative; isolation: isolate; gap: 0; padding: 0; border: 0; border-radius: 0; color: #fff; background: transparent; box-shadow: none; filter: drop-shadow(0 2px 3px #7e3c1d22); text-decoration: none; }
 .bottom-nav .customer-pet-chat-outer, .bottom-nav .customer-pet-chat-inside { position: absolute; inset: 0; pointer-events: none; }
-.bottom-nav .customer-pet-chat-outer { background: #fff; clip-path: path('M 19 0 H 39 Q 58 0 58 19 V 31 Q 58 50 39 50 H 38 L 31 57 Q 29 59 27 57 L 20 50 H 19 Q 0 50 0 31 V 19 Q 0 0 19 0 Z'); }
-.bottom-nav .customer-pet-chat-inside { background: #fe7801; clip-path: path('M 19 3 H 39 Q 55 3 55 19 V 31 Q 55 47 39 47 H 37 L 30 54 Q 29 55 28 54 L 21 47 H 19 Q 3 47 3 31 V 19 Q 3 3 19 3 Z'); }
-.bottom-nav .customer-pet-chat-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 50px; gap: 0; padding-top: 0; color: #fff; font-family: 'Avenir Next', sans-serif; font-weight: 800; pointer-events: none; }
+.bottom-nav .customer-pet-chat-outer { background: #fff; border-radius: 50%; }
+.bottom-nav .customer-pet-chat-inside { inset: 2px; background: #fe7801; border-radius: 50%; }
+.bottom-nav .customer-pet-chat-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding-top: 0; color: #fff; font-family: 'Avenir Next', sans-serif; font-weight: 800; pointer-events: none; }
 .bottom-nav .customer-pet-chat-icon { width: 29px; height: 26px; object-fit: contain; flex: 0 0 26px; }
 .bottom-nav .customer-pet-chat:focus-visible { outline: 3px solid #fe780166; outline-offset: 3px; }
 .home-toast { max-width: calc(100% - 36px); position: fixed; z-index: 30; left: 50%; bottom: calc(83px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); padding: 11px 16px; border-radius: 13px; color: white; background: #25262b; box-shadow: 0 8px 20px #0003; opacity: 0; pointer-events: none; text-align: center; font-size: 12px; transition: opacity .2s ease, transform .2s ease; }
@@ -9393,4 +9393,38 @@ body.seller-allocation-modal-open { overflow: hidden; }
 .admin-promotions-page .admin-promo-row-actions [data-package-replace] { border:1px solid #fe7801; color:#e96500; background:transparent; }
 @media(max-width:860px) {
   .admin-promotions-page .admin-promo-row > img { width:80px; min-width:80px; height:50px; }
+}
+
+/* The head lifts above the circle; its sides/base stay inside the orange body. */
+.customer-pet-chat-face[hidden] { display: none; }
+.bottom-nav .customer-footer-mascot-frame { position: absolute; left: 2px; top: 2px; width: 54px; height: 54px; pointer-events: none; clip-path: path('M 0 -10 H 54 V 27 A 27 27 0 0 1 0 27 Z'); }
+.bottom-nav .customer-footer-mascot { position: absolute; left: 50%; top: var(--footer-head-top, -19px); width: var(--footer-head-size, 108px); height: auto; max-width: none; transform: translateX(-50%); object-fit: contain; }
+.customer-footer-mascot[hidden] { display: none; }
+
+/* 2px frame inset aligns the crop base with the inner circle's bottom edge. */
+.bottom-nav .customer-footer-mascot { transform-origin: 50% 60%; }
+.bottom-nav .customer-pet-chat { transition: transform 120ms ease-out; }
+.bottom-nav .customer-pet-chat:active { transform: scale(.96); }
+.customer-footer-mascot[data-footer-motion="pop"] { animation: furgo-footer-pop 400ms cubic-bezier(.2,.8,.3,1) both; }
+.customer-footer-mascot[data-footer-motion="tilt"] { animation: furgo-footer-tilt 600ms ease-in-out both; }
+.customer-footer-mascot[data-footer-motion="bounce"] { animation: furgo-footer-bounce 500ms ease-in-out both; }
+@keyframes furgo-footer-pop {
+  0% { transform: translateX(-50%) translateY(6px) scale(.88); }
+  65% { transform: translateX(-50%) translateY(-1px) scale(1.025); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes furgo-footer-tilt {
+  0%, 100% { transform: translateX(-50%) rotate(0); }
+  45% { transform: translateX(-50%) rotate(-3deg); }
+  75% { transform: translateX(-50%) rotate(1deg); }
+}
+@keyframes furgo-footer-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  45% { transform: translateX(-50%) translateY(2px); }
+  75% { transform: translateX(-50%) translateY(.5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bottom-nav .customer-footer-mascot[data-footer-motion] { animation: none !important; }
+  .bottom-nav .customer-pet-chat { transition: none !important; }
+  .bottom-nav .customer-pet-chat:active { transform: none; }
 }

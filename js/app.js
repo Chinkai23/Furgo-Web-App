@@ -1,3 +1,4 @@
+import { installFooterMascot } from './footer-mascot.js';
 import { installPublicImageRuntime, resolvePublicImage, setPublicImage } from './public-images.js';
 import { imageLoadingMarkup } from './image-loading.js';
 import { adminAIPage, setupAdminAI } from './pages/admin-ai.js';
@@ -7890,6 +7891,7 @@ supabase.auth.onAuthStateChange((event, session) => {
   }, 0);
 });
 installPublicImageRuntime();
+installFooterMascot();
 const initialAuthUrl = new URL(window.location.href);
 const authErrorFragment = new URLSearchParams(initialAuthUrl.hash.slice(1));
 if (authErrorFragment.has('sb') && authErrorFragment.has('error_code')) {

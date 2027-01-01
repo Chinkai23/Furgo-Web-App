@@ -74,7 +74,7 @@ export function installPublicImageRuntime() {
     for (const { target } of entries) if (target.isConnected && target.hasAttribute('data-furgo-responsive')) setPublicImage(target, target.getAttribute('src'));
   }) : null;
   const enhance = image => {
-    if (!image.matches?.('img')) return;
+    if (!image.matches?.('img') || image.hasAttribute('data-footer-mascot')) return;
     if (!publicImageKey(image.getAttribute('src')) && !image.hasAttribute('data-furgo-responsive')) return;
     setPublicImage(image, image.getAttribute('src'));
     if (!seen.has(image)) { seen.add(image); sizeObserver?.observe(image); }
