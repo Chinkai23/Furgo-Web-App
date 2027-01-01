@@ -1,0 +1,67 @@
+{
+  "status": "PREFLIGHT_PASSED_READY_FOR_OWNER_MANUAL_MIGRATION",
+  "project_ref": "oefhrnzwyocslrtpgnia",
+  "owner_sql_checked_at": "2027-01-01T09:14:31.432979+00:00",
+  "findings": [
+    {
+      "check": "All eleven requested sections received",
+      "passed": true
+    },
+    {
+      "check": "All eight prerequisite functions exist",
+      "passed": true
+    },
+    {
+      "check": "Original AI catalog contract matches accepted WP11",
+      "passed": true
+    },
+    {
+      "check": "All assigned Director/Manager/Executive ranks match",
+      "passed": true
+    },
+    {
+      "check": "Director helper uses protected database roles and denies unknown roles",
+      "passed": true
+    },
+    {
+      "check": "Reserved key/functions/policies absent before first application",
+      "passed": true
+    },
+    {
+      "check": "All seven relevant tables owned by postgres with RLS enabled",
+      "passed": true
+    },
+    {
+      "check": "Realtime publication exists",
+      "passed": true
+    },
+    {
+      "check": "No direct historical booking UPDATE trigger writes app_data",
+      "passed": true
+    },
+    {
+      "check": "Hosted booking notification implementation matches repository-reviewed source",
+      "passed": true
+    },
+    {
+      "check": "Existing manager grooming settings writes use shared table reserved by new restrictive policies",
+      "passed": true
+    },
+    {
+      "check": "Manual migration unchanged from approved SHA-256",
+      "passed": true
+    }
+  ],
+  "baseline_counts": {
+    "functions": 23,
+    "policies": 254,
+    "triggers": 156
+  },
+  "preserved_ai_catalog_body_md5": "f27e922a4b0ea7a0b46c7b9146000b56",
+  "notes": [
+    "This reviews owner-provided read-only results; it does not assert the migration has run.",
+    "Existing anon execute grants on current_portal_level and has_role are pre-existing; migration leaves them unchanged. The new setter still requires auth.uid and Director rank 3.",
+    "Payment, cancellation/refund and unrelated function definitions/grants are saved for post-migration comparison, not exercised on real orders.",
+    "No hosted SQL, deployments, commits, merges or pushes executed."
+  ]
+}

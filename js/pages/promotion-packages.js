@@ -1,3 +1,4 @@
+import { legacyDestinationAvailable } from '../service-availability.js';
 import { escapeHTML } from '../shared.js';
 import { supabase } from '../supabase.js';
 
@@ -127,7 +128,7 @@ function renderSection(section, assets) {
     wrapper.append(time);
   } else if (section.type === 'cta') {
     wrapper.append(element('p', '', text('text') || text('title')));
-    if (validDestination(section.destination)) {
+    if (validDestination(section.destination) && legacyDestinationAvailable(section.destination)) {
       const link = element('a', 'button button-primary', text('label') || 'Explore offer');
       link.href = section.destination;
       if (/^https:/i.test(link.href)) {
@@ -172,7 +173,7 @@ function renderSection(section, assets) {
       if (item.title) card.append(element('h3', '', item.title));
       if (item.text) card.append(element('p', '', item.text));
       if (item.price) card.append(element('strong', '', item.price));
-      if (item.destination && validDestination(item.destination)) {
+      if (item.destination && validDestination(item.destination) && legacyDestinationAvailable(item.destination)) {
         const link = element('a', '', item.label || 'Learn more');
         link.href = item.destination;
         if (/^https:/i.test(link.href)) {

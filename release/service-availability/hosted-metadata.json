@@ -1,0 +1,659 @@
+{
+  "project": {
+    "id": "oefhrnzwyocslrtpgnia",
+    "ref": "oefhrnzwyocslrtpgnia",
+    "organization_id": "aazbnihgbvbznkdaaxum",
+    "organization_slug": "aazbnihgbvbznkdaaxum",
+    "name": "Furgo Dev",
+    "region": "ap-northeast-2",
+    "status": "ACTIVE_HEALTHY",
+    "database": {
+      "host": "db.oefhrnzwyocslrtpgnia.supabase.co",
+      "version": "17.11.0.003",
+      "postgres_engine": "17",
+      "release_channel": "ga"
+    },
+    "created_at": "2026-10-19T06:45:53.485461Z"
+  },
+  "migration_history_returned": {
+    "migrations": []
+  },
+  "tables": [
+    {
+      "name": "public.service_settings",
+      "rls_enabled": true,
+      "reported_rows": 1,
+      "primary_keys": [
+        "service_key"
+      ],
+      "columns": [
+        {
+          "name": "service_key",
+          "type": "text"
+        },
+        {
+          "name": "settings",
+          "type": "jsonb"
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "name": "public.grooming_bookings",
+      "rls_enabled": true,
+      "reported_rows": 1,
+      "primary_keys": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "reference",
+          "type": "text"
+        },
+        {
+          "name": "outlet",
+          "type": "text"
+        },
+        {
+          "name": "appointment_date",
+          "type": "date"
+        },
+        {
+          "name": "appointment_time",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "name": "public.app_data",
+      "rls_enabled": true,
+      "reported_rows": 48,
+      "primary_keys": [
+        "record_id"
+      ],
+      "columns": [
+        {
+          "name": "record_id",
+          "type": "text"
+        },
+        {
+          "name": "scope",
+          "type": "text"
+        },
+        {
+          "name": "storage_key",
+          "type": "text"
+        },
+        {
+          "name": "owner_id",
+          "type": "uuid"
+        },
+        {
+          "name": "payload",
+          "type": "jsonb"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "sync_version",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "public.marketplace_orders",
+      "rls_enabled": true,
+      "reported_rows": 8,
+      "primary_keys": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "reference",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "payment_status",
+          "type": "text"
+        },
+        {
+          "name": "total",
+          "type": "numeric"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "outlet",
+          "type": "text"
+        },
+        {
+          "name": "order_version",
+          "type": "int8"
+        },
+        {
+          "name": "payment_channel",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "name": "public.pet_hotel_bookings",
+      "rls_enabled": true,
+      "reported_rows": 0,
+      "primary_keys": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "reference",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "outlet",
+          "type": "text"
+        },
+        {
+          "name": "room_id",
+          "type": "text"
+        },
+        {
+          "name": "check_in",
+          "type": "date"
+        },
+        {
+          "name": "check_out",
+          "type": "date"
+        },
+        {
+          "name": "assigned_unit",
+          "type": "text"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "name": "public.pet_daycare_bookings",
+      "rls_enabled": true,
+      "reported_rows": 0,
+      "primary_keys": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "text"
+        },
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "reference",
+          "type": "text"
+        },
+        {
+          "name": "status",
+          "type": "text"
+        },
+        {
+          "name": "outlet",
+          "type": "text"
+        },
+        {
+          "name": "visit_date",
+          "type": "date"
+        },
+        {
+          "name": "dropoff_time",
+          "type": "text"
+        },
+        {
+          "name": "pickup_time",
+          "type": "text"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        }
+      ]
+    },
+    {
+      "name": "public.portal_access",
+      "rls_enabled": true,
+      "reported_rows": 3,
+      "primary_keys": [
+        "user_id"
+      ],
+      "columns": [
+        {
+          "name": "user_id",
+          "type": "uuid"
+        },
+        {
+          "name": "level",
+          "type": "portal_level"
+        },
+        {
+          "name": "assigned_by",
+          "type": "uuid"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz"
+        },
+        {
+          "name": "outlet_id",
+          "type": "uuid"
+        }
+      ]
+    },
+    {
+      "name": "public.admin_audit_logs",
+      "rls_enabled": true,
+      "reported_rows": 94,
+      "primary_keys": [
+        "id"
+      ],
+      "columns": [
+        {
+          "name": "id",
+          "type": "int8"
+        },
+        {
+          "name": "actor_id",
+          "type": "uuid"
+        },
+        {
+          "name": "actor_name",
+          "type": "text"
+        },
+        {
+          "name": "actor_level",
+          "type": "portal_level"
+        },
+        {
+          "name": "action",
+          "type": "text"
+        },
+        {
+          "name": "target_type",
+          "type": "text"
+        },
+        {
+          "name": "target_id",
+          "type": "text"
+        },
+        {
+          "name": "details",
+          "type": "jsonb"
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "slug": "pet-assistant-chat",
+      "version": 31,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "import_map": false,
+      "source_sha256": "4b7d1b7669fa292e6f32b2900da766bf90f5447629ca6405257eb577cbd30613",
+      "ezbr_sha256": "7305d0f7c6e27a523e760adf60ca107073462fba37366b6a9a8f7366a8b8c829",
+      "files": [
+        {
+          "path": "_shared/furgo-ai-actions.ts",
+          "hosted_content_sha256": "e20a5b6dfb51bb0ba759048515becae5b5f472e97cbd71d8485081eb76d7f112",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-data.ts",
+          "hosted_content_sha256": "728d1fb62a2063524d96ebb8d941dce27cfe9af88f84695a5b6df9665c8d26bc",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-engine.ts",
+          "hosted_content_sha256": "79403ca613b20e22d519ca1d64d85f689ec99d1ab46f89365586485e9c03040a",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-execution-store.ts",
+          "hosted_content_sha256": "1833d3561aa56a610c6be73f52629085b2b5f4391dc2acfcd813820a8c0d5a71",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-foundation.ts",
+          "hosted_content_sha256": "439f44cd600fa76eed8aab4b326b1877fab5eede2f4a613f5aa15fef8ef465fe",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-handler.ts",
+          "hosted_content_sha256": "5b25dcdb7207de639ad411ebc6960c5f2f3e3a3c6ebdb506cb2d5362d07a1fd0",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": true
+        },
+        {
+          "path": "_shared/furgo-ai-image-input.ts",
+          "hosted_content_sha256": "0b43e677425459a8c58f9a13c888f68c29861ba68c53449a5ff8719e8f910efe",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-image-processing.ts",
+          "hosted_content_sha256": "bddccf098676b6aa8f374f53c6a249d5e579588e736534733be5e21ab3d78993",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-image-tokens.ts",
+          "hosted_content_sha256": "87a0920954ba08fb90f89dab9e8ee9efbc9158eaae17eb3297ab5d7e78fe8c81",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-instructions.ts",
+          "hosted_content_sha256": "2ebaf87056ddcb0e1268b64a9d1bd1b0824f8d506eadc49c9a40deef8aa647cd",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-language.js",
+          "hosted_content_sha256": "5f4f7633223781c189ea6211f08dc0837710ae346f600f19110a9040b09f39aa",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-nutrition.ts",
+          "hosted_content_sha256": "057913ee856a8d86daa4265becb5a0e84ba84be3478307b2d39b55a2364bdd2f",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-provider.ts",
+          "hosted_content_sha256": "30629d77ee7efe4a2b428eaa6e7aeb0073cadad663e480f678cb74d05715fc02",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-safety.ts",
+          "hosted_content_sha256": "c551907b60c377ad6b4969f7e5bd8e6b02cd047946da28c30c7765453f2acca6",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "pet-assistant-chat/index.ts",
+          "hosted_content_sha256": "0533a191cfe17ea96562278142b0c0c086c15fb639e10d6661978bad114c7da5",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        }
+      ]
+    },
+    {
+      "slug": "ai-nutritionist-chat",
+      "version": 31,
+      "status": "ACTIVE",
+      "verify_jwt": true,
+      "import_map": false,
+      "source_sha256": "ef97382e419457e8eaab715f54547a42601c633bed27c411de0f77db31dc9df5",
+      "ezbr_sha256": "db90e5af360be38a032e28a56c0390cab0ccee4cf73d85dc22eb48334c02e84f",
+      "files": [
+        {
+          "path": "_shared/furgo-ai-actions.ts",
+          "hosted_content_sha256": "e20a5b6dfb51bb0ba759048515becae5b5f472e97cbd71d8485081eb76d7f112",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-data.ts",
+          "hosted_content_sha256": "728d1fb62a2063524d96ebb8d941dce27cfe9af88f84695a5b6df9665c8d26bc",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-engine.ts",
+          "hosted_content_sha256": "79403ca613b20e22d519ca1d64d85f689ec99d1ab46f89365586485e9c03040a",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-execution-store.ts",
+          "hosted_content_sha256": "1833d3561aa56a610c6be73f52629085b2b5f4391dc2acfcd813820a8c0d5a71",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-foundation.ts",
+          "hosted_content_sha256": "439f44cd600fa76eed8aab4b326b1877fab5eede2f4a613f5aa15fef8ef465fe",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-handler.ts",
+          "hosted_content_sha256": "5b25dcdb7207de639ad411ebc6960c5f2f3e3a3c6ebdb506cb2d5362d07a1fd0",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": true
+        },
+        {
+          "path": "_shared/furgo-ai-image-input.ts",
+          "hosted_content_sha256": "0b43e677425459a8c58f9a13c888f68c29861ba68c53449a5ff8719e8f910efe",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-image-processing.ts",
+          "hosted_content_sha256": "bddccf098676b6aa8f374f53c6a249d5e579588e736534733be5e21ab3d78993",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-image-tokens.ts",
+          "hosted_content_sha256": "87a0920954ba08fb90f89dab9e8ee9efbc9158eaae17eb3297ab5d7e78fe8c81",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-instructions.ts",
+          "hosted_content_sha256": "2ebaf87056ddcb0e1268b64a9d1bd1b0824f8d506eadc49c9a40deef8aa647cd",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-language.js",
+          "hosted_content_sha256": "5f4f7633223781c189ea6211f08dc0837710ae346f600f19110a9040b09f39aa",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-nutrition.ts",
+          "hosted_content_sha256": "057913ee856a8d86daa4265becb5a0e84ba84be3478307b2d39b55a2364bdd2f",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-provider.ts",
+          "hosted_content_sha256": "30629d77ee7efe4a2b428eaa6e7aeb0073cadad663e480f678cb74d05715fc02",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "_shared/furgo-ai-safety.ts",
+          "hosted_content_sha256": "c551907b60c377ad6b4969f7e5bd8e6b02cd047946da28c30c7765453f2acca6",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        },
+        {
+          "path": "ai-nutritionist-chat/index.ts",
+          "hosted_content_sha256": "c3bdba460ca292e3c7af9c4bc0a9b5d2a15a18e397c06354672c984b475b2a73",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": false
+        }
+      ]
+    },
+    {
+      "slug": "notification-push",
+      "version": 28,
+      "status": "ACTIVE",
+      "verify_jwt": false,
+      "import_map": null,
+      "source_sha256": null,
+      "ezbr_sha256": "b306688cf84b9848cfbf9393f56c1d674a38f926b58d731f17b26f138d32e017",
+      "files": [
+        {
+          "path": "notification-push/index.ts",
+          "hosted_content_sha256": "2b327b794c872faea49bb6c1f3d7103565e2396091cf82d123eef9af01529711",
+          "matches_main_ignoring_trailing_newline": true,
+          "approved_content_differs": true
+        }
+      ]
+    }
+  ],
+  "frontend": [
+    {
+      "path": "js/app-data-sync.js",
+      "url": "https://furgo.app/js/app-data-sync.js",
+      "sha256": "265b8a28285fd9c0fa59c91913ac511511fbfbb8a2ef0a3cef906021d3958142",
+      "bytes": 68222,
+      "matches_main": true
+    },
+    {
+      "path": "js/app.js",
+      "url": "https://furgo.app/js/app.js",
+      "sha256": "15519aad26241260bc2b6a217a815208e4067ce2f7113c6c58caa03fd78d1828",
+      "bytes": 504272,
+      "matches_main": true
+    },
+    {
+      "path": "js/furgo-ai-chat.js",
+      "url": "https://furgo.app/js/furgo-ai-chat.js",
+      "sha256": "8fdd2d9d96059d905166ed9ab367af59da559f600afb962efe02cffcee893a04",
+      "bytes": 41146,
+      "matches_main": true
+    },
+    {
+      "path": "js/pages/daycare.js",
+      "url": "https://furgo.app/js/pages/daycare.js",
+      "sha256": "54baccc63dddd9bdd402c0c44438f3774fc9ebbc21d2479eee8f4194dcb2612f",
+      "bytes": 38927,
+      "matches_main": true
+    },
+    {
+      "path": "js/supabase.js",
+      "url": "https://furgo.app/js/supabase.js",
+      "sha256": "241ee3dec2c920ae0c4b073c6fe1d375a37fae720a9041a3ae30d8c397525994",
+      "bytes": 1033,
+      "matches_main": true
+    },
+    {
+      "path": "service-worker.js",
+      "url": "https://furgo.app/service-worker.js",
+      "sha256": "c0257b7b5387e90c4301380eb7698fe62d3d700aa37fa7de121486d65eb3a302",
+      "bytes": 7727,
+      "matches_main": true
+    }
+  ],
+  "notes": [
+    "Read-only management metadata and public HTTP GET requests only. No hosted SQL execution.",
+    "Reported table row counts are metadata estimates, not an exact data-preservation baseline.",
+    "Raw deployed Edge source backups remain local at /private/tmp/furgo-service-availability-hosted-review/edge-baseline.",
+    "No secret values were listed, retrieved, modified or exported.",
+    "Supabase config.toml project_id is furgo-local; any later release must target the explicit hosted project ref and only named functions."
+  ]
+}

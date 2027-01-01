@@ -1,0 +1,155 @@
+{
+  "status": "POSTFLIGHT_PASSED_DATABASE_STAGE_VERIFIED",
+  "project_ref": "oefhrnzwyocslrtpgnia",
+  "source": "Owner-provided manual post-migration verification results",
+  "checks": [
+    {
+      "check": "All eleven postflight sections received",
+      "passed": true
+    },
+    {
+      "check": "Exactly one authoritative reserved settings row",
+      "passed": true
+    },
+    {
+      "check": "All three legacy services strictly OFF",
+      "passed": true
+    },
+    {
+      "check": "Availability revision present",
+      "passed": true
+    },
+    {
+      "check": "All seven expected function privilege boundaries match",
+      "passed": true
+    },
+    {
+      "check": "Original AI catalog body preserved",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: assert_legacy_service_available",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: furgo_ai_service_options",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: get_legacy_service_availability",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: guard_legacy_booking_documents",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: guard_new_legacy_booking",
+      "passed": true
+    },
+    {
+      "check": "Deployed function body matches approved SQL: set_legacy_service_availability",
+      "passed": true
+    },
+    {
+      "check": "All three reserved-key policies restrictive for authenticated users",
+      "passed": true
+    },
+    {
+      "check": "Four new booking/document triggers enabled",
+      "passed": true
+    },
+    {
+      "check": "Canonical guards apply only after actual inserts",
+      "passed": true
+    },
+    {
+      "check": "Legacy document guard covers insert and update",
+      "passed": true
+    },
+    {
+      "check": "Settings are included in existing Realtime publication",
+      "passed": true
+    },
+    {
+      "check": "UNCHANGED_FUNCTIONS baseline unchanged",
+      "passed": true
+    },
+    {
+      "check": "EXISTING_POLICIES baseline unchanged",
+      "passed": true
+    },
+    {
+      "check": "EXISTING_TRIGGERS baseline unchanged",
+      "passed": true
+    },
+    {
+      "check": "All seven tracked data counts and fingerprints unchanged",
+      "passed": true
+    },
+    {
+      "check": "Approved migration fingerprint retained",
+      "passed": true
+    }
+  ],
+  "comparison": {
+    "UNCHANGED_FUNCTIONS": {
+      "before_count": 23,
+      "after_count": 23,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "EXISTING_POLICIES": {
+      "before_count": 254,
+      "after_count": 254,
+      "added": [],
+      "removed": [],
+      "changed": []
+    },
+    "EXISTING_TRIGGERS": {
+      "before_count": 156,
+      "after_count": 156,
+      "added": [],
+      "removed": [],
+      "changed": []
+    }
+  },
+  "data_fingerprints_unchanged": true,
+  "function_body_comparison": [
+    {
+      "signature": "assert_legacy_service_available(text)",
+      "matches_approved_body": true
+    },
+    {
+      "signature": "furgo_ai_service_options(text,text[])",
+      "matches_approved_body": true
+    },
+    {
+      "signature": "get_legacy_service_availability()",
+      "matches_approved_body": true
+    },
+    {
+      "signature": "guard_legacy_booking_documents()",
+      "matches_approved_body": true
+    },
+    {
+      "signature": "guard_new_legacy_booking()",
+      "matches_approved_body": true
+    },
+    {
+      "signature": "set_legacy_service_availability(jsonb,text)",
+      "matches_approved_body": true
+    }
+  ],
+  "state": {
+    "hotel": false,
+    "daycare": false,
+    "grooming": false,
+    "revision": "00000000-0000-0000-0000-000000000001"
+  },
+  "edge_functions_deployed_by_agent": false,
+  "frontend_deployed_by_agent": false,
+  "scope": "Catalog/source and saved data-baseline verification. No real hosted booking, payment, refund, provider or push operation was exercised.",
+  "next_stage": "Three named Edge Functions; no migration rerun or further hosted SQL needed for this review."
+}

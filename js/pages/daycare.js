@@ -39,7 +39,7 @@ export function petDaycarePage() {
     <section class="daycare-intro-card"><h2>${escapeHTML(settings.serviceName || 'Furgo Pet Daycare')}</h2><p>${escapeHTML(settings.serviceDescription || '')}</p></section>
     <form class="grooming-booking-form" data-daycare-booking>
       <section class="grooming-section"><div class="grooming-section-heading"><span>01</span><div><h2>Choose Your Pet</h2><p>Select one or more pets. Tap a selected pet again to remove it. Prices and add-ons are calculated per pet.</p></div></div>
-        ${pets.length ? `<input type="hidden" name="petId" value="${escapeHTML(pets[0].id)}" data-daycare-pet /><input type="hidden" name="petIds" value="${escapeHTML(pets[0].id)}" /><div class="grooming-pet-carousel" data-daycare-pet-carousel>${activePets}</div><div class="grooming-pet-snapshot" data-daycare-pet-snapshot><div class="grooming-selected-pet-list" data-daycare-pet-summary-list><div class="grooming-selected-pet-summary"><strong>${escapeHTML(pets[0].name)}</strong><span>${escapeHTML(pets[0].species || 'Dog')} · ${escapeHTML(pets[0].breed || 'Breed not added')} · ${escapeHTML(pets[0].weight || '—')} kg</span></div></div></div>` : '<p class="grooming-empty-pets">Add a pet profile before booking daycare.</p>'}
+        <input type="hidden" name="petId" value="${escapeHTML(pets[0]?.id || '')}" data-daycare-pet /><input type="hidden" name="petIds" value="${escapeHTML(pets[0]?.id || '')}" />${pets.length ? `<div class="grooming-pet-carousel" data-daycare-pet-carousel>${activePets}</div><div class="grooming-pet-snapshot" data-daycare-pet-snapshot><div class="grooming-selected-pet-list" data-daycare-pet-summary-list><div class="grooming-selected-pet-summary"><strong>${escapeHTML(pets[0].name)}</strong><span>${escapeHTML(pets[0].species || 'Dog')} · ${escapeHTML(pets[0].breed || 'Breed not added')} · ${escapeHTML(pets[0].weight || '—')} kg</span></div></div></div>` : '<p class="grooming-empty-pets">Add a pet profile before booking daycare.</p>'}
         <a class="grooming-add-pet" href="#pet-profile?mode=add&from=daycare">+ Add a pet profile</a>
       </section>
       <section class="grooming-section"><div class="grooming-section-heading"><span>02</span><div><h2>Choose A Booking Option</h2><p>Book a single visit for one or more pets, redeem a pet-specific pass, or purchase a pass for one pet.</p></div></div>
@@ -167,7 +167,7 @@ export function setupDaycareBooking() {
     form.querySelector('[data-daycare-discount-row]').hidden = discount <= 0;
     form.querySelector('[data-daycare-total]').textContent = money(total);
     form.dataset.total = String(total);
-    return { selectedPet, pets: selectedPetsList, mode, visitHours, basePrice, addOnTotal, grooming, petGrooming, groomingPrice, taxi, total };
+    return { selectedPet, pets: selectedPetsList, mode, visitHours, basePrice, addOnTotal, grooming: groom, petGrooming, groomingPrice, taxi, total };
   };
   const updateMode = () => {
     if (form.querySelector('[data-daycare-mode]:checked')?.value !== 'single' && selectedPets().length > 1) {
@@ -204,7 +204,7 @@ export function setupDaycareBooking() {
     const passSelect = form.elements.passId;
     passSelect.innerHTML = `<option value="">${chosen.length === 1 && passes.some((pass) => pass.petId === chosen[0].id) ? 'Choose an active pass' : 'Passes are pet-specific; select one pet to use a pass.'}</option>${chosen.length === 1 ? activePassOptions(chosen[0].id) : ''}`;
     const summaryList = form.querySelector('[data-daycare-pet-summary-list]');
-    summaryList.replaceChildren(...chosen.map((item) => {
+    summaryList?.replaceChildren(...chosen.map((item) => {
       const summary = document.createElement('div');
       summary.className = 'grooming-selected-pet-summary';
       const name = document.createElement('strong');
@@ -234,8 +234,8 @@ export function setupDaycareBooking() {
   date.min = new Date(dateToday.getTime() - dateToday.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const max = new Date(dateToday); max.setDate(max.getDate() + Number(settings.bookingHorizonDays || 90));
   date.max = new Date(max.getTime() - max.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-  form.querySelector('[data-daycare-pet-carousel]').addEventListener('click', (event) => { const card = event.target.closest('[data-daycare-pet-choice]'); const selected = loadPetProfiles().find((item) => item.id === card?.dataset.daycarePetChoice); if (!selected) return; const ids = new Set((form.elements.petIds.value || '').split(',').filter(Boolean)); if (ids.has(selected.id)) ids.delete(selected.id); else ids.add(selected.id); if (!ids.size) ids.add(selected.id); form.elements.petIds.value = [...ids].join(','); refreshPet(selected); });
-  form.querySelector('[data-daycare-pet-profile]').addEventListener('click', (event) => { if (selectedPets().length < 2) return; event.preventDefault(); window.alert('Multiple pets are selected. Choose one pet before opening a pet profile.'); });
+  form.querySelector('[data-daycare-pet-carousel]')?.addEventListener('click', (event) => { const card = event.target.closest('[data-daycare-pet-choice]'); const selected = loadPetProfiles().find((item) => item.id === card?.dataset.daycarePetChoice); if (!selected) return; const ids = new Set((form.elements.petIds.value || '').split(',').filter(Boolean)); if (ids.has(selected.id)) ids.delete(selected.id); else ids.add(selected.id); if (!ids.size) ids.add(selected.id); form.elements.petIds.value = [...ids].join(','); refreshPet(selected); });
+  form.querySelector('[data-daycare-pet-profile]')?.addEventListener('click', (event) => { if (selectedPets().length < 2) return; event.preventDefault(); window.alert('Multiple pets are selected. Choose one pet before opening a pet profile.'); });
   modes.forEach((input) => input.addEventListener('change', updateMode));
   date.addEventListener('change', () => { capacity(); setHealthGate(); quote(); if (form.elements.includeGrooming.checked) form.elements.groomingDate.value = date.value; });
   form.elements.hours.addEventListener('change', () => { const index = form.elements.dropoffTime.selectedIndex; form.elements.pickupTime.selectedIndex = Math.min(form.elements.pickupTime.options.length - 1, index + Number(form.elements.hours.value)); quote(); });

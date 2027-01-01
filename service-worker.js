@@ -1,5 +1,5 @@
 importScripts('./public-image-manifest.js');
-const CACHE_NAME = 'furgo-pages-v13-footer-mascot';
+const CACHE_NAME = 'furgo-pages-v14-service-availability';
 const IMAGE_CACHE = `furgo-images-${self.FURGO_IMAGE_REVISION}`;
 function publicImage(url) {
   const scope = new URL(self.registration.scope);

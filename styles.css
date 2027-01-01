@@ -9428,3 +9428,19 @@ body.seller-allocation-modal-open { overflow: hidden; }
   .bottom-nav .customer-pet-chat { transition: none !important; }
   .bottom-nav .customer-pet-chat:active { transform: none; }
 }
+
+/* Global legacy service controls */
+.service-availability-panel fieldset { border: 0; padding: 0; margin: 0; }
+.service-availability-panel legend { font-weight: 700; margin-bottom: 12px; }
+.service-availability-toggle { display: flex; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #eee; }
+.service-availability-toggle > span:first-child { flex: 1; font-weight: 600; }
+.service-availability-toggle input { appearance: none; position: relative; width: 46px; height: 26px; border: 0; border-radius: 20px; background: #c9c9c9; cursor: pointer; transition: background .15s; }
+.service-availability-toggle input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform .15s; }
+.service-availability-toggle input:checked { background: #f58200; }
+.service-availability-toggle input:checked::after { transform: translateX(20px); }
+.service-availability-toggle input:focus-visible { outline: 3px solid #313b64; outline-offset: 3px; }
+.service-availability-toggle input:disabled { opacity: .6; cursor: wait; }
+.service-availability-panel button { margin-top: 20px; }
+.service-unavailable-notice { margin: 16px auto; padding: 20px; max-width: 720px; border-radius: 16px; background: #fff3e8; color: #54351f; }
+.service-unavailable-notice h2 { margin: 0 0 8px; font-size: 20px; }
+.service-unavailable-notice p { margin: 0; }

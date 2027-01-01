@@ -2,6 +2,7 @@ import { resolvePublicImage } from '../public-images.js';
 import { betaBadgeMarkup, betaFooterMarkup } from '../beta-ui/home.js';
 import { createPetCareSaver } from '../app-data-sync.js';
 import { bottomNavigation, escapeHTML } from '../shared.js';
+import { legacyDestinationAvailable } from '../service-availability.js';
 import { loadPromotions, normalizePromotionDestination } from './admin-promotions.js';
 import { comingSoonPopupMarkup, homeServiceShortcutsMarkup } from './home-shortcuts.js';
 import { portalNotificationsMarkup } from '../portal-notifications.js';
@@ -274,7 +275,7 @@ export function homePage() {
   const assistantAvatar = petAvatarUrl(assistantPet);
   const mascotProfileRoute = assistantPet ? `#pet-profile?id=${encodeURIComponent(assistantPet.id)}` : '#pet-profile?mode=add';
   const assistantBubbleMessages = homeAssistantBubbleMessages(assistantPet);
-  const promotions = loadPromotions();
+  const promotions = loadPromotions().filter(item => legacyDestinationAvailable(item.destination));
   const promotionMarkup = promotions.length
     ? promotions.map((promotion) => {
       const destination = normalizePromotionDestination(promotion.destination) || '#home';

@@ -1,3 +1,4 @@
+import { serviceAvailability, legacySearchTermService } from '../service-availability.js';
 import { escapeHTML } from '../shared.js';
 
 export const recentSearchesKey = 'furgo-recent-searches';
@@ -5,7 +6,7 @@ export const recentSearchesKey = 'furgo-recent-searches';
 function readRecentSearches() {
   try {
     const searches = JSON.parse(localStorage.getItem(recentSearchesKey) || '[]');
-    return Array.isArray(searches) ? searches.filter((item) => typeof item === 'string').slice(0, 8) : [];
+    return Array.isArray(searches) ? searches.filter((item) => typeof item === 'string' && serviceAvailability.enabled(legacySearchTermService(item))).slice(0, 8) : [];
   } catch { return []; }
 }
 
@@ -32,7 +33,7 @@ export function searchPage() {
       </section>
       <section class="search-discover-section" data-discover-section>
         <h2>Discover</h2>
-        <div class="search-discover-grid">${discoveries.map(([label, term]) => `<button type="button" class="search-discover-item" data-search-term="${escapeHTML(term)}">${escapeHTML(label)}</button>`).join('')}</div>
+        <div class="search-discover-grid">${discoveries.filter(([, term]) => serviceAvailability.enabled(legacySearchTermService(term))).map(([label, term]) => `<button type="button" class="search-discover-item" data-search-term="${escapeHTML(term)}">${escapeHTML(label)}</button>`).join('')}</div>
       </section>
       <section class="search-results-section" id="search-results" data-search-results role="region" aria-label="Search results" aria-live="polite" hidden></section>
     </section>

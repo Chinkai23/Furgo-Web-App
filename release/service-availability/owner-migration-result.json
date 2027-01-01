@@ -1,0 +1,13 @@
+{
+  "project_ref": "oefhrnzwyocslrtpgnia",
+  "source": "Owner report in conversation",
+  "owner_report": "Success. No rows returned",
+  "migration_file": "release/service-availability/02_approved_migration.sql",
+  "approved_migration_sha256": "86ec36f30cce1d33ceaef21c1ff03e5b04422d43b6411154d89e0ef97afd8169",
+  "status": "OWNER_REPORTED_MIGRATION_SUCCESS_POSTFLIGHT_PENDING",
+  "agent_executed_hosted_sql": false,
+  "next_step": "Owner manually runs 03b_verify_single_result_read_only.sql and returns all 11 sections.",
+  "edge_functions_deployed": false,
+  "frontend_deployed": false,
+  "note": "Default OFF settings, effective grants, guard triggers and historical preservation are pending postflight verification."
+}

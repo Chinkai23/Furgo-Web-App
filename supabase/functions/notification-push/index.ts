@@ -27,6 +27,19 @@ function allowedPushEndpoint(value: string): boolean {
 type ClaimedPush = { id: string; token: string; endpoint: string; p256dh: string;
   auth: string; title: string; body: string; url: string; tag: string };
 
+// Queued promotional links are rechecked at delivery time. Order notifications
+// continue to point at #orders and do not depend on service availability.
+async function availablePushRoute(admin: ReturnType<typeof createClient>, value: string): Promise<string> {
+  const route = value || '#home';
+  const kind = /^#(grooming|hotel|daycare)(?:\?|$)/i.exec(route)?.[1]?.toLowerCase();
+  if (!kind) return route;
+  try {
+    const { data, error } = await admin.rpc('get_legacy_service_availability');
+    if (!error && data?.[kind] === true) return route;
+  } catch { /* Fail closed when the authoritative configuration is unavailable. */ }
+  return '#home?legacyUnavailable=1';
+}
+
 async function deliverClaim(admin: ReturnType<typeof createClient>, claim: ClaimedPush): Promise<'sent' | 'failed'> {
   let result = 'sent';
   let code: string | null = null;
@@ -38,7 +51,7 @@ async function deliverClaim(admin: ReturnType<typeof createClient>, claim: Claim
       await webpush.sendNotification({ endpoint: claim.endpoint,
         keys: { p256dh: claim.p256dh, auth: claim.auth } },
       JSON.stringify({ title: claim.title || 'Furgo', body: claim.body || 'You have a new Furgo update.',
-        tag: claim.tag, icon: 'Image/Icon/Logo.png', data: { url: claim.url || '#home' } }),
+        tag: claim.tag, icon: 'Image/Icon/Logo.png', data: { url: await availablePushRoute(admin, claim.url) } }),
       { TTL: 3600, timeout: 10000 });
     } catch (error) {
       const status = (error as { statusCode?: number })?.statusCode;

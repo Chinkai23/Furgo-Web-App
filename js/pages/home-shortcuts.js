@@ -1,3 +1,4 @@
+import { legacyDestinationAvailable } from '../service-availability.js';
 import { resolvePublicImage, setPublicImage } from '../public-images.js';
 import { adminAuthenticationMarkup } from './admin-authentication.js';
 import { escapeHTML } from '../shared.js';
@@ -46,7 +47,7 @@ export function homeServiceShortcutsMarkup() {
   const orderedIds = loadHomeShortcutIds();
   const optionsById = new Map(homeShortcutOptions.map((option) => [option.id, option]));
   const icon = (file) => `Image/Icon/${encodeURIComponent(file)}`;
-  return orderedIds.map((id) => optionsById.get(id)).filter(Boolean).map(({ id, name, icon: file, href }) => id === 'coming-soon'
+  return orderedIds.map((id) => optionsById.get(id)).filter(Boolean).filter(option => legacyDestinationAvailable(option.href)).map(({ id, name, icon: file, href }) => id === 'coming-soon'
     ? `<button class="shortcut" type="button" data-service="${id}" data-coming-soon-open><img src="${icon(file)}" alt="" /><span>${name}</span></button>`
     : `<a class="shortcut" href="${href}" data-service="${id}"><img src="${icon(file)}" alt="" /><span>${name}</span></a>`
   ).join('');

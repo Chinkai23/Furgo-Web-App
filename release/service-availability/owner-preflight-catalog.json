@@ -1,0 +1,4796 @@
+[
+  {
+    "section": "CONTEXT",
+    "result": {
+      "note": "Confirm project ref in Dashboard; database name alone cannot identify a Supabase project.",
+      "database": "postgres",
+      "checked_at": "2027-01-01T09:14:31.432979+00:00",
+      "server_version": "17.11",
+      "expected_project_ref": "oefhrnzwyocslrtpgnia"
+    }
+  },
+  {
+    "section": "PREREQUISITE_FUNCTIONS",
+    "result": [
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "1a46368d687d11a440df372d744491ee",
+        "signature": "public.cancel_service_booking(text,text,text)",
+        "anon_execute": false,
+        "definition_md5": "9cfc40ce3116352f75c9fc9a4d1948f3",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "de99a59e4d22548ba6acd7e32a472d61",
+        "signature": "public.complete_service_demo_payment(text,text)",
+        "anon_execute": false,
+        "definition_md5": "8ab750973ab5b2487d1898348ca2d116",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "3666e2f6bf422e443b8b7e077ff5d18c",
+        "signature": "public.current_portal_level(uuid)",
+        "anon_execute": true,
+        "definition_md5": "b53ed7ef5febd7c41e20ace63b9a978b",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "6a5336074b13dfe0744f8e224214abb5",
+        "signature": "public.expire_service_pending_payment(text,text)",
+        "anon_execute": false,
+        "definition_md5": "9519bf57ff58dd5963c36caf45605da7",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "f27e922a4b0ea7a0b46c7b9146000b56",
+        "signature": "public.furgo_ai_service_options(text,text[])",
+        "anon_execute": false,
+        "definition_md5": "dd1b1703278e473da2cb0d3b9c781b72",
+        "security_definer": true,
+        "service_role_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "0f2e93b59bcc55fe342aaab510704b6f",
+        "signature": "public.has_role(uuid,public.app_role)",
+        "anon_execute": true,
+        "definition_md5": "2b3cfef25d88ba655071fb7440f0044d",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "b66b82da8c857bc49e641204c2bc45ca",
+        "signature": "public.wp05_claim_push_deliveries(uuid[],integer)",
+        "anon_execute": false,
+        "definition_md5": "a348eae88417b7321838c384f2809d43",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": false
+      },
+      {
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "exists": true,
+        "body_md5": "cc78f589b0d09002a5112063296f4875",
+        "signature": "public.wp05_complete_push_delivery(uuid,uuid,text,text)",
+        "anon_execute": false,
+        "definition_md5": "be90ffa2ee3abc90274714064163b34c",
+        "security_definer": true,
+        "service_role_execute": true,
+        "authenticated_execute": false
+      }
+    ]
+  },
+  {
+    "section": "KNOWN_AI_CATALOG_CONTRACT",
+    "result": {
+      "exists": true,
+      "body_md5": "f27e922a4b0ea7a0b46c7b9146000b56",
+      "definition_md5": "dd1b1703278e473da2cb0d3b9c781b72",
+      "matches_accepted_wp11_definition": true
+    }
+  },
+  {
+    "section": "DIRECTOR_AUTHORIZATION_DEFINITION",
+    "result": "CREATE OR REPLACE FUNCTION public.current_portal_level(_user_id uuid)\n RETURNS smallint\n LANGUAGE sql\n STABLE SECURITY DEFINER\n SET search_path TO ''\nAS $function$\n  select coalesce(\n    (select case access.level when 'director' then 3 when 'manager' then 2 when 'executive' then 1 end\n     from public.portal_access access where access.user_id = _user_id),\n    case when public.has_role(_user_id, 'admin') then 3\n         when public.has_role(_user_id, 'staff') then 1\n         else 0 end\n  )::smallint;\n$function$\n"
+  },
+  {
+    "section": "DIRECTOR_LEVEL_COUNTS",
+    "result": [
+      {
+        "level": "director",
+        "rank_mismatches": 0,
+        "assigned_accounts": 1
+      },
+      {
+        "level": "executive",
+        "rank_mismatches": 0,
+        "assigned_accounts": 1
+      },
+      {
+        "level": "manager",
+        "rank_mismatches": 0,
+        "assigned_accounts": 1
+      }
+    ]
+  },
+  {
+    "section": "RESERVED_CONFIG_BEFORE_MIGRATION",
+    "result": {
+      "expected": 0,
+      "reserved_row_count": 0,
+      "new_policies_already_present": 0,
+      "new_functions_already_present": []
+    }
+  },
+  {
+    "section": "TABLE_SECURITY_AND_AUDIT_CONSTRAINTS",
+    "result": {
+      "tables": [
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "admin_audit_logs"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "app_data"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "grooming_bookings"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "pet_daycare_bookings"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "pet_hotel_bookings"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "portal_access"
+        },
+        {
+          "rls": true,
+          "owner": "postgres",
+          "table": "service_settings"
+        }
+      ],
+      "audit_checks": [
+        "CHECK (((char_length(action) >= 1) AND (char_length(action) <= 80)))",
+        "CHECK ((octet_length((details)::text) <= 2000))",
+        "CHECK ((char_length(target_id) <= 120))",
+        "CHECK (((char_length(target_type) >= 1) AND (char_length(target_type) <= 60)))"
+      ],
+      "settings_already_published": false,
+      "realtime_publication_exists": true
+    }
+  },
+  {
+    "section": "HISTORICAL_TRIGGER_MIRROR_REVIEW",
+    "result": [
+      {
+        "name": "customer_grooming_booking_notification",
+        "table": "grooming_bookings",
+        "function": "notify_customer_service_booking_update()",
+        "handles_update": true,
+        "function_body_md5": "69569db84ca7562fba62969e096026c4",
+        "mentions_app_data": false,
+        "possible_document_write": false
+      },
+      {
+        "name": "customer_pet_daycare_booking_notification",
+        "table": "pet_daycare_bookings",
+        "function": "notify_customer_service_booking_update()",
+        "handles_update": true,
+        "function_body_md5": "69569db84ca7562fba62969e096026c4",
+        "mentions_app_data": false,
+        "possible_document_write": false
+      },
+      {
+        "name": "customer_pet_hotel_booking_notification",
+        "table": "pet_hotel_bookings",
+        "function": "notify_customer_service_booking_update()",
+        "handles_update": true,
+        "function_body_md5": "69569db84ca7562fba62969e096026c4",
+        "mentions_app_data": false,
+        "possible_document_write": false
+      }
+    ]
+  },
+  {
+    "section": "UNCHANGED_FUNCTIONS",
+    "result": [
+      {
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "apply_pet_taxi_qr_scan(text)",
+        "definition_md5": "8f0d3478f381779b39c8badf515a932c",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "cancel_service_booking(text,text,text)",
+        "definition_md5": "9cfc40ce3116352f75c9fc9a4d1948f3",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "check_admin_qr_outlet(text)",
+        "definition_md5": "fc6c479755874532901b2acd1257b001",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_marketplace_demo_payment(text)",
+        "definition_md5": "2c79410d15b9b08d97143ba26c126fc4",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_marketplace_item_refund(uuid,boolean)",
+        "definition_md5": "94e3006f0fca0686ac22ef89297823a0",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_marketplace_item_refund(uuid)",
+        "definition_md5": "0b8715040be5031f433ae699fed76321",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_marketplace_order_cancellation_refund(text,boolean)",
+        "definition_md5": "27cca0703f78048261cb69be444ca530",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_marketplace_order_cancellation_refund(text)",
+        "definition_md5": "8098e8892361e788e2e1c3c1304bff77",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "complete_service_demo_payment(text,text)",
+        "definition_md5": "8ab750973ab5b2487d1898348ca2d116",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "create_marketplace_order(jsonb)",
+        "definition_md5": "11c7efc3bac640973af91a8113d7ac19",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "create_marketplace_order(uuid,jsonb,bigint)",
+        "definition_md5": "35b565b71da43cc3efec49bc0c132ce8",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "current_portal_level(uuid)",
+        "definition_md5": "b53ed7ef5febd7c41e20ace63b9a978b",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "expire_all_pending_online_payments()",
+        "definition_md5": "87f1fd1b7c66135960b8e5ecda28c7b3",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "expire_service_pending_payment(text,text)",
+        "definition_md5": "9519bf57ff58dd5963c36caf45605da7",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "furgo_ai_customer_status(text)",
+        "definition_md5": "c11fd955e8d83d552b22caae862214bb",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "furgo_ai_find_places(text,text,text,double precision,double precision,uuid)",
+        "definition_md5": "f3c999f48bb1556fe02127dd5af7f3b4",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "furgo_ai_instruction_context(uuid,text,uuid,text,text,jsonb)",
+        "definition_md5": "8588546ab1f447503756ffe26bc67fdb",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "furgo_ai_instruction_context(uuid,text,uuid,text)",
+        "definition_md5": "2c29cac45d84384e291b7c60838a0b93",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "has_role(uuid,app_role)",
+        "definition_md5": "2b3cfef25d88ba655071fb7440f0044d",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "notify_customer_order_status()",
+        "definition_md5": "3c69c43f53d01b4be3c6c44f4a913237",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "notify_customer_service_booking_update()",
+        "definition_md5": "0f8e7153fc6376aabe982641a72af4e9",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "wp05_claim_push_deliveries(uuid[],integer)",
+        "definition_md5": "a348eae88417b7321838c384f2809d43",
+        "security_definer": true
+      },
+      {
+        "acl": "{postgres=X/postgres,service_role=X/postgres}",
+        "owner": "postgres",
+        "config": [
+          "search_path=\"\""
+        ],
+        "signature": "wp05_complete_push_delivery(uuid,uuid,text,text)",
+        "definition_md5": "be90ffa2ee3abc90274714064163b34c",
+        "security_definer": true
+      }
+    ]
+  },
+  {
+    "section": "EXISTING_POLICIES",
+    "result": [
+      {
+        "mode": "PERMISSIVE",
+        "name": "Admins can update account status",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "account_controls",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners and admins can read account status",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "account_controls",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "account_controls",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers and Directors can read admin audit logs",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "admin_audit_logs",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "admin_audit_logs",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Authenticated users can read outlet names",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "admin_outlets",
+        "using": "(current_portal_level(auth.uid()) >= 1)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "admin_outlets",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Cart uses versioned RPC delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((storage_key <> 'furgo-demo-marketplace-cart'::text) AND (split_part(record_id, ':'::text, 2) <> 'furgo-demo-marketplace-cart'::text))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Cart uses versioned RPC insert",
+        "check": "((storage_key <> 'furgo-demo-marketplace-cart'::text) AND (split_part(record_id, ':'::text, 2) <> 'furgo-demo-marketplace-cart'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Cart uses versioned RPC update",
+        "check": "((storage_key <> 'furgo-demo-marketplace-cart'::text) AND (split_part(record_id, ':'::text, 2) <> 'furgo-demo-marketplace-cart'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((storage_key <> 'furgo-demo-marketplace-cart'::text) AND (split_part(record_id, ':'::text, 2) <> 'furgo-demo-marketplace-cart'::text))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customer documents use versioned RPC delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_customer_document_key(storage_key)) AND (NOT is_versioned_customer_document_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customer documents use versioned RPC insert",
+        "check": "((NOT is_versioned_customer_document_key(storage_key)) AND (NOT is_versioned_customer_document_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customer documents use versioned RPC update",
+        "check": "((NOT is_versioned_customer_document_key(storage_key)) AND (NOT is_versioned_customer_document_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_customer_document_key(storage_key)) AND (NOT is_versioned_customer_document_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Executives can insert Marketplace catalog",
+        "check": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1) AND (scope = 'shared'::text) AND (storage_key = 'furgo-demo-marketplace-products'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Executives can read Marketplace catalog",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1) AND (scope = 'shared'::text) AND (storage_key = 'furgo-demo-marketplace-products'::text))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Executives can update Marketplace catalog",
+        "check": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1) AND (scope = 'shared'::text) AND (storage_key = 'furgo-demo-marketplace-products'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1) AND (scope = 'shared'::text) AND (storage_key = 'furgo-demo-marketplace-products'::text))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Favorites use versioned RPC delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_favorite_key(storage_key)) AND (NOT is_versioned_favorite_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Favorites use versioned RPC insert",
+        "check": "((NOT is_versioned_favorite_key(storage_key)) AND (NOT is_versioned_favorite_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Favorites use versioned RPC update",
+        "check": "((NOT is_versioned_favorite_key(storage_key)) AND (NOT is_versioned_favorite_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_favorite_key(storage_key)) AND (NOT is_versioned_favorite_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Limit staff app data inserts to their outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR admin_app_data_outlet_allowed(scope, storage_key, payload))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Limit staff app data to their outlet",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR admin_app_data_outlet_allowed(scope, storage_key, payload))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Limit staff app data updates to their outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR admin_app_data_outlet_allowed(scope, storage_key, payload))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR admin_app_data_outlet_allowed(scope, storage_key, payload))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can create service promotion banner settings",
+        "check": "((scope = 'shared'::text) AND (storage_key = 'furgo-demo-service-banners'::text) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can insert managed shared settings",
+        "check": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2) AND (scope = 'shared'::text) AND (storage_key = ANY (ARRAY['furgo-demo-promotions'::text, 'furgo-demo-marketplace-products'::text, 'furgo-demo-marketplace-offers'::text, 'furgo-demo-hotel-settings'::text, 'furgo-demo-daycare-settings'::text])))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can read managed shared settings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2) AND (scope = 'shared'::text) AND (storage_key = ANY (ARRAY['furgo-demo-promotions'::text, 'furgo-demo-marketplace-products'::text, 'furgo-demo-marketplace-offers'::text, 'furgo-demo-hotel-settings'::text, 'furgo-demo-daycare-settings'::text])))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can read service promotion banner settings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((scope = 'shared'::text) AND (storage_key = 'furgo-demo-service-banners'::text) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can update managed shared settings",
+        "check": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2) AND (scope = 'shared'::text) AND (storage_key = ANY (ARRAY['furgo-demo-promotions'::text, 'furgo-demo-marketplace-products'::text, 'furgo-demo-marketplace-offers'::text, 'furgo-demo-hotel-settings'::text, 'furgo-demo-daycare-settings'::text])))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2) AND (scope = 'shared'::text) AND (storage_key = ANY (ARRAY['furgo-demo-promotions'::text, 'furgo-demo-marketplace-products'::text, 'furgo-demo-marketplace-offers'::text, 'furgo-demo-hotel-settings'::text, 'furgo-demo-daycare-settings'::text])))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can update service promotion banner settings",
+        "check": "((scope = 'shared'::text) AND (storage_key = 'furgo-demo-service-banners'::text) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((scope = 'shared'::text) AND (storage_key = 'furgo-demo-service-banners'::text) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace catalog changes use RPCs",
+        "check": "((record_id <> 'shared:furgo-demo-marketplace-products:shared'::text) AND (storage_key <> 'furgo-demo-marketplace-products'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((record_id <> 'shared:furgo-demo-marketplace-products:shared'::text) AND (storage_key <> 'furgo-demo-marketplace-products'::text))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace catalog creation uses RPCs",
+        "check": "((record_id <> 'shared:furgo-demo-marketplace-products:shared'::text) AND (storage_key <> 'furgo-demo-marketplace-products'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace catalog removal uses RPCs",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((record_id <> 'shared:furgo-demo-marketplace-products:shared'::text) AND (storage_key <> 'furgo-demo-marketplace-products'::text))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace legacy history is read only on delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(storage_key <> 'furgo-demo-marketplace-orders'::text)",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace legacy history is read only on insert",
+        "check": "(storage_key <> 'furgo-demo-marketplace-orders'::text)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace legacy history is read only on update",
+        "check": "(storage_key <> 'furgo-demo-marketplace-orders'::text)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(storage_key <> 'furgo-demo-marketplace-orders'::text)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Marketplace legacy history reads use the owner RPC",
+        "check": null,
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(storage_key <> 'furgo-demo-marketplace-orders'::text)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Signed-in users read shared app data",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(scope = 'shared'::text)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete app data",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff create check-in token records",
+        "check": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = 'furgo-demo-check-in-tokens'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff create legacy order records",
+        "check": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = ANY (ARRAY['furgo-demo-marketplace-orders'::text, 'furgo-demo-hotel-bookings'::text, 'furgo-demo-daycare-bookings'::text, 'furgo-demo-daycare-orders'::text])))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read check-in token records",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = 'furgo-demo-check-in-tokens'::text))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read order records",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = ANY (ARRAY['furgo-demo-marketplace-orders'::text, 'furgo-demo-hotel-bookings'::text, 'furgo-demo-daycare-bookings'::text, 'furgo-demo-daycare-orders'::text])))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update check-in token records",
+        "check": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = 'furgo-demo-check-in-tokens'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = 'furgo-demo-check-in-tokens'::text))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update legacy order records",
+        "check": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = ANY (ARRAY['furgo-demo-marketplace-orders'::text, 'furgo-demo-hotel-bookings'::text, 'furgo-demo-daycare-bookings'::text, 'furgo-demo-daycare-orders'::text])))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (scope = 'operation'::text) AND (storage_key = ANY (ARRAY['furgo-demo-marketplace-orders'::text, 'furgo-demo-hotel-bookings'::text, 'furgo-demo-daycare-bookings'::text, 'furgo-demo-daycare-orders'::text])))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Subscription previews use RPC delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_subscription_preview_key(storage_key)) AND (NOT is_versioned_subscription_preview_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Subscription previews use RPC insert",
+        "check": "((NOT is_versioned_subscription_preview_key(storage_key)) AND (NOT is_versioned_subscription_preview_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Subscription previews use RPC update",
+        "check": "((NOT is_versioned_subscription_preview_key(storage_key)) AND (NOT is_versioned_subscription_preview_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_subscription_preview_key(storage_key)) AND (NOT is_versioned_subscription_preview_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users create their own app data and admins create shared data",
+        "check": "(((scope = ANY (ARRAY['customer'::text, 'operation'::text])) AND (owner_id = ( SELECT auth.uid() AS uid))) OR ((scope = 'shared'::text) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users delete their own app data and admins manage all",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((owner_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users read their own app data and admins read all",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((owner_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users update their own app data and admins manage all",
+        "check": "((owner_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((owner_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Versioned app data cannot be removed by clients",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_shared_app_data_key(storage_key)) AND (NOT is_versioned_shared_app_data_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Versioned app data insert uses the settings RPC",
+        "check": "((NOT is_versioned_shared_app_data_key(storage_key)) AND (NOT is_versioned_shared_app_data_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Versioned app data update uses the settings RPC",
+        "check": "((NOT is_versioned_shared_app_data_key(storage_key)) AND (NOT is_versioned_shared_app_data_key(split_part(record_id, ':'::text, 2))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((NOT is_versioned_shared_app_data_key(storage_key)) AND (NOT is_versioned_shared_app_data_key(split_part(record_id, ':'::text, 2))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "ai_legacy_owner_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((storage_key <> 'furgo-pet-assistant-preview-history'::text) OR ((scope = 'customer'::text) AND (owner_id = ( SELECT auth.uid() AS uid))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "ai_legacy_owner_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((storage_key <> 'furgo-pet-assistant-preview-history'::text) OR ((scope = 'customer'::text) AND (owner_id = ( SELECT auth.uid() AS uid))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "exercise_legacy_anon",
+        "check": null,
+        "roles": [
+          "anon"
+        ],
+        "table": "app_data",
+        "using": "(storage_key <> 'furgo-demo-pet-records'::text)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "exercise_legacy_owner",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "((storage_key <> 'furgo-demo-pet-records'::text) OR ((scope = 'customer'::text) AND (owner_id = ( SELECT auth.uid() AS uid)) AND ( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "app_data",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "director_removal_approvals",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "director_removal_requests",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers admins and driver can read Pet Taxi live locations",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "driver_live_locations",
+        "using": "((customer_id = ( SELECT auth.uid() AS uid)) OR (driver_id = ( SELECT auth.uid() AS uid)) OR (current_portal_level(( SELECT auth.uid() AS uid)) >= 1))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Drivers can publish an active taxi location for its customer",
+        "check": "((driver_id = ( SELECT auth.uid() AS uid)) AND has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND can_publish_pet_taxi_location(order_key, order_id, customer_id))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "driver_live_locations",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Drivers can update their active taxi location",
+        "check": "((driver_id = ( SELECT auth.uid() AS uid)) AND has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND can_publish_pet_taxi_location(order_key, order_id, customer_id))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "driver_live_locations",
+        "using": "((driver_id = ( SELECT auth.uid() AS uid)) AND has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND can_publish_pet_taxi_location(order_key, order_id, customer_id))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "driver_live_locations",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_checkins",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers read available Furgo Coin rewards",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_exchange_items",
+        "using": "((is_active AND (starts_at <= now()) AND ((expires_at IS NULL) OR (expires_at > now())) AND (redeemed_count < max_redemptions)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers manage Furgo Coin rewards",
+        "check": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_exchange_items",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_exchange_items",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and managers read Furgo Coin redemptions",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_exchange_redemptions",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_exchange_redemptions",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and portal managers read coin top-up requests",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_topup_requests",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_topup_requests",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_coin_wallets",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Applicants and Directors read Furgo role applications",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_role_applications",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 3))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "furgo_role_applications",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins read grooming bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "((user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers can create their own grooming bookings",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['New Order'::text, 'Pending Payment'::text, 'Pending / Confirmed'::text])))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Drivers can read grooming Pet Taxi bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND (((details ->> 'includeTaxi'::text) = 'true'::text) OR (NULLIF((details #>> '{taxi,pickup}'::text[]), ''::text) IS NOT NULL) OR (NULLIF((details #>> '{taxi,dropoff}'::text[]), ''::text) IS NOT NULL)))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Outlet admins update grooming bookings",
+        "check": "admin_order_outlet_allowed(outlet)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "admin_order_outlet_allowed(outlet)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict grooming order reads and updates by outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot create grooming bookings",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete grooming bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read grooming bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update grooming bookings",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "grooming_bookings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Signed-in readers see help revisions",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_content_revisions",
+        "using": "true",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_content_revisions",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Signed-in readers see help details",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_details",
+        "using": "true",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_details",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Signed-in readers see help FAQs",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_faqs",
+        "using": "true",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "help_faqs",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers submit Local Finder edit suggestions",
+        "check": "((submitted_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND ( SELECT has_role(auth.uid(), 'customer'::app_role) AS has_role) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) = 0))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_place_edits",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers read Local Finder edit suggestions",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_place_edits",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers review Local Finder edit suggestions",
+        "check": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_place_edits",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_place_edits",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins view Local Finder places",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": "(((status = 'approved'::text) AND (is_hidden = false)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers submit pending Local Finder places",
+        "check": "((created_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (is_verified = false) AND (rejection_reason = ''::text) AND (reviewed_by IS NULL) AND (reviewed_at IS NULL) AND ( SELECT has_role(auth.uid(), 'customer'::app_role) AS has_role) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) = 0))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers add Local Finder places",
+        "check": "((( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2) AND (created_by = ( SELECT auth.uid() AS uid)))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers delete Local Finder places",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers update Local Finder places",
+        "check": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_places",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers recommend Local Finder places",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) AND ( SELECT has_role(auth.uid(), 'customer'::app_role) AS has_role) AND (( SELECT current_portal_level(auth.uid()) AS current_portal_level) = 0) AND (EXISTS ( SELECT 1\n   FROM local_finder_places p\n  WHERE ((p.id = local_finder_recommendations.place_id) AND (p.status = 'approved'::text) AND (p.is_hidden = false)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_recommendations",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers remove own Local Finder recommendations",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_recommendations",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers view Local Finder recommendations",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_recommendations",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_recommendations",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers read reviews for published places",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_reviews",
+        "using": "(EXISTS ( SELECT 1\n   FROM local_finder_places place\n  WHERE ((place.id = local_finder_reviews.place_id) AND (place.status = 'approved'::text) AND (place.is_hidden = false))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_reviews",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "local_finder_share_search_usage",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_checkout_requests",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_fee_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers suppliers and managers read item returns",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_item_returns",
+        "using": "((customer_id = auth.uid()) OR (current_portal_level(auth.uid()) >= 1) OR (EXISTS ( SELECT 1\n   FROM marketplace_supplier_access access\n  WHERE ((access.supplier_user_id = auth.uid()) AND (lower(access.supplier_name) = lower(marketplace_item_returns.supplier_name))))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_item_returns",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_legacy_history_intake",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_legacy_verified_history",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins manage marketplace order items",
+        "check": "(EXISTS ( SELECT 1\n   FROM marketplace_orders o\n  WHERE ((o.id = marketplace_order_items.order_id) AND ((o.user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(EXISTS ( SELECT 1\n   FROM marketplace_orders o\n  WHERE ((o.id = marketplace_order_items.order_id) AND ((o.user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)))))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins read marketplace order items",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(EXISTS ( SELECT 1\n   FROM marketplace_orders o\n  WHERE ((o.id = marketplace_order_items.order_id) AND ((o.user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customers cannot delete Marketplace lines after checkout",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(EXISTS ( SELECT 1\n   FROM marketplace_orders order_row\n  WHERE ((order_row.id = marketplace_order_items.order_id) AND ((order_row.user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1)))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customers cannot edit Marketplace lines after checkout",
+        "check": "(EXISTS ( SELECT 1\n   FROM marketplace_orders order_row\n  WHERE ((order_row.id = marketplace_order_items.order_id) AND ((order_row.user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(EXISTS ( SELECT 1\n   FROM marketplace_orders order_row\n  WHERE ((order_row.id = marketplace_order_items.order_id) AND ((order_row.user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1)))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Outlet admins read marketplace order items",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(EXISTS ( SELECT 1\n   FROM marketplace_orders order_row\n  WHERE ((order_row.id = marketplace_order_items.order_id) AND admin_order_outlet_allowed(order_row.outlet))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete marketplace order items",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot insert marketplace order items",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot update marketplace order items",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read marketplace order items",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'staff'::app_role) AND (EXISTS ( SELECT 1\n   FROM marketplace_orders o\n  WHERE (o.id = marketplace_order_items.order_id))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_order_items",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins delete marketplace orders",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins read marketplace orders",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "((user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins update marketplace orders",
+        "check": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customers cannot delete Marketplace orders after checkout",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "((user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Customers cannot edit Marketplace orders after checkout",
+        "check": "((user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "((user_id <> auth.uid()) OR (current_portal_level(auth.uid()) >= 1))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers create their own marketplace orders and admins manage",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict marketplace order deletes to assigned outlet",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict marketplace order inserts to assigned outlet",
+        "check": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict marketplace order reads and updates by outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot create marketplace orders",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete marketplace orders",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read marketplace orders",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update marketplace orders",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_orders",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_pack_ship_fee_rules",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_pack_ship_fee_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Directors review product submissions",
+        "check": "(current_portal_level(auth.uid()) >= 3)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_product_submissions",
+        "using": "(current_portal_level(auth.uid()) >= 3)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Suppliers and Directors read product submissions",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_product_submissions",
+        "using": "((supplier_user_id = auth.uid()) OR (current_portal_level(auth.uid()) >= 3))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_product_submissions",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_fee_rules",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_payouts",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_product_submissions",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_products",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_profiles",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_restocks",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_sale_lines",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_users",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_seller_warehouse_fee_allocations",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_store_account_history",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_store_product_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_stores",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Directors manage marketplace supplier access",
+        "check": "(current_portal_level(auth.uid()) >= 3)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_access",
+        "using": "(current_portal_level(auth.uid()) >= 3)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Supplier users read their own marketplace access",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_access",
+        "using": "((supplier_user_id = auth.uid()) OR (current_portal_level(auth.uid()) >= 3))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_access",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Admin portal users read marketplace supplier contacts",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_contacts",
+        "using": "(current_portal_level(( SELECT auth.uid() AS uid)) >= 1)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers and Directors manage marketplace supplier contacts",
+        "check": "(current_portal_level(( SELECT auth.uid() AS uid)) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_contacts",
+        "using": "(current_portal_level(( SELECT auth.uid() AS uid)) >= 2)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_supplier_contacts",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_voucher_uses",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_warehouse_fee_rules",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "marketplace_whatsapp_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_assistant_energy_accounts",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_assistant_energy_ledger",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_assistant_energy_reservations",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users can read their own Pet Assistant usage",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_assistant_usage",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_assistant_usage",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_avatar_usage",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins create Pet Daycare bookings",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins delete Pet Daycare bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins read Pet Daycare bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "((user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins update Pet Daycare bookings",
+        "check": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Drivers can read Pet Daycare taxi bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND ((details ->> 'includeTaxi'::text) = 'true'::text))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict Pet Daycare booking deletes to assigned outlet",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict Pet Daycare order reads and updates by outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot create Pet Daycare bookings",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete Pet Daycare bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read Pet Daycare bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update Pet Daycare bookings",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_daycare_bookings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners add pet health records",
+        "check": "(EXISTS ( SELECT 1\n   FROM pet_profiles p\n  WHERE ((p.id = pet_health_records.pet_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_health_records",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners delete pet health records",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_health_records",
+        "using": "(EXISTS ( SELECT 1\n   FROM pet_profiles p\n  WHERE ((p.id = pet_health_records.pet_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners edit pet health records",
+        "check": "(EXISTS ( SELECT 1\n   FROM pet_profiles p\n  WHERE ((p.id = pet_health_records.pet_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_health_records",
+        "using": "(EXISTS ( SELECT 1\n   FROM pet_profiles p\n  WHERE ((p.id = pet_health_records.pet_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners read pet health records",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_health_records",
+        "using": "(EXISTS ( SELECT 1\n   FROM pet_profiles p\n  WHERE ((p.id = pet_health_records.pet_id) AND (p.user_id = ( SELECT auth.uid() AS uid)))))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_health_records",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins create Pet Hotel bookings",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and admins delete Pet Hotel bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins read Pet Hotel bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "((user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers and outlet admins update Pet Hotel bookings",
+        "check": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Drivers can read Pet Hotel taxi bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "(has_role(( SELECT auth.uid() AS uid), 'driver'::app_role) AND ((NULLIF((details #>> '{taxi,pickup}'::text[]), ''::text) IS NOT NULL) OR (NULLIF((details #>> '{taxi,dropoff}'::text[]), ''::text) IS NOT NULL)))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict Pet Hotel booking deletes to assigned outlet",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "(((user_id = auth.uid()) AND (NOT has_role(auth.uid(), 'admin'::app_role))) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Restrict Pet Hotel order reads and updates by outlet",
+        "check": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "((NOT has_role(auth.uid(), 'staff'::app_role)) OR (user_id = auth.uid()) OR admin_order_outlet_allowed(outlet))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot create Pet Hotel bookings",
+        "check": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Staff cannot delete Pet Hotel bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "(NOT has_role(( SELECT auth.uid() AS uid), 'staff'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff read Pet Hotel bookings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Staff update Pet Hotel bookings",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'staff'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_hotel_bookings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "Other owners pet edits use remarks RPC",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners and admins can delete pet profiles",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners and admins can edit pet profiles",
+        "check": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners can add pet profiles",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Pet profiles are readable by owner or admin",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_profiles",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_weight_checkin_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "pet_weight_checkin_owner_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "pet_weight_checkin_settings",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users can read their own portal level",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_access",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_access",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_personal",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "portal_notification_personal_owner_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_personal",
+        "using": "(recipient_user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users create their notification preferences",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_preferences",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users read their notification preferences",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_preferences",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users update their notification preferences",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_preferences",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notification_preferences",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users mark their own portal notifications read",
+        "check": "(recipient_user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notifications",
+        "using": "(recipient_user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users read their portal notifications",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notifications",
+        "using": "(recipient_user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "ai_notification_director_only",
+        "check": "((event_type <> ALL (ARRAY['ai_budget'::text, 'ai_fx_failure'::text, 'ai_provider_availability'::text])) OR furgo_ai_notification_authorized())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notifications",
+        "using": "((event_type <> ALL (ARRAY['ai_budget'::text, 'ai_fx_failure'::text, 'ai_provider_availability'::text])) OR furgo_ai_notification_authorized())",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "automation_notification_director_only",
+        "check": "((event_type <> 'ai_automation'::text) OR furgo_ai_notification_authorized())",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notifications",
+        "using": "((event_type <> 'ai_automation'::text) OR furgo_ai_notification_authorized())",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_notifications",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users manage their own push subscriptions",
+        "check": "(user_id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_push_subscriptions",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "portal_push_subscriptions",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners can update their display name",
+        "check": "(id = ( SELECT auth.uid() AS uid))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "profiles",
+        "using": "(id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Profiles are readable by owner or admin",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "profiles",
+        "using": "((id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "profiles",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "promotion_packages_read_live",
+        "check": null,
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "table": "promotion_packages",
+        "using": "(state = 'live'::text)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "promotion_packages_read_manager",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "promotion_packages",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Admins can insert service settings",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Admins can update service settings",
+        "check": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Authenticated users can read service settings",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": "true",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can insert grooming settings",
+        "check": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Managers can update grooming settings",
+        "check": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 2)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "service_settings",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Customers read own enquiries and admins read inbox",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_enquiries",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR (( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_enquiries",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Owners read reply notification state",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_reply_notification_state",
+        "using": "(user_id = ( SELECT auth.uid() AS uid))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_reply_notification_state",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Portal staff read reply templates",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_reply_templates",
+        "using": "(( SELECT current_portal_level(auth.uid()) AS current_portal_level) >= 1)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "support_reply_templates",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Users can read their own roles",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "user_roles",
+        "using": "((user_id = ( SELECT auth.uid() AS uid)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "user_roles",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members add warehouse inventory",
+        "check": "(((created_by = ( SELECT auth.uid() AS uid)) OR (COALESCE((current_portal_level(auth.uid()))::integer, 0) >= 3)) AND marketplace_store_can_access_owner(created_by) AND ((warehouse_product_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM warehouse_products product\n  WHERE ((product.id = warehouse_inventory_lots.warehouse_product_id) AND marketplace_store_can_access_owner(product.created_by))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_lots",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members read shared warehouse inventory",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_lots",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members remove shared warehouse inventory",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_lots",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members update shared warehouse inventory",
+        "check": "(marketplace_store_can_access_owner(created_by) AND (updated_by = ( SELECT auth.uid() AS uid)) AND ((warehouse_product_id IS NULL) OR (EXISTS ( SELECT 1\n   FROM warehouse_products product\n  WHERE ((product.id = warehouse_inventory_lots.warehouse_product_id) AND marketplace_store_can_access_owner(product.created_by))))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_lots",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_lots",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members read shared stock history",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_stock_history",
+        "using": "marketplace_store_can_access_owner(store_user_id)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_inventory_stock_history",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members add warehouse products",
+        "check": "(((created_by = ( SELECT auth.uid() AS uid)) OR (COALESCE((current_portal_level(auth.uid()))::integer, 0) >= 3)) AND marketplace_store_can_access_owner(created_by))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_products",
+        "using": null,
+        "schema": "public",
+        "command": "INSERT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members edit shared warehouse products",
+        "check": "(marketplace_store_can_access_owner(created_by) AND (updated_by = ( SELECT auth.uid() AS uid)))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_products",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "UPDATE"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members read shared warehouse products",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_products",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "SELECT"
+      },
+      {
+        "mode": "PERMISSIVE",
+        "name": "Store members remove shared warehouse products",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_products",
+        "using": "marketplace_store_can_access_owner(created_by)",
+        "schema": "public",
+        "command": "DELETE"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_products",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      },
+      {
+        "mode": "RESTRICTIVE",
+        "name": "furgo_registration_required",
+        "check": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "warehouse_stock_requests",
+        "using": "( SELECT furgo_registration.current_access_allowed() AS current_access_allowed)",
+        "schema": "public",
+        "command": "ALL"
+      }
+    ]
+  },
+  {
+    "section": "EXISTING_TRIGGERS",
+    "result": [
+      {
+        "name": "stamp_account_control_version",
+        "table": "account_controls",
+        "enabled": "O",
+        "function": "stamp_account_control_version()",
+        "definition_md5": "2a98d2d3d53613a23d9170b514553120",
+        "function_body_md5": "d9ae2b3c1223b1992ec4e8e894820ae1"
+      },
+      {
+        "name": "app_data_marketplace_catalog_stock",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "enforce_marketplace_catalog_warehouse_stock()",
+        "definition_md5": "777729a6b9edb4824b570de3bcb03f4c",
+        "function_body_md5": "569d3ed3e5f6a51de289a74b0d13d93c"
+      },
+      {
+        "name": "guard_legacy_chat",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "furgo_ai.guard_legacy_chat()",
+        "definition_md5": "af54b99769b879aa58920fce53d2d213",
+        "function_body_md5": "73cb8cf4ef53aa10a1df805cb6feaebc"
+      },
+      {
+        "name": "marketplace_guard_catalog_references",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "guard_marketplace_catalog_references()",
+        "definition_md5": "953a87d01fa7ea2644d7be48aae34c11",
+        "function_body_md5": "30ccafcfedb83ccbcfa151db378a13e3"
+      },
+      {
+        "name": "stamp_shared_app_data_version",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "stamp_shared_app_data_version()",
+        "definition_md5": "9729a826a77ffcf39ec9ebd3f12feaac",
+        "function_body_md5": "5e2e79c08d4f13b2c80e807917e12d8e"
+      },
+      {
+        "name": "sync_promotion_display_order_from_banners",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "sync_promotion_display_order_from_banners()",
+        "definition_md5": "f022154d85f18ae8c816dc4f8a4835b8",
+        "function_body_md5": "e13c45f8a63fbf1ac5fa50234ae4a74d"
+      },
+      {
+        "name": "synchronize_promotion_visibility",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "synchronize_promotion_visibility()",
+        "definition_md5": "b0caffd734a5610d7ccde1c33a8c9105",
+        "function_body_md5": "783406af3f4c0b2bb56124fbcdf44db2"
+      },
+      {
+        "name": "wp05_pet_care_schedule_sync",
+        "table": "app_data",
+        "enabled": "O",
+        "function": "wp05_refresh_pet_care_schedule()",
+        "definition_md5": "339d241622caa742cd1a54ef40681ef9",
+        "function_body_md5": "69d99a4211d96e1715ade8e5192ac0f1"
+      },
+      {
+        "name": "driver_live_locations_set_updated_at",
+        "table": "driver_live_locations",
+        "enabled": "O",
+        "function": "touch_driver_live_location()",
+        "definition_md5": "6989ef61806275bd13760dbeaa16b720",
+        "function_body_md5": "1c4318bee4240d4113d86fad7eb15623"
+      },
+      {
+        "name": "continuation_immutable",
+        "table": "furgo_ai.acceptance_continuation",
+        "enabled": "O",
+        "function": "furgo_ai.guard_continuation()",
+        "definition_md5": "0d6a8a5f320f67825dfb1e8a21c5f22c",
+        "function_body_md5": "46b4398855ab0e9c9c1048dbe33f2e7f"
+      },
+      {
+        "name": "acceptance_session_energy_immutable",
+        "table": "furgo_ai.acceptance_session_energy_events",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "e2e138c964f43c5d0d3f21140a2e991c",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "acceptance_session_request_immutable",
+        "table": "furgo_ai.acceptance_session_requests",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "4da4b53fedd3c01596ae9e1efe573f2f",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "acceptance_session_immutable",
+        "table": "furgo_ai.acceptance_sessions",
+        "enabled": "O",
+        "function": "furgo_ai.guard_acceptance_session()",
+        "definition_md5": "86941f80c74dc32d752ff3adc50cdaf2",
+        "function_body_md5": "3379ffbabb51e1d5b48b3e66b0444ae5"
+      },
+      {
+        "name": "immutable_acceptance_test_energy",
+        "table": "furgo_ai.acceptance_test_energy_events",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "437113e448ca5c3db0a88fdcaef32606",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_acceptance_test_scope",
+        "table": "furgo_ai.acceptance_test_scope",
+        "enabled": "O",
+        "function": "furgo_ai.guard_acceptance_test_scope()",
+        "definition_md5": "8de396b272da74a980124ab62a3bc136",
+        "function_body_md5": "cbda472344f86e0eee8bda799e7cf30e"
+      },
+      {
+        "name": "immutable_alert_deliveries",
+        "table": "furgo_ai.alert_deliveries",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "b208ed067672e9847c07b3b9e278c9c1",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_alert_events",
+        "table": "furgo_ai.alert_events",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "1e2606b6d79aa2bfbc31a9e676fb2475",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_budget_versions",
+        "table": "furgo_ai.budget_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "19e76c7e9ea0f2850db1edc9d74b0f76",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "audit_configuration",
+        "table": "furgo_ai.config_audit",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "e386e0f223b0f20140833f698340003e",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_audit",
+        "table": "furgo_ai.config_audit",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "1d3aa407e1e814e238ec3b50bb16dd56",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_config",
+        "table": "furgo_ai.config_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "f789b86d6385bf7fe3cbec2d5d251deb",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "approved_correction_only",
+        "table": "furgo_ai.consent_corrections",
+        "enabled": "O",
+        "function": "furgo_ai.guard_approved_legal()",
+        "definition_md5": "b297ae01a61ed74b18fe9bdab4b3e346",
+        "function_body_md5": "5ea93ac1cc99d2e0730a0930588c36c2"
+      },
+      {
+        "name": "immutable_consent_corrections",
+        "table": "furgo_ai.consent_corrections",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "6ce6335fad9bc43504707c54d9f221c6",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "approved_legal_only",
+        "table": "furgo_ai.consent_documents",
+        "enabled": "O",
+        "function": "furgo_ai.guard_approved_legal()",
+        "definition_md5": "d8aac67394f9b8bd55bf2fa4cbd20478",
+        "function_body_md5": "5ea93ac1cc99d2e0730a0930588c36c2"
+      },
+      {
+        "name": "documents_immutable",
+        "table": "furgo_ai.consent_documents",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "e848c4e44c0ec746f1ea617c6d6c0039",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "consent_immutable",
+        "table": "furgo_ai.consent_events",
+        "enabled": "O",
+        "function": "furgo_ai.consent_event_guard()",
+        "definition_md5": "89b49a4b31f6e7d53e69a18f9a68b98d",
+        "function_body_md5": "fa4fee4a89640477cdb882592f5b1def"
+      },
+      {
+        "name": "audit_consent_requirement",
+        "table": "furgo_ai.consent_required",
+        "enabled": "O",
+        "function": "furgo_ai.audit_consent_requirement()",
+        "definition_md5": "b8985528879296a663ec8582d951a00f",
+        "function_body_md5": "7181b0275e8cc69e12f70ecc7a97a956"
+      },
+      {
+        "name": "no_public_synthetic_consent",
+        "table": "furgo_ai.consent_required",
+        "enabled": "O",
+        "function": "furgo_ai.guard_test_consent_publication()",
+        "definition_md5": "83657df473a529c81b02e8315ea94da9",
+        "function_body_md5": "ce2d03a1e13d55719b001dead7a2cf64"
+      },
+      {
+        "name": "immutable_consent_reviews",
+        "table": "furgo_ai.consent_reviews",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "44101a1958acb580250d2a60900350e2",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "continuation_energy_immutable",
+        "table": "furgo_ai.continuation_energy_events",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "e45a3e3d2d0334c502a7da1ed52d6c07",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "clear_stream_checkpoints",
+        "table": "furgo_ai.conversations",
+        "enabled": "O",
+        "function": "furgo_ai.clear_stream_checkpoints()",
+        "definition_md5": "6ba3e4dbc9695b417b08afa41221d5b1",
+        "function_body_md5": "a673b355b5649038febc234f09ecbcbf"
+      },
+      {
+        "name": "invalidate_images_on_clear",
+        "table": "furgo_ai.conversations",
+        "enabled": "O",
+        "function": "furgo_ai.queue_invalidated_images()",
+        "definition_md5": "070b7e9c56f084e8dc83cedc2f84d0c2",
+        "function_body_md5": "f7f6782eced8998e7d9690c5272aa4e8"
+      },
+      {
+        "name": "immutable_dashboard_budgets",
+        "table": "furgo_ai.dashboard_budget_initial",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "0dc372a7515f144220615efc6b7f89ec",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "energy_transition_immutable",
+        "table": "furgo_ai.energy_transition_audit",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "1e842f249dae0d8d826d3a24f4c10415",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "execution_entries_immutable",
+        "table": "furgo_ai.execution_entries",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "185b3679620265c6819bdd99b438bf96",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "image_execution_binding_guard",
+        "table": "furgo_ai.executions",
+        "enabled": "O",
+        "function": "furgo_ai.image_execution_binding_guard()",
+        "definition_md5": "dbe6b91741910d0e5896abd4804ddd96",
+        "function_body_md5": "ab5d1f8ec75c45001b349ee6c9fdc0f6"
+      },
+      {
+        "name": "production_text_usage",
+        "table": "furgo_ai.executions",
+        "enabled": "O",
+        "function": "furgo_ai.reconcile_production_text()",
+        "definition_md5": "a52256b1fc572c40527d4b17bc4a3ad9",
+        "function_body_md5": "fe3aa71332af57aa3a2e8777747a59fe"
+      },
+      {
+        "name": "wp092_acceptance_usage",
+        "table": "furgo_ai.executions",
+        "enabled": "O",
+        "function": "furgo_ai.reconcile_acceptance()",
+        "definition_md5": "d7f14c081aaaa36783dc79803522d856",
+        "function_body_md5": "8cc5b6f6dd49dedff26fc4011951a0ff"
+      },
+      {
+        "name": "wp092_dispatch_pet",
+        "table": "furgo_ai.executions",
+        "enabled": "O",
+        "function": "furgo_ai.require_owned_pet()",
+        "definition_md5": "c9f8db0b350afdead1927c7320a3d60e",
+        "function_body_md5": "adf8f127c75981ff275c9b076701a37a"
+      },
+      {
+        "name": "immutable_financial",
+        "table": "furgo_ai.financial_ledger",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "8ed52dbdabe1c0f9b836589b2d0a086d",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_first_claims",
+        "table": "furgo_ai.first_claims",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "7a0c86f9a0c07d720008e42fc4f36b73",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_fx_failures",
+        "table": "furgo_ai.fx_failures",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "af284f19f3225034e87dd8eb87e64c11",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "audit_fx",
+        "table": "furgo_ai.fx_rates",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "37ea463c7f2360d69e4725fe47a6761a",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_fx",
+        "table": "furgo_ai.fx_rates",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "93fc63d0c66f3a9bd80ed57d5b44def0",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_historical_provenance",
+        "table": "furgo_ai.historical_provenance",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "eecbb981a12ae48b147b018d90be63e4",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "capture_image_pet_provenance",
+        "table": "furgo_ai.image_attachments",
+        "enabled": "O",
+        "function": "furgo_ai.capture_image_pet_provenance()",
+        "definition_md5": "449ad23d1bf07a78cad3f8e7bac79b5e",
+        "function_body_md5": "609f2a9e041eade5114d1bbcdb1e9c9c"
+      },
+      {
+        "name": "queue_deleted_image",
+        "table": "furgo_ai.image_attachments",
+        "enabled": "O",
+        "function": "furgo_ai.queue_image_cleanup()",
+        "definition_md5": "a4d12f583faced586ceb1d5d694ee28a",
+        "function_body_md5": "7b8e0e69aa0b607dd46b1e7553b2cce3"
+      },
+      {
+        "name": "queue_marked_image",
+        "table": "furgo_ai.image_attachments",
+        "enabled": "O",
+        "function": "furgo_ai.queue_marked_image()",
+        "definition_md5": "9a2d323363d8da81fa84b5cf181218dc",
+        "function_body_md5": "843693485792b3272382eae2e1263c30"
+      },
+      {
+        "name": "image_input_counts_immutable",
+        "table": "furgo_ai.image_input_counts",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "e66f6b75310571806ad9c2dc56511916",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_writer_record",
+        "table": "furgo_ai.image_receipt_verifiers",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "42fe2cae57a34ace276c4c06b0c3170d",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_writer_record",
+        "table": "furgo_ai.image_terminal_receipts",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "81925e391663bf696a1a10a7bd94d73e",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_writer_record",
+        "table": "furgo_ai.image_writer_dispatches",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "93ca3699856c05d1fefdf0defcdfd3a3",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_writer_record",
+        "table": "furgo_ai.image_writers",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "2ba5e7287d7dd7f03ba0cbf212ad29c4",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_instruction_event",
+        "table": "furgo_ai.instruction_events",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "77b13eb21ccbd7c290c89cd46df37f2d",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_instruction_version",
+        "table": "furgo_ai.instruction_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "9a3d01637790336ac7237c9c477a89b5",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "legacy_carryover_immutable",
+        "table": "furgo_ai.legacy_energy_carryover",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "199db3d6263b14efd04cd5ab80472eff",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_reset_accounts",
+        "table": "furgo_ai.legacy_reset_accounts",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "b9eefe1036ef970367f2239606ad4441",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_reset_reservations",
+        "table": "furgo_ai.legacy_reset_reservations",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "8670a5cf4caceabafc7d4cfa28a7e4f2",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_legal_approvals",
+        "table": "furgo_ai.legal_approvals",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "cafc325e04579457b5db74785c4e608d",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "guard_model_activation",
+        "table": "furgo_ai.mode_versions",
+        "enabled": "O",
+        "function": "furgo_ai.guard_model_activation()",
+        "definition_md5": "5ea42e8ce2a770c4c215c807a6182280",
+        "function_body_md5": "15bd300ea7d553b5172e1a6189c8bc2b"
+      },
+      {
+        "name": "immutable_modes",
+        "table": "furgo_ai.mode_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "d4cdea223483bc930ebb6a6abc092c41",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "validate_priced_mode",
+        "table": "furgo_ai.mode_versions",
+        "enabled": "O",
+        "function": "furgo_ai.validate_priced_mode()",
+        "definition_md5": "fd5d1df4975a3cdcba1287da95ce2a13",
+        "function_body_md5": "02dbdbb8bc167ab7cef26a4efe45f52d"
+      },
+      {
+        "name": "audit_candidate",
+        "table": "furgo_ai.model_candidates",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "3ec1bfe0d25f00e59b186de55dfac780",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_model_candidates",
+        "table": "furgo_ai.model_candidates",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "881d4bdea100ad732bec55a902ec6d12",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "audit_prices",
+        "table": "furgo_ai.pricing_models",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "b06418643723d46e8b1b89a94d9f2b10",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_pricing_models",
+        "table": "furgo_ai.pricing_models",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "190e60fbdcd39a844034950039cf2b4a",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "audit_parameters",
+        "table": "furgo_ai.pricing_parameters",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "f84f1a7490a48c120149fe72c8079933",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_pricing_parameters",
+        "table": "furgo_ai.pricing_parameters",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "4ce70b0ea124f22a4fdd5c963a75bde8",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_pricing",
+        "table": "furgo_ai.pricing_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "491ddd51733484adbb0aac722c16d20c",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_privacy_drafts",
+        "table": "furgo_ai.privacy_drafts",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "f3402c958cf855c38113d78fa53c2a4e",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_production_pricing",
+        "table": "furgo_ai.production_pricing_qualifications",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "cec3b39f269ea83e2d5412eac0dfc1e3",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_pricing_revocation",
+        "table": "furgo_ai.production_pricing_revocations",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "2bb06fd61421c27e0c35d7aeedbbfdb7",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "production_permit_immutable",
+        "table": "furgo_ai.production_text_permits",
+        "enabled": "O",
+        "function": "furgo_ai.guard_production_permit()",
+        "definition_md5": "a2f673545e1b74d2652db11023427ec0",
+        "function_body_md5": "80845f46da2b50bc1ae5c305fe534225"
+      },
+      {
+        "name": "bind_instruction_versions",
+        "table": "furgo_ai.requests",
+        "enabled": "O",
+        "function": "furgo_ai.bind_instruction_versions()",
+        "definition_md5": "a9ce9a33db4556e4ae47702608c02678",
+        "function_body_md5": "3db05992dc441ee1b7fcfe19cd0a8584"
+      },
+      {
+        "name": "bind_text_channel",
+        "table": "furgo_ai.requests",
+        "enabled": "O",
+        "function": "furgo_ai.bind_text_channel()",
+        "definition_md5": "c8bce3c41985e53553c23c9a7dc0da53",
+        "function_body_md5": "b496b490a24914d2cbf8c748d1aaae74"
+      },
+      {
+        "name": "lock_request_pricing",
+        "table": "furgo_ai.requests",
+        "enabled": "O",
+        "function": "furgo_ai.lock_request_fx()",
+        "definition_md5": "f41796cd7af810dd55ac787a74a35295",
+        "function_body_md5": "3d1e24c7c483a093cbb36ba750c3f9c6"
+      },
+      {
+        "name": "request_acceptance_session",
+        "table": "furgo_ai.requests",
+        "enabled": "O",
+        "function": "furgo_ai.bind_acceptance_session_request()",
+        "definition_md5": "a633df6aa09df62ea2496dbd4a188d8d",
+        "function_body_md5": "a70428abd98245e3852114514f651d1c"
+      },
+      {
+        "name": "wp092_request_pet",
+        "table": "furgo_ai.requests",
+        "enabled": "O",
+        "function": "furgo_ai.require_owned_pet()",
+        "definition_md5": "378a0097d76546edf2e2649f378518cf",
+        "function_body_md5": "adf8f127c75981ff275c9b076701a37a"
+      },
+      {
+        "name": "freeze_reward_cycle",
+        "table": "furgo_ai.reward_claims",
+        "enabled": "O",
+        "function": "furgo_ai.claim_cycle()",
+        "definition_md5": "50c85fc743f94c451e806c2c69d34e41",
+        "function_body_md5": "923537b98735bfe0cad126bad90939f2"
+      },
+      {
+        "name": "immutable_claims",
+        "table": "furgo_ai.reward_claims",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "8081688f952f57cbed229540568593d4",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_reward_cycles",
+        "table": "furgo_ai.reward_cycles",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "3400ae730b94b334c9e1f65d0ba32d01",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_reward_intervals",
+        "table": "furgo_ai.reward_intervals",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "cead77d1ab9a693d4c400b673e90b40d",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "audit_reward",
+        "table": "furgo_ai.reward_versions",
+        "enabled": "O",
+        "function": "furgo_ai.audit_management_insert()",
+        "definition_md5": "6234a19b9f708ef285d714a6f3177c90",
+        "function_body_md5": "37982624e79e8ba08ee46e847592ee02"
+      },
+      {
+        "name": "immutable_rewards",
+        "table": "furgo_ai.reward_versions",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "cb22d4e814afd74c484544f08d27e122",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "immutable_settings_audit",
+        "table": "furgo_ai.settings_audit",
+        "enabled": "O",
+        "function": "furgo_ai.immutable_record()",
+        "definition_md5": "1d5376f10e84c73ced31c4a2f4a4dc4f",
+        "function_body_md5": "d66ff45e906f4d1a3016403db11b75de"
+      },
+      {
+        "name": "text_count_immutable",
+        "table": "furgo_ai.text_count_attempts",
+        "enabled": "O",
+        "function": "furgo_ai.guard_text_count()",
+        "definition_md5": "8d2724a14f37bc1bbc09e618d8944b51",
+        "function_body_md5": "d0babb287f8f878dac30d54b52b095d4"
+      },
+      {
+        "name": "customer_grooming_booking_notification",
+        "table": "grooming_bookings",
+        "enabled": "O",
+        "function": "notify_customer_service_booking_update()",
+        "definition_md5": "ed3b7b880f90dd9b9dae5159112f73e4",
+        "function_body_md5": "69569db84ca7562fba62969e096026c4"
+      },
+      {
+        "name": "local_finder_edit_review_notification",
+        "table": "local_finder_place_edits",
+        "enabled": "O",
+        "function": "notify_local_finder_reviewers()",
+        "definition_md5": "b5e4f1ba59a80dd4c66f117b415c94dc",
+        "function_body_md5": "ffb2150b0e7cbe9dd90355b6c464003b"
+      },
+      {
+        "name": "local_finder_set_coordinate_expiry",
+        "table": "local_finder_places",
+        "enabled": "O",
+        "function": "set_local_finder_coordinate_expiry()",
+        "definition_md5": "39e27cc0fb418fae2005a3885aec8682",
+        "function_body_md5": "0f67afd13ff58ef3e5cdb57af50a753b"
+      },
+      {
+        "name": "marketplace_returns_lock_inventory_reference",
+        "table": "marketplace_item_returns",
+        "enabled": "O",
+        "function": "lock_warehouse_write_statement()",
+        "definition_md5": "92c1f607b278c1aafd04ebbcb5b69757",
+        "function_body_md5": "5258b744ab5cf94cd23e15d66c5294b2"
+      },
+      {
+        "name": "seller_portal_return_status_sync",
+        "table": "marketplace_item_returns",
+        "enabled": "O",
+        "function": "seller_portal_sync_return_status()",
+        "definition_md5": "6a49132bbfdd92a0d23114cb41ed4dbb",
+        "function_body_md5": "c57a8c2eceea2fadc1eadef1f7b7475b"
+      },
+      {
+        "name": "marketplace_order_supplier_notification",
+        "table": "marketplace_order_items",
+        "enabled": "O",
+        "function": "notify_suppliers_of_marketplace_order_item()",
+        "definition_md5": "91068df81f0af123e9fa932bdb6e271b",
+        "function_body_md5": "30827c7e9391bcc05a9f8f60e64be04c"
+      },
+      {
+        "name": "seller_portal_inserted_line_sync",
+        "table": "marketplace_order_items",
+        "enabled": "O",
+        "function": "seller_portal_sync_inserted_line()",
+        "definition_md5": "bdf0b5e9d24e933eaae9ce80257f3834",
+        "function_body_md5": "d9d97d622b70bc57c69c04ab2d835154"
+      },
+      {
+        "name": "customer_marketplace_order_status_notification",
+        "table": "marketplace_orders",
+        "enabled": "O",
+        "function": "notify_customer_order_status()",
+        "definition_md5": "709e69ab52a4bd5b074909f62b974948",
+        "function_body_md5": "797e565766068d96ab19fa55789b9678"
+      },
+      {
+        "name": "marketplace_order_inventory_status",
+        "table": "marketplace_orders",
+        "enabled": "O",
+        "function": "sync_marketplace_order_inventory_status()",
+        "definition_md5": "4a85444d8630bb7d6ba3da309381ba82",
+        "function_body_md5": "833d44fd3f35f1310ff56f8af9cf4cd0"
+      },
+      {
+        "name": "marketplace_order_preserve_inventory_details",
+        "table": "marketplace_orders",
+        "enabled": "O",
+        "function": "preserve_marketplace_inventory_order_details()",
+        "definition_md5": "ebef75e1418aeddc251d9ff9005b68c2",
+        "function_body_md5": "6d179d89c5b3d2a00ad62e2ae931cc34"
+      },
+      {
+        "name": "marketplace_order_version",
+        "table": "marketplace_orders",
+        "enabled": "O",
+        "function": "advance_marketplace_order_version()",
+        "definition_md5": "479acdbc701b45fbc2dc7e29e6832460",
+        "function_body_md5": "6c1de073bf55eff4eba04d99a36a65a3"
+      },
+      {
+        "name": "seller_portal_order_status_sync",
+        "table": "marketplace_orders",
+        "enabled": "O",
+        "function": "seller_portal_sync_order_lines()",
+        "definition_md5": "b2a7bab8ce2c852e92bc3dda2a48e7e7",
+        "function_body_md5": "b19c292136d073d9177b713f560b56e8"
+      },
+      {
+        "name": "marketplace_add_links_warehouse_product",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "link_warehouse_product_marketplace_listing()",
+        "definition_md5": "2b502c03356244b56dbb1deaa1c9e684",
+        "function_body_md5": "eb3e86c73c6ae377b3c1cb7a5fdde14b"
+      },
+      {
+        "name": "marketplace_add_requires_warehouse_product",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "enforce_warehouse_product_marketplace_source()",
+        "definition_md5": "9e6e6122c6402ce22e7caec05fb968b1",
+        "function_body_md5": "fbf68b7522f690a3970fb5338ce15c5a"
+      },
+      {
+        "name": "marketplace_add_update_requires_warehouse_product",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "enforce_warehouse_product_marketplace_source()",
+        "definition_md5": "67875458c2db544beb73ab32abc80bc1",
+        "function_body_md5": "fbf68b7522f690a3970fb5338ce15c5a"
+      },
+      {
+        "name": "marketplace_product_code_after_approval",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "assign_marketplace_product_code_after_approval()",
+        "definition_md5": "7ae9d9eb0049d0398ef2a7a27fb54d8f",
+        "function_body_md5": "957972c57e83bd6f96ad85a5d4d7475b"
+      },
+      {
+        "name": "marketplace_product_request_notification",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "notify_directors_of_marketplace_product_request()",
+        "definition_md5": "451bc0e7ffc77a65cd81776de24d7c6c",
+        "function_body_md5": "2d4dea887ed24a8bc069312e530303c0"
+      },
+      {
+        "name": "marketplace_submissions_lock_write",
+        "table": "marketplace_product_submissions",
+        "enabled": "O",
+        "function": "lock_warehouse_write_statement()",
+        "definition_md5": "bbf7b295c5ec06bb60438321d169c1c9",
+        "function_body_md5": "5258b744ab5cf94cd23e15d66c5294b2"
+      },
+      {
+        "name": "seller_product_request_admin_notification",
+        "table": "marketplace_seller_product_submissions",
+        "enabled": "O",
+        "function": "notify_admins_of_seller_product_request()",
+        "definition_md5": "402bbc1766892eee7264825ecd06aa9f",
+        "function_body_md5": "6f470e5f6bb948b8d20de6ee1bc0fac7"
+      },
+      {
+        "name": "seller_product_resubmission_admin_notification",
+        "table": "marketplace_seller_product_submissions",
+        "enabled": "O",
+        "function": "notify_admins_of_seller_product_request()",
+        "definition_md5": "6ea8ca793e9d6bb2bf69546b914e1466",
+        "function_body_md5": "6f470e5f6bb948b8d20de6ee1bc0fac7"
+      },
+      {
+        "name": "stamp_supplier_contacts_version",
+        "table": "marketplace_supplier_contacts",
+        "enabled": "O",
+        "function": "stamp_supplier_contacts_version()",
+        "definition_md5": "5609f052261920606b1108c860525047",
+        "function_body_md5": "6af14e30321228461391aa888e4e2eca"
+      },
+      {
+        "name": "guard_legacy_accounts",
+        "table": "pet_assistant_energy_accounts",
+        "enabled": "O",
+        "function": "furgo_ai.guard_legacy()",
+        "definition_md5": "81ac8e55583d2bf332dbdde6cc0ac71e",
+        "function_body_md5": "3512f317afa28820c1ad72679438c4d2"
+      },
+      {
+        "name": "guard_legacy_ledger",
+        "table": "pet_assistant_energy_ledger",
+        "enabled": "O",
+        "function": "furgo_ai.guard_legacy()",
+        "definition_md5": "065b5bdfdd61b6fb24702242a1a6cfd1",
+        "function_body_md5": "3512f317afa28820c1ad72679438c4d2"
+      },
+      {
+        "name": "guard_legacy_reservations",
+        "table": "pet_assistant_energy_reservations",
+        "enabled": "O",
+        "function": "furgo_ai.guard_legacy()",
+        "definition_md5": "750fb31de9bfc2ed48f3a9ad00a088b7",
+        "function_body_md5": "3512f317afa28820c1ad72679438c4d2"
+      },
+      {
+        "name": "customer_pet_daycare_booking_notification",
+        "table": "pet_daycare_bookings",
+        "enabled": "O",
+        "function": "notify_customer_service_booking_update()",
+        "definition_md5": "b18c5e89b37824765fb6e2458212f357",
+        "function_body_md5": "69569db84ca7562fba62969e096026c4"
+      },
+      {
+        "name": "validate_pet_health_record_dates",
+        "table": "pet_health_records",
+        "enabled": "O",
+        "function": "validate_pet_health_record_dates()",
+        "definition_md5": "86f7c0208b64b5954f01071caf522aec",
+        "function_body_md5": "81763eb940ff82d8965e930a40b4c74e"
+      },
+      {
+        "name": "wp05_health_notification_revalidate",
+        "table": "pet_health_records",
+        "enabled": "O",
+        "function": "wp05_retire_stale_health_notification()",
+        "definition_md5": "3dc5cf3416722fa079578dc8cf3fbe01",
+        "function_body_md5": "9a70bc2f7a8e6ba410fe55dbd652392e"
+      },
+      {
+        "name": "customer_pet_hotel_booking_notification",
+        "table": "pet_hotel_bookings",
+        "enabled": "O",
+        "function": "notify_customer_service_booking_update()",
+        "definition_md5": "bc247c97fedf2cd5ebbe4721f8c26fbf",
+        "function_body_md5": "69569db84ca7562fba62969e096026c4"
+      },
+      {
+        "name": "customer_pet_profile_update_notification",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "notify_customer_pet_profile_update()",
+        "definition_md5": "79c13edca0fd28e8548f4a95004f40f3",
+        "function_body_md5": "da9d185d7ee36215158d394d6723c63e"
+      },
+      {
+        "name": "retire_ai_pet_context",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "furgo_ai.retire_pet_context()",
+        "definition_md5": "974c268ceed7b9fcfc969f61f6ecbcc9",
+        "function_body_md5": "197bf1508963e95c830d88ca9f8ae110"
+      },
+      {
+        "name": "stamp_pet_data_version",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "stamp_pet_data_version()",
+        "definition_md5": "8d55e7410a663f5fb603b1f1f456b55a",
+        "function_body_md5": "b43f08cc67a3c83b42fa7ba0ac440041"
+      },
+      {
+        "name": "sync_legacy_vaccination_health_records",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "sync_legacy_vaccination_health_records()",
+        "definition_md5": "3dbb374c62d93f965467afbb97b94d45",
+        "function_body_md5": "e5a336b4091ad662e30e03560aeed9af"
+      },
+      {
+        "name": "wp05_milestone_notification_revalidate",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "wp05_retire_stale_milestone_notification()",
+        "definition_md5": "902ef8094426f7274b7e567196644673",
+        "function_body_md5": "cde6c3593c68fca736d2e0f2a686f338"
+      },
+      {
+        "name": "wp05_weight_profile_reschedule",
+        "table": "pet_profiles",
+        "enabled": "O",
+        "function": "wp05_weight_change_reschedule()",
+        "definition_md5": "c5b646dcfec2791608215ccea1d46879",
+        "function_body_md5": "1b4ab14fcf4ca388d398fd3a96db3440"
+      },
+      {
+        "name": "furgo-notification-push",
+        "table": "portal_notification_personal",
+        "enabled": "O",
+        "function": "supabase_functions.http_request()",
+        "definition_md5": "6724b031cf604d67fe87d40be386d819",
+        "function_body_md5": "00709ecd22c779319ecc854dcf0f0902"
+      },
+      {
+        "name": "portal_personal_notification_source_guard",
+        "table": "portal_notification_personal",
+        "enabled": "O",
+        "function": "guard_personal_notification_source()",
+        "definition_md5": "e26f85cd5efc17f3198950ad50c8acb2",
+        "function_body_md5": "eeeebdca1a9f864100c68408dbe1f7f6"
+      },
+      {
+        "name": "yy_wp05_guard_timed_pet_care_occurrence",
+        "table": "portal_notification_personal",
+        "enabled": "O",
+        "function": "wp05_guard_timed_pet_care_occurrence()",
+        "definition_md5": "267ce2700147bcf05d950c2d696f4126",
+        "function_body_md5": "a0284d91b4dfe11196ef432223ff3a8e"
+      },
+      {
+        "name": "zz_wp05_master_personal_insert",
+        "table": "portal_notification_personal",
+        "enabled": "O",
+        "function": "wp05_block_disabled_customer_notification()",
+        "definition_md5": "1c56a2a54fab2b4d427bc27a55681610",
+        "function_body_md5": "0953c5fac5494a0b2a7ad7a83350eb9c"
+      },
+      {
+        "name": "wp05_customer_notification_master_changed",
+        "table": "portal_notification_preferences",
+        "enabled": "O",
+        "function": "wp05_close_disabled_customer_push()",
+        "definition_md5": "c14078d069699152ad8d426543d18539",
+        "function_body_md5": "f4e8170d25ff7ca4b8b9ae1efcc44552"
+      },
+      {
+        "name": "wp05_customer_notification_master_stamp",
+        "table": "portal_notification_preferences",
+        "enabled": "O",
+        "function": "wp05_stamp_customer_notification_master()",
+        "definition_md5": "5f282e14b37f6fedd3562686c927b2ac",
+        "function_body_md5": "b88b7238cbe7607a7ec8368d37f05030"
+      },
+      {
+        "name": "wp05_shared_channel_resume_stamp",
+        "table": "portal_notification_preferences",
+        "enabled": "O",
+        "function": "wp05_stamp_shared_channel_resumes()",
+        "definition_md5": "3e5e488247e8202c25e26f2873caa2e3",
+        "function_body_md5": "bf607a800d4ece0380d8187797608644"
+      },
+      {
+        "name": "portal_legacy_customer_notification_deduplication",
+        "table": "portal_notifications",
+        "enabled": "O",
+        "function": "guard_legacy_customer_notification_deduplication()",
+        "definition_md5": "59d4b682f257c9bcc9c2acd8613b4966",
+        "function_body_md5": "f2e8b94528697217629feb7eb60101bc"
+      },
+      {
+        "name": "portal_notification_read_at_guard",
+        "table": "portal_notifications",
+        "enabled": "O",
+        "function": "guard_portal_notification_read_at()",
+        "definition_md5": "cb32e979d48531c4665ef8594d63adc2",
+        "function_body_md5": "b3583e9ffdfc1add6c53a0c2240e2b53"
+      },
+      {
+        "name": "zy_wp05_legacy_health_duplicate",
+        "table": "portal_notifications",
+        "enabled": "O",
+        "function": "wp05_avoid_legacy_health_duplicate()",
+        "definition_md5": "49edbb2b0ab7faf47fe0793a0e5f79a3",
+        "function_body_md5": "c06f1b7420a647fdf377d724a2cc5460"
+      },
+      {
+        "name": "zz_wp05_master_legacy_insert",
+        "table": "portal_notifications",
+        "enabled": "O",
+        "function": "wp05_block_disabled_customer_notification()",
+        "definition_md5": "fb9b72d426890e189b63e70241f4993c",
+        "function_body_md5": "0953c5fac5494a0b2a7ad7a83350eb9c"
+      },
+      {
+        "name": "portal_push_delivery_queue_guard",
+        "table": "portal_push_delivery_queue",
+        "enabled": "O",
+        "function": "guard_push_delivery_queue()",
+        "definition_md5": "a2454556a096af38790ec547934837bf",
+        "function_body_md5": "096a7ade0e43660ed3594f1c069dcf46"
+      },
+      {
+        "name": "portal_push_subscription_delivery_close",
+        "table": "portal_push_subscriptions",
+        "enabled": "O",
+        "function": "close_removed_push_subscription_deliveries()",
+        "definition_md5": "98882eaef1ac25ba14879f0203b0baaa",
+        "function_body_md5": "2ae30e7b9da719687a5371ca42197e7e"
+      },
+      {
+        "name": "portal_shared_notification_publish_guard",
+        "table": "portal_shared_notifications",
+        "enabled": "O",
+        "function": "guard_shared_notification_publish()",
+        "definition_md5": "6dd052b9a7478aedd89c5ea5949fd655",
+        "function_body_md5": "5dafbe9ecca8b7a729625b8feefe1fdb"
+      },
+      {
+        "name": "portal_shared_promotion_history",
+        "table": "portal_shared_notifications",
+        "enabled": "O",
+        "function": "record_shared_promotion_history()",
+        "definition_md5": "e324447891a55d941e9814c4684abcce",
+        "function_body_md5": "d3a0aa93af9377a3449c8509791aff58"
+      },
+      {
+        "name": "portal_shared_push_cursor_start",
+        "table": "portal_shared_notifications",
+        "enabled": "O",
+        "function": "wp05_start_shared_push_cursor()",
+        "definition_md5": "6a1b66143e94c00660afdbd9f7e3041e",
+        "function_body_md5": "e1045a21b2fea015f230eda7fbaa777b"
+      },
+      {
+        "name": "sync_promotion_display_order_from_packages",
+        "table": "promotion_packages",
+        "enabled": "O",
+        "function": "sync_promotion_display_order_from_packages()",
+        "definition_md5": "f749bf0a3ae931757f3faed96ee2718a",
+        "function_body_md5": "9dd7b428349ec1e17dc22d856b1d6710"
+      },
+      {
+        "name": "track_promotion_assets",
+        "table": "promotion_packages",
+        "enabled": "O",
+        "function": "track_promotion_assets()",
+        "definition_md5": "8d078128f9cec48bb7e5d85405c1c74c",
+        "function_body_md5": "b3f7ae26f3ca40af0c1f689c26c1205b"
+      },
+      {
+        "name": "support_reply_notification_advance",
+        "table": "support_enquiries",
+        "enabled": "O",
+        "function": "advance_support_reply_notification()",
+        "definition_md5": "46bc5559ae798a3ab4a2ac3bfa6805cd",
+        "function_body_md5": "0c5504f09193f09bb232be1f02b63dbf"
+      },
+      {
+        "name": "zz_wp05_help_reply_notification",
+        "table": "support_enquiries",
+        "enabled": "O",
+        "function": "wp05_notify_customer_support_reply()",
+        "definition_md5": "c699bee9e26f87183804d38e5f50cb78",
+        "function_body_md5": "4a11119c3c7f7cee937e374561b20e4c"
+      },
+      {
+        "name": "warehouse_inventory_lots_default_pick_order",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "set_warehouse_lot_default_pick_order()",
+        "definition_md5": "6a04e146907dd32b65da49edfae76b2f",
+        "function_body_md5": "8debfb7ff1b97eda823ef4a9b2c7be14"
+      },
+      {
+        "name": "warehouse_inventory_lots_resort_expiry",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "sort_new_warehouse_lot_by_expiry()",
+        "definition_md5": "947b214404f417fa403cb1a06eb5a181",
+        "function_body_md5": "970b7577bb71c026f059373ebf86ed7e"
+      },
+      {
+        "name": "warehouse_inventory_lots_sort_new_batch",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "sort_new_warehouse_lot_by_expiry()",
+        "definition_md5": "2d071a42e99ee80c132775db463d64c9",
+        "function_body_md5": "970b7577bb71c026f059373ebf86ed7e"
+      },
+      {
+        "name": "warehouse_inventory_lots_sync_marketplace_stock",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "sync_marketplace_stock_after_lot_change()",
+        "definition_md5": "22aaf185e6b6d28830c2ef3d6b585687",
+        "function_body_md5": "fe86d85a0a45e5cccc680bd3af14957e"
+      },
+      {
+        "name": "warehouse_inventory_lots_update_sync_marketplace_stock",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "sync_marketplace_stock_after_lot_change()",
+        "definition_md5": "8fdbe7e5d7d00a11004f2463ac544912",
+        "function_body_md5": "fe86d85a0a45e5cccc680bd3af14957e"
+      },
+      {
+        "name": "warehouse_inventory_quantity_change_guard",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "guard_warehouse_inventory_quantity_change()",
+        "definition_md5": "d8b50d0a9eb6fc17064a613823d7d5bc",
+        "function_body_md5": "a56a8896d2b681aa5337adf8390c88ef"
+      },
+      {
+        "name": "warehouse_inventory_stock_history_delete",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "record_warehouse_inventory_stock_history()",
+        "definition_md5": "3c532386eeb0fdb4bc929276eebcc7c1",
+        "function_body_md5": "7f56bec0edd02be2e6e2f8526f0eb56d"
+      },
+      {
+        "name": "warehouse_inventory_stock_history_insert",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "record_warehouse_inventory_stock_history()",
+        "definition_md5": "1994230623cdbebf0c9df4bffae7f85a",
+        "function_body_md5": "7f56bec0edd02be2e6e2f8526f0eb56d"
+      },
+      {
+        "name": "warehouse_inventory_stock_history_update",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "record_warehouse_inventory_stock_history()",
+        "definition_md5": "d855e362e8649d1b9cf1c82dd2281093",
+        "function_body_md5": "7f56bec0edd02be2e6e2f8526f0eb56d"
+      },
+      {
+        "name": "warehouse_lot_guard_delete",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "guard_warehouse_physical_delete()",
+        "definition_md5": "774116ac1ab4b966b08cbb2e374a6006",
+        "function_body_md5": "141098a9fad04319a75a3572be96e07d"
+      },
+      {
+        "name": "warehouse_lots_lock_write",
+        "table": "warehouse_inventory_lots",
+        "enabled": "O",
+        "function": "lock_warehouse_write_statement()",
+        "definition_md5": "e539405aaea8b9839aba6eb2322953fd",
+        "function_body_md5": "5258b744ab5cf94cd23e15d66c5294b2"
+      },
+      {
+        "name": "warehouse_history_preserve_source_ids",
+        "table": "warehouse_inventory_stock_history",
+        "enabled": "O",
+        "function": "preserve_warehouse_history_source_ids()",
+        "definition_md5": "c086c422032576a7e0bcc6545752f5f9",
+        "function_body_md5": "546bd24ebae17ead786f12e7c0f02222"
+      },
+      {
+        "name": "warehouse_product_guard_delete",
+        "table": "warehouse_products",
+        "enabled": "O",
+        "function": "guard_warehouse_physical_delete()",
+        "definition_md5": "94418f734eb9394f3389086af164e385",
+        "function_body_md5": "141098a9fad04319a75a3572be96e07d"
+      },
+      {
+        "name": "warehouse_product_sync_marketplace_details",
+        "table": "warehouse_products",
+        "enabled": "O",
+        "function": "sync_marketplace_details_from_warehouse()",
+        "definition_md5": "5d4a5e87366feb7335fa95eca32a7e6f",
+        "function_body_md5": "2a60cfcbee990ce7d05c887d3c8a0819"
+      },
+      {
+        "name": "warehouse_product_sync_marketplace_product_codes",
+        "table": "warehouse_products",
+        "enabled": "O",
+        "function": "sync_marketplace_product_codes_from_warehouse()",
+        "definition_md5": "69df6a3ac84267ac35a55e10c67b5bc7",
+        "function_body_md5": "3e1c9aa235eacd8f41f8c0ff1711404e"
+      },
+      {
+        "name": "warehouse_products_lock_write",
+        "table": "warehouse_products",
+        "enabled": "O",
+        "function": "lock_warehouse_write_statement()",
+        "definition_md5": "aec45329378159dd9ddace58ed30cb8a",
+        "function_body_md5": "5258b744ab5cf94cd23e15d66c5294b2"
+      }
+    ]
+  }
+]

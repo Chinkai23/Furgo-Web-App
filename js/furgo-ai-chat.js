@@ -1,3 +1,4 @@
+import { serviceAvailability } from './service-availability.js';
 import {responseLanguage,languageText} from './furgo-ai-language.js';
 import {setupPetPersonality} from './furgo-ai-personality.js';
 import { captureCloudSession } from './app-data-sync.js';
@@ -66,7 +67,7 @@ export function setupAiChat({root,supabase,service,aiInterface,getPet,getAvatar,
   function scroll(wasFollowing){if(wasFollowing){log.scrollTop=log.scrollHeight;newMessages.hidden=true;}else newMessages.hidden=false;}
   function messageMarkup(row,petAction=false){
     const user=['user','legacy_user'].includes(row.role),meta=row.response_metadata||{};
-    const links=Array.isArray(meta.actions)?meta.actions.filter(a=>a&&Object.hasOwn(actionLabels,a.id)):[];
+    const links=Array.isArray(meta.actions)?meta.actions.filter(a=>a&&Object.hasOwn(actionLabels,a.id)&&serviceAvailability.enabled(a.id)):[];
     return `<article class="pet-assistant-message ${user?'is-user':'is-assistant'}" data-chat-message="${escapeHTML(row.id)}">${user?'':`<img class="pet-assistant-message-avatar" src="${escapeHTML(getAvatar())}" alt=""/>`}<div class="pet-assistant-message-content">${user?'':`<span class="pet-assistant-message-name">${escapeHTML(getName())}</span>`}<div class="pet-assistant-message-bubble"><div class="furgo-ai-message-text" dir="auto">${row.id==='thinking'?'<span class="furgo-ai-thinking" aria-label="Thinking">Thinking<span aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></span>':textMarkup(row.content||'')}</div>${row.image_ids?.length?`<div class="furgo-ai-history-images">${row.image_ids.map(id=>`<button type="button" class="furgo-ai-image-view" data-ai-view="${escapeHTML(id)}">View image</button><button type="button" class="furgo-ai-image-view" data-ai-delete-image="${escapeHTML(id)}">Delete image</button>`).join('')}</div>`:''}</div>${meta.safety?.disclaimer?`<p class="furgo-ai-safety">${escapeHTML(meta.safety.disclaimer)}</p>`:''}${links.length?`<div class="furgo-ai-smart-actions">${links.map(a=>`<button type="button" class="furgo-ai-text-button ${editActionIds.has(a.id)?'furgo-ai-edit-action':''}" data-ai-action="${escapeHTML(a.id)}" data-ai-action-pet="${escapeHTML(row.pet_id||'')}" data-ai-action-target="${escapeHTML(a.targetId||'')}" data-ai-action-category="${escapeHTML(a.category||'')}">${a.id==='local_finder_place'?escapeHTML(a.label||actionLabels[a.id]):actionLabels[a.id]}</button>`).join('')}</div>`:''}${petAction?`<div class="furgo-ai-pet-actions"><button type="button" class="furgo-ai-text-button" data-ai-pets aria-expanded="false">${selectedPet?'Discuss another pet':'Choose a pet'}</button></div>`:''}</div></article>`;
   }
   function renderMessages(){

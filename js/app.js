@@ -1,3 +1,4 @@
+import { serviceAvailability, legacyServiceForRoute, legacySearchTermService, legacyDestinationAvailable, installServiceAvailability, filterLegacyEntryPoints, showServiceUnavailable } from './service-availability.js';
 import { installFooterMascot } from './footer-mascot.js';
 import { installPublicImageRuntime, resolvePublicImage, setPublicImage } from './public-images.js';
 import { imageLoadingMarkup } from './image-loading.js';
@@ -6733,7 +6734,7 @@ function setupDedicatedSearchPage() {
   const readRecents = () => {
     try {
       const stored = JSON.parse(localStorage.getItem(recentSearchesKey) || '[]');
-      return Array.isArray(stored) ? stored.filter((term) => typeof term === 'string').slice(0, 8) : [];
+      return Array.isArray(stored) ? stored.filter((term) => typeof term === 'string' && serviceAvailability.enabled(legacySearchTermService(term))).slice(0, 8) : [];
     } catch { return []; }
   };
   const saveRecent = (value) => {
@@ -6798,7 +6799,7 @@ function setupDedicatedSearchPage() {
         selectedKey: product.id,
       };
     }).filter(Boolean);
-    const serviceMatches = serviceEntries.filter((entry) => normalize(`${entry.title} ${entry.detail} ${entry.keywords}`).includes(normalizedQuery)).map((entry) => ({ ...entry, searchText: normalize(`${entry.title} ${entry.detail} ${entry.keywords}`) }));
+    const serviceMatches = serviceEntries.filter(entry => legacyDestinationAvailable(entry.href)).filter((entry) => normalize(`${entry.title} ${entry.detail} ${entry.keywords}`).includes(normalizedQuery)).map((entry) => ({ ...entry, searchText: normalize(`${entry.title} ${entry.detail} ${entry.keywords}`) }));
     const normalizedTerms = normalizedQuery.split(/\s+/).filter(Boolean);
     const placeMatches = localFinderIndexReady ? localFinderIndex.map((place) => {
       const searchText = normalize([place.name, place.address, place.city, place.state, place.allowed_area, place.pet_allowed, place.pet_size, place.conditions].filter(Boolean).join(' '));
@@ -7410,6 +7411,17 @@ async function render({ preserveScroll = false } = {}) {
   if (window.location.hash === '#supplier' || window.location.hash.startsWith('#supplier?')) {
     window.history.replaceState(null, '', `#store${window.location.hash.slice('#supplier'.length)}`);
   }
+  const availabilityHash = window.location.hash;
+  if (legacyServiceForRoute(availabilityHash)) document.querySelector('#app').replaceChildren();
+  await serviceAvailability.refresh();
+  if (window.location.hash !== availabilityHash) return;
+  const legacyService = legacyServiceForRoute(availabilityHash);
+  if (legacyService && !serviceAvailability.enabled(legacyService)) {
+    window.history.replaceState(null, '', '#home');
+    await render();
+    showServiceUnavailable();
+    return;
+  }
   const previousScrollY = window.scrollY;
   const requestedHash = window.location.hash;
   const shouldPreserveScroll = preserveScroll || requestedHash === lastRenderedHash;
@@ -7748,6 +7760,11 @@ async function render({ preserveScroll = false } = {}) {
     const adminName = adminProfile.name || adminProfile.email || 'Admin';
     document.querySelector('#app').insertAdjacentHTML('afterbegin', `<header class="admin-portal-header admin-customer-view-header"><a class="admin-portal-brand" href="#admin"><img src="Image/Icon/Logo.png" alt="Furgo" /><span>Admin Portal</span></a><div class="admin-portal-account"><span>${escapeHTML(adminName)}</span><a class="admin-customer-portal-link" href="#admin">Open Admin Portal</a></div></header>`);
   }
+  filterLegacyEntryPoints();
+  if (page === 'home' && routeParams.get('legacyUnavailable') === '1') {
+    window.history.replaceState(null, '', '#home');
+    showServiceUnavailable();
+  }
   // Keep the Admin Portal navigation consistent across dashboard and management pages.
   if (portalPages.includes(page)) document.querySelector('#app').insertAdjacentHTML('beforeend', adminBottomNavigation(page === 'admin' ? 'admin' : page === 'admin-current-order' ? 'orders' : page === 'admin-enquiries' ? 'enquiries' : page === 'admin-access' ? 'admin-access' : '', currentRole));
   if (page === 'notification-settings' || page === 'change-password') {
@@ -7800,6 +7817,11 @@ async function render({ preserveScroll = false } = {}) {
 }
 
 let lastRenderedHash = null;
+installServiceAvailability(() => {
+  const page = window.location.hash.slice(1).split('?')[0] || 'home';
+  if (supabaseAuthReady && (['home', 'search'].includes(page) || (legacyServiceForRoute(window.location.hash) && !serviceAvailability.enabled(page)))) void render({ preserveScroll: true });
+  else filterLegacyEntryPoints();
+});
 window.addEventListener('hashchange', () => {
   if (supabaseAuthReady || legalRoute(window.location.hash)) render();
 });

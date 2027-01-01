@@ -1,0 +1,45 @@
+{
+  "source": "Owner-supplied preflight result",
+  "project_ref": "oefhrnzwyocslrtpgnia",
+  "sections_received": [
+    "DATA_FINGERPRINTS"
+  ],
+  "result": [
+    {
+      "exact_rows": 48,
+      "table_name": "app_data",
+      "content_md5": "baf9f9c495896cc463a90221f20560cd"
+    },
+    {
+      "exact_rows": 1,
+      "table_name": "grooming_bookings",
+      "content_md5": "b205cf3cfd5ae27a264f7fb3bbcdefc1"
+    },
+    {
+      "exact_rows": 8,
+      "table_name": "marketplace_orders",
+      "content_md5": "8b3583b37a8fa886c433d8da6fc8f083"
+    },
+    {
+      "exact_rows": 1,
+      "table_name": "other_service_settings",
+      "content_md5": "cc4378790ca47e999f6054e0e2e714cb"
+    },
+    {
+      "exact_rows": 0,
+      "table_name": "pet_daycare_bookings",
+      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "exact_rows": 0,
+      "table_name": "pet_hotel_bookings",
+      "content_md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "exact_rows": 3,
+      "table_name": "portal_access",
+      "content_md5": "13fc4063bb203733f03facd242a7a0e7"
+    }
+  ],
+  "status": "Data baseline recorded; other preflight sections pending. No migration execution result supplied."
+}
